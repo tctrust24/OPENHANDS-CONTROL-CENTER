@@ -23,7 +23,7 @@ button,select{
  background:var(--tg-theme-secondary-bg-color,#243044);
  color:inherit
 }
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;min-height:44px}
 .primary{
  background:var(--tg-theme-button-color,#2563eb);
  color:var(--tg-theme-button-text-color,#fff)
@@ -51,7 +51,7 @@ button:disabled{opacity:.45}
 <div id="summary"></div>
 <div id="projects"></div>
 <button id="more" hidden>Следующая страница</button>
-<h2>Управление</h2>
+<h2 id="management">Управление</h2>
 <select id="selected"><option value="">Выберите проект</option></select>
 <div id="commands" class="grid"></div>
 <h2>Результат операции</h2>
@@ -149,7 +149,10 @@ function addProject(p){
  choose.textContent="Выбрать проект";
  choose.onclick=()=>{
   selected.value=p.id;
+  document.querySelectorAll(".card").forEach(c=>c.style.outline="none");
+  card.style.outline="2px solid #1689ef";
   output(p);
+  document.getElementById("management").scrollIntoView({block:"start",behavior:"smooth"});
  };
 
  card.append(title,details,branch,choose);
@@ -175,7 +178,7 @@ async function load(reset){
   document.getElementById("summary").textContent=
    "Загружено проектов: "+(selected.options.length-1);
 
-  output("Список обновлён");
+  output("Список обновлён"); document.getElementById("summary").textContent += " · "+new Date().toLocaleTimeString();
  }catch(e){output(e.message)}
  finally{busy=false}
 }
