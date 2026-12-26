@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenHands Control Center</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;
+ background:var(--tg-theme-bg-color,#111827);
+ color:var(--tg-theme-text-color,#f3f4f6);
+ font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif
+}
+h1{font-size:23px;margin:0 0 6px}
+h2{font-size:18px}
+.sub{opacity:.7;margin-bottom:20px}
+button,select{
+ width:100%;padding:13px;border:0;border-radius:10px;
+ font-size:15px;margin:4px 0;
+ background:var(--tg-theme-secondary-bg-color,#243044);
+ color:inherit
+}
+button{cursor:pointer}
+.primary{
+ background:var(--tg-theme-button-color,#2563eb);
+ color:var(--tg-theme-button-text-color,#fff)
+}
+.card{
+ background:var(--tg-theme-secondary-bg-color,#1f2937);
+ border-radius:12px;padding:14px;margin:10px 0;
+ overflow-wrap:anywhere
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px
+}
+.small{font-size:12px;opacity:.75}
+pre{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:12px;padding:12px
+}
+button:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<h1>OpenHands Control Center</h1>
+<div class="sub">Управление разработчиками</div>
+<button id="refresh" class="primary">Обновить проекты</button>
+<div id="summary"></div>
+<div id="projects"></div>
+<button id="more" hidden>Следующая страница</button>
+<h2>Управление</h2>
+<select id="selected"><option value="">Выберите проект</option></select>
+<div id="commands" class="grid"></div>
+<h2>Результат операции</h2>
+<pre id="result">Авторизация...</pre>
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const result = document.getElementById("result");
+const projects = document.getElementById("projects");
+const selected = document.getElementById("selected");
+const more = document.getElementById("more");
+const commands = {
+  start: "Главное меню",
+  projects: "Список проектов",
+  status: "Статус разработчика",
+  continue: "Продолжить разработку",
+  diagnose: "Диагностика",
+  fix: "Исправление ошибок",
+  test: "Тестирование",
+  browser: "Браузерные проверки",
+  ui: "Проверка интерфейса",
+  security: "Проверка безопасности",
+  audit: "Независимый аудит",
+  locks: "Проверка LOCKS",
+  report: "Отчёт",
+  resume: "Возобновить разработчика",
+  stop: "Остановить разработчика",
+  create: "Создать разработчика",
+  history: "История",
+  build: "Сборка проекта",
+  auto: "Автоматический режим",
+  manual: "Ручной режим",
+  priority: "Приоритет",
+  sync: "Синхронизация",
+  github: "Репозиторий GitHub",
+  settings: "Настройки",
+  help: "Справка"
+};
+let cursor = null;
+let busy = false;
+
+function output(value){
+ result.textContent = typeof value === "string"
+  ? value : JSON.stringify(value,null,2);
+}
+
+async function api(action, data = {}){
+ if(!tg?.initData) throw new Error("Откройте приложение через Telegram");
+
+ const response = await fetch("https://aijfmwnwohsrvaggznve.supabase.co/functions/v1/openhands-control-center",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   initData:tg.initData,
+   action,
+   ...data
+  })
+ });
+
+ const value = await response.json();
+
+ if(!response.ok || !value.ok){
+  throw new Error(value.error || "Ошибка сервера");
+ }
+
+ return value;
+}
+
+function addProject(p){
+ if(Array.from(selected.options).some(o=>o.value===p.id)) return;
+
+ const option = document.createElement("option");
+ option.value=p.id;
+ option.textContent=p.name+" · "+p.execution;
+ selected.appendChild(option);
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ const title=document.createElement("strong");
+ title.textContent=p.name;
+
+ const details=document.createElement("p");
+ details.textContent=
+  "Разработка: "+p.execution+
+  " | Песочница: "+p.sandbox;
+
+ const branch=document.createElement("div");
+ branch.className="small";
+ branch.textContent="Ветка: "+(p.branch||"Не определена");
+
+ const choose=document.createElement("button");
+ choose.textContent="Выбрать проект";
+ choose.onclick=()=>{
+  selected.value=p.id;
+  output(p);
+ };
+
+ card.append(title,details,branch,choose);
+ projects.appendChild(card);
+}
+
+async function load(reset){
+ if(busy)return;
+ busy=true;
+
+ try{
+  const data=await api("list",{cursor:reset?"":cursor||""});
+
+  if(reset){
+   projects.replaceChildren();
+   selected.replaceChildren(new Option("Выберите проект",""));
+  }
+
+  data.projects.forEach(addProject);
+  cursor=data.next;
+  more.hidden=!cursor;
+
+  document.getElementById("summary").textContent=
+   "Загружено проектов: "+(selected.options.length-1);
+
+  output("Список обновлён");
+ }catch(e){output(e.message)}
+ finally{busy=false}
+}
+
+const readOnly=[
+ "start","help","projects","status",
+ "github","settings","sync","history"
+];
+
+Object.entries(commands).forEach(([name,label])=>{
+ const button=document.createElement("button");
+ button.textContent=label;
+
+ button.onclick=async()=>{
+  if(busy)return;
+
+  if(name==="projects"||name==="sync"){
+   return load(true);
+  }
+
+  const approved=readOnly.includes(name)
+   ? false
+   : window.confirm("Подтвердить операцию: "+label+"?");
+
+  if(!readOnly.includes(name)&&!approved)return;
+
+  busy=true;
+  button.disabled=true;
+
+  try{
+   const data=await api("command",{
+    command:name,
+    id:selected.value,
+    approved
+   });
+
+   output(data);
+
+   if(name==="github"&&data.url){
+    tg.openLink(data.url);
+   }
+  }catch(e){output(e.message)}
+  finally{
+   busy=false;
+   button.disabled=false;
+  }
+ };
+
+ document.getElementById("commands").appendChild(button);
+});
+
+document.getElementById("refresh").onclick=()=>load(true);
+more.onclick=()=>load(false);
+
+load(true);
+</script>
+</body>
+</html>
