@@ -47,6 +47,7 @@ button:disabled{opacity:.45}
 <body>
 <h1>OpenHands Control Center</h1>
 <div class="sub">Управление разработчиками</div>
+<button id="webhook">Подключить команды Telegram</button>
 <button id="refresh" class="primary">Обновить проекты</button>
 <div id="summary"></div>
 <div id="projects"></div>
@@ -230,6 +231,18 @@ Object.entries(commands).forEach(([name,label])=>{
  document.getElementById("commands").appendChild(button);
 });
 
+document.getElementById("webhook").onclick=async()=>{
+ if(busy)return;
+ if(!window.confirm("Подключить получение команд этим ботом через Supabase?"))return;
+ busy=true;
+ const b=document.getElementById("webhook"); b.disabled=true;
+ try{
+  const data=await api("webhook_setup",{approved:true});
+  output(data.message+"\nОжидающие сообщения: "+(data.pendingUpdates??"неизвестно"));
+  b.textContent=data.webhookRegistered?"Команды Telegram подключены":"Подключить команды Telegram";
+ }catch(e){output(e.message)}
+ finally{busy=false;b.disabled=false;result.scrollIntoView({block:"start",behavior:"smooth"})}
+};
 document.getElementById("refresh").onclick=()=>load(true);
 more.onclick=()=>load(false);
 
