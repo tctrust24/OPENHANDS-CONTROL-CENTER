@@ -1,334 +1,128 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OpenHands Control Center 5.2</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenHands Control Center</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:16px;
- background:var(--tg-theme-bg-color,#111827);
- color:var(--tg-theme-text-color,#f3f4f6);
- font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif
-}
-h1{font-size:23px;margin:0 0 6px}
-h2{font-size:18px}
-.sub{opacity:.7;margin-bottom:20px}
-button,select{
- width:100%;padding:13px;border:0;border-radius:10px;
- font-size:15px;margin:4px 0;
- background:var(--tg-theme-secondary-bg-color,#243044);
- color:inherit
-}
-button{cursor:pointer;touch-action:manipulation;min-height:44px}
-.primary{
- background:var(--tg-theme-button-color,#2563eb);
- color:var(--tg-theme-button-text-color,#fff)
-}
-.card{
- background:var(--tg-theme-secondary-bg-color,#1f2937);
- border-radius:12px;padding:14px;margin:10px 0;
- overflow-wrap:anywhere
-}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:8px
-}
-.small{font-size:12px;opacity:.75}
-#policyInfo{white-space:pre-wrap}
-[hidden]{display:none!important}
-pre{
- white-space:pre-wrap;overflow-wrap:anywhere;
- font-size:12px;padding:12px
-}
-button:disabled{opacity:.45}
-</style>
-</head>
-<body>
-<h1>OpenHands Control Center 5.2</h1>
-<div class="sub">Управление разработчиками</div>
-<div id="webhook" class="small" role="status">Проверка Telegram…</div>
-<div class="grid"><button id="connectTelegram">Подключить Telegram</button><button id="selfTest">Проверить подключения</button><button id="monitorScan">Проверить проекты</button><button id="monitorTest">Тест оповещения</button></div>
-<button id="refresh" class="primary">Обновить проекты</button>
-<div id="summary"></div>
-<div id="projects"></div>
-<button id="more" hidden>Следующая страница</button>
-<h2 id="management">Управление</h2>
-<select id="selected"><option value="">Выберите проект</option></select>
-<button class="primary" id="quickStart">Запустить / продолжить разработку</button>
-<details><summary>Другие команды и диагностика</summary><div id="commands" class="grid"></div></details>
-<button id="queueShow">Очередь утверждённых поручений</button><button id="queueRun">Выполнить следующее разрешённое AUTO-поручение</button>
-<div hidden id="policyPanel"></div><div hidden id="approvalPanel"></div>
-<div class="card" id="quickPreview" hidden><h2>Готовое поручение</h2><p id="quickTarget"></p><pre id="quickText"></pre><button class="primary" id="quickConfirm">Подтвердить и выполнить</button><button id="quickCancel">Отмена</button></div>
-<div id="priorityPanel" class="card" hidden><label for="priorityValue">Локальный приоритет (1–100)</label><input id="priorityValue" type="number" min="1" max="100" step="1" inputmode="numeric" style="width:100%;padding:12px;margin:8px 0;font:inherit"><button id="savePriority" class="primary">Сохранить приоритет</button><button id="cancelPriority">Отмена</button><div class="small">Только Control Center.</div></div>
-<button id="notificationsShow" type="button">Оповещения об остановках</button>
-<h2>Результат операции</h2>
-<pre id="result" aria-live="polite">Авторизация...</pre>
+:root{color-scheme:light dark;--bg:var(--tg-theme-bg-color,#f3f5f8);--panel:var(--tg-theme-secondary-bg-color,#fff);--text:var(--tg-theme-text-color,#182337);--muted:var(--tg-theme-hint-color,#64748b);--accent:var(--tg-theme-button-color,#2369d9);--onaccent:var(--tg-theme-button-text-color,#fff);--border:color-mix(in srgb,var(--text) 13%,transparent);--good:#168451;--warn:#c27d16;--bad:#d14b4b}
+@media(prefers-color-scheme:dark){:root{--bg:var(--tg-theme-bg-color,#111827);--panel:var(--tg-theme-secondary-bg-color,#1e293b);--text:var(--tg-theme-text-color,#eaf1f8);--muted:var(--tg-theme-hint-color,#a5b2c4)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;min-height:44px;background:var(--panel);border-radius:11px;padding:10px 14px;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent);overflow-wrap:anywhere}header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:15px 17px;background:var(--bg);border-bottom:1px solid var(--border)}h1{font-size:20px;letter-spacing:-.4px;margin:0}h2{font-size:20px;letter-spacing:-.3px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0}small,.muted{color:var(--muted);font-size:13px}.brand{display:flex;align-items:center;gap:10px}.mark{width:37px;height:37px;border-radius:12px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-size:19px;font-weight:700}.icon-btn{font-size:24px;padding:3px 12px}.wrap{max-width:760px;margin:auto;padding:16px 16px calc(105px + env(safe-area-inset-bottom))}.card{background:var(--panel);padding:16px;border:1px solid var(--border);border-radius:17px;margin-bottom:12px;overflow-wrap:anywhere}.row{display:flex;align-items:center;gap:9px;justify-content:space-between}.stack{display:grid;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{font-size:27px;font-weight:700;letter-spacing:-.8px}.pill{font-size:12px;font-weight:650;padding:4px 8px;border-radius:7px;display:inline-block;background:var(--bg);white-space:normal}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.primary{background:var(--accent);color:var(--onaccent);font-weight:650}.secondary{border:1px solid var(--border)}.full{width:100%}.project{width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:15px;margin-bottom:9px;display:block}.project strong{display:block;font-size:15px;overflow-wrap:anywhere}.project small{display:block;margin:4px 0}.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding:3px 0 5px}.tabs button{white-space:nowrap;min-height:38px;padding:8px 12px;border:1px solid var(--border)}.tabs button.active{background:var(--accent);color:var(--onaccent)}.nav{position:fixed;bottom:0;left:0;right:0;z-index:9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--border)}.nav button{display:grid;gap:1px;place-items:center;background:transparent;padding:5px 0;min-height:51px;font-size:10px;color:var(--muted)}.nav button b{font-size:20px;line-height:24px}.nav button.current{color:var(--accent);font-weight:700}.search{width:100%;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:11px;margin:0 0 12px}select,textarea{max-width:100%;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:11px;width:100%}textarea{min-height:85px;resize:vertical}.notice{font-size:13px;padding:11px 13px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:9px;background:var(--panel);margin-bottom:12px;overflow-wrap:anywhere}.notice.error{border-left-color:var(--bad)}.banner{position:sticky;top:69px;z-index:4;margin:0 auto 9px;max-width:760px}.bar{height:7px;border-radius:10px;background:var(--bg);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;margin:7px 0}label{display:flex;gap:9px;align-items:flex-start;margin:12px 0}label input{flex-shrink:0;width:20px;height:20px;accent-color:var(--accent)}details{margin:8px 0}summary{cursor:pointer;padding:8px 0}dialog{border:1px solid var(--border);border-radius:18px;background:var(--panel);color:var(--text);width:min(94vw,540px);max-height:88dvh;overflow:auto;padding:18px}dialog::backdrop{background:#0007}.empty{text-align:center;padding:26px 8px;color:var(--muted)}.footer{margin-top:16px}
+</style></head>
+<body><header><div class="brand"><div class="mark">OH</div><div><h1>Control Center</h1><small id="head-sub">Управление разработкой</small></div></div><button id="refresh" class="icon-btn" aria-label="Обновить">↻</button></header>
+<main class="wrap"><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section></main>
+<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
+<dialog id="modal"><div id="modal-content"></div></dialog>
 <script>
-const tg = window.Telegram?.WebApp;
-tg?.ready();
-tg?.expand();
-
-const result = document.getElementById("result");
-const projects = document.getElementById("projects");
-const selected = document.getElementById("selected");
-const more = document.getElementById("more");
-const commands = {
-  start: "Главное меню",
-  projects: "Список проектов",
-  status: "Статус разработчика",
-  continue: "Продолжить разработку",
-  diagnose: "Диагностика",
-  fix: "Исправление ошибок",
-  test: "Тестирование",
-  browser: "Браузерные проверки",
-  ui: "Проверка интерфейса",
-  security: "Проверка безопасности",
-  audit: "Независимый аудит",
-  locks: "Проверка LOCKS",
-  report: "Отчёт",
-  resume: "Возобновить разработчика",
-  stop: "Остановить разработчика",
-  create: "Создать разработчика",
-  history: "История",
-  build: "Сборка проекта",
-  auto: "Автоматический режим",
-  manual: "Ручной режим",
-  priority: "Приоритет",
-  sync: "Синхронизация",
-  github: "Репозиторий GitHub",
-  settings: "Настройки",
-  help: "Справка"
-};
-const requestedProject=new URLSearchParams(location.search).get("project")||"";
-let selectFromNotification=/^[0-9a-f]{32}$/.test(requestedProject)?requestedProject:"";
-let cursor = null;
-let seenCursors=new Set();
-let loadingComplete=false;
-let busy = false;
-let priorityTask="";
-let approvalTask="",approvalCommand="",approvalBinding=null;
-const WRITE=new Set(["continue","fix","test","browser","ui","security","audit","build","resume"]);
-const GLOBAL=new Set(["start","help","projects","sync","settings"]);
-const RU={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется"};
+"use strict";
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const VERSION="6.0-RC1", API="https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center";
+const screen=document.querySelector("#screen"),notice=document.querySelector("#notice"),modal=document.querySelector("#modal"),mc=document.querySelector("#modal-content");
+let page="home",all=[],selected=null,tab="overview",filter="",statusFilter="all",busy=false,complete=false,overview=null,report=null,history=null,overviewError="",reportError="",historyError="",settings=null,notifications=null,loadEpoch=0;
+const RU={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Поручение завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется",ACCEPTED:"Принято сервером",VERIFIED:"Доставка подтверждена",RESERVED:"Зарезервировано",UNCERTAIN:"Требует сверки",REJECTED:"Не отправлено"};
+const COMMANDS={continue:"Продолжить разработку",fix:"Исправить ошибки",test:"QA по ТЗ (включая звук)",browser:"Браузерная проверка",ui:"Визуальная проверка",security:"Безопасность",audit:"Независимый аудит",build:"Проверить сборку",resume:"Восстановить среду"};
+const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=String(txt);return a};
+const append=(parent,...children)=>{for(const child of children)if(child)parent.append(child);return parent};
+const btn=(text,fn,cls="secondary")=>{const b=el("button",cls,text);b.type="button";b.onclick=fn;return b};
+const caption=t=>el("p","muted",t);
+const card=(...children)=>append(el("div","card"),...children);
+const row=(...children)=>append(el("div","row"),...children);
+const group=(...children)=>append(el("div","grid"),...children);
+const heading=t=>el("h2","",t);
+const title=t=>el("h3","",t);
 const ru=x=>RU[x]||"Не подтверждено";
-
-function output(value){
- result.textContent = typeof value === "string"
-  ? value : JSON.stringify(value,null,2);
+const status=p=>p.sandbox==="PAUSED"?"PAUSED":p.execution;
+const tone=x=>["RUNNING","READY","VERIFIED"].includes(x)?"good":["ERROR","STUCK","REJECTED"].includes(x)?"bad":"warn";
+const pill=x=>el("span","pill "+tone(x),ru(x));
+function msg(text="",error=false){notice.replaceChildren();if(text)notice.append(el("div","notice"+(error?" error":""),text));}
+function link(text,url){const a=el("a","",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function docLink(p,head,path){return link(path,"https://github.com/"+p.repository+"/blob/"+head+"/"+path.split("/").map(encodeURIComponent).join("/"))}
+function date(x){return x?new Date(x).toLocaleString("ru-RU"):"—";}
+function bar(n){const b=el("div","bar"),i=el("i");i.style.width=Math.max(0,Math.min(100,n))+"%";b.append(i);return b;}
+function modalShow(...children){mc.replaceChildren(...children);if(!modal.open)modal.showModal();}
+function closeModal(){if(modal.open)modal.close();}
+window.addEventListener("unhandledrejection",e=>{msg(e.reason?.message||"Ошибка операции",true);e.preventDefault()});
+async function api(action,data={},allowCheck=false){
+ if(!tg?.initData)throw Error("Откройте Control Center из своего Telegram. Обычный браузер не авторизован.");
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),120000);
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData,action,...data}),signal:c.signal});let x;try{x=await r.json()}catch{throw Error("Некорректный ответ сервера (HTTP "+r.status+")")}
+ if(!r.ok||(!x.ok&&!(allowCheck&&x.checks)))throw Error(x.error||"Ошибка сервера "+r.status);
+ return x;}catch(e){if(e.name==="AbortError")throw Error("Сервер не ответил вовремя. При запуске сначала проверьте историю, не повторяйте команду.");throw e;}finally{clearTimeout(timer);}
 }
-
-async function api(action, data = {}, allowFailedCheck = false){
- if(!tg?.initData) throw new Error("Откройте приложение через Telegram");
-
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),125000);
- try{const response = await fetch("https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center",{
-  signal:controller.signal,
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({
-   initData:tg.initData,
-   action,
-   ...data
-  })
- });
-
- const value = await response.json();
-
- if(!response.ok || (!value.ok && !(allowFailedCheck && value.checks))){
-  throw new Error((value.error || "Ошибка сервера")+(value.requestId?"\nID: "+value.requestId:"")+(value.operation?.request_id?"\nID: "+value.operation.request_id:""));
- }
-
- return value;
- }catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил вовремя. Если это запуск, не повторяйте: откройте историю.");throw e;}finally{clearTimeout(timeout);}
+async function working(fn){if(busy)return;busy=true;msg("Выполняется…");try{await fn();}catch(e){msg(e.message||"Не удалось выполнить операцию",true);}finally{busy=false;}}
+async function load(){await working(async()=>{let cursor="",seen=new Set(),m=new Map();complete=false;let warn="";do{if(seen.has(cursor)||seen.size>=50)throw Error("Каталог неполный: нарушена пагинация");seen.add(cursor);const d=await api("list",{cursor});if(d.catalogError)warn=d.catalogError;for(const p of d.projects||[])m.set(p.id,p);cursor=d.next||"";}while(cursor);all=[...m.values()];complete=true;let deep=new URLSearchParams(location.search).get("project");if(!selected&&deep&&all.some(p=>p.id===deep)){selected=deep;page="detail";tab="overview";}msg(warn);render();if(page==="detail")await loadDetail();});}
+function groups(){const m=new Map();for(const p of all){const k=p.repository||"unidentified:"+p.id;if(!m.has(k))m.set(k,[]);m.get(k).push(p);}return [...m.values()];}
+function pick(p){selected=p.id;tab="overview";overview=null;report=null;history=null;overviewError="";reportError="";historyError="";page="detail";render();void loadDetail();}
+function current(){return all.find(x=>x.id===selected)||overview?.project;}
+async function loadDetail(){const id=selected,epoch=++loadEpoch;if(!id)return;try{const d=await api("project_overview",{id});if(epoch!==loadEpoch||id!==selected)return;overview=d;overviewError="";const i=all.findIndex(x=>x.id===id);if(i>=0)all[i]={...all[i],...d.project};}catch(e){if(epoch!==loadEpoch||id!==selected)return;overviewError=e.message;}if(page==="detail")render();}
+async function loadReport(id=selected){report=null;reportError="";render();try{const d=await api("structured_report",{id});if(selected!==id)return;report=d.report;}catch(e){if(selected!==id)return;reportError=e.message;}render();}
+async function loadHistory(){const id=selected;history=null;historyError="";render();try{const d=await api("command",{id,command:"history"});if(selected!==id)return;history=d.operations||[];}catch(e){if(selected!==id)return;historyError=e.message;}render();}
+function nav(p){loadEpoch++;page=p;msg("");render();if(p==="settings")void loadSettings();if(p==="reports")void loadNotifications();}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>nav(b.dataset.page));
+document.querySelector("#refresh").onclick=()=>void load();
+function count(k){return all.filter(p=>status(p)===k).length;}
+function metric(n,t){return card(el("div","metric",n),caption(t))}
+function home(){append(screen,heading("Рабочий обзор"),caption(complete?"Синхронизировано с OpenHands":"Каталог ещё не подтверждён"),group(metric(groups().filter(g=>g[0].repository).length,"Репозитории"),metric(all.length,"Среды"),metric(count("RUNNING"),"Работают"),metric(count("PAUSED"),"Приостановлены"),metric(count("ERROR")+count("STUCK"),"Ошибки"),metric(all.filter(p=>!p.repository||!p.branch).length,"Не идентифицированы")),btn("Открыть проекты",()=>nav("projects"),"primary full"),heading("Требуют внимания"));
+ const attention=all.filter(p=>["ERROR","STUCK","PAUSED","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(status(p))).slice(0,5);
+ if(!attention.length)screen.append(el("div","empty","Нет подтверждённых событий для отображения"));else attention.forEach(p=>screen.append(projectButton(p,[p])));
 }
-
-function resetForms(){for(const id of ["policyPanel","approvalPanel","priorityPanel","quickPreview"])document.getElementById(id).hidden=true;for(const id of ["approvalChoice","approvalUse"])document.getElementById(id)?.remove();policyTask="";policyBinding=null;approvalTask="";approvalCommand="";approvalBinding=null;priorityTask="";quickPlan=null;}
-selected.addEventListener("change",resetForms);
-function setBusy(value){busy=value;selected.disabled=value;}
-
-function addProject(p){
- if(Array.from(selected.options).some(o=>o.value===p.id)) return;
-
- const option = document.createElement("option");
- option.value=p.id;
- option.textContent=p.name+" · "+p.id.slice(0,8)+" · "+ru(p.execution)+(p.localPriority?" · P"+p.localPriority:"");
- selected.appendChild(option);
-
- const card=document.createElement("div");
- card.className="card";
-
- const title=document.createElement("strong");
- title.textContent=p.name+" · "+p.id.slice(0,8);
-
- const details=document.createElement("p");
- details.textContent=
-  "Разработка: "+ru(p.execution)+
-  " | Среда: "+ru(p.sandbox)+(p.lastKnownAt?" | Последний подтверждённый статус: "+ru(p.lastKnownExecution)+" ("+p.lastKnownAt+")":"")+(p.lastKnownSandboxAt?" | Последнее состояние среды: "+ru(p.lastKnownSandbox)+" ("+p.lastKnownSandboxAt+")":"");
-
- const branch=document.createElement("div");
- branch.className="small";
- branch.textContent="Ветка: "+(p.branch||"Не определена")+(p.localPriority?" · Приоритет: "+p.localPriority:"");
-
- const choose=document.createElement("button");
- choose.textContent="Выбрать проект";
- choose.onclick=()=>{
-  if(busy)return;
-  resetForms(); selected.value=p.id;
-  document.querySelectorAll(".card").forEach(c=>c.style.outline="none");
-  card.style.outline="2px solid #1689ef";
-  output(p.name+"\nРазработка: "+ru(p.execution)+"\nСреда: "+ru(p.sandbox));
-  document.getElementById("management").scrollIntoView({block:"start",behavior:"smooth"});
- };
-
- card.append(title,details,branch,choose);
- projects.appendChild(card);
+function projectButton(p,g){const b=btn("",()=>pick(p),"project");append(b,row(el("strong","",p.name),pill(status(p))),caption(p.repository?((p.branch||"Ветка не подтверждена")+(g.length>1?" · "+g.length+" среды":"")):"Репозиторий не подтверждён"),caption("Готовность: откройте отчёт"));return b;}
+function projects(){append(screen,heading("Проекты"),caption("Группировка по репозиториям. Среды без привязки отображаются отдельно."));
+ const s=el("input","search");s.placeholder="Найти проект или ветку";s.value=filter;s.setAttribute("aria-label","Поиск проектов");s.oninput=()=>{filter=s.value;renderList(list);};const select=el("select");select.setAttribute("aria-label","Фильтр состояния");for(const [v,t] of [["all","Все состояния"],["RUNNING","В работе"],["PAUSED","Приостановлены"],["ERROR","Ошибки"],["UNKNOWN","Не подтверждены"]]){const o=el("option","",t);o.value=v;select.append(o);}select.value=statusFilter;select.onchange=()=>{statusFilter=select.value;renderList(list)};const list=el("div","footer");append(screen,s,select,list);renderList(list);
 }
-
-async function load(reset){
- if(busy)return;
- if(!reset&&!cursor)return;
- setBusy(true);
- let follow=false;
- try{
-  if(reset){seenCursors.clear();loadingComplete=false;resetForms();}
-  const data=await api("list",{cursor:reset?"":cursor||""});
-  const remembered=selected.value;
-  if(reset){
-   projects.replaceChildren();
-   selected.replaceChildren(new Option("Выберите проект",""));
-  }
-  data.projects.forEach(addProject);
-  if([...selected.options].some(o=>o.value===remembered))selected.value=remembered;
-  cursor=data.next;
-  if(cursor&&(seenCursors.has(cursor)||seenCursors.size>=50)){
-   cursor=null;more.hidden=true;
-   throw new Error("Список неполный: повтор курсора или превышен лимит страниц. Обновите список.");
-  }
-  if(cursor)seenCursors.add(cursor);
-  loadingComplete=!cursor;
-  if(selectFromNotification&&[...selected.options].some(o=>o.value===selectFromNotification)){selected.value=selectFromNotification;selectFromNotification="";document.getElementById("management").scrollIntoView({block:"start"});}
-  else if(selectFromNotification&&!cursor){selectFromNotification="";}
-  more.hidden=!cursor;follow=!!cursor;
-  document.getElementById("summary").textContent="Загружено сред: "+(selected.options.length-1)+(loadingComplete?" · список полный":" · загрузка продолжается")+" · "+new Date().toLocaleTimeString();
-  output(data.catalogError|| (loadingComplete?"Список обновлён":"Загружаются следующие страницы…"));
- }catch(e){output(e.message);document.getElementById("summary").textContent="Загружено сред: "+(selected.options.length-1)+" · список не подтверждён полностью";}
- finally{setBusy(false);if(follow)setTimeout(()=>load(false),0);}
+function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
+function detail(){
+ const p=current();if(!p){screen.append(btn("Назад",()=>nav("projects")));return}
+ append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"));
+ const siblings=groups().find(g=>g.some(x=>x.id===p.id))||[p];
+ if(siblings.length>1){const sel=el("select");sel.setAttribute("aria-label","Среда проекта");siblings.forEach(x=>{const o=el("option","",x.branch+" · "+x.id.slice(0,8)+" · "+ru(status(x)));o.value=x.id;sel.append(o)});sel.value=p.id;sel.onchange=()=>pick(siblings.find(x=>x.id===sel.value));screen.append(sel)}
+ const ts=el("div","tabs");for(const [k,v] of [["overview","Обзор"],["control","Управление"],["report","QA и отчёт"],["history","История"],["docs","Документы"]]){ts.append(btn(v,()=>{tab=k;render();if(k==="report")void loadReport();if(k==="history")void loadHistory();},tab===k?"active":""));}screen.append(ts);
+ if(tab==="overview"){append(screen,card(row(title("Разработчик"),pill(p.execution)),row(caption("Среда"),pill(p.sandbox)),p.lastKnownExecution?caption("Последнее подтверждение: "+ru(p.lastKnownExecution)+" · "+date(p.lastKnownAt)):null,caption("Статус исполнения не равен готовности проекта.")),card(title("Управление"),overview?caption(overview.writeEnabled?"Запись разрешена сервером":"Запись отключена серверной настройкой"):caption(overviewError||"Проверяем допуск…"),btn("Запустить / продолжить",()=>void launch("continue"),"primary full"),btn("Отчёт проекта",()=>{tab="report";void loadReport();},"secondary full")));
+ if(overview)screen.append(card(title("Допуск"),caption(overview.policy.exclusive&&!overview.policy.stopGate&&overview.head===overview.policy.checkedSha?"Подтверждён для текущего HEAD":"Требуется проверка правил проекта"),btn("Правила и допуск",()=>void policyDialog(),"secondary full")));
+ }else if(tab==="control"){append(screen,card(title("Разработка"),btn("Запустить / продолжить",()=>void launch("continue"),"primary full"),el("div","actions")));const a=screen.querySelector(".actions");for(const [k,v] of Object.entries(COMMANDS))if(k!=="continue")a.append(btn(v,()=>void launch(k)));
+ append(screen,card(title("Допуск и приоритет"),btn("Проверить правила проекта",()=>void policyDialog(),"full secondary"),btn("Диагностика",()=>void diagnose(),"full secondary"),btn("Настроить приоритет",()=>void preference(),"full secondary"),caption("Запуск не дублирует работающую среду. Остановка и создание сред не предусмотрены.")));
+ }else if(tab==="report"){if(reportError)append(screen,card(title("Отчёт недоступен"),caption(reportError),btn("Повторить чтение",()=>void loadReport())));else if(!report)screen.append(caption("Получаем фактический отчёт…"));else showReport(report);
+ }else if(tab==="history"){if(historyError)screen.append(caption(historyError));else if(!history)screen.append(caption("Загрузка истории…"));else if(!history.length)screen.append(card(caption("Операции ещё не зарегистрированы")));else history.forEach(o=>screen.append(card(row(title(COMMANDS[o.command]||o.command),pill(o.phase)),caption(date(o.created_at)),caption(o.detail||""),caption(o.request_id))));
+ }else if(tab==="docs"){if(p.repository)screen.append(card(title("Репозиторий"),link(p.repository,"https://github.com/"+p.repository),caption(overview?.head?"HEAD "+overview.head:"HEAD не подтверждён")));if(overview){const c=card(title("Инженерные документы"));for(const path of overview.documents||[])c.append(append(el("p",""),docLink(p,overview.head,path)));if(!overview.documents?.length)c.append(caption(overview.documentError||"Документы не обнаружены."));screen.append(c);}else screen.append(caption(overviewError||"Получаем документы…"));}
 }
-
-function confirmAction(label){
- return new Promise(resolve=>{
-  if(tg?.showConfirm){try{tg.showConfirm(label,resolve);return}catch{}}
-  resolve(window.confirm(label));
- });
+function showReport(r){const c=card(title("Подтверждение готовности"),el("div","metric",r.percent===null?"—":r.percent+"%"),caption(r.detail));if(r.percent!==null)c.append(bar(r.percent));if(r.total!==null)c.append(group(metric(r.pass,"PASS по отчёту"),metric(r.fail,"FAIL"),metric(r.open,"Осталось"),metric(r.total,"Обязательно")));if(r.testedCommit)c.append(caption("Проверенный SHA: "+r.testedCommit));if(r.head)c.append(caption("Текущий HEAD: "+r.head));if(r.stage)c.append(caption("Этап: "+r.stage));if(r.summary)c.append(el("p","",r.summary));screen.append(c);
+ for(const g of r.groups||[])screen.append(card(row(title(g.kind),el("strong","",""+g.pass+"/"+g.total)),bar(100*g.pass/g.total),caption("Ошибки: "+g.fail+" · Не закрыто: "+g.open)));
+ const issue=card(title("Незакрытые критерии"));for(const x of r.issues||[])issue.append(el("p","",x.id+" · "+x.stage+" · "+x.status.toUpperCase()+(x.detail?" — "+x.detail:"")));if(r.issues?.length)screen.append(issue);const last=card(title("Последнее доступное сообщение разработчика"));if(r.lastDeveloperMessage){last.append(caption(date(r.lastDeveloperMessage.timestamp)),el("pre","",r.lastDeveloperMessage.text));}else last.append(caption("Текст сообщения не подтверждён источником."));screen.append(last);
 }
-let policyTask="",policyBinding=null,quickPlan=null;
-async function showPolicy(id){
- const d=await api("policy_info",{id});
- output("Допуск: "+d.project.name+" / "+(d.project.branch||"не подтверждена")+"\nHEAD: "+(d.head||"не подтверждён")+"\n"+(d.policy.exclusive&&!d.policy.stopGate&&d.policy.checkedSha===d.head?"Проверенный допуск сохранён.":"Требуется подготовка допуска по утверждённому ТЗ. Никаких поручений не отправлено.")+"\n"+(d.policy.restriction||"Ограничения пока не зарегистрированы."));
+async function launch(cmd){await working(async()=>{const id=selected,d=await api("quick_preview",{id,command:cmd});if(d.alreadyRunning){msg(d.message);return;}const b=d.binding;if(!b)throw Error("План запуска не подтверждён");
+ modalShow(heading(COMMANDS[cmd]),caption(d.project.name+" · "+d.project.branch),caption(d.message),el("pre","",b.instruction+"\n\n"+b.restriction),btn("Подтвердить и выполнить",()=>{closeModal();void working(async()=>{const x=await api("quick_launch",{id,command:cmd,binding:b,requestId:d.requestId,approved:true});msg(x.message||x.text||"Операция зарегистрирована");if(x.followup)void waitFollowup(id);await loadDetail();});},"primary full"),btn("Отмена",closeModal,"secondary full"));msg("");});}
+async function waitFollowup(id){for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,15000));try{const x=await api("project_followup",{id});if(selected===id)msg(x.message||x.phase||"Поручение в журнале");if(!x.waiting){if(selected===id)await loadDetail();return}}catch(e){if(selected===id)msg(e.message,true);return}}if(selected===id)msg("Ожидание восстановления продолжается. Утверждённое поручение сохранено в серверной очереди; проверьте историю.");}
+async function policyDialog(){await working(async()=>{const d=await api("project_overview",{id:selected});const p=d.project,box=el("div","stack");append(box,title("Документы текущей версии"),caption("HEAD: "+(d.head||"не подтверждён")));for(const f of d.documents||[])box.append(docLink(p,d.head,f));if(!d.canConfigure){modalShow(heading("Допуск"),box,caption(d.reason||d.documentError||"Нет подтверждённых инженерных инструкций. Сначала подготовьте их в GitHub."),btn("Закрыть",closeModal,"full secondary"));msg("");return}
+ const a=el("input"),b=el("input");a.type=b.type="checkbox";
+ const restrict=d.policy.restriction||("Соблюдать действующие инструкции и LOCKS из подтверждённых документов GitHub HEAD "+d.head+". Не менять исходное ТЗ, не обходить STOP-GATE, не повторять PASS, не создавать среды, не останавливать работающие задачи, не использовать платные ресурсы.");
+ modalShow(heading("Правила проекта"),box,caption(restrict),append(el("label"),a,el("span","","Я проверил документы и подтверждаю, что выбранная разработка разрешена без снятия проектных STOP-GATE.")),append(el("label"),b,el("span","","Подтверждаю исключительное управление выбранной средой через Telegram.")),btn("Сохранить проверенный допуск",()=>{if(!a.checked||!b.checked){msg("Отметьте оба подтверждения.",true);return;}closeModal();void working(async()=>{const x=await api("configure_policy",{id:p.id,head:d.head,generation:d.policy.generation,externalRestriction:d.externalRestriction,restriction:restrict,approved:true,locksAttested:true,exclusiveAttested:true});msg(x.message);await loadDetail();});},"primary full"),btn("Отмена",closeModal,"full secondary"));msg("");});}
+async function diagnose(){await working(async()=>{const d=await api("command",{id:selected,command:"diagnose"});modalShow(heading("Диагностика"),caption(d.readiness?.reason||"Проверка завершена"),caption(d.message||""),btn("Закрыть",closeModal,"full secondary"));msg("");});}
+async function preference(){await working(async()=>{const p=await api("project_overview",{id:selected}),n=el("input","search");n.type="number";n.min=1;n.max=100;n.value=p.priority;modalShow(heading("Приоритет"),caption("Локальная сортировка от 1 до 100"),n,btn("Сохранить",()=>{const priority=Number(n.value);if(!Number.isInteger(priority)||priority<1||priority>100){msg("Укажите число от 1 до 100.",true);return;}closeModal();void working(async()=>{const r=await api("command",{id:selected,command:"priority",priority,approved:true});msg(r.scope||"Приоритет сохранён");await loadDetail();});},"primary full"),btn("Отмена",closeModal,"full secondary"));msg("");});}
+async function loadNotifications(){try{notifications=await api("notifications");}catch(e){msg(e.message,true);}if(page==="reports")render();}
+function reports(){append(screen,heading("Отчёты"),caption("Выберите проект для фактической приёмки, версии и QA."));groups().filter(g=>g[0].repository).forEach(g=>{const p=g[0];screen.append(btn(p.name,()=>{pick(p);tab="report";void loadReport()},"project"));});screen.append(heading("Последние события"));if(!notifications)screen.append(caption("События ещё не загружены"));else if(!notifications.notifications?.length)screen.append(caption("Нет событий"));else for(const n of notifications.notifications)screen.append(card(row(title(n.repository||"Среда"),pill(n.execution)),caption(ru(n.sandbox)+" · "+date(n.detected_at)),caption(n.is_test?"Диагностика уведомлений":"Состояние разработчика")));
 }
-async function quickOpen(cmd){
- if(busy)return;if(!selected.value){output("Сначала выберите проект.");return;}
- const id=selected.value;setBusy(true);document.getElementById("quickPreview").hidden=true;quickPlan=null;
- try{
-  const d=await api("quick_preview",{id,command:cmd});
-  if(selected.value!==id)throw Error("Проект изменился");
-  quickPlan=d;
-  document.getElementById("quickTarget").textContent=d.project.name+" · "+d.project.branch+(d.binding.first!==cmd?" · восстановление и затем отправка":"");
-  document.getElementById("quickText").textContent=d.binding.instruction+"\n\nОграничения: "+d.binding.restriction;
-  document.getElementById("quickPreview").hidden=false;
-  document.getElementById("quickPreview").scrollIntoView({block:"start"});output("Команда подготовлена сервером. Ввод текста не требуется.");
- }catch(e){output(e.message);result.scrollIntoView({block:"start"})}finally{setBusy(false)}
+const LIB=[
+["Создать техническое задание","Сформируй полное утверждаемое ТЗ: цель, пользователи, функции с уникальными ID, ограничения, ненужные функции, критерии приемки. Не начинай разработку до согласования."],
+["Архитектура","Разработай архитектуру компонентов, контракты API, структуру данных, зависимости, модель угроз и решения восстановления. Обозначь решения, требующие согласования."],
+["Этапы разработки","Разбей утверждённые требования на последовательные этапы, явные зависимости, входные условия и критерии завершения. Не передавай следующему этапу незакрытые обязательные критерии."],
+["Требования","Преобразуй каждую утверждённую функцию в проверяемое требование с ID, входом, выходом, ошибками, негативными сценариями и связью с этапом."],
+["Функциональный QA","Создай критерии PASS/FAIL/OPEN с доказательствами, негативными и регрессионными сценариями; привяжи к требованиям и версии."],
+["Браузерная проверка","Определи реальные поддерживаемые браузеры, размеры экрана, навигацию, состояния, доступность, негативные сценарии и фактические доказательства. Не засчитывай эмуляцию вместо требуемой реальной проверки."],
+["Визуальная проверка","Определи контрольные экраны, темы, разрешения, проверку перекрытий, читаемости, масштабирования и соответствия утверждённому дизайну."],
+["Звуковая проверка","Определи проверяемые параметры воспроизведения, уровней, форматов, устройств, ошибок и доступности. Используй только разрешённые материалы."],
+["Производительность","Определи метрики и измеряемые пределы, устройства, объём данных, условия измерения и воспроизводимые тесты."],
+["Безопасность","Определи угрозы, права, проверки авторизации, хранилища секретов, инъекций и защиты от дублей. Не публикуй секреты."],
+["Ограничения LOCKS","Перечисли все неизменяемые требования, STOP-GATE, запреты и условия согласования. Нельзя автоматически снимать ограничения."],
+["Ошибки","Создай классификацию ошибок, подтверждение причины, адресные исправления, журнал и тесты регрессии. Не повторяй неопределённые операции."],
+["Восстановление","Определи восстановление существующей среды, проверку активной работы, идемпотентность, контроль прогресса и безопасную повторную попытку только после доказанного отказа."],
+["Инструкции разработчику","Подготовь AGENTS.md с порядком чтения действующих документов, привязкой к ветке, этапом, критериями, ограничениями, отчётами и обязательной публикацией доказательств."],
+["Стандарт отчётности","Подготовь .ohcc/plan.json schema ohcc.plan.v1 criteria [{id,stage,kind,required}] и .ohcc/report.json schema ohcc.report.v1 tested_commit, stage, summary, results [{id,status,evidence,detail}]. Не менять знаменатель, не засчитывать PASS без доказательства."],
+["Публикация инженерного пакета","Согласуй конкретные файлы в GitHub, проверь соответствие текущему HEAD, сохрани исходные документы, подготовь единый машиночитаемый план только из утверждённых критериев."],
+["Адаптация существующего проекта","Прочитай действующие ТЗ, LOCKS, историю и результаты QA; сопоставь существующие критерии с .ohcc/plan.json без потерь, изменения знаменателя или повторных PASS. Сохрани ветку."],
+["Финальная приёмка","Проведи независимую проверку обязательных критериев на актуальной сборке, проверь артефакты и хэши, не объявляй FINAL при FAIL, OPEN, отсутствии доказательств или неподтверждённом внешнем тесте."]];
+function commandsPage(){append(screen,heading("Библиотека команд"),caption("Готовые поручения для ChatGPT. Команды OpenHands доступны в карточке конкретного проекта."));for(const [name,body] of LIB){const c=card(title(name),caption(body),btn("Скопировать команду",async()=>{const t=body+"\nСохрани исходные утверждённые требования, все LOCKS и ограничения. Не создавай новые среды и не расходуй средства без разрешения. Подтверди результат доказательствами.";try{await navigator.clipboard.writeText(t);msg("Команда скопирована");}catch{modalShow(heading(name),el("pre","",t),btn("Закрыть",closeModal));}},"full secondary"));screen.append(c);}}
+async function loadSettings(){try{settings=await api("self_test",{},true);}catch(e){msg(e.message,true);}if(page==="settings")render();}
+function settingsPage(){append(screen,heading("Настройки"),card(title("Версия"),el("p","","Интерфейс: "+VERSION),caption("Сервер: "+(settings?.version||"не проверен")),caption(settings?.writeEnabled?"Управление разрешено":"Управление не подтверждено или отключено"),caption(settings?.autoBackgroundEnabled?"Фоновый режим включён":"Фоновый режим не подтверждён или отключён"),btn("Проверить подключения",()=>void loadSettings(),"primary full")));
+ if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
+ append(screen,card(title("Telegram"),btn("Проверить webhook",()=>void working(async()=>{const x=await api("webhook_status");msg(x.message);}),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-document.getElementById("quickStart").onclick=()=>quickOpen("continue");
-document.getElementById("quickCancel").onclick=()=>{quickPlan=null;document.getElementById("quickPreview").hidden=true;};
-document.getElementById("quickConfirm").onclick=async()=>{
- if(busy||!quickPlan||selected.value!==quickPlan.project.id)return;
- const d=quickPlan;quickPlan=null;document.getElementById("quickPreview").hidden=true;setBusy(true);
- try{const x=await api("quick_launch",{id:d.project.id,command:d.binding.command,binding:d.binding,requestId:d.requestId,approved:true});output(x.text||x.message);}
- catch(e){output(e.message)}finally{setBusy(false);result.scrollIntoView({block:"start"})}
-};
-Object.entries(commands).forEach(([name,label])=>{
- const button=document.createElement("button");
- button.textContent=label;if(name==="create"||name==="stop")button.disabled=true;
- button.onclick=async()=>{
-  if(busy)return;
-  if(WRITE.has(name))return quickOpen(name);
-  if(name==="projects"||name==="sync")return load(true);
-  if(name==="locks"&&selected.value){setBusy(true);try{await showPolicy(selected.value)}catch(e){output(e.message)}finally{setBusy(false)}return;}
-  if(name==="create"||name==="stop"){output("Операция запрещена: новые среды не создаются, работающие разработчики не останавливаются.");return;}
-  if(!GLOBAL.has(name)&&!selected.value){output("Сначала выберите проект.");return;}
-  const id=selected.value;
-  resetForms();setBusy(true);button.disabled=true;
-  try{
-   let approved=false,priority;
-   output("Выполняется: "+label+"…");
-   let approvalId="";
-   if(name==="auto"||name==="manual"){approved=await confirmAction("Изменить режим только Control Center?");if(!approved)return;}
-   if(name==="priority"){
-    const current=await api("command",{command:name,id});
-    priorityTask=id;
-    document.getElementById("priorityValue").value=Math.min(100,Math.max(1,current.localPriority??1));
-    document.getElementById("priorityPanel").hidden=false;
-    output(current.text);
-    return;
-   }
-   if(!GLOBAL.has(name)&&id!==selected.value)throw Error("Проект изменился. Операция отменена.");
-   const data=await api("command",{command:name,id,approved,priority,approvalId,requestId:crypto.randomUUID()});
-   output(data.text||data.message||"Операция выполнена.");
-   if(name==="github"&&data.url){if(tg?.openLink)tg.openLink(data.url);else window.open(data.url,"_blank","noopener");}
-  }catch(e){output(e.message)}
-  finally{setBusy(false);button.disabled=false;const panel=["policyPanel","approvalPanel","priorityPanel"].map(id=>document.getElementById(id)).find(p=>!p.hidden);(panel||result).scrollIntoView({block:"start",behavior:"smooth"});}
- };
- document.getElementById("commands").appendChild(button);
-});
-document.getElementById("queueShow").onclick=async()=>{if(busy)return;setBusy(true);try{const d=await api("queue");output((d.queue.length?d.queue.map(a=>a.repository+" · "+(a.source||"OHCC")+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь готовых поручений пуста.")+"\n\n"+(d.intents||[]).map(i=>i.repository+" · "+i.command+" · "+(i.status==="REGISTERED"?"Зарегистрировано":i.status==="EXPIRED"?"Истёк срок":"Ожидает допуска")+" · "+(i.detail||"")+"\n"+(i.body||"")).join("\n\n"));}catch(e){output(e.message)}finally{setBusy(false)}};
-document.getElementById("queueRun").onclick=async()=>{if(busy)return;setBusy(true);try{if(!await confirmAction("Запустить одно следующее утверждённое поручение по приоритету?"))return;const d=await api("run_next",{approved:true});output(d.text||d.message);}catch(e){output(e.message)}finally{setBusy(false)}};
-document.getElementById("cancelPriority").onclick=()=>{document.getElementById("priorityPanel").hidden=true;priorityTask="";};
-document.getElementById("savePriority").onclick=async()=>{
- if(busy||!priorityTask)return;
- const priority=Number(document.getElementById("priorityValue").value);
- if(!Number.isInteger(priority)||priority<1||priority>100){output("Введите целое число от 1 до 100.");return;}
- if(priorityTask!==selected.value){output("Проект изменился. Откройте приоритет заново.");return;}
- setBusy(true);
- try{
-  const data=await api("command",{command:"priority",id:priorityTask,priority,approved:true});
-  output(data.text);document.getElementById("priorityPanel").hidden=true;priorityTask="";
- }catch(e){output(e.message)}
- finally{setBusy(false)}
-};
-async function checkWebhook(){
- try{const data=await api("webhook_status");document.getElementById("webhook").textContent=data.webhookRegistered?"Telegram подключён":"Webhook не подтверждён";}
- catch(e){document.getElementById("webhook").textContent="Telegram: "+e.message;}
-}
-document.getElementById("connectTelegram").onclick=async()=>{
- if(busy)return;setBusy(true);
- try{
-  const current=await api("webhook_status");
-  if(current.otherWebhook&&!current.previousWebhook)throw new Error("У бота неизвестный webhook. Автоматическая замена запрещена.");
-  if(!await confirmAction(current.previousWebhook?"Перенести webhook бота в TELEGRAM-CONTROL-CENTER?":"Подключить webhook бота к TELEGRAM-CONTROL-CENTER?"))return;
-  const d=await api("webhook_setup",{approved:true,...(current.previousWebhook?{migratePrevious:true,previousWebhook:current.previousWebhook}:{})});
-  output(d.message);await checkWebhook();
- }catch(e){output(e.message)}finally{setBusy(false)}
-};
-document.getElementById("selfTest").onclick=async()=>{
- if(busy)return;setBusy(true);
- try{const d=await api("self_test",{},true);output("Версия сервера: "+d.version+"\n"+Object.entries(d.checks||{}).map(([k,v])=>k+": "+(v.ok?"PASS":"FAIL — "+(v.error||"не подтверждено"))).join("\n"));}catch(e){output(e.message)}finally{setBusy(false)}
-};
-async function monitorCheck(test){
- if(busy)return;setBusy(true);
- try{if(test&&!await confirmAction("Отправить диагностическое оповещение в Telegram?"))return;await api("monitor_setup",{approved:true});const d=await api("monitor_scan",{approved:true,test});output("Проверено сред: "+d.scanned+"\nОповещений: "+d.detected+"\nДоставлено: "+d.delivered+(test?"\nДиагностический тест.":""));}catch(e){output(e.message)}finally{setBusy(false)}
-}
-document.getElementById("monitorScan").onclick=()=>monitorCheck(false);
-document.getElementById("monitorTest").onclick=()=>monitorCheck(true);
-document.getElementById("refresh").onclick=()=>load(true);
-more.onclick=()=>load(false);
-
-document.getElementById("notificationsShow").onclick=async()=>{if(busy)return;setBusy(true);try{const d=await api("notifications");output("Последняя проверка: "+(d.monitor?.last_scan?new Date(d.monitor.last_scan).toLocaleString():"ещё не выполнена")+" · проектов: "+(d.monitor?.scanned??0)+"\n"+d.notifications.map(n=>(n.is_test?"Диагностика · ":"")+n.repository+" · "+ru(n.execution)+" / "+ru(n.sandbox)+" · "+(n.delivery==="SENT"?"Telegram: отправлено":"доставка не подтверждена")+" · "+new Date(n.detected_at).toLocaleString()).join("\n"));}catch(e){output(e.message)}finally{setBusy(false)}};
-checkWebhook();load(true);
-</script>
-</body>
-</html>
-
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="settings")settingsPage();}
+render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
+</script></body></html>
