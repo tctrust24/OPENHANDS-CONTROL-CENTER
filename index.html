@@ -13,7 +13,7 @@
 <script>
 "use strict";
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const VERSION="6.0-RC2", API="https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center";
+const VERSION="6.0-RC3", API="https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center";
 const screen=document.querySelector("#screen"),notice=document.querySelector("#notice"),modal=document.querySelector("#modal"),mc=document.querySelector("#modal-content");
 let page="home",all=[],selected=null,tab="overview",filter="",statusFilter="all",busy=false,complete=false,overview=null,report=null,history=null,overviewError="",reportError="",historyError="",settings=null,notifications=null,loadEpoch=0;
 const RU={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Поручение завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется",ACCEPTED:"Принято сервером",VERIFIED:"Доставка подтверждена",RESERVED:"Зарезервировано",UNCERTAIN:"Требует сверки",REJECTED:"Не отправлено"};
@@ -70,7 +70,7 @@ function projects(){append(screen,heading("Проекты"),caption("Групп�
 function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
 function detail(){
  const p=current();if(!p){screen.append(btn("Назад",()=>nav("projects")));return}
- append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"));
+ append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"),p.identitySource==="OPENHANDS_RESULT_GITHUB"?caption("Привязка восстановлена по отчёту OpenHands и GitHub."):null);
  const siblings=groups().find(g=>g.some(x=>x.id===p.id))||[p];
  if(siblings.length>1){const sel=el("select");sel.setAttribute("aria-label","Среда проекта");siblings.forEach(x=>{const o=el("option","",x.branch+" · "+x.id.slice(0,8)+" · "+ru(status(x)));o.value=x.id;sel.append(o)});sel.value=p.id;sel.onchange=()=>pick(siblings.find(x=>x.id===sel.value));screen.append(sel)}
  const ts=el("div","tabs");for(const [k,v] of [["overview","Обзор"],["control","Управление"],["report","QA и отчёт"],["history","История"],["docs","Документы"]]){ts.append(btn(v,()=>{tab=k;render();if(k==="report")void loadReport();if(k==="history")void loadHistory();},tab===k?"active":""));}screen.append(ts);
@@ -94,6 +94,7 @@ async function prepareLaunch(id,cmd){
   if(selected!==id||page!=="detail")return;
   if(/Нужно подтвердить правила проекта|GitHub HEAD изменился/.test(e.message)){await showPolicy(id,cmd);return;}
   if(/OHCC_WRITE_DISABLED|Запуск отключён серверной настройкой/.test(e.message)){modalShow(heading("Запуск недоступен"),caption("На сервере отключена отправка команд. Обновите приложение после включения ручного управления."),btn("Закрыть",closeModal,"secondary full"));msg("");return;}
+  if(/IDENTITY_UNRESOLVED/.test(e.message)){modalShow(heading("Привязка среды не установлена"),caption("OpenHands не вернул репозиторий и ветку, а проверенного доказательства для этой среды пока нет. Команда не отправлена в неизвестный проект."),btn("Закрыть",closeModal,"secondary full"));msg("");return;}
   if(/COST_UNVERIFIED/.test(e.message)){modalShow(heading("Не подтверждена стоимость"),caption("OpenHands не предоставил достаточных данных о бесплатной модели и стоимости 0 USD. Поручение не отправлено. Это защита от расходов, а не ошибка кнопки."),btn("Закрыть",closeModal,"secondary full"));msg("");return;}
   throw e;
  }
@@ -105,7 +106,7 @@ async function waitFollowup(id){for(let i=0;i<20;i++){await new Promise(r=>setTi
 async function policyDialog(){await working(()=>showPolicy(selected,null));}
 async function showPolicy(id,nextCommand){
  const d=await api("project_overview",{id});if(selected!==id||page!=="detail")return;const p=d.project,box=el("div","stack");
- append(box,title("Документы текущей версии"),caption("HEAD: "+(d.head||"не подтверждён")));for(const f of d.documents||[])box.append(docLink(p,d.head,f));
+ append(box,title("Документы текущей версии"),caption("HEAD: "+(d.head||"не подтверждён")),p.identitySource==="OPENHANDS_RESULT_GITHUB"?link("Привязка: подтверждённый коммит отчёта","https://github.com/"+p.repository+"/commit/"+p.identityEvidenceSha):null);for(const f of d.documents||[])box.append(docLink(p,d.head,f));
  if(!d.canConfigure){modalShow(heading("Допуск"),box,caption(d.reason||d.documentError||"Нет подтверждённых инженерных инструкций. Сначала подготовьте их в GitHub."),btn("Закрыть",closeModal,"full secondary"));msg("");return;}
  const a=el("input"),b=el("input");a.type=b.type="checkbox";
  const restrict=d.policy.restriction||("Соблюдать действующие инструкции и LOCKS из подтверждённых документов GitHub HEAD "+d.head+". Не менять исходное ТЗ, не обходить STOP-GATE, не повторять PASS, не создавать среды, не останавливать работающие задачи, не использовать платные ресурсы.");
@@ -148,4 +149,5 @@ function settingsPage(){append(screen,heading("Настройки"),card(title("
 function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
+
 
