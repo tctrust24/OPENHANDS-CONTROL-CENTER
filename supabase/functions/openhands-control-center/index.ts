@@ -613,7 +613,7 @@ async function execute(command:string,id="",approved=false,requestId="",priority
   if(!Object.hasOwn(COMMANDS,command)) throw Error("Неизвестная команда");
   if(command==="start"||command==="help") return {ok:true,commands:COMMANDS};
   if(command==="projects"||command==="sync") return {ok:true,...await listProjects()};
-  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:"3.4",webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:ENV("OHCC_WRITE_DISABLED")!=="true",edsReadOnly:true};}
+  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:"3.5",webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:ENV("OHCC_WRITE_DISABLED")!=="true",edsReadOnly:true};}
   if(command==="create"||command==="stop") throw Error("Запрещено владельцем: не создавать среды и не останавливать RUNNING");
   if(!id) throw Error("Выберите разработчика");
   const p=await getProject(id);
@@ -656,6 +656,54 @@ async function stableRequestId(initData:string,command:string,id:string) {
   b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
   return uuid(hex(b.slice(0,16)));
 }
+
+async function alertOwner(n:any,test=false){
+  const u=new URL(APP_URL);u.searchParams.set("project",normalizeId(n.task_id));
+  const prefix=test?"Диагностика уведомлений (не новое событие)":"⚠️ Разработчик остановился";
+  const detail=n.execution==="UNKNOWN"?"Среда приостановлена; статус исполнения не подтверждён.":"Разработка: "+russianState(n.execution);
+  const msg=[prefix,n.repository,"Ветка: "+(n.branch||"Не определена"),detail,"Среда: "+russianState(n.sandbox),"Время проверки: "+new Date(n.detected_at||Date.now()).toLocaleString("ru-RU",{timeZone:"Europe/Madrid"}),"Откройте проект, чтобы проверить состояние и продолжить утверждённое поручение."].join("\n");
+  try{
+    const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:msg,reply_markup:{inline_keyboard:[[{text:"Открыть проект и продолжить",web_app:{url:u.toString()}}]]}});
+    if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram did not confirm delivery");
+    await db("ohcc_notifications",{id:"eq."+n.id},"PATCH",{delivery:"SENT",telegram_message_id:sent.message_id});
+    return true;
+  }catch{
+    try{await db("ohcc_notifications",{id:"eq."+n.id},"PATCH",{delivery:"UNCERTAIN"});}catch{}
+    return false;
+  }
+}
+async function monitorStops(req:Request,body:any){
+  const token=req.headers.get("X-OHCC-Monitor-Secret")||"";
+  if(!/^[a-f0-9]{64}$/.test(token))return fail("Unauthorized monitor",401);
+  const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
+  if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
+  const sampled_at=new Date().toISOString();
+  const projects:any[]=[];let cursor="";const seen=new Set<string>();
+  const routes=await db("eds_v6_routes",{select:"task_id,repository,branch"});
+  const identities=new Map<string,any>();for(const r of routes){try{const id=normalizeId(r.task_id);if(identities.has(id))identities.set(id,null);else identities.set(id,r);}catch{}}
+  for(let page=0;page<10;page++){
+    const data=await listProjects(cursor);
+    for(const p of data.projects)if(!seen.has(p.id)){seen.add(p.id);const route=identities.get(p.id);projects.push({...p,repository:p.repository||safeRepo(route?.repository)||("Репозиторий не подтверждён · "+p.id.slice(0,8)),branch:p.branch||safeBranch(route?.branch)});}
+    if(!data.next){cursor="";break;}
+    if(data.next===cursor)throw Error("Повтор курсора мониторинга");
+    cursor=data.next;
+  }
+  if(cursor)throw Error("Список мониторинга неполный");
+  if(!projects.length)throw Error("Нет подтверждённых проектов");
+  const notices=await db("rpc/ohcc_observe_states",{},"POST",{items:projects,sampled_at});
+  if(!Array.isArray(notices))throw Error("Некорректный ответ журнала");
+  // Diagnostic sends only an observed current status, explicitly not a newly detected event.
+  if(body.test===true){
+    const p=projects.find(p=>p.repository.startsWith("tctrust24/SOVA-")&&(TERMINAL.has(p.execution)||p.sandbox==="PAUSED"));
+    if(!p)throw Error("Нет подтверждённой остановленной или приостановленной среды для диагностики");
+    const rows=await db("ohcc_notifications",{},"POST",{task_id:p.id,repository:p.repository,branch:p.branch,execution:p.execution,sandbox:p.sandbox,is_test:true});
+    notices.push(rows[0]);
+  }
+  let delivered=0;
+  for(const n of notices)if(await alertOwner(n,n.is_test===true))delivered++;
+  return json({ok:true,scanned:projects.length,detected:notices.length,delivered,test:body.test===true});
+}
+
 Deno.serve(async (req: Request) => {
   const path = new URL(req.url).pathname;
   if(!path.endsWith("/webhook")&&req.headers.has("Origin")&&req.headers.get("Origin")!=="https://tctrust24.github.io") return fail("Forbidden",403);
@@ -665,7 +713,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:"3.4",commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
+    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:"3.5",commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
     if (req.method === "GET") return Response.redirect(APP_URL, 302);
 
     if (req.method !== "POST") {
@@ -681,6 +729,7 @@ Deno.serve(async (req: Request) => {
     const body = JSON.parse(raw);
     if(!body||typeof body!=="object"||Array.isArray(body)) return fail("Некорректный запрос");
 
+    if (path.endsWith("/monitor")) return await monitorStops(req,body);
     if (path.endsWith("/webhook")) {
       const provided =
         req.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
@@ -766,6 +815,11 @@ Deno.serve(async (req: Request) => {
       return json({ok:true,webhookRegistered:info.url===expected,otherWebhook:!!info.url&&info.url!==expected,pendingUpdates:Number.isInteger(info.pending_update_count)?info.pending_update_count:null,lastErrorAt:Number.isInteger(info.last_error_date)?new Date(info.last_error_date*1000).toISOString():null,message:info.url===expected?"Webhook зарегистрирован. Для проверки доставки отправьте боту /help.":"Webhook не зарегистрирован."});
     }
 
+    if(body.action==="notifications") {
+      const config=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
+      const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
+      return json({ok:true,monitor:config[0]||null,notifications:notices});
+    }
     if (body.action === "list") {
       return json({
         ok: true,
