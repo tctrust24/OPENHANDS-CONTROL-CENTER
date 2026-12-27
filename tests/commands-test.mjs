@@ -19,7 +19,7 @@ globalThis.fetch=async (url,opts={})=>{
  if(url.pathname.endsWith('/events/search'))return Response.json({items:[{kind:'MessageEvent',source:'user',timestamp:'2026-12-27T00:00:00Z',message:{secret:'DO_NOT_RETURN'}}]});
  if(url.pathname.endsWith('/ohcc_operations'))return Response.json([]);
  if(url.pathname.endsWith('/eds_v6_routes'))return Response.json([route]);
- if(url.pathname.endsWith('/eds_v6_approved'))return Response.json([]);
+ if(url.pathname.endsWith('/eds_v6_approved')||url.pathname.endsWith('/ohcc_approvals'))return Response.json([]);
  if(url.pathname.endsWith('/ohcc_preferences')){if(method==='POST')preference=JSON.parse(opts.body).priority;return Response.json([{task_id:id,priority:preference}]);}
  if(method!=='GET')agentWrites++;
  throw Error('unexpected URL '+url.pathname);
@@ -31,7 +31,7 @@ const endpoint='https://test.supabase.co/functions/v1/openhands-control-center';
 async function req(body,path='',headers={}){return handle(new Request(endpoint+path,{method:'POST',headers:{Origin:'https://tctrust24.github.io','Content-Type':'application/json',...headers},body:JSON.stringify(body)}))}
 const cmds=['start','projects','status','continue','diagnose','fix','test','browser','ui','security','audit','locks','report','resume','stop','create','history','build','auto','manual','priority','sync','github','settings','help'];
 const blocked=new Set(['continue','fix','test','browser','ui','security','audit','resume','stop','create','build']);
-for(const command of cmds){const r=await req({action:'command',command,id,approved:true,initData:signed()});const j=await r.json();assert.equal(j.ok,!blocked.has(command),command);assert.ok(!JSON.stringify(j).includes('DO_NOT_RETURN'));if(j.ok)assert.equal(typeof j.text,'string',command);}
+for(const command of cmds){const r=await req({action:'command',command,id,approved:command!=="auto",initData:signed()});const j=await r.json();assert.equal(j.ok,!blocked.has(command),command);assert.ok(!JSON.stringify(j).includes('DO_NOT_RETURN'));if(j.ok)assert.equal(typeof j.text,'string',command);}
 for(const command of cmds){const r=await req({message:{from:{id:123},chat:{id:123,type:'private'},text:'/'+command+' '+id}},'/webhook',{'X-Telegram-Bot-Api-Secret-Token':'test-hook'});assert.equal(r.status,200,command);}
 assert.equal(sends,25);
 let r=await req({action:'preflight',command:'continue',id,initData:signed()});let j=await r.json();assert.equal(j.readiness.allowed,false);assert.equal(j.readiness.stopGate,true);
