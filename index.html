@@ -56,7 +56,7 @@ button:disabled{opacity:.45}
 <select id="selected"><option value="">Выберите проект</option></select>
 <div id="commands" class="grid"></div>
 <button id="queueShow">Очередь утверждённых поручений</button><button id="queueRun">Выполнить следующее разрешённое AUTO-поручение</button>
-<div id="approvalPanel" class="card" hidden><label for="instructionText">Точное поручение для выбранного разработчика</label><textarea id="instructionText" rows="5" maxlength="12000" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea><div class="small">Утверждение на 1 час. Не отменяет LOCKS, STOP-GATE, проверку 0 USD и очередь EDS.</div><button id="saveApproval" class="primary">Утвердить поручение</button><button id="cancelApproval">Отмена</button></div>
+<div id="approvalPanel" class="card" hidden><label for="instructionText">Точное поручение для выбранного разработчика</label><textarea id="instructionText" rows="5" maxlength="11900" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea><div class="small" id="approvalScope">Утверждение на 1 час. Не отменяет LOCKS, STOP-GATE и 0 USD.</div><label id="locksAttestationRow" hidden style="margin:10px 0"><input type="checkbox" id="locksAttested"> Подтверждаю, что проверил ограничения LOCKS для текущей версии; разрешаю EDS выполнить это поручение в AUTO. Если проверка не выполнена, оставьте поле пустым.</label><button id="saveApproval" class="primary">Утвердить поручение</button><button id="cancelApproval">Отмена</button></div>
 <div id="priorityPanel" class="card" hidden><label for="priorityValue">Локальный приоритет (1–100)</label><input id="priorityValue" type="number" min="1" max="100" step="1" inputmode="numeric" style="width:100%;padding:12px;margin:8px 0;font:inherit"><button id="savePriority" class="primary">Сохранить приоритет</button><button id="cancelPriority">Отмена</button><div class="small">Только Control Center. EDS не изменяется.</div></div>
 <button id="notificationsShow" type="button">Оповещения об остановках</button>
 <h2>Результат операции</h2>
@@ -102,7 +102,7 @@ let selectFromNotification=/^[0-9a-f]{32}$/.test(requestedProject)?requestedProj
 let cursor = null;
 let busy = false;
 let priorityTask="";
-let approvalTask="",approvalCommand="";
+let approvalTask="",approvalCommand="",approvalBinding=null;
 const WRITE=new Set(["continue","fix","test","browser","ui","security","audit","build","resume"]);
 const GLOBAL=new Set(["start","help","projects","sync","settings"]);
 const RU={RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив"};
@@ -236,7 +236,7 @@ Object.entries(commands).forEach(([name,label])=>{
     }
     if(!r.allowed){
       output("Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+(r.currentApprovals===null?"не проверено":r.currentApprovals));
-      if(r.canApprove&&r.currentApprovals===0){approvalTask=id;approvalCommand=name;document.getElementById("instructionText").value="";document.getElementById("approvalPanel").hidden=false;}
+      if(r.canApprove&&(r.currentApprovals===0||r.currentApprovals===null)){approvalTask=id;approvalCommand=name;approvalBinding=r.approvalBinding;document.getElementById("instructionText").value="";document.getElementById("approvalScope").textContent="Ограничения проекта: "+(r.restriction||"не подтверждены")+". Срок 1 час.";document.getElementById("locksAttested").checked=false;document.getElementById("locksAttestationRow").hidden=!r.edsAuto;document.getElementById("approvalPanel").hidden=false;document.getElementById("approvalPanel").scrollIntoView({block:"start"});}
       return;
     }
     approvalId=r.approvals?.[0]?.id||"";
@@ -256,11 +256,11 @@ Object.entries(commands).forEach(([name,label])=>{
    output(data.text||data.message||"Операция выполнена.");
    if(name==="github"&&data.url){if(tg?.openLink)tg.openLink(data.url);else window.open(data.url,"_blank","noopener");}
   }catch(e){output(e.message)}
-  finally{busy=false;button.disabled=false;result.scrollIntoView({block:"start",behavior:"smooth"});}
+  finally{busy=false;button.disabled=false;const panel=document.getElementById("approvalPanel");(panel.hidden?result:panel).scrollIntoView({block:"start",behavior:"smooth"});}
  };
  document.getElementById("commands").appendChild(button);
 });
-document.getElementById("queueShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("queue");output(d.queue.length?d.queue.map(a=>a.repository+" · "+(a.source||"OHCC")+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь пуста.");}catch(e){output(e.message)}finally{busy=false}};
+document.getElementById("queueShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("queue");output((d.queue.length?d.queue.map(a=>a.repository+" · "+(a.source||"OHCC")+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь готовых поручений пуста.")+"\n\n"+(d.intents||[]).map(i=>i.repository+" · "+i.command+" · "+(i.status==="REGISTERED"?"Зарегистрировано":i.status==="EXPIRED"?"Истёк срок":"Ожидает допуска")+" · "+(i.detail||"")+"\n"+(i.body||"")).join("\n\n"));}catch(e){output(e.message)}finally{busy=false}};
 document.getElementById("queueRun").onclick=async()=>{if(busy)return;busy=true;try{if(!await confirmAction("Запустить одно следующее утверждённое поручение по приоритету?"))return;const d=await api("run_next",{approved:true});output(d.text||d.message);}catch(e){output(e.message)}finally{busy=false}};
 document.getElementById("cancelApproval").onclick=()=>{document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";};
 document.getElementById("saveApproval").onclick=async()=>{
@@ -268,10 +268,10 @@ document.getElementById("saveApproval").onclick=async()=>{
  const instruction=document.getElementById("instructionText").value.trim();
  if(!instruction){output("Введите точное поручение.");return;}
  busy=true;try{
-  if(!await confirmAction("Утвердить это поручение на 1 час?"))return;
-  const data=await api("approve_instruction",{id:approvalTask,command:approvalCommand,instruction,approved:true});
+  if(!await confirmAction("Утвердить это точное поручение на 1 час? При допуске к EDS оно может запуститься в AUTO."))return;
+  const data=await api("approve_instruction",{id:approvalTask,command:approvalCommand,instruction,approved:true,locksAttested:document.getElementById("locksAttested").checked,binding:approvalBinding});
   document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";
-  output(data.message+"\nID: "+data.approvalId);
+  output(data.message+"\nID: "+(data.approvalId||data.intentId||"не подтверждён"));
  }catch(e){output(e.message)}finally{busy=false}
 };
 document.getElementById("cancelPriority").onclick=()=>{document.getElementById("priorityPanel").hidden=true;priorityTask="";};
