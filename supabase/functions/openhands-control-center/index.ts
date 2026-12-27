@@ -1,5 +1,25 @@
-
+// OpenHands Control Center 5.1 · independent Telegram Supabase.
+// Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
+// TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
+// OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
+// Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
+const VERSION = "5.1";
+const JOURNAL_VERSION = 50;
+// Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
+// Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
+// because this handler authenticates Telegram initData, webhook and monitor separately.
+// webhook_setup requires owner consent and the exact previousWebhook for migration.
+// The owner-authenticated monitor_setup creates a random secret in ohcc_monitor_config.
+// For periodic monitoring, install pg_cron + pg_net in TELEGRAM-CONTROL-CENTER only,
+// then schedule net.http_post to WEBHOOK_URL with /webhook replaced by /monitor,
+// passing X-OHCC-Monitor-Secret from public.ohcc_monitor_config WHERE id=1.
+// Do not enable AUTO until the live self_test, webhook and cron have passed.
+const PROJECT_URL = "https://ebhvdcncwxymbonwonzh.supabase.co";
+const WEBHOOK_URL = PROJECT_URL+"/functions/v1/openhands-control-center/webhook";
+const LOCAL_POLICY_MARKER = "OHCC_INDEPENDENT_OWNER_V1";
+const writesEnabled = () => ENV("OHCC_WRITE_DISABLED")==="false";
+const backgroundEnabled = () => writesEnabled() && ENV("OHCC_AUTO_ENABLED")==="true";
 
 const BOT_TOKEN = ENV("TELEGRAM_BOT_TOKEN");
 const OWNER_ID = ENV("TELEGRAM_OWNER_ID");
@@ -188,13 +208,30 @@ function safeState(value: unknown): string {
   const state = String(value || "").toUpperCase();
 
   return [
-    "RUNNING", "READY", "PAUSED", "FINISHED",
+    "RUNNING", "READY", "IDLE", "PAUSED", "FINISHED",
     "STOPPED", "STARTING", "ERROR", "STUCK",
     "ARCHIVED", "WAITING_FOR_CONFIRMATION",
-    "AWAITING_CONFIRMATION", "DELETING"
+    "AWAITING_CONFIRMATION", "DELETING", "MISSING"
   ].includes(state) ? state : "UNKNOWN";
 }
 
+function executionState(raw:any):string {
+ const states=[raw.execution_status,raw.status,raw.agent_status].map(safeState).filter(x=>x!=="UNKNOWN");
+ // A live active or paused signal always wins over a terminal/idle signal.
+ for(const x of ["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION","PAUSED","STUCK","DELETING","ARCHIVED","MISSING"])if(states.includes(x))return x;
+ if(states.includes("READY"))return "UNKNOWN";
+ if(states.includes("ERROR"))return "ERROR";
+ return states[0]??"UNKNOWN";
+}
+function cursorValue(value:unknown):string|null {
+ if(value===null||value===undefined||value==="")return null;
+ if(typeof value!=="string"||!/^[a-zA-Z0-9._~+=:/-]{1,256}$/.test(value)||/(token|secret|password|eyJ|ghp_|github_pat_)/i.test(value))throw Error("Некорректная пагинация OpenHands; список неполный");
+ return value;
+}
+function displayTitle(value:unknown,id:string){
+ const t=typeof value==="string"?value.trim().replace(/[\x00-\x1f]/g," ").slice(0,120):"";
+ return t&&!/(token|password|secret|api[-_ ]?key|https?:|ghp_|github_pat_)/i.test(t)?t:"Среда "+id.slice(0,8);
+}
 function summarize(raw: any) {
   const id = normalizeId(
     raw.app_conversation_id || raw.id || raw.conversation_id
@@ -206,11 +243,11 @@ function summarize(raw: any) {
 
   let agentId:string|null=null;try{agentId=normalizeId(raw.agent_server_conversation_id||raw.task_id);}catch{}
   return {
-    id,agentId,
+    id,agentId,sandboxId:typeof raw.sandbox_id==="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(raw.sandbox_id)?raw.sandbox_id:null,
     repository,
-    name: repository?.split("/")[1] || "Без подтверждённого репозитория · "+id.slice(0,8),
+    name: repository?.split("/")[1] || displayTitle(raw.title ?? raw.name, id),
     branch: safeBranch(raw.selected_branch || raw.branch),
-    execution: safeState(raw.execution_status ?? raw.status),
+    execution: executionState(raw),
     sandbox: safeState(raw.sandbox_status)
   };
 }
@@ -258,7 +295,7 @@ async function openhands(
   return await response.json();
 }
 
-async function listProjects(cursor = "") {
+async function listProjects(cursor = "", register=true) {
   const params: Record<string, string> = { limit: "50" };
 
   if (cursor) {
@@ -279,16 +316,18 @@ async function listProjects(cursor = "") {
     throw new Error("Некорректный ответ OpenHands");
   }
 
-  const projects = [];
-
-  for (const item of items) {
-    try {
-      const p=summarize(item); projects.push(p);
-    } catch {
-      // Пропуск записи с некорректным идентификатором.
-    }
+  const unique=new Map<string,any>();
+  for(const item of items){
+    const p=summarize(item);
+    const previous=unique.get(p.id);
+    if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox))throw Error("Противоречивые данные среды; список неполный");
+    unique.set(p.id,p);
   }
-
+  const projects=[...unique.values()];
+  const next=cursorValue(result.next_page_id);
+  if(next&&next===cursor)throw Error("Повтор курсора OpenHands; список неполный");
+  let catalogError:null|string=null;
+  if(!register)return {projects,next,catalogError};
   try {
     if(projects.length){
       const prefs=await db("ohcc_preferences",{task_id:"in.("+projects.map(p=>p.id).join(",")+")",select:"task_id,priority"});
@@ -296,27 +335,8 @@ async function listProjects(cursor = "") {
       projects.sort((a:any,b:any)=>(b.localPriority??0)-(a.localPriority??0)||a.name.localeCompare(b.name));
     }
   } catch {/* Live discovery remains available; preference status is unknown. */}
-  // Display identity from the existing registry separately. Never turn it into live write authority.
-  try{
-    const routes=await db("eds_v6_routes",{select:"task_id,repository,branch"});
-    for(const p of projects){
-      const ids=[p.id,p.agentId].filter(Boolean);
-      const matches=routes.filter((r:any)=>{try{return ids.includes(normalizeId(r.task_id));}catch{return false;}});
-      if(matches.length===1&&(!p.repository||safeRepo(matches[0].repository)?.toLowerCase()===p.repository.toLowerCase())){
-        Object.assign(p,{registeredRepository:safeRepo(matches[0].repository),registeredBranch:safeBranch(matches[0].branch)});
-        if(!p.repository&&safeRepo(matches[0].repository))p.name=safeRepo(matches[0].repository)!.split("/")[1]+" · по EDS";
-      }
-    }
-  }catch{/* Registry enrichment is display-only. */}
-  const next = result.next_page_id;
-
-  return {
-    projects,
-    next: typeof next === "string" &&
-      /^[a-zA-Z0-9._~+=:/-]{1,256}$/.test(next) &&
-      !/(token|secret|password|eyJ|ghp_|github_pat_)/i.test(next)
-      ? next : null
-  };
+  try{await enrichAndRegister(projects);}catch{catalogError="Каталог Telegram недоступен. Live-список показан; допуск требует исправного хранилища.";}
+  return {projects,next,catalogError};
 }
 
 async function getProject(id: string) {
@@ -337,12 +357,13 @@ async function getProject(id: string) {
     throw new Error("Несовпадение идентификатора");
   }
 
+  try{await enrichAndRegister([project]);}catch{Object.assign(project,{catalogError:"Каталог Telegram недоступен"});}
   return project;
 }
 
 const DB_KEY = ENV("SUPABASE_SERVICE_ROLE_KEY");
-const ACTIVE = new Set(["RUNNING","STARTING","UNKNOWN","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"]);
-const TERMINAL = new Set(["FINISHED","STOPPED","ERROR","STUCK","PAUSED"]);
+const ACTIVE = new Set(["RUNNING","STARTING","UNKNOWN","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION","PAUSED","STUCK","DELETING"]);
+const TERMINAL = new Set(["FINISHED","STOPPED","ERROR","IDLE"]);
 const ZERO_MODEL = "openhands/deepseek-v4.1-flash";
 const WRITE_COMMANDS = new Set(["continue","fix","test","browser","ui","security","audit","build","resume"]);
 function exactZero(v:unknown){return v===0|| (typeof v==="string"&&/^0(?:\.0+)?$/.test(v));}
@@ -358,28 +379,33 @@ async function db(table:string, params:Record<string,string>={}, method="GET", b
   const r=await requestWithDeadline(url,{method,headers:{apikey:DB_KEY,Authorization:"Bearer "+DB_KEY,"Content-Type":"application/json",Prefer:prefer},body:body===undefined?undefined:JSON.stringify(body),redirect:"error"},"Supabase: "+table,method==="GET",10000);
   if (!r.ok) {
     if(r.status===409) throw Error("Операция уже зарегистрирована или требует сверки. Повтор запрещён.");
-    throw Error("Хранилище HTTP "+r.status+". Выполни setup.sql.");
+    throw Error("Хранилище HTTP "+r.status+". Проверьте установку OHCC-5.0-install.sql в проекте Telegram.");
   }
   return r.status===204?[]:await r.json();
 }
+async function enrichAndRegister(projects:any[]){
+ if(!projects.length)return;
+ const ids=projects.map(p=>p.id),now=new Date().toISOString();
+ const old=await db("ohcc_catalog",{task_id:"in.("+ids.join(",")+")",select:"task_id,title,snapshot_execution,snapshot_sandbox,snapshot_at"});
+ for(const p of projects){
+ const row=old.find((x:any)=>x.task_id===p.id);
+ if(!p.repository&&p.name.startsWith("Среда ")&&row?.title)p.name=displayTitle(row.title,p.id);
+ if(p.execution==="UNKNOWN"&&row?.snapshot_execution){p.lastKnownExecution=row.snapshot_execution;p.lastKnownAt=row.snapshot_at;}
+ if(p.sandbox==="UNKNOWN"&&row?.snapshot_sandbox){p.lastKnownSandbox=row.snapshot_sandbox;p.lastKnownSandboxAt=row.snapshot_at;}
+ }
+ const metadata=(p:any)=>({task_id:p.id,title:p.name,repository:p.repository,branch:p.branch,execution:p.execution,sandbox:p.sandbox,last_seen:now});
+ const known=projects.filter(p=>p.execution!=="UNKNOWN").map(p=>({...metadata(p),snapshot_execution:p.execution,snapshot_sandbox:p.sandbox,snapshot_at:now}));
+ const unknown=projects.filter(p=>p.execution==="UNKNOWN").map(metadata);
+ for(const rows of [known,unknown])if(rows.length)await db("ohcc_catalog",{on_conflict:"task_id"},"POST",rows,"resolution=merge-duplicates,return=representation");
+ await db("ohcc_direct_policy",{on_conflict:"task_id"},"POST",projects.map(p=>({task_id:p.id,repository:p.repository??"",branch:p.branch??"",checked_sha:"",restriction:"",stop_gate:true,exclusive_control:false})),"resolution=ignore-duplicates,return=representation");
+}
+
 async function rawProject(id:string) {
   const x=await openhands("/api/v1/app-conversations",{ids:normalizeId(id)});
   if(!Array.isArray(x)||x.length!==1||summarize(x[0]).id!==normalizeId(id)) throw Error("Идентичность среды не подтверждена");
   return x[0];
 }
-async function routeFor(p:any) {
-  const ids=[p.id];if(p.agentId&&p.agentId!==p.id)ids.push(p.agentId);
-  const rows=await db("eds_v6_routes",{task_id:ids.length===1?"eq."+uuid(ids[0]):"in.("+ids.map(uuid).join(",")+")",select:"task_id,project_id,repository,branch,auto_enabled,stop_gate,restriction,model_name,priority,decision,pass_count,total_count,head_sha,checked_sha,cost_seen,standing_order,generation"});
-  if(!Array.isArray(rows)||rows.length!==1) return null;
-  const r=rows[0],registeredRepo=safeRepo(r.repository),registeredBranch=safeBranch(r.branch);
-  if(!registeredRepo||!registeredBranch)return null;
-  if(p.repository&&registeredRepo.toLowerCase()!==p.repository.toLowerCase()||p.branch&&registeredBranch!==p.branch)return null;
-  if(r.auto_enabled===true)return r; // Existing EDS route validates its own live source before dispatch.
-  if(!p.repository||!p.branch||r.task_id&&normalizeId(r.task_id)!==p.id)return null;
-  return r;
-}
-function edsIdentity(p:any,route:any){return {...p,repository:p.repository||safeRepo(route.repository),branch:p.branch||safeBranch(route.branch)};}
-function edsTaskId(p:any,route:any){return uuid(normalizeId(route.task_id||p.id));}
+
 async function events(id:string, all=false) {
   const items:any[]=[],seen=new Set<string>();let cursor="";
   do{
@@ -388,7 +414,7 @@ async function events(id:string, all=false) {
     if(!Array.isArray(page))throw Error("Формат событий не подтверждён");
     items.push(...page);
     if(!all)break;
-    cursor=typeof raw?.next_page_id==="string"?raw.next_page_id:"";
+    cursor=cursorValue(raw?.next_page_id)||"";
     if(cursor&&(!/^[a-zA-Z0-9._~+=:/-]{1,256}$/.test(cursor)||seen.has(cursor)||seen.size>=20))throw Error("Пагинация событий не завершена");
     if(cursor)seen.add(cursor);
   }while(cursor);
@@ -398,155 +424,111 @@ function eventSummary(items:any[]) {
   // Do not return arbitrary event bodies, session credentials, prompts or shell output.
   return items.map(x=>({id:typeof x.id==="string"&&UUID.test(x.id)?x.id:null,kind:safeText(x.kind,60),source:safeText(x.source,30),timestamp:safeText(x.timestamp,50),exit_code:Number.isInteger(x.observation?.exit_code)?x.observation.exit_code:null}));
 }
-async function routeAuthority(p:any, raw:any,knownRoute?:any){
-  if(!p.repository||!p.branch)throw Error("ROUTE_UNBOUND: репозиторий или ветка OpenHands не подтверждены");
-  if(raw.archived===true)throw Error("ARCHIVED: среда находится в архиве");
-  const route=knownRoute===undefined?await routeFor(p):knownRoute;
-  if(!route)throw Error("ROUTE_MISMATCH: ID, репозиторий или ветка не совпадают с реестром EDS");
-  if(route.stop_gate!==false)throw Error("STOP_GATE: запуск запрещён ограничением проекта");
-  if(route.auto_enabled!==false)throw Error("EDS_AUTO: проект управляется EDS; параллельный запуск запрещён");
-  if(route.decision!=="AUTO_OFF")throw Error("EDS_DECISION: независимое управление не подтверждено");
-  if(ENV("OHCC_WRITE_DISABLED")==="true")throw Error("WRITE_DISABLED: аварийный выключатель записи активен");
-  // Legacy aliases differ (SS/SSS, TG/STA, VR/SVR). Join by immutable conversation ID; check same-repository siblings.
-  const legacy=await db("eds_projects",{select:"conversation_id,repository,branch,auto_enabled,pending_instruction,lock_until,dispatch_status",limit:"1000"});
-  if(!Array.isArray(legacy)||legacy.length>=1000)throw Error("EDS_LEGACY_UNKNOWN: не удалось полностью сверить старую очередь");
-  const norm=(x:any)=>String(x??"").replaceAll("-","").toLowerCase();
-  const same=legacy.filter((x:any)=>norm(x.conversation_id)===p.id);
-  const related=legacy.filter((x:any)=>norm(x.conversation_id)===p.id||safeRepo(x.repository)?.toLowerCase()===p.repository.toLowerCase());
-  if(same.length!==1)throw Error("EDS_LEGACY_ID: старая очередь не найдена однозначно по ID среды");
-  if(related.some((x:any)=>x.auto_enabled!==false||x.pending_instruction||x.lock_until&&(!Number.isFinite(Date.parse(x.lock_until))||Date.parse(x.lock_until)>Date.now())||!["IDLE","DISABLED","AUTO_OFF"].includes(x.dispatch_status)))throw Error("EDS_BUSY: обнаружена очередь или блокировка EDS");
-  if(same[0].repository&&safeRepo(same[0].repository)?.toLowerCase()!==p.repository.toLowerCase())throw Error("EDS_LEGACY_REPO: старая очередь указывает другой репозиторий");
-  if(same[0].branch&&same[0].branch!==p.branch)throw Error("EDS_LEGACY_BRANCH: старая очередь указывает другую ветку");
-  return await bindDirectHead(p,route);
-}
-function currentApproval(a:any,p:any,route:any){
- return a.project_id===route.project_id&&safeRepo(a.repository)?.toLowerCase()===p.repository?.toLowerCase()&&a.branch===p.branch&&String(a.generation)===String(route.generation)&&a.head_sha===route.head_sha&&/^[a-f0-9]{40}$/i.test(a.head_sha||"")&&a.model_name===ZERO_MODEL&&Date.parse(a.valid_until)>Date.now()&&typeof a.body==="string"&&a.body.trim().length>0&&a.body.length<=12000;
-}
-async function approvedCandidates(p:any,route:any,cmd:string){
-  const [local,eds]=await Promise.all([
-    db("ohcc_approvals",{task_id:"eq."+p.id,enabled:"eq.true",command:"eq."+cmd,select:"id,project_id,task_id,repository,branch,generation,head_sha,model_name,command,body,owner_id,valid_until",order:"created_at.desc",limit:"100"}),
-    db("eds_v6_approved",{task_id:"eq."+edsTaskId(p,route),enabled:"eq.true",zero_cost_verified:"eq.true",locks_verified:"eq.true",select:"id,project_id,task_id,repository,branch,generation,head_sha,model_name,body,valid_until",limit:"100"})
-  ]);
-  if(!Array.isArray(local)||!Array.isArray(eds)||local.length>=100||eds.length>=100)throw Error("APPROVALS_UNKNOWN: реестр поручений неполон");
-  const localMatches=local.filter((a:any)=>a.owner_id===OWNER_ID&&a.command===cmd&&currentApproval(a,p,route)).map((a:any)=>({...a,source:"OHCC"}));
-  const edsMatches=eds.filter((a:any)=>currentApproval(a,p,route)&&(cmd==="resume"||cmd==="continue"&&!a.body.startsWith("OHCC_COMMAND: ")||a.body.startsWith("OHCC_COMMAND: "+cmd+"\n"))).map((a:any)=>({...a,source:"EDS"}));
-  return [...localMatches,...edsMatches];
-}
-
-const EDS_WAKE_RU:Record<string,string>={
- FORBIDDEN:"EDS отклонил доступ",BUSY:"EDS выполняет проверку. Дождитесь завершения.",PROJECT_NOT_FOUND:"Проект не найден в EDS",PROTECTED:"Проект защищён STOP-GATE или настройками EDS",DISPATCH_DISABLED:"Отправка поручений отключена в EDS",ALREADY_ACTIVE:"Разработчик уже работает или команда уже принята EDS",NO_CURRENT_APPROVAL:"В EDS нет действующего утверждённого поручения",RECOVERY_ALREADY_ATTEMPTED:"EDS уже пытался восстановить эту среду; повтор без сверки запрещён",FRESH_PREFLIGHT_REQUIRED:"EDS требует свежую проверку стоимости и версии",OTHER_ACTIVE:"EDS ждёт освобождения текущего разработчика",RECENT_REQUEST:"EDS уже получил запрос на проверку",SCHEDULED_CYCLE_NEAR:"Запланированный цикл EDS начнётся в ближайшее время",ELIGIBLE_FOR_PREFLIGHT:"EDS готов принять запрос на проверку",PREFLIGHT_REQUESTED:"EDS получил запрос на цикл проверки. Запуск разработчика ещё не подтверждён.",REQUEST_FAILED:"Не удалось зарегистрировать запрос EDS"
-};
-function wakeDescription(x:any){const k=String(x?.status||"UNKNOWN");return (EDS_WAKE_RU[k]||"Неизвестный ответ EDS; запуск не подтверждён")+(Number.isInteger(x?.provider_http)?" (ответ OpenHands HTTP "+x.provider_http+")":"");}
-async function edsWakeCheck(raw:any,p:any,route:any,cmd:string,approvalId="",known?:any[]){
- if(route.stop_gate!==false||raw.archived===true)throw Error("STOP-GATE: проект защищён");
- if(ENV("OHCC_WRITE_DISABLED")==="true")throw Error("Аварийный выключатель записи активен");
- if(ACTIVE.has(p.execution)&&p.execution!=="UNKNOWN"||p.sandbox==="STARTING")throw Error("Разработчик уже активен");
- const all=known??await approvedCandidates(p,route,cmd);
- const matching=all.filter(a=>a.source==="EDS"&&(!approvalId||a.id===approvalId));
- const wake=await db("rpc/eds_v6_panel_wake",{},"POST",{p_project:route.project_id,p_check_only:true});
- if(wake?.status!=="ELIGIBLE_FOR_PREFLIGHT")throw Error(wakeDescription(wake));
- if(matching.length!==1)throw Error(matching.length?"Выберите одно действующее поручение EDS":"Нет действующего утверждения EDS для этой команды");
- const rows=await db("eds_v6_approved",{task_id:"eq."+uuid(p.id),enabled:"eq.true",zero_cost_verified:"eq.true",locks_verified:"eq.true",select:"id,project_id,task_id,repository,branch,generation,head_sha,model_name,body,valid_until",limit:"100"});
- const current=rows.filter((a:any)=>currentApproval(a,p,route));
- if(rows.length>=100||current.length!==1||current[0].id!==matching[0].id)throw Error("EDS не сможет однозначно выбрать поручение. Отправка не выполнена.");
- if(route.model_name!==ZERO_MODEL||!exactZero(route.cost_seen))throw Error("Нулевая стоимость EDS не подтверждена");
- return matching[0];
-}
-async function requestEdsWake(cmd:string,id:string,approved:boolean,requestId:string,approvalId:string){
- if(!approved||!UUID.test(requestId))throw Error("Требуется подтверждение владельца и уникальный ID команды");
- const raw=await rawProject(id),p=summarize(raw),route=await routeFor(p);
- if(!route||route.auto_enabled!==true)throw Error("Маршрут EDS изменился");
- const effective=edsIdentity(p,route);
- const approval=await edsWakeCheck(raw,effective,route,cmd,approvalId);
- await db("ohcc_eds_requests",{},"POST",{request_id:requestId,approval_id:approval.id,task_id:p.id,repository:effective.repository,command:cmd,status:"RESERVED"});
- let response:any;
- try{
-  response=await db("rpc/eds_v6_panel_wake",{},"POST",{p_project:route.project_id,p_check_only:false});
-  const status=response?.status==="PREFLIGHT_REQUESTED"?"REQUESTED":"REJECTED";
-  await db("ohcc_eds_requests",{request_id:"eq."+requestId},"PATCH",{status,detail:wakeDescription(response),eds_request_id:Number.isSafeInteger(response?.request_id)?response.request_id:null,updated_at:new Date().toISOString()});
-  return {ok:true,requestId,message:wakeDescription(response),edsStatus:response?.status,launchConfirmed:false};
- }catch(e){
-  await db("ohcc_eds_requests",{request_id:"eq."+requestId},"PATCH",{status:"UNCERTAIN",detail:"Исход запроса EDS не подтверждён; повтор запрещён",updated_at:new Date().toISOString()}).catch(()=>{});
-  throw Error("Исход запроса EDS не подтверждён. Откройте историю; не повторяйте.");
- }
-}
-
-
-async function intentRoute(p:any){
- const ids=[p.id];if(p.agentId&&p.agentId!==p.id)ids.push(p.agentId);
- const rows=await db("eds_v6_routes",{task_id:ids.length===1?"eq."+uuid(ids[0]):"in.("+ids.map(uuid).join(",")+")",select:"task_id,project_id,repository,branch,auto_enabled,stop_gate,restriction,model_name,priority,decision,head_sha,checked_sha,cost_seen,generation"});
- if(!Array.isArray(rows)||rows.length!==1)return null;
- const r=rows[0],repo=safeRepo(r.repository),branch=safeBranch(r.branch);
- if(!repo||!branch||(p.repository&&p.repository.toLowerCase()!==repo.toLowerCase())||(p.branch&&p.branch!==branch))return null;
- return r;
-}
-async function bindDirectHead(p:any,r:any){
- if(/^[a-f0-9]{40}$/i.test(r.head_sha||""))return r;
- const token=ENV("EDS_GITHUB_READ_TOKEN")||ENV("EDS_GITHUB_TOKEN");
- const repo=safeRepo(p.repository),branch=safeBranch(p.branch);
- if(!repo||!branch)throw Error("Не подтверждён репозиторий или ветка");
- const url="https://api.github.com/repos/"+repo+"/branches/"+encodeURIComponent(branch);
- const response=await requestWithDeadline(url,{headers:{Accept:"application/vnd.github+json",...(token?{Authorization:"Bearer "+token}:{}),"X-GitHub-Api-Version":"2022-11-28"},redirect:"error"},"GitHub: текущая версия",true,10000);
- if(!response.ok)throw Error("Не удалось подтвердить текущую версию GitHub: HTTP "+response.status);
+async function githubHead(p:any){
+ if(!p.repository||!p.branch)throw Error("OpenHands не подтвердил репозиторий и ветку. Название среды не является доказательством.");
+ const token=ENV("OHCC_GITHUB_READ_TOKEN");
+ const response=await requestWithDeadline("https://api.github.com/repos/"+p.repository+"/branches/"+encodeURIComponent(p.branch),{headers:{Accept:"application/vnd.github+json",...(token?{Authorization:"Bearer "+token}:{}),"X-GitHub-Api-Version":"2022-11-28"},redirect:"error"},"GitHub HEAD",true,10000);
+ if(!response.ok)throw Error("GitHub HTTP "+response.status+" — проверьте доступ чтения OHCC_GITHUB_READ_TOKEN для закрытого репозитория.");
  const head=(await response.json())?.commit?.sha;
- if(!/^[a-f0-9]{40}$/i.test(head||""))throw Error("GitHub не подтвердил SHA текущей ветки");
- return {...r,head_sha:head.toLowerCase()};
+ if(!/^[a-f0-9]{40}$/i.test(head||""))throw Error("GitHub HEAD не подтверждён");
+ return head.toLowerCase();
 }
-function liveCostProof(raw:any,route:any,p:any){
- const m=raw.model_name??raw.llm_model??raw.model;
- const currencies=raw.metrics?.cost_by_currency;
- return !!p.repository&&!!p.branch&&p.repository.toLowerCase()===String(route.repository).toLowerCase()&&p.branch===route.branch&&m===ZERO_MODEL&&route.model_name===ZERO_MODEL&&exactZero(raw.metrics?.accumulated_cost)&&!!currencies&&typeof currencies==="object"&&!Array.isArray(currencies)&&Object.keys(currencies).every(k=>k==="USD")&&Object.values(currencies).every(exactZero);
+async function policyInfo(id:string){
+ const raw=await rawProject(id),p=summarize(raw);await enrichAndRegister([p]);
+ const rows=await db("ohcc_direct_policy",{task_id:"eq."+p.id,select:"*"});
+ const policy=rows[0];let head=null,reason=null,externalRestriction="";
+ try{if(raw.archived===true)throw Error("Архив");head=await githubHead(p);}catch(e){reason=e instanceof Error?e.message:"Не подтверждено";}
+ return {ok:true,project:p,policy:{restriction:policy?.restriction??"",stopGate:policy?.external_restriction===LOCAL_POLICY_MARKER?policy?.stop_gate??true:true,exclusive:policy?.external_restriction===LOCAL_POLICY_MARKER&&policy?.exclusive_control===true,checkedSha:policy?.checked_sha??null,generation:policy?.generation??1},head,externalRestriction,canConfigure:!reason,reason};
 }
-const INTENT_REASONS:Record<string,string>={PROTECTED:"Защита проекта не разрешает запуск.",DISPATCH_DISABLED:"Отправка EDS отключена.",ALREADY_ACTIVE:"Есть работающий разработчик или незавершённое поручение.",COST_UNVERIFIED:"Актуальная нулевая стоимость или точная среда не подтверждены.",LOCKS_NOT_ATTESTED:"Владелец ещё не подтвердил проверку ограничений LOCKS.",SOURCE_UNVERIFIED:"EDS не подтвердил текущую версию GitHub и проверенный источник LOCKS.",GENERATION_ALREADY_APPROVED:"Для этого поколения уже существует утверждение EDS; оно не изменено.",SOURCE_CHANGED:"Версия или маршрут изменились; требуется новое подтверждение.",INTENT_EXPIRED:"Истёк срок утверждения.",FORBIDDEN:"Доступ запрещён"};
-async function saveOwnerIntent(p:any,raw:any,route:any,cmd:string,body:string,locksAttested:boolean,reason=""){
- const scope=route.auto_enabled===true?"EDS":"OHCC";
- const saved=await db("ohcc_owner_intents",{},"POST",{owner_id:OWNER_ID,task_id:p.id,route_task_id:uuid(normalizeId(route.task_id||p.id)),project_id:route.project_id,repository:route.repository,branch:route.branch,generation:route.generation,head_sha:/^[a-f0-9]{40}$/i.test(route.head_sha||"")?route.head_sha:null,command:cmd,body,route_scope:scope,restriction_snapshot:route.restriction??null,locks_attested:locksAttested,live_zero:liveCostProof(raw,route,p),valid_until:new Date(Date.now()+3600000).toISOString(),detail:reason||null});
- if(!Array.isArray(saved)||saved.length!==1)throw Error("Поручение не сохранено");
- const i=saved[0];
- if(scope==="EDS"){
-  let result:any;try{result=await db("rpc/ohcc_register_eds_intent",{},"POST",{p_id:i.id});}catch{return {ok:true,intentId:i.id,registered:false,message:"Поручение владельца сохранено. Результат регистрации EDS не подтверждён; проверяйте очередь, не повторяйте отправку."};}
-  if(result?.status==="REGISTERED")return {ok:true,intentId:i.id,approvalId:result.approval_id,registered:true,message:"Поручение утверждено и зарегистрировано в EDS. AUTO может начать проверку; фактический запуск ещё не подтверждён."};
-  reason=INTENT_REASONS[result?.status]||"Условия EDS пока не подтверждены.";
-  await db("ohcc_owner_intents",{id:"eq."+i.id},"PATCH",{detail:reason,updated_at:new Date().toISOString()}).catch(()=>{});
- }
- return {ok:true,intentId:i.id,registered:false,message:"Поручение владельца сохранено, но не допущено к запуску. "+(reason||"Требуется подтверждение источника и состояния.")};
+async function configurePolicy(body:any){
+ if(body.approved!==true||body.locksAttested!==true||body.exclusiveAttested!==true)throw Error("Требуются явные подтверждения владельца");
+ const info=await policyInfo(String(body.id||"")),p=info.project;
+ if(!info.canConfigure||info.head!==body.head||body.externalRestriction!==info.externalRestriction||String(body.generation)!==String(info.policy.generation))throw Error(info.reason||"Версия изменилась");
+ if(typeof body.restriction!=="string"||!body.restriction.trim()||body.restriction.length>4000)throw Error("Укажите фактические ограничения проекта");
+ const restriction=body.restriction.trim();
+ const rows=await db("ohcc_direct_policy",{task_id:"eq."+p.id,generation:"eq."+info.policy.generation},"PATCH",{repository:p.repository,branch:p.branch,checked_sha:info.head,restriction,external_restriction:LOCAL_POLICY_MARKER,stop_gate:false,exclusive_control:true,generation:Number(info.policy.generation)+1});
+ if(rows.length!==1)throw Error("Настройки изменились; повторно откройте проверку");
+ return {ok:true,message:"Настройки Telegram сохранены. Поручение ещё не отправлено."};
 }
-async function ownerIntents(){
- const rows=await db("ohcc_owner_intents",{owner_id:"eq."+OWNER_ID,select:"id,task_id,repository,branch,command,route_scope,status,detail,valid_until,approval_id,created_at,body",order:"created_at.desc",limit:"100"});
- return rows.map((r:any)=>({...r,status:r.status==="PENDING"&&Date.parse(r.valid_until)<=Date.now()?"EXPIRED":r.status}));
+async function routeAuthority(p:any,raw:any){
+ if(!p.repository||!p.branch||raw.archived===true)throw Error("Среда или ветка не подтверждена");
+ if(!writesEnabled())throw Error("Управление разработчиками отключено. OHCC_WRITE_DISABLED должен быть явно false после проверки.");
+ const policies=await db("ohcc_direct_policy",{task_id:"eq."+p.id,select:"*"});
+ const policy=policies[0];
+ if(policies.length!==1||policy.repository!==p.repository||policy.branch!==p.branch||policy.stop_gate!==false||policy.exclusive_control!==true||policy.external_restriction!==LOCAL_POLICY_MARKER||typeof policy.restriction!=="string"||!policy.restriction.trim())throw Error("Нужно подтвердить правила проекта в Telegram один раз для текущего GitHub HEAD.");
+ const head=await githubHead(p);
+ if(head!==policy.checked_sha)throw Error("GitHub HEAD изменился. Повторно проверьте LOCKS.");
+ return {...policy,restriction:policy.restriction,project_id:p.id,head_sha:head,model_name:ZERO_MODEL};
+}
+async function approvedCandidates(p:any,route:any,cmd:string,ownReservation=""){
+ const rows=await db("ohcc_approvals",{task_id:"eq."+p.id,enabled:"eq.true",command:"eq."+cmd,owner_id:"eq."+OWNER_ID,valid_until:"gt."+new Date().toISOString(),select:"*",limit:"100"});
+ if(rows.length>=100)throw Error("Очередь утверждений неполна");
+ const matched=rows.filter((a:any)=>a.project_id===p.id&&a.repository===p.repository&&a.branch===p.branch&&String(a.generation)===String(route.generation)&&a.head_sha===route.head_sha&&a.model_name===ZERO_MODEL);
+ const ids=await Promise.all(matched.map((a:any)=>approvalRequestId(p.id,a.id,cmd)));
+ const consumed=ids.length?await db("ohcc_operations",{request_id:"in.("+ids.join(",")+")",select:"request_id"}):[];
+ return matched.filter((a:any,i:number)=>!consumed.some((o:any)=>o.request_id===ids[i]&&o.request_id!==ownReservation)).map((a:any)=>({...a,source:"OHCC"}));
 }
 
-async function createApproval(id:string,cmd:string,body:unknown,confirmed:boolean,locksAttested=false,binding?:any){
- if(!confirmed||!WRITE_COMMANDS.has(cmd)||typeof body!=="string"||!body.trim()||body.length>11900)throw Error("Требуется явное подтверждение владельца и точное поручение (до 11900 символов)");
- const raw=await rawProject(id),p=summarize(raw),registered=await intentRoute(p);
- if(!registered||registered.stop_gate!==false||raw.archived===true)throw Error("Проект защищён или точная привязка не подтверждена. Поручение не отправлено.");
- if(!Number.isSafeInteger(Number(registered.generation)))throw Error("Не подтверждено поколение проекта");
- if(registered.auto_enabled===true){
-  const same=!!binding&&binding.project===registered.project_id&&String(binding.generation)===String(registered.generation)&&binding.head===(registered.head_sha??null)&&binding.restriction===(registered.restriction??null);
-  if(locksAttested&&!same)throw Error("Ограничения или версия проекта изменились. Откройте поручение заново.");
-  return saveOwnerIntent(p,raw,registered,cmd,body.trim(),locksAttested&&same);
- }
- let route:any;
- try{route=await routeAuthority(p,raw,registered);if(!/^[a-f0-9]{40}$/i.test(route.head_sha||"")||route.model_name!==ZERO_MODEL)throw Error("Версия GitHub или модель не подтверждены");}
- catch(e){return saveOwnerIntent(p,raw,registered,cmd,body.trim(),locksAttested,e instanceof Error?e.message:"Не подтверждена готовность");}
- const rows=await db("ohcc_approvals",{},"POST",{task_id:p.id,project_id:route.project_id,repository:p.repository,branch:p.branch,generation:route.generation,head_sha:route.head_sha,model_name:route.model_name,command:cmd,body:body.trim(),owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()});
- if(!Array.isArray(rows)||rows.length!==1)throw Error("Поручение не сохранено");
- return {ok:true,approvalId:rows[0].id,registered:true,expires:rows[0].valid_until,message:"Поручение утверждено владельцем на 1 час. Запуск только после проверки стоимости, среды и EDS."};
+async function ownerIntents(){
+ const rows=await db("ohcc_approvals",{owner_id:"eq."+OWNER_ID,select:"id,repository,task_id,command,body,enabled,valid_until,created_at",order:"created_at.desc",limit:"25"});
+ return rows.map((a:any)=>({id:a.id,repository:a.repository,task_id:a.task_id,command:a.command,body:a.body,status:!a.enabled||Date.parse(a.valid_until)<=Date.now()?"EXPIRED":"REGISTERED",detail:a.valid_until}));
 }
-async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:any;approvals:any[]}) {
+async function createApproval(id:string,cmd:string,body:unknown,confirmed:boolean,locksAttested=false,binding?:any){
+ if(!confirmed||!locksAttested||!WRITE_COMMANDS.has(cmd)||typeof body!=="string"||!body.trim()||body.length>11900)throw Error("Подтвердите точное поручение и LOCKS");
+ const raw=await rawProject(id),p=summarize(raw),route=await routeAuthority(p,raw);
+ if(binding?.head!==route.head_sha||binding?.project!==p.id||binding?.restriction!==route.restriction||String(binding?.generation)!==String(route.generation))throw Error("Версия или ограничения изменились");
+ const rows=await db("ohcc_approvals",{},"POST",{task_id:p.id,project_id:p.id,repository:p.repository,branch:p.branch,generation:route.generation,head_sha:route.head_sha,model_name:ZERO_MODEL,command:cmd,body:body.trim(),owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()});
+ return {ok:true,registered:true,approvalId:rows[0].id,message:"Поручение Telegram сохранено на один час."};
+}
+// SDK exposes accumulated USD cost either as metrics or per-usage statistics.
+// If app metadata omits the model or cost, consult the existing runtime read-only.
+function costRecord(value:any):boolean|null{
+ if(value==null)return null;
+ if(typeof value!=="object"||Array.isArray(value))return false;
+ if(value.accumulated_cost==null)return null;
+ if(!exactZero(value.accumulated_cost))return false;
+ const currency=value.cost_by_currency;
+ return currency==null||typeof currency==="object"&&!Array.isArray(currency)&&Object.keys(currency).length===1&&exactZero(currency.USD);
+}
+function costFacts(data:any){
+ const models=[data.model_name,data.llm_model,typeof data.model==="string"?data.model:null,data.agent?.llm?.model].filter(x=>x!=null);
+ const costs:(boolean|null)[]=[costRecord(data.metrics)];
+ const usage=data.stats?.usage_to_metrics;
+ if(usage!=null)costs.push(typeof usage==="object"&&!Array.isArray(usage)&&Object.keys(usage).length>0&&Object.values(usage).every(x=>costRecord(x)===true));
+ return {models,costs:costs.filter(x=>x!==null)};
+}
+async function costEvidence(raw:any,p:any,cmd:string){
+ const facts=costFacts(raw);
+ if(facts.models.some(x=>x!==ZERO_MODEL)||facts.costs.some(x=>x===false))return false;
+ if(facts.models.length&&facts.costs.length)return true;
+ if(cmd==="resume"||!raw.session_api_key||!["READY","RUNNING"].includes(p.sandbox))return false;
+ try{
+  const url=agentEventUrl(raw,p.agentId??p.id).replace(/\/events$/,"");
+  const response=await requestWithDeadline(url,{headers:{"X-Session-API-Key":raw.session_api_key,Accept:"application/json"},redirect:"error"},"OpenHands runtime: текущая модель и метрики",true,10000);
+  if(!response.ok)return false;
+  const live=await response.json();
+  if(normalizeId(live.id??live.conversation_id)!==(p.agentId??p.id))return false;
+  const execution=executionState(live);
+  if(!TERMINAL.has(execution))return false;
+  const extra=costFacts(live),models=[...facts.models,...extra.models],costs=[...facts.costs,...extra.costs];
+  return models.length>0&&models.every(x=>x===ZERO_MODEL)&&costs.length>0&&costs.every(x=>x===true);
+ }catch{return false;}
+}
+async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:any;approvals:any[]},ownReservation="") {
   const p=summarize(raw),route=preflight?.route??await routeAuthority(p,raw);
-  const matches=preflight?.approvals??await approvedCandidates(p,route,cmd);
+  const matches=preflight?.approvals??await approvedCandidates(p,route,cmd,ownReservation);
   const chosen=approvalId?matches.filter((a:any)=>a.id===approvalId):matches;
   if(chosen.length!==1)throw Error(chosen.length?"APPROVAL_SELECT: выберите одно конкретное поручение":"APPROVAL_MISSING: нет действующего поручения для этой команды");
-  const model=raw.model_name??raw.llm_model??raw.model;
-  if(route.model_name!==ZERO_MODEL||model!==ZERO_MODEL||!exactZero(route.cost_seen)||!exactZero(raw.metrics?.accumulated_cost)||Object.values(raw.metrics?.cost_by_currency||{}).some(v=>!exactZero(v)))throw Error("COST_UNVERIFIED: модель или актуальная стоимость 0 USD не подтверждены");
+
+  const evidence=await costEvidence(raw,p,cmd);
+  if(route.model_name!==ZERO_MODEL||!evidence)throw Error("COST_UNVERIFIED: модель или актуальная стоимость 0 USD не подтверждены");
   if(cmd==="resume"){
     if(p.sandbox!=="PAUSED")throw Error("RESUME_STATE: среда не подтверждена как PAUSED");
-    if(!TERMINAL.has(p.execution)&&p.execution!=="UNKNOWN")throw Error("Среда может выполнять поручение; восстановление не выполнено");
+    if(!TERMINAL.has(p.execution)&&p.execution!=="UNKNOWN"&&p.execution!=="PAUSED")throw Error("Среда может выполнять поручение; восстановление не выполнено");
     if(typeof raw.sandbox_id!=="string"||! /^[A-Za-z0-9_-]{1,128}$/.test(raw.sandbox_id))throw Error("SANDBOX_ID: ID песочницы не подтверждён");
   } else {
     if(!TERMINAL.has(p.execution)||!["READY","RUNNING"].includes(p.sandbox))throw Error("EXECUTION_STATE: среда не готова: "+p.execution+"/"+p.sandbox);
-    agentEventUrl(raw,p.id);
+    agentEventUrl(raw,p.agentId??p.id);
     if(!raw.session_api_key||typeof raw.session_api_key!=="string")throw Error("RUNTIME_KEY: ключ сессии отсутствует");
   }
   return {p,route,approval:chosen[0]};
@@ -554,8 +536,8 @@ async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:a
 async function checkSibling(p:any) {
   const seen=new Set<string>(); let cursor="";
   do {
-    const page=await listProjects(cursor);
-    if(page.projects.some((q:any)=>q.id!==p.id&&q.repository?.toLowerCase()===p.repository?.toLowerCase()&&((ACTIVE.has(q.execution)&&!(q.execution==="UNKNOWN"&&q.sandbox==="PAUSED"))||q.sandbox==="STARTING"))) throw Error("Существует работающая или неопределённая среда того же репозитория");
+    const page=await listProjects(cursor,false);
+    if(page.projects.some((q:any)=>q.id!==p.id&&q.repository?.toLowerCase()===p.repository?.toLowerCase()&&((ACTIVE.has(q.execution)&&!(["UNKNOWN","PAUSED"].includes(q.execution)&&q.sandbox==="PAUSED"))||q.sandbox==="STARTING"))) throw Error("Существует работающая или неопределённая среда того же репозитория");
     cursor=page.next||"";
     if(cursor&&seen.has(cursor)) throw Error("Пагинация не завершена");
     seen.add(cursor);
@@ -566,16 +548,24 @@ function agentEventUrl(raw:any, id:string) {
   if(typeof raw.conversation_url!=="string") throw Error("Адрес runtime отсутствует");
   let url:URL; try {url=new URL(raw.conversation_url);} catch {throw Error("Некорректный адрес runtime");}
   // Only an HTTPS OpenHands-controlled runtime, never an arbitrary URL or redirect.
-  const allowed=ENV("OHCC_AGENT_HOST_SUFFIXES").split(",").map(x=>x.trim().toLowerCase()).filter(x=>/^\.[a-z0-9.-]+$/.test(x));
+  const allowed=(".all-hands.dev,.openhands.dev,"+ENV("OHCC_AGENT_HOST_SUFFIXES")).split(",").map(x=>x.trim().toLowerCase()).filter(x=>/^\.[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(x));
   if(url.protocol!=="https:"||url.username||url.password||url.port||url.search||url.hash||!allowed.some(s=>url.hostname.endsWith(s))) throw Error("Адрес runtime не входит в подтверждённый список доменов");
   if(!url.pathname.match(/^\/api\/conversations\/[a-f0-9-]+\/?$/i)||normalizeId(url.pathname.split("/").filter(Boolean).pop())!==id) throw Error("Путь runtime не совпадает с задачей");
   return url.origin+url.pathname.replace(/\/$/,"")+"/events";
 }
 async function patchOperation(requestId:string,phase:string,detail:string,http_status?:number) {
-  const rows=await db("ohcc_operations",{request_id:"eq."+requestId},"PATCH",{phase,detail,updated_at:new Date().toISOString(),...(http_status===undefined?{}:{http_status})});
+  const rows=await db("ohcc_operations",{request_id:"eq."+requestId,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)"},"PATCH",{phase,detail,updated_at:new Date().toISOString(),...(http_status===undefined?{}:{http_status})});
   if(!Array.isArray(rows)||rows.length!==1) throw Error("Журнал команды не подтверждён. Повтор запрещён.");
 }
-async function writeCommand(cmd:string,id:string,approved:boolean,requestId:string,approvalId="") {
+async function approvalRequestId(id:string,approvalId:string,cmd:string){
+ const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify([id,approvalId,cmd==="resume"?"resume":"dispatch"]))));
+ digest[6]=(digest[6]&15)|64;digest[8]=(digest[8]&63)|128;return uuid(hex(digest.slice(0,16)));
+}
+async function assertAuto(p:any, generation:any){
+ const prefs=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"mode,auto_generation"});
+ if(prefs.length!==1||prefs[0].mode!=="AUTO"||String(prefs[0].auto_generation)!==String(generation))throw Error("AUTO отключён или поколение допуска изменилось");
+}
+async function writeCommand(cmd:string,id:string,approved:boolean,requestId:string,approvalId="",fromAuto=false) {
   if(!approved||!UUID.test(requestId)) throw Error("Требуется подтверждение владельца и уникальный ID команды");
   const prior=await db("ohcc_operations",{request_id:"eq."+requestId,select:"request_id,task_id,command,phase,detail"});
   if(prior.length) {
@@ -583,46 +573,60 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
     return {ok:["ACCEPTED","VERIFIED"].includes(prior[0].phase),operation:prior[0],duplicate:true,error:["ACCEPTED","VERIFIED"].includes(prior[0].phase)?undefined:"Команда уже зарегистрирована; повтор запрещён"};
   }
   let raw=await rawProject(id);
-  const {p,approval}=await checkWrite(raw,cmd,approvalId);
+  const {p,approval,route}=await checkWrite(raw,cmd,approvalId);
+  if(fromAuto)await assertAuto(p,route.generation);
   // One dispatch per approved record, independent of client retries or Telegram sessions.
-  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify([p.id,approval.id,cmd==="resume"?"resume":"dispatch"]))));
-  digest[6]=(digest[6]&15)|64;digest[8]=(digest[8]&63)|128;
-  requestId=uuid(hex(digest.slice(0,16)));
+  requestId=await approvalRequestId(p.id,approval.id,cmd);
   const existing=await db("ohcc_operations",{request_id:"eq."+requestId,select:"request_id,task_id,command,phase,detail"});
   if(existing.length)return {ok:false,duplicate:true,error:"Это утверждение уже зарегистрировано. Повтор запрещён.",operation:existing[0]};
+  await reconcile(p);
   await checkSibling(p);
-  await db("ohcc_operations",{},"POST",{request_id:requestId,task_id:p.id,repository:p.repository,command:cmd,phase:"RESERVED"});
+  await db("ohcc_operations",{},"POST",{request_id:requestId,task_id:p.id,repository:p.repository,command:cmd,phase:"RESERVED",journal_version:JOURNAL_VERSION});
   let attempted=false;
   try {
     raw=await rawProject(id);
-    const checked=await checkWrite(raw,cmd,approval.id);
+    let checked=await checkWrite(raw,cmd,approval.id,undefined,requestId);
     await checkSibling(checked.p);
-    if(checked.approval.id!==approval.id||checked.p.repository!==p.repository||checked.p.branch!==p.branch) throw Error("Маршрут изменился");
+    // Re-read direct OpenHands state and the local policy after the sibling scan.
+    raw=await rawProject(id);
+    checked=await checkWrite(raw,cmd,approval.id,undefined,requestId);
+    if(String(checked.route.generation)!==String(route.generation)||checked.route.restriction!==route.restriction||checked.route.head_sha!==route.head_sha)throw Error("Допуск изменился до отправки");
+    if(fromAuto)await assertAuto(checked.p,checked.route.generation);
+    if(checked.approval.id!==approval.id||checked.p.repository!==p.repository||checked.p.branch!==p.branch||checked.p.agentId!==p.agentId) throw Error("Маршрут изменился");
     const isResume=cmd==="resume";
-    const url=isResume?"https://app.all-hands.dev/api/v1/sandboxes/"+encodeURIComponent(raw.sandbox_id)+"/resume":agentEventUrl(raw,p.id);
-    const instruction=checked.approval.body+"\n\nОграничения проекта: "+(checked.route.restriction??"")+"\nСохрани ТЗ, LOCKS, STOP-GATE, SMART R5.2. Не меняй модель, не используй платные ресурсы, не создавай среды, не меняй EDS. ID поручения OHCC:"+requestId;
+    const url=isResume?"https://app.all-hands.dev/api/v1/sandboxes/"+encodeURIComponent(raw.sandbox_id)+"/resume":agentEventUrl(raw,p.agentId??p.id);
+    const instruction=checked.approval.body+"\n\nОграничения проекта: "+(checked.route.restriction??"")+"\nСохрани ТЗ, LOCKS, STOP-GATE, SMART R5.2. Не меняй модель, не используй платные ресурсы, не создавай среды, не меняй внешние контроллеры. ID поручения OHCC:"+requestId;
     if(!isResume&&(!raw.session_api_key||typeof raw.session_api_key!=="string")) throw Error("Ключ сессии runtime отсутствует");
+    const marked=await db("ohcc_operations",{request_id:"eq."+requestId,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+JOURNAL_VERSION},"PATCH",{dispatch_started_at:new Date().toISOString(),updated_at:new Date().toISOString(),sandbox_id:isResume?raw.sandbox_id:null});
+    if(marked.length!==1)throw Error("Резервирование истекло или изменилось. Отправки не было.");
     attempted=true;
     const r=await fetch(url,{method:"POST",headers:isResume?{Authorization:"Bearer "+OH_KEY,Accept:"application/json"}:{"X-Session-API-Key":raw.session_api_key,"Content-Type":"application/json",Accept:"application/json"},body:isResume?undefined:JSON.stringify({role:"user",content:[{type:"text",text:instruction}],run:true}),redirect:"error",signal:AbortSignal.timeout(20000)});
     // Any non-2xx is treated as uncertain to prevent retries after ambiguous network or upstream failure.
     await patchOperation(requestId,r.ok?"ACCEPTED":"UNCERTAIN",r.ok?"HTTP accepted; проверка выполнения обязательна":"Ответ OpenHands требует сверки",r.status);
     return {ok:r.ok,phase:r.ok?"ACCEPTED":"UNCERTAIN",requestId,httpStatus:r.status,error:r.ok?undefined:"OpenHands HTTP "+r.status+"; повтор запрещён"};
   } catch(e) {
-    await patchOperation(requestId,attempted?"UNCERTAIN":"REJECTED",attempted?"Неопределённый исход; повтор запрещён":"Отказ до отправки").catch(()=>{});
+    if(attempted)await patchOperation(requestId,"UNCERTAIN","Неопределённый исход; повтор запрещён").catch(()=>{});
+    else await db("ohcc_operations",{request_id:"eq."+requestId,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+JOURNAL_VERSION},"PATCH",{phase:"REJECTED",detail:"Отказ до отправки",updated_at:new Date().toISOString()}).catch(()=>{});
     if(attempted) throw Error("Исход отправки не подтверждён. Повтор запрещён; откройте историю.");
     throw e;
   }
 }
 async function reconcile(p:any) {
-  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase"});
+  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase,created_at,dispatch_started_at,journal_version,sandbox_id"});
   for(const row of rows) {
-    if(row.command==="resume"&&["READY","RUNNING"].includes(p.sandbox)&&row.phase!=="RESERVED") {
-      await patchOperation(row.request_id,"VERIFIED","Песочница доступна по live readback");
-    } else if(row.command!=="resume"&&TERMINAL.has(p.execution)&&row.phase!=="RESERVED") {
+    if(row.phase==="RESERVED"&&[42,JOURNAL_VERSION].includes(row.journal_version)&&!row.dispatch_started_at){
+      if(Date.now()-Date.parse(row.created_at)>300000)await db("ohcc_operations",{request_id:"eq."+row.request_id,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+row.journal_version},"PATCH",{phase:"REJECTED",detail:"Резерв истёк до отправки; требуется новое утверждение",updated_at:new Date().toISOString()});
+      continue;
+    }
+    // Never automatically release an old reserved row with no v4.2 marker.
+    if(row.phase==="RESERVED"&&!row.dispatch_started_at)continue;
+    if(row.command==="resume"&&["READY","RUNNING"].includes(p.sandbox)&&row.sandbox_id&&p.sandboxId===row.sandbox_id){
+      await patchOperation(row.request_id,"VERIFIED","Песочница доступна по live readback; QA не подтверждён.");
+    } else if(row.command!=="resume"&&["FINISHED","STOPPED","ERROR"].includes(p.execution)){
       const items=await events(p.id,true);
-      const marker="OHCC:"+row.request_id;
-      const found=items.some(e=>e.kind==="MessageEvent"&&e.source==="user"&&JSON.stringify(e.message??e.content??{}).includes(marker));
-      if(found) await patchOperation(row.request_id,"VERIFIED","Поручение найдено; среда в терминальном состоянии. QA не подтверждён.");
+      const marker="ID поручения OHCC:"+row.request_id;
+      const found=items.some(e=>e.kind==="MessageEvent"&&e.source==="user"&&JSON.stringify(e.message??e.content??{}).includes(marker)&&(!e.timestamp||Date.parse(e.timestamp)>=Date.parse(row.dispatch_started_at)-1000));
+      if(found)await patchOperation(row.request_id,"VERIFIED","Поручение найдено; агент не выполняет работу. QA не подтверждён.");
     }
   }
 }
@@ -640,7 +644,7 @@ async function telegram(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       redirect: "error"
-    }, "Telegram: "+method, ["getWebhookInfo","getMyCommands"].includes(method), 12000
+    }, "Telegram: "+method, ["getWebhookInfo","getMyCommands","getMe"].includes(method), 12000
   );
 
   const result = await response.json();
@@ -653,6 +657,8 @@ async function telegram(
 }
 
 async function sendMessage(chatId: string, text: string) {
+  // Telegram text limit, do not silently truncate the command report.
+  if(text.length>3900){let offset=0;while(offset<text.length){let end=Math.min(offset+3900,text.length);if(end<text.length){const nl=text.lastIndexOf("\n",end);if(nl>offset)end=nl+1;}await sendMessage(chatId,text.slice(offset,end));offset=end;}return;}
   return telegram("sendMessage", {
     chat_id: chatId,
     text: text.slice(0, 4000),
@@ -666,48 +672,29 @@ async function sendMessage(chatId: string, text: string) {
 }
 
 const GLOBAL_COMMANDS=new Set(["start","help","projects","sync","settings"]);
-async function readiness(p:any, command="continue",approvalId="",knownRaw?:any){
-  let route:any=null,approvals:any[]|null=null,reason:string|null=null,canApprove=false;
-  try {
-    const raw=knownRaw??await rawProject(p.id);const fresh=summarize(raw);
-    route=await routeFor(fresh);
-    if(!route){route=await intentRoute(fresh);canApprove=!!route&&route.stop_gate===false&&!raw.archived;throw Error("Живая привязка среды не подтверждена. Можно сохранить поручение, но не запускать.");}
-    canApprove=route.stop_gate===false&&!raw.archived;
-    const identity=route.auto_enabled===true?edsIdentity(fresh,route):fresh;
-    if(route.auto_enabled!==true&&route.stop_gate===false){try{route=await routeAuthority(fresh,raw,route);}catch(e){throw e;}}
-    approvals=await approvedCandidates(identity,route,command);
-    if(route.stop_gate!==false)throw Error("STOP-GATE: проект защищён. Поручение не отправлено.");
-    if(route.auto_enabled===true){
-      approvals=approvals.filter(a=>a.source==="EDS");
-      await edsWakeCheck(raw,identity,route,command,approvalId,approvals);
-    }else{
-      const r=route;canApprove=true;
-      await checkWrite(raw,command,approvalId,{route:r,approvals});
-      await checkSibling(fresh);
-    }
-  }catch(e){reason=e instanceof Error?e.message:"Не удалось подтвердить разрешение";}
-  return {allowed:reason===null,reason,canApprove,currentApprovals:approvals?.length??null,approvals:(approvals??[]).map(a=>({id:a.id,source:a.source,command,expires:a.valid_until})),approvalBinding:route?{project:route.project_id,generation:route.generation,head:route.head_sha??null,restriction:route.restriction??null}:null,stopGate:route?.stop_gate??null,edsAuto:route?.auto_enabled??null,edsPriority:route?.priority??null,restriction:route?.restriction??null,decision:route?.decision??null};
+async function readiness(p:any,command="continue",approvalId="",knownRaw?:any){
+ let route:any=null,approvals:any[]=[],reason:string|null=null;
+ try{const raw=knownRaw??await rawProject(p.id);await reconcile(summarize(raw));route=await routeAuthority(p,raw);approvals=await approvedCandidates(p,route,command);await checkWrite(raw,command,approvalId,{route,approvals});await checkSibling(p);const pending=await db("ohcc_operations",{phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"repository",limit:"1000"});if(pending.length>=1000||pending.some((x:any)=>String(x.repository).toLowerCase()===p.repository?.toLowerCase()))throw Error("Есть незавершённая операция этого репозитория. Откройте историю; повтор запрещён.");}catch(e){reason=e instanceof Error?e.message:"Ошибка проверки";}
+ return {allowed:reason===null,reason,canApprove:!!route,currentApprovals:approvals.length,approvals:approvals.map(a=>({id:a.id,source:"OHCC",command,expires:a.valid_until,instruction:a.body})),approvalBinding:route?{project:p.id,generation:route.generation,head:route.head_sha,restriction:route.restriction}:null,stopGate:route?.stop_gate??null,restriction:route?.restriction??null};
 }
 function russianState(value:any){
-  const names:Record<string,string>={RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",DELETING:"Удаляется",RESERVED:"Зарезервировано",ACCEPTED:"Принято сервером",UNCERTAIN:"Требует сверки",REJECTED:"Отклонено",VERIFIED:"Подтверждена доставка"};
+  const names:Record<string,string>={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется",RESERVED:"Зарезервировано",ACCEPTED:"Принято сервером",UNCERTAIN:"Требует сверки",REJECTED:"Отклонено",VERIFIED:"Подтверждена доставка"};
   return names[String(value)]??"Не подтверждено";
 }
 function russianReport(data:any):string{
   if(!data.ok)return data.error||"Операция отклонена";
   const lines:string[]=[];
   if(data.commands)return Object.entries(data.commands).map(([k,v])=>"/"+k+" — "+v).join("\n");
-  if(data.projects){lines.push("Проекты: "+data.projects.length,...data.projects.map((p:any)=>p.name+" — "+russianState(p.execution)+" / "+russianState(p.sandbox)+"\n"+p.id));if(data.next)lines.push("Есть следующая страница в Mini App.");}
-  if(data.project){const p=data.project;lines.push(p.name,"Разработка: "+russianState(p.execution),"Среда: "+russianState(p.sandbox),"Ветка: "+(p.branch??"Не подтверждена"));}
+  if(data.projects){lines.push("Проекты: "+data.projects.length,...data.projects.map((p:any)=>p.name+" — "+russianState(p.execution)+" / "+russianState(p.sandbox)+"\n"+p.id));if(data.next)lines.push("Есть следующая страница в Mini App.");if(data.catalogError)lines.push(data.catalogError);}
+  if(data.project){const p=data.project;lines.push(p.name,"Разработка: "+russianState(p.execution),"Среда: "+russianState(p.sandbox),"Ветка: "+(p.branch??"Не подтверждена"));if(p.lastKnownAt)lines.push("Последний подтверждённый статус: "+russianState(p.lastKnownExecution)+" ("+p.lastKnownAt+")");if(p.lastKnownSandboxAt)lines.push("Последнее подтверждённое состояние среды: "+russianState(p.lastKnownSandbox)+" ("+p.lastKnownSandboxAt+")");}
   if(data.readiness){const r=data.readiness;lines.push("Запуск: "+(r.allowed?"разрешён после подтверждения":"запрещён"),"Действующих утверждений: "+(r.currentApprovals===null?"не проверено":r.currentApprovals),"STOP-GATE: "+(r.stopGate===null?"не подтверждён":r.stopGate?"включён":"выключен"));if(r.reason)lines.push(r.reason);}
-  if(data.qa){lines.push("QA (данные EDS): "+(data.qa.pass??"?")+"/"+(data.qa.total??"?"),"Версия: "+(data.qa.checked??"не подтверждена"),"Целевая версия: "+(data.qa.head??"не подтверждена"));}
   if(Array.isArray(data.events))lines.push("События (последняя выборка): "+data.events.length,...data.events.slice(-8).map((e:any)=>(e.timestamp||"")+" — "+(e.kind||"Событие")+(e.exit_code===null?"":"; код "+e.exit_code)));
   if(data.eventsError)lines.push("События: "+data.eventsError);
   if(Array.isArray(data.operations))lines.push(data.operations.length?"История команд: "+data.operations.length:"История команд пуста",...data.operations.slice(0,12).map((o:any)=>(o.created_at||"")+" — "+(COMMANDS[o.command]??o.command)+": "+russianState(o.phase)));
-  if(Array.isArray(data.edsRequests))lines.push("Запросы диспетчеру EDS: "+data.edsRequests.length,...data.edsRequests.slice(0,12).map((o:any)=>(o.created_at||"")+" — "+(COMMANDS[o.command]??o.command)+": "+(o.detail||o.status)));
-  if(data.mode)lines.push("Режим EDS: "+(data.mode==="AUTO"?"автоматический":"ручной"),"STOP-GATE: "+(data.stopGate?"включён":"выключен"),"Приоритет EDS: "+data.priority);
-  if("localPriority" in data)lines.push("Локальный приоритет: "+(data.localPriority??"не задан"),"Приоритет EDS: "+(data.edsPriority??"не задан"));
+  if(data.mode)lines.push("Режим Telegram: "+(data.mode==="AUTO"?"автоматический":"ручной"),"STOP-GATE: "+(data.stopGate?"включён":"выключен"));
+  if("localPriority" in data)lines.push("Локальный приоритет: "+(data.localPriority??"не задан"));
   if(data.scope)lines.push("Приоритет: "+data.priority,data.scope);
-  if(data.version)lines.push("Версия: "+data.version,"Telegram: "+(data.botConfigured?"настроен":"не настроен"),"Webhook: "+(data.webhookRegistered?"зарегистрирован":"не подтверждён"),"OpenHands: "+(data.openhandsConfigured?"настроен":"не настроен"),"EDS: штатная очередь и проверка разрешений","Политика: APPROVED_ONLY");
+  if(data.version)lines.push("Версия: "+data.version,"Telegram: "+(data.botConfigured?"настроен":"не настроен"),"Webhook: "+(data.webhookRegistered?"зарегистрирован":"не подтверждён"),"OpenHands: "+(data.openhandsConfigured?"настроен":"не настроен"),"Управление: Telegram","Политика: APPROVED_ONLY","Запись: "+(data.writeEnabled?"разрешена при всех проверках":"отключена"),"Защита: локальный допуск владельца и живой статус OpenHands","Фоновый AUTO: "+(data.autoBackgroundEnabled?"разрешён при работающем cron":"отключён"));
   if(data.url)lines.push(data.url);
   if(data.phase)lines.push("Команда: "+russianState(data.phase),"ID: "+data.requestId);
   if(data.message)lines.push(data.message);
@@ -715,80 +702,71 @@ function russianReport(data:any):string{
 }
 
 async function localQueue(){
- const rows=await db("ohcc_approvals",{enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),select:"id,task_id,command,repository,branch,valid_until,owner_id,created_at",limit:"100"});
- const prefs=await db("ohcc_preferences",{select:"task_id,priority,mode",limit:"1000"});
- if(!Array.isArray(rows)||!Array.isArray(prefs)||rows.length>=100||prefs.length>=1000)throw Error("Очередь не полностью прочитана");
- const local=rows.filter((a:any)=>a.owner_id===OWNER_ID).map((a:any)=>({...a,source:"OHCC",mode:prefs.find((p:any)=>p.task_id===a.task_id)?.mode??"MANUAL",priority:prefs.find((p:any)=>p.task_id===a.task_id)?.priority??1})).map(({owner_id,...a}:any)=>a);
- const [edsRows,routes]=await Promise.all([
-  db("eds_v6_approved",{enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),zero_cost_verified:"eq.true",locks_verified:"eq.true",select:"id,project_id,task_id,repository,branch,generation,head_sha,model_name,body,valid_until",limit:"100"}),
-  db("eds_v6_routes",{select:"project_id,task_id,repository,branch,generation,head_sha,model_name,auto_enabled,stop_gate,priority",limit:"1000"})
- ]);
- if(!Array.isArray(edsRows)||!Array.isArray(routes)||edsRows.length>=100||routes.length>=1000)throw Error("Очередь EDS не полностью прочитана");
- const eds:any[]=[];
- for(const a of edsRows){
-   const route=routes.find((r:any)=>r.task_id===a.task_id&&r.project_id===a.project_id);
-   if(!route||route.auto_enabled!==true)continue;
-   try{const task_id=normalizeId(a.task_id),p={repository:route.repository,branch:route.branch};if(!currentApproval(a,p,route))continue;const match=/^OHCC_COMMAND: ([a-z]+)\n/.exec(a.body);const command=match?match[1]:"continue";if(!WRITE_COMMANDS.has(command))continue;
-    eds.push({id:a.id,task_id,repository:a.repository,branch:a.branch,command,valid_until:a.valid_until,source:"EDS",mode:"AUTO",priority:route.priority??0,stopGate:route.stop_gate});
-   }catch{}
- }
- return [...local,...eds].sort((a:any,b:any)=>b.priority-a.priority||String(a.created_at||a.valid_until).localeCompare(String(b.created_at||b.valid_until)));
-}
+ const rows=await db("ohcc_approvals",{enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),select:"id,task_id,command,repository,branch,generation,head_sha,valid_until,owner_id,created_at",limit:"100"});
+ const prefs=await db("ohcc_preferences",{select:"task_id,priority,mode,auto_generation",limit:"1000"});
+ const policies=await db("ohcc_direct_policy",{select:"task_id,generation,checked_sha,exclusive_control,stop_gate,external_restriction",limit:"1000"});
+ if(!Array.isArray(rows)||!Array.isArray(prefs)||rows.length>=100||prefs.length>=1000||policies.length>=1000)throw Error("Очередь не полностью прочитана");
+ const local=rows.filter((a:any)=>a.owner_id===OWNER_ID&&policies.some((p:any)=>p.task_id===a.task_id&&p.external_restriction===LOCAL_POLICY_MARKER&&p.exclusive_control===true&&p.stop_gate===false&&String(p.generation)===String(a.generation)&&p.checked_sha===a.head_sha)).map((a:any)=>{const pref=prefs.find((p:any)=>p.task_id===a.task_id);return {...a,source:"OHCC",mode:pref?.mode==="AUTO"&&String(pref.auto_generation)===String(a.generation)?"AUTO":"MANUAL",priority:pref?.priority??1};}).map(({owner_id,...a}:any)=>a);
+ const ids=await Promise.all(local.map((a:any)=>approvalRequestId(a.task_id,a.id,a.command)));
+ const consumed=ids.length?await db("ohcc_operations",{request_id:"in.("+ids.join(",")+")",select:"request_id"}):[];
+ return local.filter((a:any,i:number)=>!consumed.some((o:any)=>o.request_id===ids[i])).sort((a:any,b:any)=>b.priority-a.priority||String(a.created_at).localeCompare(String(b.created_at)));}
+
 async function runNext(approved:boolean){
  if(!approved)throw Error("Требуется подтверждение запуска очереди владельцем");
  const queue=(await localQueue()).filter((a:any)=>a.mode==="AUTO");
  if(!queue.length)return {ok:true,message:"Нет действующих поручений в режиме AUTO."};
+ const pending=await db("ohcc_operations",{phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"repository",limit:"1000"});
+ if(pending.length>=1000)throw Error("Неполный журнал операций");
  for(const a of queue){
-   const p=await getProject(a.task_id),r=await readiness(p,a.command,a.id);
+   if(pending.some((p:any)=>String(p.repository).toLowerCase()===String(a.repository).toLowerCase()))continue;
+   let r;try{const p=await getProject(a.task_id);r=await readiness(p,a.command,a.id);}catch{continue;}
    if(!r.allowed)continue;
    // One command per request, deterministic approval-based reservation handles concurrent clicks.
-   return a.source==="EDS"?await requestEdsWake(a.command,a.task_id,true,crypto.randomUUID(),a.id):await writeCommand(a.command,a.task_id,true,crypto.randomUUID(),a.id);
+   return await writeCommand(a.command,a.task_id,true,crypto.randomUUID(),a.id,true);
  }
- return {ok:false,error:"Нет поручения, прошедшего проверки STOP-GATE, EDS, состояния и стоимости."};
+ return {ok:false,error:"Нет поручения, прошедшего проверки STOP-GATE, состояния и стоимости."};
 }
 async function execute(command:string,id="",approved=false,requestId="",priority?:number,approvalId=""):Promise<any> {
   if(!Object.hasOwn(COMMANDS,command)) throw Error("Неизвестная команда");
   if(command==="start"||command==="help") return {ok:true,commands:COMMANDS};
-  if(command==="projects"||command==="sync") return {ok:true,...await listProjects()};
-  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:"3.7",webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:ENV("OHCC_WRITE_DISABLED")!=="true",edsReadOnly:false};}
+  if(command==="projects"||command==="sync"){
+    const projects:any[]=[],seen=new Set<string>(),cursors=new Set<string>();let cursor="",catalogError:null|string=null;
+    for(let i=0;i<50;i++){
+      const page=await listProjects(cursor);if(page.catalogError)catalogError=page.catalogError;
+      for(const p of page.projects)if(!seen.has(p.id)){seen.add(p.id);projects.push(p);}
+      if(!page.next)return {ok:true,projects,next:null,catalogError};
+      if(cursors.has(page.next))throw Error("Пагинация не завершена");cursors.add(page.next);cursor=page.next;
+    }
+    throw Error("Список неполный: превышен лимит пагинации");
+  }
+  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:VERSION,webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:writesEnabled(),independent:true,exclusiveControlAttestationRequired:true,autoBackgroundEnabled:backgroundEnabled()};}
   if(command==="create"||command==="stop") throw Error("Запрещено владельцем: не создавать среды и не останавливать RUNNING");
   if(!id) throw Error("Выберите разработчика");
   const p=await getProject(id);
   if(command==="github") {if(!p.repository)throw Error("Репозиторий не подтверждён"); return {ok:true,url:"https://github.com/"+p.repository};}
   if(command==="status") {try{await reconcile(p)}catch{/* Status remains available without journal or events. */} return {ok:true,project:p};}
-  if(command==="history") {const [operations,edsRequests]=await Promise.all([db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100",select:"request_id,command,phase,created_at,updated_at,http_status,detail"}),db("ohcc_eds_requests",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100",select:"request_id,command,status,detail,created_at,updated_at"})]);return {ok:true,operations,edsRequests};}
+  if(command==="history")return {ok:true,operations:await db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100"})};
   if(command==="priority"){
     if(priority===undefined){
       const local=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"priority"});
-      const route=await routeFor(p);
-      return {ok:true,localPriority:local[0]?.priority??null,edsPriority:route?.priority??null,message:"Локальный приоритет используется для порядка проектов в Control Center. EDS не изменяется."};
+      return {ok:true,localPriority:local[0]?.priority??null,message:"Локальный приоритет используется для порядка проектов в Control Center."};
     }
     if(!approved||!Number.isInteger(priority)||Number(priority)<1||Number(priority)>100)throw Error("Введите локальный приоритет от 1 до 100 и подтвердите");
     await db("ohcc_preferences",{on_conflict:"task_id"},"POST",{task_id:p.id,priority,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
-    return {ok:true,priority,scope:"Только Control Center; EDS не изменён"};
+    return {ok:true,priority,scope:"Только Control Center"};
   }
   if(command==="auto"||command==="manual"||command==="locks"){
-    const r=await routeFor(p);
-    if(!r)throw Error("Маршрут EDS не подтверждён");
-    const prefs=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"mode,priority"});
-    let localMode=prefs[0]?.mode??"MANUAL";
-    if(command!=="locks"&&approved){
-      if(command==="auto"&&(r.auto_enabled!==false||r.stop_gate!==false))throw Error("EDS/STOP-GATE не разрешает независимый AUTO");
-      localMode=command==="auto"?"AUTO":"MANUAL";
-      await db("ohcc_preferences",{on_conflict:"task_id"},"POST",{task_id:p.id,priority:prefs[0]?.priority??1,mode:localMode,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
-    }
-    return {ok:true,mode:r.auto_enabled?"AUTO":"MANUAL",localMode,stopGate:r.stop_gate,restriction:r.restriction,decision:r.decision,priority:r.priority,message:"Режим Control Center: "+localMode+". EDS не изменён. Фоновый запуск не включён."};
-  }
-  if(command==="diagnose"||command==="report"){
-    const [route,timelineResult,ready]=await Promise.all([routeFor(p).catch(()=>null),events(p.id).then(items=>({timeline:eventSummary(items),error:null})).catch(e=>({timeline:null,error:e instanceof Error?e.message:"События недоступны"})),readiness(p).catch(()=>null)]);
-    const timeline=timelineResult.timeline,eventsError=timelineResult.error;
-    return {ok:true,project:p,readiness:ready,events:timeline,eventsError,qa:route?{pass:route.pass_count,total:route.total_count,head:route.head_sha,checked:route.checked_sha,decision:route.decision}:null,qaSource:"Сохранённые данные EDS; не независимая проверка"};
-  }
-  if(WRITE_COMMANDS.has(command)){
-    const route=await routeFor(p);
-    if(route?.auto_enabled===true)return requestEdsWake(command,id,approved,requestId,approvalId);
-    return writeCommand(command,id,approved,requestId,approvalId);
-  }
+ const prefs=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"*"});
+ if(command==="locks"){const route=await routeAuthority(p,await rawProject(p.id));return {ok:true,message:"LOCKS: "+route.checked_sha+"; "+route.restriction};}
+ const mode=command==="auto"?"AUTO":"MANUAL";
+ if(approved){const route=mode==="AUTO"?await routeAuthority(p,await rawProject(p.id)):null;await db("ohcc_preferences",{on_conflict:"task_id"},"POST",{task_id:p.id,priority:prefs[0]?.priority??1,mode,auto_generation:route?.generation??null,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");}
+ return {ok:true,message:"Режим Telegram: "+(approved?mode:prefs[0]?.mode??"MANUAL")+". Фоновый режим: "+(backgroundEnabled()?"включён":"выключен; доступен ручной запуск очереди")};
+ }
+ if(command==="diagnose"||command==="report"){
+  const [check,eventResult,head]=await Promise.all([readiness(p),events(p.id).then(eventSummary).catch(()=>null),githubHead(p).catch(()=>null)]);
+  return {ok:true,project:p,readiness:check,events:eventResult,eventsError:eventResult===null?"События не подтверждены":null,githubHead:head,qaVerified:false,message:"GitHub HEAD: "+(head??"не подтверждён")+". Фактический QA PASS не выводится из статуса исполнения; необходимы независимые доказательства."};
+ }
+ if(WRITE_COMMANDS.has(command))return writeCommand(command,id,approved,requestId,approvalId);
   throw Error("Команда не реализована");
 }
 
@@ -803,11 +781,7 @@ async function alertOwner(n:any,test=false){
   const prefix=test?"Диагностика уведомлений (не новое событие)":n.execution==="UNKNOWN"?"⚠️ Среда приостановлена; исполнение не подтверждено":"⚠️ Разработчик остановился";
   const detail=n.execution==="UNKNOWN"?"Среда приостановлена; статус исполнения не подтверждён.":"Разработка: "+russianState(n.execution);
   let instruction="Откройте проект, чтобы проверить возможность запуска утверждённого поручения.";
-  try{const routes=await db("eds_v6_routes",{task_id:"eq."+uuid(n.task_id),select:"repository,branch,auto_enabled,stop_gate"});
-  const route=routes.length===1&&routes[0].repository===n.repository&&routes[0].branch===n.branch?routes[0]:null;
-  if(route?.stop_gate===true)instruction="STOP-GATE: запуск не разрешён. Можно открыть отчёт.";
-  else if(route?.auto_enabled===true)instruction="Проект управляется EDS. Запуск возможен через штатный диспетчер при действующем утверждении.";
-  }catch{}
+
   const msg=[prefix,n.repository,"Ветка: "+(n.branch||"Не определена"),detail,"Среда: "+russianState(n.sandbox),"Время проверки: "+new Date(n.detected_at||Date.now()).toLocaleString("ru-RU",{timeZone:"Europe/Madrid"}),instruction].join("\n");
   try{
     const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:msg,reply_markup:{inline_keyboard:[[{text:"Открыть проект и проверить доступность запуска",web_app:{url:u.toString()}}]]}});
@@ -819,25 +793,41 @@ async function alertOwner(n:any,test=false){
     return false;
   }
 }
-async function monitorStops(req:Request,body:any){
+async function ensureMonitorConfig(){
+  const secret=hex(crypto.getRandomValues(new Uint8Array(32)));
+  await db("ohcc_monitor_config",{on_conflict:"id"},"POST",{id:1,secret},"resolution=ignore-duplicates,return=representation");
+  const rows=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
+  if(rows.length!==1)throw Error("Настройка мониторинга не подтверждена");
+  return rows[0];
+}
+async function monitorStops(req:Request,body:any,ownerAuthorized=false){
   const token=req.headers.get("X-OHCC-Monitor-Secret")||"";
-  if(!/^[a-f0-9]{64}$/.test(token))return fail("Unauthorized monitor",401);
-  const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
-  if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
+  if(!ownerAuthorized){
+    if(!/^[a-f0-9]{64}$/.test(token))return fail("Unauthorized monitor",401);
+    const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
+    if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
+  }else await ensureMonitorConfig();
   const sampled_at=new Date().toISOString();
-  const projects:any[]=[];let cursor="";const seen=new Set<string>();
-  const routes=await db("eds_v6_routes",{select:"task_id,repository,branch"});
-  const identities=new Map<string,any>();for(const r of routes){try{const id=normalizeId(r.task_id);if(identities.has(id))identities.set(id,null);else identities.set(id,r);}catch{}}
+  const projects:any[]=[];let cursor="";const seen=new Set<string>(),cursors=new Set<string>();
+
   for(let page=0;page<10;page++){
     const data=await listProjects(cursor);
-    for(const p of data.projects)if(!seen.has(p.id)){seen.add(p.id);const route=identities.get(p.id);projects.push({...p,repository:p.repository||p.registeredRepository||safeRepo(route?.repository)||("Репозиторий не подтверждён · "+p.id.slice(0,8)),branch:p.branch||p.registeredBranch||safeBranch(route?.branch)});}
+    for(const p of data.projects)if(!seen.has(p.id)){seen.add(p.id);projects.push({...p,repository:p.repository||("Репозиторий не подтверждён · "+p.id.slice(0,8))});}
     if(!data.next){cursor="";break;}
-    if(data.next===cursor)throw Error("Повтор курсора мониторинга");
-    cursor=data.next;
+    if(cursors.has(data.next))throw Error("Повтор курсора мониторинга");
+    cursors.add(data.next);cursor=data.next;
   }
   if(cursor)throw Error("Список мониторинга неполный");
   if(!projects.length)throw Error("Нет подтверждённых проектов");
-  const notices=await db("rpc/ohcc_observe_states",{},"POST",{items:projects,sampled_at});
+  const pending=await db("ohcc_operations",{phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"task_id",limit:"100"});
+  const pendingIds=new Set(pending.map((x:any)=>x.task_id));
+  for(const p of projects.filter(p=>pendingIds.has(p.id)).slice(0,5))await reconcile(p).catch(()=>{});
+  // Don't overwrite a previous active observation with an inconclusive poll.
+  // A contradictory RUNNING/PAUSED observation is a confirmed pause, not a confirmed completed task.
+  const observations=projects.filter(p=>p.execution!=="UNKNOWN"||p.sandbox==="PAUSED")
+    .map(p=>p.sandbox==="PAUSED"&&["RUNNING","STARTING"].includes(p.execution)?{...p,execution:"UNKNOWN"}:p);
+  const notices=await db("rpc/ohcc_observe_states",{},"POST",{items:observations,sampled_at});
+  await db("ohcc_monitor_config",{id:"eq.1"},"PATCH",{scanned:projects.length});
   if(!Array.isArray(notices))throw Error("Некорректный ответ журнала");
   // Diagnostic sends only an observed current status, explicitly not a newly detected event.
   if(body.test===true){
@@ -848,10 +838,15 @@ async function monitorStops(req:Request,body:any){
   }
   let delivered=0;
   for(const n of notices)if(await alertOwner(n,n.is_test===true))delivered++;
-  return json({ok:true,scanned:projects.length,detected:notices.length,delivered,test:body.test===true});
+  let autoResult=null;
+  if(!ownerAuthorized&&body.test!==true&&backgroundEnabled()){
+    try{const x=await runNext(true);autoResult={ok:x.ok,phase:x.phase??null,requestId:x.requestId??null,message:x.message??x.error??null};}catch(e){autoResult={ok:false,message:e instanceof Error?e.message:"Не подтверждено"};}
+  }
+  return json({ok:true,scanned:projects.length,detected:notices.length,delivered,test:body.test===true,autoResult});
 }
 
 Deno.serve(async (req: Request) => {
+  if(SUPABASE_URL!==PROJECT_URL)return fail("OHCC предназначен только для отдельного TELEGRAM-CONTROL-CENTER",503);
   const path = new URL(req.url).pathname;
   if(!path.endsWith("/webhook")&&req.headers.has("Origin")&&req.headers.get("Origin")!=="https://tctrust24.github.io") return fail("Forbidden",403);
   if (req.method === "OPTIONS") {
@@ -860,20 +855,22 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:"3.7",commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
-    if (req.method === "GET") return Response.redirect(APP_URL, 302);
+    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:VERSION,commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
+    if (req.method === "GET" && /\/openhands-control-center\/?$/.test(path)) return Response.redirect(APP_URL, 302);
+    if(req.method==="GET")return fail("Not found",404);
 
     if (req.method !== "POST") {
       return fail("Method not allowed", 405);
     }
 
+    if(Number(req.headers.get("content-length")||0)>65536)return fail("Request too large",413);
     const raw = await req.text();
 
     if (raw.length > 65536) {
       return fail("Request too large", 413);
     }
 
-    const body = JSON.parse(raw);
+    let body:any;try{body=JSON.parse(raw);}catch{return fail("Некорректный JSON",400);}
     if(!body||typeof body!=="object"||Array.isArray(body)) return fail("Некорректный запрос");
 
     if (path.endsWith("/monitor")) return await monitorStops(req,body);
@@ -890,7 +887,7 @@ Deno.serve(async (req: Request) => {
       if (
         !message ||
         String(message.from?.id) !== OWNER_ID ||
-        message.chat?.type !== "private"
+        message.chat?.type !== "private" || String(message.chat?.id) !== OWNER_ID
       ) {
         return json({ ok: true });
       }
@@ -947,22 +944,41 @@ Deno.serve(async (req: Request) => {
     }
 
     if(body.action==="webhook_status"||body.action==="webhook_setup"){
-      const expected="https://aijfmwnwohsrvaggznve.supabase.co/functions/v1/openhands-control-center/webhook";
+      const expected=WEBHOOK_URL;
       if(!BOT_TOKEN||!OWNER_ID||!WEBHOOK_SECRET) return fail("Не настроены обязательные секреты",503);
       const old=await telegram("getWebhookInfo",{});
       if(!old||typeof old.url!=="string") return fail("Некорректный ответ Telegram",502);
       if(body.action==="webhook_setup"){
         if(body.approved!==true) return fail("Требуется подтверждение владельца",403);
         if(!/^[A-Za-z0-9_-]{1,256}$/.test(WEBHOOK_SECRET)) return fail("Некорректный формат секрета webhook");
-        if(old.url&&old.url!==expected) return fail("У бота уже настроен другой webhook. Он не был изменён.",409);
+        if(old.url&&old.url!==expected&&(!/^https:\/\/[a-z0-9]{20}\.supabase\.co\/functions\/v1\/openhands-control-center\/webhook$/.test(old.url)||body.migratePrevious!==true||body.previousWebhook!==old.url)) return fail("У бота другой webhook. Для переноса прежнего OHCC подтвердите его точный previousWebhook и migratePrevious. Чужой webhook не изменяется.",409);
         const accepted=await telegram("setWebhook",{url:expected,secret_token:WEBHOOK_SECRET,allowed_updates:["message"],drop_pending_updates:false});
         if(accepted!==true) return fail("Telegram не подтвердил регистрацию",502);
       }
       const info=body.action==="webhook_setup"?await telegram("getWebhookInfo",{}):old;
-      return json({ok:true,webhookRegistered:info.url===expected,otherWebhook:!!info.url&&info.url!==expected,pendingUpdates:Number.isInteger(info.pending_update_count)?info.pending_update_count:null,lastErrorAt:Number.isInteger(info.last_error_date)?new Date(info.last_error_date*1000).toISOString():null,message:info.url===expected?"Webhook зарегистрирован. Для проверки доставки отправьте боту /help.":"Webhook не зарегистрирован."});
+      return json({ok:true,webhookRegistered:info.url===expected,otherWebhook:!!info.url&&info.url!==expected,previousWebhook:info.url!==expected&&/^https:\/\/[a-z0-9]{20}\.supabase\.co\/functions\/v1\/openhands-control-center\/webhook$/.test(info.url)?info.url:null,pendingUpdates:Number.isInteger(info.pending_update_count)?info.pending_update_count:null,lastErrorAt:Number.isInteger(info.last_error_date)?new Date(info.last_error_date*1000).toISOString():null,message:info.url===expected?"Webhook зарегистрирован. Для проверки доставки отправьте боту /help.":"Webhook не зарегистрирован."});
     }
 
+    if(body.action==="monitor_setup"){
+      if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
+      return json({ok:true,monitor:await ensureMonitorConfig(),message:"Конфигурация мониторинга сохранена; периодический запуск требует cron в Telegram Supabase."});
+    }
+    if(body.action==="monitor_scan"){
+      if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
+      return await monitorStops(req,body,true);
+    }
+    if(body.action==="self_test"){
+      const test=async(fn:()=>Promise<any>)=>{try{await fn();return {ok:true};}catch(e){return {ok:false,error:e instanceof Error?e.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]").slice(0,200):"Не подтверждено"};}};
+      const results=await Promise.all([
+        test(async()=>{const bot=await telegram("getMe",{});if(!bot?.is_bot||!bot?.id)throw Error("Telegram getMe не подтверждён");}),
+        test(async()=>{const page=await listProjects("",false);if(!page.projects.length)throw Error("Нет доступных сред OpenHands");}),
+        test(async()=>{await db("ohcc_catalog",{select:"task_id",limit:"1"});}),
+        test(async()=>{const page=await listProjects("",false),p=page.projects.find((x:any)=>x.repository&&x.branch);if(!p)throw Error("Нет подтверждённых repo/branch");await githubHead(p);})
+      ]);
+      return json({ok:results.every(x=>x.ok),version:VERSION,checks:Object.fromEntries(["telegram","openhands","database","github"].map((k,i)=>[k,results[i]])),writeEnabled:writesEnabled(),autoBackgroundEnabled:backgroundEnabled()});
+    }
     if(body.action==="notifications") {
+      await ensureMonitorConfig();
       const config=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
@@ -974,6 +990,8 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if(body.action==="policy_info")return json(await policyInfo(String(body.id||"")));
+    if(body.action==="configure_policy")return json(await configurePolicy(body));
     if(body.action==="queue")return json({ok:true,queue:await localQueue(),intents:await ownerIntents()});
     if(body.action==="run_next"){const result=await runNext(body.approved===true);return json({...result,text:russianReport(result)});}
     if(body.action==="approve_instruction")return json(await createApproval(String(body.id||""),String(body.command||""),body.instruction,body.approved===true,body.locksAttested===true,body.binding));
@@ -1001,5 +1019,4 @@ Deno.serve(async (req: Request) => {
     );
   }
 });
-
 
