@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC3";
+const VERSION = "6.0-RC4";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -525,6 +525,10 @@ async function deterministicUuid(value:any){
  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify(value))));
  digest[6]=(digest[6]&15)|64;digest[8]=(digest[8]&63)|128;return uuid(hex(digest.slice(0,16)));
 }
+function trackedOperation(row:any){
+ const pending=["RESERVED","UNCERTAIN","ACCEPTED"].includes(row.phase);
+ return {ok:pending||row.phase==="VERIFIED",pending,deliveryConfirmed:["ACCEPTED","VERIFIED"].includes(row.phase),phase:row.phase,requestId:row.request_id,operation:row,duplicate:true,message:pending?"Операция зарегистрирована; ожидается сверка OpenHands. Повтор не требуется.":row.phase==="VERIFIED"?"Операция подтверждена OpenHands.":"Операция отклонена до отправки.",error:pending||row.phase==="VERIFIED"?undefined:"Операция отклонена до отправки."};
+}
 async function quickLaunch(body:any){
  if(body.approved!==true||!UUID.test(String(body.requestId||"")))throw Error("Требуется одно подтверждение конкретного поручения");
  const id=normalizeId(String(body.id||"")),cmd=String(body.command||"");
@@ -534,7 +538,7 @@ async function quickLaunch(body:any){
    const aid=await deterministicUuid(["quick",id,body.requestId,first]);
    const rid=await approvalRequestId(id,aid,first);
    const prior=await db("ohcc_operations",{request_id:"eq."+rid,task_id:"eq."+id,command:"eq."+first,select:"request_id,phase,detail,command"});
-   if(prior.length===1)return {ok:["ACCEPTED","VERIFIED"].includes(prior[0].phase),operation:prior[0],duplicate:true,followup:first==="resume"&&cmd!=="resume",message:"Операция уже зарегистрирована: "+russianState(prior[0].phase),error:["ACCEPTED","VERIFIED"].includes(prior[0].phase)?undefined:"Операция уже зарегистрирована; сверяйте историю, не повторяйте запуск."};
+   if(prior.length===1)return {...trackedOperation(prior[0]),followup:first==="resume"&&cmd!=="resume"};
  }
  const preview=await previewQuick(id,cmd);
  if(preview.alreadyRunning)return preview;
@@ -549,7 +553,7 @@ async function quickLaunch(body:any){
  if(b.first!==cmd)rows.push({...common,id:secondId,command:cmd,body:b.instruction,depends_on:await approvalRequestId(id,firstId,b.first)});
  await db("ohcc_approvals",{on_conflict:"id"},"POST",rows,"resolution=ignore-duplicates,return=representation");
  const result=await writeCommand(b.first,id,true,body.requestId,firstId);
- return {...result,followup:b.first!==cmd,message:result.ok?(b.first!==cmd?"Восстановление принято. Утверждённое поручение отправится после подтверждённой готовности существующей среды.":"Поручение принято OpenHands; результат будет проверен отдельно."):result.error};
+ return {...result,followup:b.first!==cmd,message:result.ok?(result.pending?"Запрос зарегистрирован. Выполняется сверка с OpenHands; повтор не требуется.":b.first!==cmd?"Восстановление подтверждено. Утверждённое поручение отправится после проверки готовности.":"Операция подтверждена OpenHands."):result.error};
 }
 async function runApprovedFollowup(){
  if(!writesEnabled())return;
@@ -665,7 +669,7 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
   const prior=await db("ohcc_operations",{request_id:"eq."+requestId,select:"request_id,task_id,command,phase,detail"});
   if(prior.length) {
     if(prior[0].task_id!==normalizeId(id)||prior[0].command!==cmd) throw Error("ID команды уже используется");
-    return {ok:["ACCEPTED","VERIFIED"].includes(prior[0].phase),operation:prior[0],duplicate:true,error:["ACCEPTED","VERIFIED"].includes(prior[0].phase)?undefined:"Команда уже зарегистрирована; повтор запрещён"};
+    return trackedOperation(prior[0]);
   }
   let raw=await rawProject(id);
   const {p,approval,route}=await checkWrite(raw,cmd,approvalId);
@@ -673,7 +677,7 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
   // One dispatch per approved record, independent of client retries or Telegram sessions.
   requestId=await approvalRequestId(p.id,approval.id,cmd);
   const existing=await db("ohcc_operations",{request_id:"eq."+requestId,select:"request_id,task_id,command,phase,detail"});
-  if(existing.length)return {ok:false,duplicate:true,error:"Это утверждение уже зарегистрировано. Повтор запрещён.",operation:existing[0]};
+  if(existing.length)return trackedOperation(existing[0]);
   await reconcile(p);
   await checkSibling(p);
   await db("ohcc_operations",{},"POST",{request_id:requestId,task_id:p.id,repository:p.repository,command:cmd,phase:"RESERVED",journal_version:JOURNAL_VERSION});
@@ -698,11 +702,17 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
     const r=await fetch(url,{method:"POST",headers:isResume?{Authorization:"Bearer "+OH_KEY,Accept:"application/json"}:{"X-Session-API-Key":raw.session_api_key,"Content-Type":"application/json",Accept:"application/json"},body:isResume?undefined:JSON.stringify({role:"user",content:[{type:"text",text:instruction}],run:true}),redirect:"error",signal:AbortSignal.timeout(20000)});
     // Any non-2xx is treated as uncertain to prevent retries after ambiguous network or upstream failure.
     await patchOperation(requestId,r.ok?"ACCEPTED":"UNCERTAIN",r.ok?"HTTP accepted; проверка выполнения обязательна":"Ответ OpenHands требует сверки",r.status);
-    return {ok:r.ok,phase:r.ok?"ACCEPTED":"UNCERTAIN",requestId,httpStatus:r.status,error:r.ok?undefined:"OpenHands HTTP "+r.status+"; повтор запрещён"};
+    return {ok:true,pending:true,deliveryConfirmed:r.ok,phase:r.ok?"ACCEPTED":"UNCERTAIN",requestId,httpStatus:r.status};
   } catch(e) {
-    if(attempted)await patchOperation(requestId,"UNCERTAIN","Неопределённый исход; повтор запрещён").catch(()=>{});
+    if(attempted){
+      // A transport timeout is not proof of failure. Retain the single reservation and
+      // return the actual journal state; the monitor/read-only history reconciles it.
+      await patchOperation(requestId,"UNCERTAIN","Ответ не получен; ожидается сверка OpenHands").catch(()=>{});
+      const rows=await db("ohcc_operations",{request_id:"eq."+requestId,task_id:"eq."+p.id,select:"request_id,phase,detail,command"});
+      if(rows.length===1&&["UNCERTAIN","ACCEPTED","VERIFIED","RESERVED"].includes(rows[0].phase))return trackedOperation(rows[0]);
+      throw Error("Журнал команды не подтверждён. Не повторяйте отправку.");
+    }
     else await db("ohcc_operations",{request_id:"eq."+requestId,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+JOURNAL_VERSION},"PATCH",{phase:"REJECTED",detail:"Отказ до отправки",updated_at:new Date().toISOString()}).catch(()=>{});
-    if(attempted) throw Error("Исход отправки не подтверждён. Повтор запрещён; откройте историю.");
     throw e;
   }
 }
@@ -840,7 +850,7 @@ async function execute(command:string,id="",approved=false,requestId="",priority
   const p=await getProject(id);
   if(command==="github") {if(!p.repository)throw Error("Репозиторий не подтверждён"); return {ok:true,url:"https://github.com/"+p.repository};}
   if(command==="status") {try{await reconcile(p)}catch{/* Status remains available without journal or events. */} return {ok:true,project:p};}
-  if(command==="history")return {ok:true,operations:await db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100"})};
+  if(command==="history"){await reconcile(p).catch(()=>{});return {ok:true,operations:await db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100"})};}
   if(command==="priority"){
     if(priority===undefined){
       const local=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"priority"});
@@ -916,7 +926,7 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
   if(!projects.length)throw Error("Нет подтверждённых проектов");
   const pending=await db("ohcc_operations",{phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"task_id",limit:"100"});
   const pendingIds=new Set(pending.map((x:any)=>x.task_id));
-  for(const p of projects.filter(p=>pendingIds.has(p.id)).slice(0,5))await reconcile(p).catch(()=>{});
+  for(const p of projects.filter(p=>pendingIds.has(p.id)).slice(0,5))try{await reconcile(summarize(await rawProject(p.id)));}catch{/* Next monitor tick may reconcile. */}
   // Don't overwrite a previous active observation with an inconclusive poll.
   // A contradictory RUNNING/PAUSED observation is a confirmed pause, not a confirmed completed task.
   const observations=projects.filter(p=>p.execution!=="UNKNOWN"||p.sandbox==="PAUSED")
@@ -942,7 +952,7 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
 }
 
 /** OHCC 6: read-only repository metadata and evidence-bound reports. */
-const DOC_NAMES = /(^|\/)(AGENTS\.md|README\.md|(?:PROJECT[_-])?SPEC[^/]*\.md|TECHNICAL[^/]*\.md|ARCHITECTURE\.md|ROADMAP[^/]*\.(md|json)|REQUIREMENTS[^/]*\.(md|json)|QA[^/]*\.(md|json)|LOCKS[^/]*\.(md|json)|COMMANDS\.json|RECOVERY\.json|PROJECT_STATE\.json|FINAL_REPORT\.md|RELEASE\.json|(?:[^/]*STOP[-_]GATE[^/]*)\.(md|json))$/i;
+const DOC_NAMES = /(^|\/)(AGENTS\.md|README\.md|(?:PROJECT[_-])?SPEC[^/]*\.md|TECHNICAL[^/]*\.md|ARCHITECTURE\.md|ROADMAP[^/]*\.(md|json)|REQUIREMENTS[^/]*\.(md|json)|QA[^/]*\.(md|json)|LOCKS[^/]*\.(md|json)|COMMANDS\.json|RECOVERY\.json|PROJECT_STATE\.json|FINAL_REPORT\.md|OWNER-PROGRESS\.md|USER-RESULTS\.md|RELEASE\.json|(?:[^/]*STOP[-_]GATE[^/]*)\.(md|json))$/i;
 async function githubJson(p:any,path:string,optional=false){
  if(!p.repository||!safeRepo(p.repository)||!path.startsWith("/"))throw Error("Репозиторий не подтверждён");
  const token=ENV("OHCC_GITHUB_READ_TOKEN");
@@ -960,12 +970,37 @@ async function repositoryDocs(p:any,head:string){
  const all=t.tree.filter((x:any)=>x.type==="blob"&&safeDocPath(x.path)).map((x:any)=>x.path as string);
  return [...new Set<string>(all.filter((x:string)=>DOC_NAMES.test(x)||x===".ohcc/plan.json"||x===".ohcc/report.json"))].sort().slice(0,40);
 }
-async function repoFile(p:any,path:string,head:string){
+async function repoText(p:any,path:string,head:string){
  if(!safeDocPath(path)||!/^[a-f0-9]{40}$/i.test(head))throw Error("Некорректный адрес документа");
  const x=await githubJson(p,"/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+head,true);
  if(!x)return null;
  if(x.type!=="file"||x.encoding!=="base64"||typeof x.content!=="string"||Number(x.size)>250000)throw Error("Некорректный документ "+path);
- return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));
+ return new TextDecoder().decode(Uint8Array.from(atob(x.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+}
+async function repoFile(p:any,path:string,head:string){
+ const text=await repoText(p,path,head);return text===null?null:JSON.parse(text);
+}
+function legacyMetrics(text:string){
+ const metrics:any[]=[];
+ for(const line of text.split(/\r?\n/).slice(0,40)){
+   const m=line.match(/^\s*[-*]\s*(Разработчик|Владелец):\s*\*\*(\d+)\/(\d+)\s*=\s*[\d.,]+%\s+PASS\*\*,\s*FAIL\s+(\d+),\s*BLOCKED\s+(\d+),\s*NOT RUN\s+(\d+)\.?\s*$/i);
+   if(!m)continue;
+   const [pass,total,fail,blocked,notRun]=m.slice(2).map(Number);
+   if(total<=0||total>100000||pass+fail+blocked+notRun!==total)continue;
+   if(metrics.some(x=>x.role===m[1]))continue;
+   metrics.push({role:m[1],pass,total,fail,blocked,notRun,percent:Math.round(1000*pass/total)/10});
+ }
+ return metrics;
+}
+async function legacyReport(p:any,head:string){
+ for(const path of ["OWNER-PROGRESS.md","USER-RESULTS.md","FINAL_REPORT.md"]){
+   try{
+     const body=await repoText(p,path,head);
+     if(!body?.trim())continue;
+     return {path,head,metrics:legacyMetrics(body),excerpt:redactDeveloperText(body.slice(0,4500))};
+   }catch{/* An unavailable document is not a verified report. */}
+ }
+ return null;
 }
 function evidenceReport(plan:any,report:any,head:string,current:boolean){
  if(!plan||plan.schema!=="ohcc.plan.v1"||!Array.isArray(plan.criteria)||!plan.criteria.length||plan.criteria.length>2000) return {state:"NO_PLAN",percent:null,total:null,pass:null,fail:null,open:null,groups:[],detail:"Нет машиночитаемого плана .ohcc/plan.json. Существующие критерии не заменяются."};
@@ -1012,10 +1047,13 @@ async function structuredReport(id:string){
  const raw=await rawProject(id),p=summarize(raw),head=await githubHead(p);
  const [plan,report,last]=await Promise.all([repoFile(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),events(p.id).then(lastDeveloperMessage).catch(()=>null)]);
  const current=await reportCurrent(p,report,head).catch(()=>false);
- return {ok:true,project:p,report:{...evidenceReport(plan,report,head,current),lastDeveloperMessage:last}};
+ const evidence=evidenceReport(plan,report,head,current);
+ const legacy=evidence.state!=="REPORTED"?await legacyReport(p,head):null;
+ return {ok:true,project:p,report:{...evidence,legacy,lastDeveloperMessage:last}};
 }
 async function projectOverview(id:string){
  const info=await policyInfo(id);
+ await reconcile(info.project).catch(()=>{});
  let documents:string[]=[];let documentError:string|null=null;
  if(info.head)try{documents=await repositoryDocs(info.project,info.head);}catch(e){documentError=e instanceof Error?e.message:"Документы не подтверждены";}
  const prefs=await db("ohcc_preferences",{task_id:"eq."+info.project.id,select:"priority,mode"}).catch(()=>[]);
@@ -1031,13 +1069,14 @@ async function projectFollowup(id:string){
    if(parent.length!==1)continue;
    const rid=await approvalRequestId(p.id,a.id,a.command);
    const prior=await db("ohcc_operations",{request_id:"eq."+rid,select:"request_id,phase"});
-   if(prior.length)return {ok:true,project:p,waiting:false,operation:prior[0],message:"Поручение уже зарегистрировано."};
+   if(prior.length)return {...trackedOperation(prior[0]),ok:true,project:p,waiting:["RESERVED","ACCEPTED","UNCERTAIN"].includes(prior[0].phase)};
    const ready=await readiness(p,a.command,a.id);
    if(!ready.allowed)return {ok:true,project:p,waiting:true,message:ready.reason||"Ожидание готовности"};
    const result=await writeCommand(a.command,p.id,true,crypto.randomUUID(),a.id);
-   return {...result,project:p,waiting:false};
+   return {...result,project:p,waiting:!!result.pending};
  }
- return {ok:true,project:p,waiting:rows.length>0,message:rows.length?"Восстановление ещё не подтверждено":"Нет ожидающих утверждённых продолжений."};
+ const pending=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"request_id,phase,command"});
+ return {ok:true,project:p,waiting:rows.length>0||pending.length>0,message:rows.length?"Восстановление ещё не подтверждено":pending.length?"Операция зарегистрирована; ожидается сверка OpenHands.":"Сверка завершена; нет ожидающих продолжений."};
 }
 
 Deno.serve(async (req: Request) => {
