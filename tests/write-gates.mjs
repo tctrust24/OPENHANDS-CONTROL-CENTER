@@ -9,13 +9,14 @@ globalThis.Deno={env:{get:k=>env[k]},serve:f=>handler=f};
 const raw={id,selected_repository:repo,selected_branch:'main',execution_status:'FINISHED',sandbox_status:'READY',sandbox_id:'sandbox-test',conversation_url:'https://agent.runtime.example/api/conversations/'+id,session_api_key:'mock-only',model_name:model,metrics:{accumulated_cost:0,cost_by_currency:{USD:0}}};
 const route={project_id:'T',repository:repo,branch:'main',auto_enabled:false,stop_gate:false,decision:'AUTO_OFF',model_name:model,cost_seen:'0.00',head_sha:head,generation:1};
 const approval={id:'22222222-2222-4222-8222-222222222222',project_id:'T',repository:repo,branch:'main',generation:1,head_sha:head,model_name:model,body:'Approved test instruction.',valid_until:new Date(Date.now()+3600000).toISOString()};
-let writes=0, busySibling=false, networkFail=false;const journal=new Map();
+let writes=0, busySibling=false, networkFail=false;const local=[];const journal=new Map();
 globalThis.fetch=async (u,o={})=>{const url=new URL(u),method=o.method??'GET',path=url.pathname,body=o.body?JSON.parse(o.body):null;
  if(path.endsWith('/app-conversations/search'))return Response.json({items:[raw,...(busySibling?[{...raw,id:'33333333333343338333333333333333',execution_status:'RUNNING'}]:[])]});
  if(path.endsWith('/app-conversations'))return Response.json([raw]);
  if(path.endsWith('/eds_v6_routes'))return Response.json([route]);
- if(path.endsWith('/eds_projects'))return Response.json([{auto_enabled:false,pending_instruction:null,lock_until:null,dispatch_status:'IDLE'}]);
+ if(path.endsWith('/eds_projects'))return Response.json([{conversation_id:id,repository:repo,branch:"main",auto_enabled:false,pending_instruction:null,lock_until:null,dispatch_status:'IDLE'}]);
  if(path.endsWith('/eds_v6_approved'))return Response.json([approval]);
+ if(path.endsWith('/ohcc_approvals')){if(method==='POST'){const row={...body,id:randomUUID()};local.push(row);return Response.json([row]);}return Response.json(local.filter(x=>x.command===url.searchParams.get('command')?.slice(3)));}
  if(path.endsWith('/ohcc_preferences'))return Response.json([]);
  if(path.endsWith('/ohcc_operations')){
   if(method==='POST'){if(journal.has(body.request_id)||[...journal.values()].some(x=>['RESERVED','ACCEPTED','UNCERTAIN'].includes(x.phase)))return Response.json({}, {status:409});journal.set(body.request_id,body);return Response.json([body]);}
@@ -43,4 +44,9 @@ for(const row of journal.values())row.phase='VERIFIED';
 raw.sandbox_status='READY';approval.id='44444444-4444-4444-8444-444444444444';networkFail=true;
 assert.equal((await call()).ok,false);assert.equal(writes,3);assert.ok([...journal.values()].some(x=>x.phase==='UNCERTAIN'));
 assert.equal((await call()).ok,false);assert.equal(writes,3);
+const create=async (confirmed)=>{const r=await handler(new Request('https://test.supabase.co/functions/v1/openhands-control-center',{method:'POST',headers:{Origin:'https://tctrust24.github.io','Content-Type':'application/json'},body:JSON.stringify({action:'approve_instruction',command:'test',id,approved:confirmed,instruction:'Run only existing authorized tests; no new resources.',initData:signed()})}));return r.json();};
+assert.equal((await create(false)).ok,false);
+route.stop_gate=true;assert.equal((await create(true)).ok,false);route.stop_gate=false;
+let saved=await create(true);assert.equal(saved.ok,true,JSON.stringify(saved));assert.equal(local.length,1);assert.equal(local[0].owner_id,'123');assert.equal(local[0].command,'test');assert.equal(writes,3); 
+console.log('PASS explicit owner approval, no implicit approval, STOP-GATE respected');
 console.log('PASS mock dispatch/resume, expired approval, STOP-GATE, AUTO, RUNNING, sibling, command scope, duplicate, uncertainty; no real developer mutation');
