@@ -55,6 +55,8 @@ button:disabled{opacity:.45}
 <h2 id="management">Управление</h2>
 <select id="selected"><option value="">Выберите проект</option></select>
 <div id="commands" class="grid"></div>
+<button id="queueShow">Очередь утверждённых поручений</button><button id="queueRun">Выполнить следующее разрешённое AUTO-поручение</button>
+<div id="approvalPanel" class="card" hidden><label for="instructionText">Точное поручение для выбранного разработчика</label><textarea id="instructionText" rows="5" maxlength="12000" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea><div class="small">Утверждение на 1 час. Не отменяет LOCKS, STOP-GATE, проверку 0 USD и очередь EDS.</div><button id="saveApproval" class="primary">Утвердить поручение</button><button id="cancelApproval">Отмена</button></div>
 <div id="priorityPanel" class="card" hidden><label for="priorityValue">Локальный приоритет (1–100)</label><input id="priorityValue" type="number" min="1" max="100" step="1" inputmode="numeric" style="width:100%;padding:12px;margin:8px 0;font:inherit"><button id="savePriority" class="primary">Сохранить приоритет</button><button id="cancelPriority">Отмена</button><div class="small">Только Control Center. EDS не изменяется.</div></div>
 <h2>Результат операции</h2>
 <pre id="result" aria-live="polite">Авторизация...</pre>
@@ -97,6 +99,7 @@ const commands = {
 let cursor = null;
 let busy = false;
 let priorityTask="";
+let approvalTask="",approvalCommand="";
 const WRITE=new Set(["continue","fix","test","browser","ui","security","audit","build","resume"]);
 const GLOBAL=new Set(["start","help","projects","sync","settings"]);
 const RU={RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив"};
@@ -211,13 +214,30 @@ Object.entries(commands).forEach(([name,label])=>{
   try{
    let approved=false,priority;
    output("Выполняется: "+label+"…");
+   let approvalId="";
    if(WRITE.has(name)){
-    const check=await api("preflight",{command:name,id});
-    const r=check.readiness;
-    if(!r.allowed){output("Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+r.currentApprovals);return;}
+    let check=await api("preflight",{command:name,id});
+    let r=check.readiness;
+    if(r.approvals?.length>1){
+      output("Выберите конкретное утверждение в списке ниже."); 
+      const options=document.createElement("select");options.id="approvalChoice";
+      for(const a of r.approvals){const o=new Option(a.source+" · "+a.expires+" · "+a.id.slice(0,8),a.id);options.add(o);}
+      const old=document.getElementById("approvalChoice");if(old)old.remove();
+      const oldButton=document.getElementById("approvalUse");if(oldButton)oldButton.remove();
+      const use=document.createElement("button");use.id="approvalUse";use.textContent="Проверить и отправить выбранное поручение";
+      use.onclick=async()=>{if(busy||selected.value!==id)return;busy=true;try{const choice=options.value;const check=await api("preflight",{command:name,id,approvalId:choice});if(!check.readiness.allowed){output(check.readiness.reason);return;}if(!await confirmAction("Отправить выбранное утверждение?"))return;const data=await api("command",{command:name,id,approved:true,approvalId:choice});output(data.text);}catch(e){output(e.message)}finally{busy=false;options.remove();use.remove();}};
+      result.after(options,use);return;
+    }
+    if(!r.allowed){
+      output("Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+r.currentApprovals);
+      if(r.canApprove&&r.currentApprovals===0){approvalTask=id;approvalCommand=name;document.getElementById("instructionText").value="";document.getElementById("approvalPanel").hidden=false;}
+      return;
+    }
+    approvalId=r.approvals?.[0]?.id||"";
     approved=await confirmAction("Отправить действующее утверждённое поручение? "+label);
     if(!approved){output("Операция отменена.");return;}
    }
+   if(name==="auto"||name==="manual"){approved=await confirmAction("Изменить режим только Control Center? EDS не изменяется.");if(!approved)return;}
    if(name==="priority"){
     const current=await api("command",{command:name,id});
     priorityTask=id;
@@ -226,7 +246,7 @@ Object.entries(commands).forEach(([name,label])=>{
     output(current.text);
     return;
    }
-   const data=await api("command",{command:name,id,approved,priority});
+   const data=await api("command",{command:name,id,approved,priority,approvalId});
    output(data.text||data.message||"Операция выполнена.");
    if(name==="github"&&data.url){if(tg?.openLink)tg.openLink(data.url);else window.open(data.url,"_blank","noopener");}
   }catch(e){output(e.message)}
@@ -234,6 +254,20 @@ Object.entries(commands).forEach(([name,label])=>{
  };
  document.getElementById("commands").appendChild(button);
 });
+document.getElementById("queueShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("queue");output(d.queue.length?d.queue.map(a=>a.repository+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь пуста.");}catch(e){output(e.message)}finally{busy=false}};
+document.getElementById("queueRun").onclick=async()=>{if(busy)return;busy=true;try{if(!await confirmAction("Запустить одно следующее утверждённое поручение по приоритету?"))return;const d=await api("run_next",{approved:true});output(d.text||d.message);}catch(e){output(e.message)}finally{busy=false}};
+document.getElementById("cancelApproval").onclick=()=>{document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";};
+document.getElementById("saveApproval").onclick=async()=>{
+ if(busy||!approvalTask||selected.value!==approvalTask)return;
+ const instruction=document.getElementById("instructionText").value.trim();
+ if(!instruction){output("Введите точное поручение.");return;}
+ busy=true;try{
+  if(!await confirmAction("Утвердить это поручение на 1 час?"))return;
+  const data=await api("approve_instruction",{id:approvalTask,command:approvalCommand,instruction,approved:true});
+  document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";
+  output(data.message+"\nID: "+data.approvalId);
+ }catch(e){output(e.message)}finally{busy=false}
+};
 document.getElementById("cancelPriority").onclick=()=>{document.getElementById("priorityPanel").hidden=true;priorityTask="";};
 document.getElementById("savePriority").onclick=async()=>{
  if(busy||!priorityTask)return;
