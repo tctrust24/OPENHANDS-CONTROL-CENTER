@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC1";
+const VERSION = "6.0-RC2";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -1038,7 +1038,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:VERSION,commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
+    if (req.method === "GET" && path.endsWith("/health")) { console.info("OHCC_HEALTH", JSON.stringify({version:VERSION,manualEnabled:writesEnabled(),autoEnabled:backgroundEnabled()})); return json({ok:true,version:VERSION,commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"}); }
     if (req.method === "GET" && /\/openhands-control-center\/?$/.test(path)) return Response.redirect(APP_URL, 302);
     if(req.method==="GET")return fail("Not found",404);
 
@@ -1207,4 +1207,5 @@ Deno.serve(async (req: Request) => {
     );
   }
 });
+
 
