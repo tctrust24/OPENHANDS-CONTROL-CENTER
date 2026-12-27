@@ -16,7 +16,7 @@ globalThis.fetch=async (u,o={})=>{const url=new URL(u),method=o.method??'GET',pa
  if(path.endsWith('/eds_v6_routes'))return Response.json([route]);
  if(path.endsWith('/eds_projects'))return Response.json([{conversation_id:id,repository:repo,branch:"main",auto_enabled:false,pending_instruction:null,lock_until:null,dispatch_status:'IDLE'}]);
  if(path.endsWith('/eds_v6_approved'))return Response.json([approval]);
- if(path.endsWith('/ohcc_approvals')){if(method==='POST'){const row={...body,id:randomUUID()};local.push(row);return Response.json([row]);}return Response.json(local.filter(x=>x.command===url.searchParams.get('command')?.slice(3)));}
+ if(path.endsWith('/ohcc_approvals')){if(method==='POST'){const row={...body,id:randomUUID()};local.push(row);return Response.json([row]);}return Response.json(local.filter(x=>!url.searchParams.has('command')||x.command===url.searchParams.get('command')?.slice(3)));}
  if(path.endsWith('/ohcc_preferences'))return Response.json([]);
  if(path.endsWith('/ohcc_operations')){
   if(method==='POST'){if(journal.has(body.request_id)||[...journal.values()].some(x=>['RESERVED','ACCEPTED','UNCERTAIN'].includes(x.phase)))return Response.json({}, {status:409});journal.set(body.request_id,body);return Response.json([body]);}
@@ -48,5 +48,7 @@ const create=async (confirmed)=>{const r=await handler(new Request('https://test
 assert.equal((await create(false)).ok,false);
 route.stop_gate=true;assert.equal((await create(true)).ok,false);route.stop_gate=false;
 let saved=await create(true);assert.equal(saved.ok,true,JSON.stringify(saved));assert.equal(local.length,1);assert.equal(local[0].owner_id,'123');assert.equal(local[0].command,'test');assert.equal(writes,3); 
-console.log('PASS explicit owner approval, no implicit approval, STOP-GATE respected');
+const queueRequest=async(action,approved)=>{const r=await handler(new Request('https://test.supabase.co/functions/v1/openhands-control-center',{method:'POST',headers:{Origin:'https://tctrust24.github.io','Content-Type':'application/json'},body:JSON.stringify({action,approved,initData:signed()})}));return r.json();};
+const queue=await queueRequest('queue',false);assert.equal(queue.ok,true);assert.equal(queue.queue.length,1);assert.equal(queue.queue[0].mode,'MANUAL');assert.equal(await queueRequest('run_next',false).then(x=>x.ok),false);assert.equal(await queueRequest('run_next',true).then(x=>x.ok),true);assert.equal(writes,3);
+console.log('PASS explicit owner approval, no implicit approval, STOP-GATE respected, queue and confirmation gates');
 console.log('PASS mock dispatch/resume, expired approval, STOP-GATE, AUTO, RUNNING, sibling, command scope, duplicate, uncertainty; no real developer mutation');
