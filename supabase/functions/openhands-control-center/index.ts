@@ -214,6 +214,22 @@ function summarize(raw: any) {
   };
 }
 
+// A read may be retried once; mutations are never retried after an ambiguous error.
+function transient(e:unknown){return e instanceof Error&&["TimeoutError","AbortError","TypeError"].includes(e.name);}
+async function requestWithDeadline(url:string|URL,options:RequestInit,label:string,readOnly:boolean,timeoutMs:number){
+  for(let attempt=0;attempt<(readOnly?2:1);attempt++){
+    try{
+      const response=await fetch(url,{...options,signal:AbortSignal.timeout(timeoutMs)});
+      if(readOnly&&attempt===0&&[502,503,504].includes(response.status)){await response.body?.cancel().catch(()=>{});continue;}
+      return response;
+    }catch(error){
+      if(readOnly&&attempt===0&&transient(error))continue;
+      if(transient(error))throw Error((readOnly?"READ_TIMEOUT: ":"WRITE_UNCERTAIN: ")+label+(readOnly?" — сервис не ответил после повторной проверки. Команда не отправлена.":" — результат неизвестен. Не повторяйте операцию до сверки истории."));
+      throw error;
+    }
+  }
+  throw Error("READ_TIMEOUT: "+label);
+}
 async function openhands(
   path: string,
   params: Record<string, string> = {}
@@ -226,14 +242,13 @@ async function openhands(
     url.searchParams.set(key, value);
   }
 
-  const response = await fetch(url, {
+  const response = await requestWithDeadline(url, {
     headers: {
       Authorization: "Bearer " + OH_KEY,
       Accept: "application/json"
     },
-    redirect: "error",
-    signal: AbortSignal.timeout(10000)
-  });
+    redirect: "error"
+  }, "OpenHands: "+(path.includes("/events/")?"события":path.includes("/search")?"список сред":"состояние среды"), true, 12000);
 
   if (!response.ok) {
     throw new Error("OpenHands HTTP " + response.status);
@@ -327,7 +342,7 @@ async function db(table:string, params:Record<string,string>={}, method="GET", b
   if (!DB_KEY || !SUPABASE_URL) throw Error("Серверное хранилище не настроено");
   const url = new URL(SUPABASE_URL+"/rest/v1/"+table);
   for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
-  const r=await fetch(url,{method,headers:{apikey:DB_KEY,Authorization:"Bearer "+DB_KEY,"Content-Type":"application/json",Prefer:prefer},body:body===undefined?undefined:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(8000)});
+  const r=await requestWithDeadline(url,{method,headers:{apikey:DB_KEY,Authorization:"Bearer "+DB_KEY,"Content-Type":"application/json",Prefer:prefer},body:body===undefined?undefined:JSON.stringify(body),redirect:"error"},"Supabase: "+table,method==="GET",10000);
   if (!r.ok) {
     if(r.status===409) throw Error("Операция уже зарегистрирована или требует сверки. Повтор запрещён.");
     throw Error("Хранилище HTTP "+r.status+". Выполни setup.sql.");
@@ -363,10 +378,10 @@ function eventSummary(items:any[]) {
   // Do not return arbitrary event bodies, session credentials, prompts or shell output.
   return items.map(x=>({id:typeof x.id==="string"&&UUID.test(x.id)?x.id:null,kind:safeText(x.kind,60),source:safeText(x.source,30),timestamp:safeText(x.timestamp,50),exit_code:Number.isInteger(x.observation?.exit_code)?x.observation.exit_code:null}));
 }
-async function routeAuthority(p:any, raw:any){
+async function routeAuthority(p:any, raw:any,knownRoute?:any){
   if(!p.repository||!p.branch)throw Error("ROUTE_UNBOUND: репозиторий или ветка OpenHands не подтверждены");
   if(raw.archived===true)throw Error("ARCHIVED: среда находится в архиве");
-  const route=await routeFor(p);
+  const route=knownRoute===undefined?await routeFor(p):knownRoute;
   if(!route)throw Error("ROUTE_MISMATCH: ID, репозиторий или ветка не совпадают с реестром EDS");
   if(route.stop_gate!==false)throw Error("STOP_GATE: запуск запрещён ограничением проекта");
   if(route.auto_enabled!==false)throw Error("EDS_AUTO: проект управляется EDS; параллельный запуск запрещён");
@@ -406,9 +421,9 @@ async function createApproval(id:string,cmd:string,body:unknown,confirmed:boolea
   if(!Array.isArray(rows)||rows.length!==1)throw Error("Поручение не сохранено");
   return {ok:true,approvalId:rows[0].id,expires:rows[0].valid_until,message:"Поручение утверждено владельцем на 1 час. Запуск только после проверки стоимости, среды и EDS."};
 }
-async function checkWrite(raw:any, cmd:string, approvalId="") {
-  const p=summarize(raw),route=await routeAuthority(p,raw);
-  const matches=await approvedCandidates(p,route,cmd);
+async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:any;approvals:any[]}) {
+  const p=summarize(raw),route=preflight?.route??await routeAuthority(p,raw);
+  const matches=preflight?.approvals??await approvedCandidates(p,route,cmd);
   const chosen=approvalId?matches.filter((a:any)=>a.id===approvalId):matches;
   if(chosen.length!==1)throw Error(chosen.length?"APPROVAL_SELECT: выберите одно конкретное поручение":"APPROVAL_MISSING: нет действующего поручения для этой команды");
   const model=raw.model_name??raw.llm_model??raw.model;
@@ -506,15 +521,14 @@ async function telegram(
 ) {
   if (!BOT_TOKEN) throw new Error("BOT_TOKEN отсутствует");
 
-  const response = await fetch(
+  const response = await requestWithDeadline(
     "https://api.telegram.org/bot" + BOT_TOKEN + "/" + method,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      redirect: "error",
-      signal: AbortSignal.timeout(10000)
-    }
+      redirect: "error"
+    }, "Telegram: "+method, ["getWebhookInfo","getMyCommands"].includes(method), 12000
   );
 
   const result = await response.json();
@@ -540,11 +554,16 @@ async function sendMessage(chatId: string, text: string) {
 }
 
 const GLOBAL_COMMANDS=new Set(["start","help","projects","sync","settings"]);
-async function readiness(p:any, command="continue",approvalId=""){
-  const route=await routeFor(p);
-  let approvals:any[]=[],reason:string|null=null,canApprove=false;
-  try {const raw=await rawProject(p.id);const r=await routeAuthority(p,raw);canApprove=true;approvals=await approvedCandidates(p,r,command);await checkWrite(raw,command,approvalId);await checkSibling(p);}
-  catch(e){reason=e instanceof Error?e.message:"Не удалось подтвердить разрешение";}
+async function readiness(p:any, command="continue",approvalId="",knownRaw?:any){
+  let route:any=null,approvals:any[]=[],reason:string|null=null,canApprove=false;
+  try {
+    const raw=knownRaw??await rawProject(p.id);const fresh=summarize(raw);
+    route=await routeFor(fresh);
+    const r=await routeAuthority(fresh,raw,route);canApprove=true;
+    approvals=await approvedCandidates(fresh,r,command);
+    await checkWrite(raw,command,approvalId,{route:r,approvals});
+    await checkSibling(fresh);
+  }catch(e){reason=e instanceof Error?e.message:"Не удалось подтвердить разрешение";}
   return {allowed:reason===null,reason,canApprove,currentApprovals:approvals.length,approvals:approvals.map(a=>({id:a.id,source:a.source,command,expires:a.valid_until})),stopGate:route?.stop_gate??null,edsAuto:route?.auto_enabled??null,edsPriority:route?.priority??null,restriction:route?.restriction??null,decision:route?.decision??null};
 }
 function russianState(value:any){
@@ -594,7 +613,7 @@ async function execute(command:string,id="",approved=false,requestId="",priority
   if(!Object.hasOwn(COMMANDS,command)) throw Error("Неизвестная команда");
   if(command==="start"||command==="help") return {ok:true,commands:COMMANDS};
   if(command==="projects"||command==="sync") return {ok:true,...await listProjects()};
-  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:"3.3",webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:ENV("OHCC_WRITE_DISABLED")!=="true",edsReadOnly:true};}
+  if(command==="settings") {let webhookRegistered=false;try{const info=await telegram("getWebhookInfo",{});webhookRegistered=info.url===SUPABASE_URL+"/functions/v1/openhands-control-center/webhook";}catch{} return {ok:true,version:"3.4",webhookRegistered,ownerConfigured:!!OWNER_ID,botConfigured:!!BOT_TOKEN,openhandsConfigured:!!OH_KEY,webhookConfigured:!!WEBHOOK_SECRET,writeEnabled:ENV("OHCC_WRITE_DISABLED")!=="true",edsReadOnly:true};}
   if(command==="create"||command==="stop") throw Error("Запрещено владельцем: не создавать среды и не останавливать RUNNING");
   if(!id) throw Error("Выберите разработчика");
   const p=await getProject(id);
@@ -624,10 +643,8 @@ async function execute(command:string,id="",approved=false,requestId="",priority
     return {ok:true,mode:r.auto_enabled?"AUTO":"MANUAL",localMode,stopGate:r.stop_gate,restriction:r.restriction,decision:r.decision,priority:r.priority,message:"Режим Control Center: "+localMode+". EDS не изменён. Фоновый запуск не включён."};
   }
   if(command==="diagnose"||command==="report"){
-    const route=await routeFor(p);
-    let timeline:any=null,eventsError:string|null=null;
-    try{timeline=eventSummary(await events(p.id))}catch(e){eventsError=e instanceof Error?e.message:"События недоступны";}
-    let ready:any=null;try{ready=await readiness(p)}catch{}
+    const [route,timelineResult,ready]=await Promise.all([routeFor(p).catch(()=>null),events(p.id).then(items=>({timeline:eventSummary(items),error:null})).catch(e=>({timeline:null,error:e instanceof Error?e.message:"События недоступны"})),readiness(p).catch(()=>null)]);
+    const timeline=timelineResult.timeline,eventsError=timelineResult.error;
     return {ok:true,project:p,readiness:ready,events:timeline,eventsError,qa:route?{pass:route.pass_count,total:route.total_count,head:route.head_sha,checked:route.checked_sha,decision:route.decision}:null,qaSource:"Сохранённые данные EDS; не независимая проверка"};
   }
   if(WRITE_COMMANDS.has(command))return writeCommand(command,id,approved,requestId,approvalId);
@@ -648,7 +665,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:"3.3",commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
+    if (req.method === "GET" && path.endsWith("/health")) return json({ok:true,version:"3.4",commands:Object.keys(COMMANDS).length,policy:"APPROVED_ONLY"});
     if (req.method === "GET") return Response.redirect(APP_URL, 302);
 
     if (req.method !== "POST") {
@@ -761,7 +778,7 @@ Deno.serve(async (req: Request) => {
     if(body.action==="approve_instruction")return json(await createApproval(String(body.id||""),String(body.command||""),body.instruction,body.approved===true));
     if(body.action==="preflight"){
       const cmd=String(body.command||"");if(!WRITE_COMMANDS.has(cmd))return fail("Команда не требует запуска");
-      const p=await getProject(String(body.id||""));return json({ok:true,project:p,readiness:await readiness(p,cmd,String(body.approvalId||""))});
+      const raw=await rawProject(String(body.id||"")),p=summarize(raw);return json({ok:true,project:p,readiness:await readiness(p,cmd,String(body.approvalId||""),raw)});
     }
     if (body.action === "command") {
       const data=await execute(
@@ -778,7 +795,7 @@ Deno.serve(async (req: Request) => {
     return fail("Неизвестная операция");
   } catch (error) {
     return fail(
-      error instanceof TypeError ? "Сетевая ошибка" : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]") : "Внутренняя ошибка",
+      transient(error) ? "TIMEOUT: сервис не ответил вовремя. Если это запуск, не повторяйте его до проверки истории." : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]") : "Внутренняя ошибка",
       400
     );
   }
