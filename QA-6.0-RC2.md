@@ -8,7 +8,7 @@ Release candidate, NOT FINAL. Telegram-specific Supabase ebhvdcncwxymbonwonzh, E
 - Production unauthenticated quick_launch rejected (HTTP 401).
 - 14/14 mocked client tests passed, including guided policy validation, fresh approval, cancel/no dispatch, missing documents, global disabled, uncertain cost. Previous RC1 backend 58 mocked tests were documented; entire previous backend suite not rerun here. Current backend code differs in version and diagnostic logging only; local health and unauthorized POST passed.
 - main index.html commit 83431a224c719609cc7d2a16a7252cb4b16a9842; backend commit a8d0ab5698e2950875e8482834f4fe6e8561583c. Client tests be63184803d923bdcb9535f2f809dc98838a670d.
-- GitHub Pages was still serving RC1 at the last readback; RC2 HTML is committed, publication not yet verified.
+- GitHub Pages live readback confirmed 6.0-RC2 and exact SHA256 c2f05cfd5cf3863134e3065389be88c21d9f6ea5efc08bd335d3e83a3f4b9499, matching tested local HTML.
 - Monitor requests HTTP 200 every 5 minutes (observed up to 21:10 UTC). This does not establish real launch.
 
 ## Outstanding live acceptance
