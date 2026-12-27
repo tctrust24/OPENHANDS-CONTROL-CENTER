@@ -156,7 +156,7 @@ function addProject(p){
 
  const branch=document.createElement("div");
  branch.className="small";
- branch.textContent="Ветка: "+(p.branch||"Не определена")+(p.localPriority?" · Приоритет: "+p.localPriority:"");
+ branch.textContent="Ветка: "+(p.branch||(p.registeredBranch?p.registeredBranch+" (EDS)":"Не определена"))+(p.localPriority?" · Приоритет: "+p.localPriority:"");
 
  const choose=document.createElement("button");
  choose.textContent="Выбрать проект";
@@ -224,7 +224,7 @@ Object.entries(commands).forEach(([name,label])=>{
    if(WRITE.has(name)){
     let check=await api("preflight",{command:name,id});
     let r=check.readiness;
-    if(r.approvals?.length>1){
+    if(!r.allowed&&r.approvals?.length>1&&r.reason?.includes("выберите")||r.allowed&&r.approvals?.length>1){
       output("Выберите конкретное утверждение в списке ниже."); 
       const options=document.createElement("select");options.id="approvalChoice";
       for(const a of r.approvals){const o=new Option(a.source+" · "+a.expires+" · "+a.id.slice(0,8),a.id);options.add(o);}
@@ -235,12 +235,12 @@ Object.entries(commands).forEach(([name,label])=>{
       result.after(options,use);return;
     }
     if(!r.allowed){
-      output("Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+r.currentApprovals);
+      output("Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+(r.currentApprovals===null?"не проверено":r.currentApprovals));
       if(r.canApprove&&r.currentApprovals===0){approvalTask=id;approvalCommand=name;document.getElementById("instructionText").value="";document.getElementById("approvalPanel").hidden=false;}
       return;
     }
     approvalId=r.approvals?.[0]?.id||"";
-    approved=await confirmAction("Отправить действующее утверждённое поручение? "+label);
+    approved=await confirmAction((r.edsAuto?"Передать запрос штатному диспетчеру EDS? Это не подтверждение запуска. ":"Отправить действующее утверждённое поручение? ")+label);
     if(!approved){output("Операция отменена.");return;}
    }
    if(name==="auto"||name==="manual"){approved=await confirmAction("Изменить режим только Control Center? EDS не изменяется.");if(!approved)return;}
@@ -252,7 +252,7 @@ Object.entries(commands).forEach(([name,label])=>{
     output(current.text);
     return;
    }
-   const data=await api("command",{command:name,id,approved,priority,approvalId});
+   const data=await api("command",{command:name,id,approved,priority,approvalId,requestId:crypto.randomUUID()});
    output(data.text||data.message||"Операция выполнена.");
    if(name==="github"&&data.url){if(tg?.openLink)tg.openLink(data.url);else window.open(data.url,"_blank","noopener");}
   }catch(e){output(e.message)}
@@ -260,7 +260,7 @@ Object.entries(commands).forEach(([name,label])=>{
  };
  document.getElementById("commands").appendChild(button);
 });
-document.getElementById("queueShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("queue");output(d.queue.length?d.queue.map(a=>a.repository+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь пуста.");}catch(e){output(e.message)}finally{busy=false}};
+document.getElementById("queueShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("queue");output(d.queue.length?d.queue.map(a=>a.repository+" · "+(a.source||"OHCC")+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь пуста.");}catch(e){output(e.message)}finally{busy=false}};
 document.getElementById("queueRun").onclick=async()=>{if(busy)return;busy=true;try{if(!await confirmAction("Запустить одно следующее утверждённое поручение по приоритету?"))return;const d=await api("run_next",{approved:true});output(d.text||d.message);}catch(e){output(e.message)}finally{busy=false}};
 document.getElementById("cancelApproval").onclick=()=>{document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";};
 document.getElementById("saveApproval").onclick=async()=>{
@@ -299,3 +299,4 @@ checkWebhook();load(true);
 </script>
 </body>
 </html>
+
