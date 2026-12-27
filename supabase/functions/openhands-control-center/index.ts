@@ -1,10 +1,10 @@
-// OpenHands Control Center 5.1 · independent Telegram Supabase.
+// OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "5.1";
+const VERSION = "5.2";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -464,11 +464,81 @@ async function approvedCandidates(p:any,route:any,cmd:string,ownReservation=""){
  const rows=await db("ohcc_approvals",{task_id:"eq."+p.id,enabled:"eq.true",command:"eq."+cmd,owner_id:"eq."+OWNER_ID,valid_until:"gt."+new Date().toISOString(),select:"*",limit:"100"});
  if(rows.length>=100)throw Error("Очередь утверждений неполна");
  const matched=rows.filter((a:any)=>a.project_id===p.id&&a.repository===p.repository&&a.branch===p.branch&&String(a.generation)===String(route.generation)&&a.head_sha===route.head_sha&&a.model_name===ZERO_MODEL);
+ const eligible:any[]=[];
+ for(const a of matched){
+  if(a.depends_on){const parent=await db("ohcc_operations",{request_id:"eq."+a.depends_on,task_id:"eq."+p.id,phase:"eq.VERIFIED",command:"eq.resume",select:"request_id,phase"});if(parent.length!==1||parent[0].phase!=="VERIFIED")continue;}
+  eligible.push(a);
+ }
+ matched.splice(0,matched.length,...eligible);
  const ids=await Promise.all(matched.map((a:any)=>approvalRequestId(p.id,a.id,cmd)));
  const consumed=ids.length?await db("ohcc_operations",{request_id:"in.("+ids.join(",")+")",select:"request_id"}):[];
  return matched.filter((a:any,i:number)=>!consumed.some((o:any)=>o.request_id===ids[i]&&o.request_id!==ownReservation)).map((a:any)=>({...a,source:"OHCC"}));
 }
 
+// Server-built instructions; no user text, scope expansion or invented QA results.
+const PROJECT_OUTCOMES: Record<string,string> = {
+ "tctrust24/sova-good-world":"GOOD WORLD: исходные 45 задач R10.1, 18 LOCKS и матрица D001–D100; восстановить только фактический незавершённый этап; независимая приёмка и опубликованные доказательства.",
+ "tctrust24/sova-image-converter":"Image Converter: исходное ТЗ, 12 LOCKS, матрица 120 тестов; проверенные TEST/STORE ZIP и SHA256/CRC; не расширять лицензируемые кодеки.",
+ "tctrust24/sova-voice-reader":"Voice Reader: SPEC 1.5, 12 LOCKS, 259 критериев QA, отдельная независимая приёмка; не регрессировать принятые критерии.",
+ "tctrust24/sova-smart-clipboard":"Smart Clipboard: утверждённые SSC-U001–U265; сохранить подтверждённые результаты, проверить дельту актуальной сборки.",
+ "tctrust24/sova-telegram-assistant":"Telegram Assistant: исходное ТЗ, F029 только при разрешённой идентичности и существующем авторизованном канале; не создавать дубли.",
+ "tctrust24/sova-scene-studio":"Scene Studio: исходные COPY/HIST/ID и LOCKS, ZERO PAID GENERATION; никаких платных генераций.",
+ "tctrust24/sova-chrome-qa":"Video Studio: действующая матрица и этапы текущей ветки; выполнять только предусмотренные критерии, доказательства OWNER-CONTROL.",
+ "tctrust24/sova-browser-control":"Browser Control: исходные 72 критерия, pairing, owner consent и STOP владельца; не обходить проверку подключения."
+};
+function presetInstruction(p:any,cmd:string,route:any){
+ const outcome=PROJECT_OUTCOMES[p.repository.toLowerCase()]??"Используй только утверждённое ТЗ и последний подтверждённый этап именно этой существующей беседы/ветки.";
+ return [(cmd==="resume"?"Возобновить только существующую песочницу, не создавать новую.":INSTRUCTIONS[cmd]||"Продолжить утверждённое поручение."),
+ "Проект: "+p.repository+" / "+p.branch+"; GitHub HEAD: "+route.head_sha+".",outcome,
+ "Перед любыми изменениями сверить действующее ТЗ, актуальный HEAD, последний независимо принятый этап и незакрытые критерии. Выполнить только следующий разрешённый объём, не повторять PASS и не придумывать этапы. Если этап, критерии, STOP-GATE или 0 USD невозможно подтвердить — остановиться с точным доказательством блокировки, не обходить ограничения. По завершении вернуть фактический отчёт, критерии PASS/FAIL/OPEN, HEAD и ссылки на проверяемые артефакты. Сохранить исходники и отчёт в существующей ветке при разрешении ТЗ."
+ ].join("\n");
+}
+async function previewQuick(id:string,cmd:string){
+ if(!WRITE_COMMANDS.has(cmd))throw Error("Команда не предусмотрена");
+ const raw=await rawProject(id),p=summarize(raw),route=await routeAuthority(p,raw);
+ await reconcile(p);await checkSibling(p);
+ const pending=await db("ohcc_operations",{phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"repository",limit:"1000"});
+ if(pending.length>=1000||pending.some((x:any)=>String(x.repository).toLowerCase()===p.repository.toLowerCase()))throw Error("Операция уже выполняется или требует сверки. Откройте историю.");
+ const first=p.sandbox==="PAUSED"?"resume":cmd;
+ const instruction=presetInstruction(p,cmd,route);
+ const firstInstruction=presetInstruction(p,first,route);
+ // Same state/cost validation as actual dispatch; synthetic record is not stored.
+ await checkWrite(raw,first,"preview",{route,approvals:[{id:"preview"}]});
+ const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction};
+ return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:first!==cmd?"Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
+}
+async function deterministicUuid(value:any){
+ const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify(value))));
+ digest[6]=(digest[6]&15)|64;digest[8]=(digest[8]&63)|128;return uuid(hex(digest.slice(0,16)));
+}
+async function quickLaunch(body:any){
+ if(body.approved!==true||!UUID.test(String(body.requestId||"")))throw Error("Требуется одно подтверждение конкретного поручения");
+ const id=normalizeId(String(body.id||"")),cmd=String(body.command||"");
+ const preview=await previewQuick(id,cmd),b=preview.binding,p=preview.project;
+ if(JSON.stringify(body.binding)!==JSON.stringify(b))throw Error("Состояние или допуск изменились. Откройте команду заново.");
+ const firstId=await deterministicUuid(["quick",id,body.requestId,b.first]);
+ const secondId=await deterministicUuid(["quick",id,body.requestId,cmd]);
+ const common={task_id:id,project_id:id,repository:p.repository,branch:p.branch,generation:b.generation,head_sha:b.head,model_name:ZERO_MODEL,owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()};
+ const first={...common,id:firstId,command:b.first,body:b.firstInstruction,depends_on:null};
+ const rows:any[]=[first];
+ if(b.first!==cmd)rows.push({...common,id:secondId,command:cmd,body:b.instruction,depends_on:await approvalRequestId(id,firstId,b.first)});
+ await db("ohcc_approvals",{on_conflict:"id"},"POST",rows,"resolution=ignore-duplicates,return=representation");
+ const result=await writeCommand(b.first,id,true,body.requestId,firstId);
+ return {...result,followup:b.first!==cmd,message:result.ok?(b.first!==cmd?"Восстановление принято. Утверждённое поручение отправится после подтверждённой готовности существующей среды.":"Поручение принято OpenHands; результат будет проверен отдельно."):result.error};
+}
+async function runApprovedFollowup(){
+ if(!writesEnabled())return;
+ const rows=await db("ohcc_approvals",{enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),depends_on:"not.is.null",owner_id:"eq."+OWNER_ID,select:"*",limit:"100"});
+ if(rows.length>=100)throw Error("Очередь продолжений неполна");
+ for(const a of rows){
+   if(!a.depends_on||!UUID.test(a.depends_on))continue;
+   const parent=await db("ohcc_operations",{request_id:"eq."+a.depends_on,task_id:"eq."+a.task_id,phase:"eq.VERIFIED",command:"eq.resume",select:"request_id,phase"});
+   if(parent.length!==1||parent[0].phase!=="VERIFIED")continue;
+   const rid=await approvalRequestId(a.task_id,a.id,a.command);
+   if((await db("ohcc_operations",{request_id:"eq."+rid,select:"request_id"})).length)continue;
+   try{const p=await getProject(a.task_id),r=await readiness(p,a.command,a.id);if(!r.allowed)continue;await writeCommand(a.command,a.task_id,true,crypto.randomUUID(),a.id);return;}catch{/* No blind retries; journal controls uncertain dispatch. */}
+ }
+}
 async function ownerIntents(){
  const rows=await db("ohcc_approvals",{owner_id:"eq."+OWNER_ID,select:"id,repository,task_id,command,body,enabled,valid_until,created_at",order:"created_at.desc",limit:"25"});
  return rows.map((a:any)=>({id:a.id,repository:a.repository,task_id:a.task_id,command:a.command,body:a.body,status:!a.enabled||Date.parse(a.valid_until)<=Date.now()?"EXPIRED":"REGISTERED",detail:a.valid_until}));
@@ -838,6 +908,7 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
   }
   let delivered=0;
   for(const n of notices)if(await alertOwner(n,n.is_test===true))delivered++;
+  if(!ownerAuthorized&&body.test!==true)await runApprovedFollowup().catch(()=>{});
   let autoResult=null;
   if(!ownerAuthorized&&body.test!==true&&backgroundEnabled()){
     try{const x=await runNext(true);autoResult={ok:x.ok,phase:x.phase??null,requestId:x.requestId??null,message:x.message??x.error??null};}catch(e){autoResult={ok:false,message:e instanceof Error?e.message:"Не подтверждено"};}
@@ -990,6 +1061,8 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if(body.action==="quick_preview")return json(await previewQuick(String(body.id||""),String(body.command||"")));
+    if(body.action==="quick_launch"){const result=await quickLaunch(body);return json({...result,text:russianReport(result)});}
     if(body.action==="policy_info")return json(await policyInfo(String(body.id||"")));
     if(body.action==="configure_policy")return json(await configurePolicy(body));
     if(body.action==="queue")return json({ok:true,queue:await localQueue(),intents:await ownerIntents()});
