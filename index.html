@@ -58,6 +58,7 @@ button:disabled{opacity:.45}
 <button id="queueShow">Очередь утверждённых поручений</button><button id="queueRun">Выполнить следующее разрешённое AUTO-поручение</button>
 <div id="approvalPanel" class="card" hidden><label for="instructionText">Точное поручение для выбранного разработчика</label><textarea id="instructionText" rows="5" maxlength="12000" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea><div class="small">Утверждение на 1 час. Не отменяет LOCKS, STOP-GATE, проверку 0 USD и очередь EDS.</div><button id="saveApproval" class="primary">Утвердить поручение</button><button id="cancelApproval">Отмена</button></div>
 <div id="priorityPanel" class="card" hidden><label for="priorityValue">Локальный приоритет (1–100)</label><input id="priorityValue" type="number" min="1" max="100" step="1" inputmode="numeric" style="width:100%;padding:12px;margin:8px 0;font:inherit"><button id="savePriority" class="primary">Сохранить приоритет</button><button id="cancelPriority">Отмена</button><div class="small">Только Control Center. EDS не изменяется.</div></div>
+<button id="notificationsShow" type="button">Оповещения об остановках</button>
 <h2>Результат операции</h2>
 <pre id="result" aria-live="polite">Авторизация...</pre>
 <script>
@@ -96,6 +97,8 @@ const commands = {
   settings: "Настройки",
   help: "Справка"
 };
+const requestedProject=new URLSearchParams(location.search).get("project")||"";
+let selectFromNotification=/^[0-9a-f]{32}$/.test(requestedProject)?requestedProject:"";
 let cursor = null;
 let busy = false;
 let priorityTask="";
@@ -185,6 +188,9 @@ async function load(reset){
   data.projects.forEach(addProject);
   if([...selected.options].some(o=>o.value===remembered))selected.value=remembered;
   cursor=data.next;
+  if(selectFromNotification&&[...selected.options].some(o=>o.value===selectFromNotification)){selected.value=selectFromNotification;selectFromNotification="";document.getElementById("management").scrollIntoView({block:"start"});}
+  else if(selectFromNotification&&cursor){setTimeout(()=>load(false),0);}
+  else if(selectFromNotification){output("Проект из уведомления не найден.");selectFromNotification="";}
   more.hidden=!cursor;
 
   document.getElementById("summary").textContent=
@@ -288,6 +294,7 @@ async function checkWebhook(){
 document.getElementById("refresh").onclick=()=>load(true);
 more.onclick=()=>load(false);
 
+document.getElementById("notificationsShow").onclick=async()=>{if(busy)return;busy=true;try{const d=await api("notifications");output("Последняя проверка: "+(d.monitor?.last_scan?new Date(d.monitor.last_scan).toLocaleString():"ещё не выполнена")+" · проектов: "+(d.monitor?.scanned??0)+"\n"+d.notifications.map(n=>(n.is_test?"Диагностика · ":"")+n.repository+" · "+ru(n.execution)+" / "+ru(n.sandbox)+" · "+(n.delivery==="SENT"?"Telegram: отправлено":"доставка не подтверждена")+" · "+new Date(n.detected_at).toLocaleString()).join("\n"));}catch(e){output(e.message)}finally{busy=false}};
 checkWebhook();load(true);
 </script>
 </body>
