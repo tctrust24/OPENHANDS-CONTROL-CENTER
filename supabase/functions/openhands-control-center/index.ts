@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC2";
+const VERSION = "6.0-RC3";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -232,24 +232,43 @@ function displayTitle(value:unknown,id:string){
  const t=typeof value==="string"?value.trim().replace(/[\x00-\x1f]/g," ").slice(0,120):"";
  return t&&!/(token|password|secret|api[-_ ]?key|https?:|ghp_|github_pat_)/i.test(t)?t:"Среда "+id.slice(0,8);
 }
+const RECOVERED_IDENTITY = Symbol("ohcc_verified_identity");
+const RECOVERY_SOURCE = "OPENHANDS_RESULT_GITHUB";
 function summarize(raw: any) {
-  const id = normalizeId(
-    raw.app_conversation_id || raw.id || raw.conversation_id
-  );
-
-  const repository = safeRepo(
-    raw.selected_repository || raw.repository
-  );
-
+  const id = normalizeId(raw.app_conversation_id || raw.id || raw.conversation_id);
+  const directRepository = safeRepo(raw.selected_repository || raw.repository);
+  const directBranch = safeBranch(raw.selected_branch || raw.branch);
+  const binding=raw[RECOVERED_IDENTITY];
+  const repository=directRepository??binding?.repository??null;
+  const branch=directBranch??binding?.branch??null;
   let agentId:string|null=null;try{agentId=normalizeId(raw.agent_server_conversation_id||raw.task_id);}catch{}
   return {
     id,agentId,sandboxId:typeof raw.sandbox_id==="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(raw.sandbox_id)?raw.sandbox_id:null,
-    repository,
-    name: repository?.split("/")[1] || displayTitle(raw.title ?? raw.name, id),
-    branch: safeBranch(raw.selected_branch || raw.branch),
-    execution: executionState(raw),
-    sandbox: safeState(raw.sandbox_status)
+    repository,name:repository?.split("/")[1] || displayTitle(raw.title ?? raw.name, id),branch,
+    execution:executionState(raw),sandbox:safeState(raw.sandbox_status),
+    identitySource:binding?RECOVERY_SOURCE:directRepository&&directBranch?"OPENHANDS_LIVE":"UNRESOLVED",
+    identityEvidenceSha:binding?.evidence_sha??null
   };
+}
+function applyVerifiedBinding(raw:any,row:any){
+  const p=summarize(raw);
+  if(p.repository&&p.branch||raw.archived===true||!row||row.task_id!==p.id||row.source!==RECOVERY_SOURCE||!safeRepo(row.repository)||!safeBranch(row.branch)||!/^[a-f0-9]{40}$/.test(row.evidence_sha||""))return raw;
+  const reportedRepos=[raw.selected_repository,raw.repository].filter(x=>x!=null&&x!=="");
+  const reportedBranches=[raw.selected_branch,raw.branch].filter(x=>x!=null&&x!=="");
+  if(reportedRepos.some(x=>!safeRepo(x)||String(x).toLowerCase()!==row.repository.toLowerCase())||reportedBranches.some(x=>!safeBranch(x)||x!==row.branch))return raw;
+  return {...raw,[RECOVERED_IDENTITY]:{repository:row.repository,branch:row.branch,evidence_sha:row.evidence_sha}};
+}
+async function recoverBindings(items:any[]){
+ const missing=items.map(x=>summarize(x)).filter(p=>!p.repository||!p.branch);
+ if(!missing.length)return items;
+ // Registry is backend-only, populated only from corroborated task-specific evidence.
+ // Never infer identity from task titles, repository names or a guessed default branch.
+ let rows:any[];
+ try{rows=await db("ohcc_identity_bindings",{task_id:"in.("+missing.map(p=>p.id).join(",")+")",select:"task_id,repository,branch,evidence_sha,source"});}catch{return items;}
+ if(!Array.isArray(rows))return items;
+ const resolved=items.map(x=>applyVerifiedBinding(x,rows.find(r=>r.task_id===summarize(x).id)));
+ for(const raw of resolved)if(raw[RECOVERED_IDENTITY]){const p=summarize(raw);console.info("OHCC_IDENTITY_RECOVERED",JSON.stringify({taskId:p.id,repository:p.repository,branch:p.branch,evidenceSha:p.identityEvidenceSha}));}
+ return resolved;
 }
 
 // A read may be retried once; mutations are never retried after an ambiguous error.
@@ -317,7 +336,7 @@ async function listProjects(cursor = "", register=true) {
   }
 
   const unique=new Map<string,any>();
-  for(const item of items){
+  for(const item of await recoverBindings(items)){
     const p=summarize(item);
     const previous=unique.get(p.id);
     if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox))throw Error("Противоречивые данные среды; список неполный");
@@ -340,23 +359,7 @@ async function listProjects(cursor = "", register=true) {
 }
 
 async function getProject(id: string) {
-  const normalized = normalizeId(id);
-
-  const result = await openhands(
-    "/api/v1/app-conversations",
-    { ids: normalized }
-  );
-
-  if (!Array.isArray(result) || result.length !== 1) {
-    throw new Error("Разработчик не найден");
-  }
-
-  const project = summarize(result[0]);
-
-  if (project.id !== normalized) {
-    throw new Error("Несовпадение идентификатора");
-  }
-
+  const project=summarize(await rawProject(id));
   try{await enrichAndRegister([project]);}catch{Object.assign(project,{catalogError:"Каталог Telegram недоступен"});}
   return project;
 }
@@ -403,7 +406,7 @@ async function enrichAndRegister(projects:any[]){
 async function rawProject(id:string) {
   const x=await openhands("/api/v1/app-conversations",{ids:normalizeId(id)});
   if(!Array.isArray(x)||x.length!==1||summarize(x[0]).id!==normalizeId(id)) throw Error("Идентичность среды не подтверждена");
-  return x[0];
+  return (await recoverBindings(x))[0];
 }
 
 async function events(id:string, all=false) {
@@ -431,7 +434,16 @@ async function githubHead(p:any){
  if(!response.ok)throw Error("GitHub HTTP "+response.status+" — проверьте доступ чтения OHCC_GITHUB_READ_TOKEN для закрытого репозитория.");
  const head=(await response.json())?.commit?.sha;
  if(!/^[a-f0-9]{40}$/i.test(head||""))throw Error("GitHub HEAD не подтверждён");
- return head.toLowerCase();
+ const normalized=head.toLowerCase();
+ if(p.identitySource===RECOVERY_SOURCE){
+  const evidence=p.identityEvidenceSha;
+  if(!/^[a-f0-9]{40}$/.test(evidence||""))throw Error("Доказательство привязки отсутствует");
+  if(evidence!==normalized){
+   const comparison=await githubJson(p,"/compare/"+evidence+"..."+normalized,true);
+   if(!comparison||comparison.status!=="ahead"||comparison.merge_base_commit?.sha!==evidence)throw Error("История подтверждённой ветки изменилась: требуется повторная проверка привязки");
+  }
+ }
+ return normalized;
 }
 async function policyInfo(id:string){
  const raw=await rawProject(id),p=summarize(raw);await enrichAndRegister([p]);
@@ -451,7 +463,7 @@ async function configurePolicy(body:any){
  return {ok:true,message:"Настройки Telegram сохранены. Поручение ещё не отправлено."};
 }
 async function routeAuthority(p:any,raw:any){
- if(!p.repository||!p.branch||raw.archived===true)throw Error("Среда или ветка не подтверждена");
+ if(!p.repository||!p.branch||raw.archived===true)throw Error("IDENTITY_UNRESOLVED: OpenHands не передал репозиторий или ветку; нет проверенной привязки этой среды. Команда не отправлена.");
  if(!writesEnabled())throw Error("Управление разработчиками отключено. OHCC_WRITE_DISABLED должен быть явно false после проверки.");
  const policies=await db("ohcc_direct_policy",{task_id:"eq."+p.id,select:"*"});
  const policy=policies[0];
@@ -1207,5 +1219,6 @@ Deno.serve(async (req: Request) => {
     );
   }
 });
+
 
 
