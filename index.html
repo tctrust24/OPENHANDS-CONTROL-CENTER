@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport"
  content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OpenHands Control Center 5.1</title>
+<title>OpenHands Control Center 5.2</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ button:disabled{opacity:.45}
 </style>
 </head>
 <body>
-<h1>OpenHands Control Center 5.1</h1>
+<h1>OpenHands Control Center 5.2</h1>
 <div class="sub">Управление разработчиками</div>
 <div id="webhook" class="small" role="status">Проверка Telegram…</div>
 <div class="grid"><button id="connectTelegram">Подключить Telegram</button><button id="selfTest">Проверить подключения</button><button id="monitorScan">Проверить проекты</button><button id="monitorTest">Тест оповещения</button></div>
@@ -57,16 +57,11 @@ button:disabled{opacity:.45}
 <button id="more" hidden>Следующая страница</button>
 <h2 id="management">Управление</h2>
 <select id="selected"><option value="">Выберите проект</option></select>
-<div id="commands" class="grid"></div>
+<button class="primary" id="quickStart">Запустить / продолжить разработку</button>
+<details><summary>Другие команды и диагностика</summary><div id="commands" class="grid"></div></details>
 <button id="queueShow">Очередь утверждённых поручений</button><button id="queueRun">Выполнить следующее разрешённое AUTO-поручение</button>
-<div id="policyPanel" class="card" hidden>
-<h2>Допуск проекта к управлению</h2><p id="policyInfo"></p>
-<label for="policyRestriction">Действующие ограничения проекта (ТЗ, LOCKS, STOP-GATE)</label>
-<textarea id="policyRestriction" rows="5" maxlength="4000" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea>
-<label><input type="checkbox" id="policyLocks"> Я проверил ограничения текущего GitHub HEAD; STOP-GATE не запрещает запуск.</label><br>
-<label><input type="checkbox" id="policyExclusive"> Я подтверждаю, что только Telegram будет отправлять поручения этой среде.</label>
-<button id="policySave" class="primary">Сохранить проверенный допуск</button><button id="policyCancel">Отмена</button></div>
-<div id="approvalPanel" class="card" hidden><label for="instructionText">Точное поручение для выбранного разработчика</label><textarea id="instructionText" rows="5" maxlength="11900" style="width:100%;margin:8px 0;padding:10px;font:inherit"></textarea><div class="small" id="approvalScope">Утверждение на 1 час. Не отменяет LOCKS, STOP-GATE и 0 USD.</div><label id="locksAttestationRow" hidden style="margin:10px 0"><input type="checkbox" id="locksAttested"> Подтверждаю, что проверил LOCKS и ограничения текущей версии.</label><button id="saveApproval" class="primary">Утвердить поручение</button><button id="cancelApproval">Отмена</button></div>
+<div hidden id="policyPanel"></div><div hidden id="approvalPanel"></div>
+<div class="card" id="quickPreview" hidden><h2>Готовое поручение</h2><p id="quickTarget"></p><pre id="quickText"></pre><button class="primary" id="quickConfirm">Подтвердить и выполнить</button><button id="quickCancel">Отмена</button></div>
 <div id="priorityPanel" class="card" hidden><label for="priorityValue">Локальный приоритет (1–100)</label><input id="priorityValue" type="number" min="1" max="100" step="1" inputmode="numeric" style="width:100%;padding:12px;margin:8px 0;font:inherit"><button id="savePriority" class="primary">Сохранить приоритет</button><button id="cancelPriority">Отмена</button><div class="small">Только Control Center.</div></div>
 <button id="notificationsShow" type="button">Оповещения об остановках</button>
 <h2>Результат операции</h2>
@@ -150,7 +145,7 @@ async function api(action, data = {}, allowFailedCheck = false){
  }catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил вовремя. Если это запуск, не повторяйте: откройте историю.");throw e;}finally{clearTimeout(timeout);}
 }
 
-function resetForms(){for(const id of ["policyPanel","approvalPanel","priorityPanel"])document.getElementById(id).hidden=true;for(const id of ["approvalChoice","approvalUse"])document.getElementById(id)?.remove();policyTask="";policyBinding=null;approvalTask="";approvalCommand="";approvalBinding=null;priorityTask="";}
+function resetForms(){for(const id of ["policyPanel","approvalPanel","priorityPanel","quickPreview"])document.getElementById(id).hidden=true;for(const id of ["approvalChoice","approvalUse"])document.getElementById(id)?.remove();policyTask="";policyBinding=null;approvalTask="";approvalCommand="";approvalBinding=null;priorityTask="";quickPlan=null;}
 selected.addEventListener("change",resetForms);
 function setBusy(value){busy=value;selected.disabled=value;}
 
@@ -229,31 +224,38 @@ function confirmAction(label){
   resolve(window.confirm(label));
  });
 }
-let policyTask="",policyBinding=null;
+let policyTask="",policyBinding=null,quickPlan=null;
 async function showPolicy(id){
  const d=await api("policy_info",{id});
- const panel=document.getElementById("policyPanel");
- policyTask=id;policyBinding=d;
- document.getElementById("policyInfo").textContent=d.project.name+" · "+(d.project.repository||"Репозиторий не подтверждён")+" / "+(d.project.branch||"Ветка не подтверждена")+"\nHEAD: "+(d.head||"не подтверждён")+"\n"+(d.reason||"Проверьте ограничения и подтвердите независимое управление.");
- document.getElementById("policyRestriction").value=d.policy.restriction||"";
- if(d.externalRestriction)document.getElementById("policyInfo").textContent+="\nСохранённые внешние ограничения: "+d.externalRestriction;
- document.getElementById("policyLocks").checked=false;document.getElementById("policyExclusive").checked=false;
- document.getElementById("policySave").disabled=!d.canConfigure;
- panel.hidden=false;panel.scrollIntoView({block:"start"});output(d.reason||"Подтвердите проверку проекта. Поручение пока не отправлено.");
+ output("Допуск: "+d.project.name+" / "+(d.project.branch||"не подтверждена")+"\nHEAD: "+(d.head||"не подтверждён")+"\n"+(d.policy.exclusive&&!d.policy.stopGate&&d.policy.checkedSha===d.head?"Проверенный допуск сохранён.":"Требуется подготовка допуска по утверждённому ТЗ. Никаких поручений не отправлено.")+"\n"+(d.policy.restriction||"Ограничения пока не зарегистрированы."));
 }
-document.getElementById("policyCancel").onclick=()=>{document.getElementById("policyPanel").hidden=true;policyTask="";policyBinding=null;};
-document.getElementById("policySave").onclick=async()=>{
- if(busy||!policyBinding||policyTask!==selected.value)return;
- setBusy(true);try{
- const d=await api("configure_policy",{id:policyTask,head:policyBinding.head,generation:policyBinding.policy.generation,externalRestriction:policyBinding.externalRestriction,restriction:document.getElementById("policyRestriction").value,approved:true,locksAttested:document.getElementById("policyLocks").checked,exclusiveAttested:document.getElementById("policyExclusive").checked});
- output(d.message+" Теперь повторно выберите нужную команду.");document.getElementById("policyPanel").hidden=true;policyTask="";policyBinding=null;
- }catch(e){output(e.message)}finally{setBusy(false)}
+async function quickOpen(cmd){
+ if(busy)return;if(!selected.value){output("Сначала выберите проект.");return;}
+ const id=selected.value;setBusy(true);document.getElementById("quickPreview").hidden=true;quickPlan=null;
+ try{
+  const d=await api("quick_preview",{id,command:cmd});
+  if(selected.value!==id)throw Error("Проект изменился");
+  quickPlan=d;
+  document.getElementById("quickTarget").textContent=d.project.name+" · "+d.project.branch+(d.binding.first!==cmd?" · восстановление и затем отправка":"");
+  document.getElementById("quickText").textContent=d.binding.instruction+"\n\nОграничения: "+d.binding.restriction;
+  document.getElementById("quickPreview").hidden=false;
+  document.getElementById("quickPreview").scrollIntoView({block:"start"});output("Команда подготовлена сервером. Ввод текста не требуется.");
+ }catch(e){output(e.message);result.scrollIntoView({block:"start"})}finally{setBusy(false)}
+}
+document.getElementById("quickStart").onclick=()=>quickOpen("continue");
+document.getElementById("quickCancel").onclick=()=>{quickPlan=null;document.getElementById("quickPreview").hidden=true;};
+document.getElementById("quickConfirm").onclick=async()=>{
+ if(busy||!quickPlan||selected.value!==quickPlan.project.id)return;
+ const d=quickPlan;quickPlan=null;document.getElementById("quickPreview").hidden=true;setBusy(true);
+ try{const x=await api("quick_launch",{id:d.project.id,command:d.binding.command,binding:d.binding,requestId:d.requestId,approved:true});output(x.text||x.message);}
+ catch(e){output(e.message)}finally{setBusy(false);result.scrollIntoView({block:"start"})}
 };
 Object.entries(commands).forEach(([name,label])=>{
  const button=document.createElement("button");
- button.textContent=label;
+ button.textContent=label;if(name==="create"||name==="stop")button.disabled=true;
  button.onclick=async()=>{
   if(busy)return;
+  if(WRITE.has(name))return quickOpen(name);
   if(name==="projects"||name==="sync")return load(true);
   if(name==="locks"&&selected.value){setBusy(true);try{await showPolicy(selected.value)}catch(e){output(e.message)}finally{setBusy(false)}return;}
   if(name==="create"||name==="stop"){output("Операция запрещена: новые среды не создаются, работающие разработчики не останавливаются.");return;}
@@ -264,30 +266,6 @@ Object.entries(commands).forEach(([name,label])=>{
    let approved=false,priority;
    output("Выполняется: "+label+"…");
    let approvalId="";
-   if(WRITE.has(name)){
-    let check=await api("preflight",{command:name,id});
-    let r=check.readiness;
-    if(r.approvals?.length>1&&(r.allowed||r.reason?.includes("APPROVAL_SELECT"))){
-      output("Выберите конкретное утверждение в списке ниже."); 
-      const options=document.createElement("select");options.id="approvalChoice";
-      for(const a of r.approvals){const o=new Option(a.instruction+" · "+a.expires+" · "+a.id.slice(0,8),a.id);options.add(o);}
-      const old=document.getElementById("approvalChoice");if(old)old.remove();
-      const oldButton=document.getElementById("approvalUse");if(oldButton)oldButton.remove();
-      const use=document.createElement("button");use.id="approvalUse";use.textContent="Проверить и отправить выбранное поручение";
-      use.onclick=async()=>{if(busy||selected.value!==id)return;setBusy(true);try{const choice=options.value;const check=await api("preflight",{command:name,id,approvalId:choice});if(!check.readiness.allowed){output(check.readiness.reason);return;}if(!await confirmAction("Отправить выбранное утверждение?"))return;if(selected.value!==id)throw Error("Проект изменился.");const data=await api("command",{command:name,id,approved:true,approvalId:choice});output(data.text);}catch(e){output(e.message)}finally{setBusy(false);options.remove();use.remove();}};
-      result.after(options,use);return;
-    }
-    if(!r.allowed){
-      if(!r.canApprove){await showPolicy(id);return;}
-      output((check.project.sandbox==="PAUSED"&&name!=="resume"?"Среда приостановлена: выберите «Возобновить разработчика», затем повторите поручение.\n":"")+"Запуск запрещён.\n"+r.reason+"\nДействующих утверждений: "+(r.currentApprovals===null?"не проверено":r.currentApprovals));
-      if(r.canApprove&&(r.currentApprovals===0||r.currentApprovals===null)){approvalTask=id;approvalCommand=name;approvalBinding=r.approvalBinding;document.getElementById("instructionText").value="";document.getElementById("approvalScope").textContent="Ограничения проекта: "+(r.restriction||"не подтверждены")+". Срок 1 час.";document.getElementById("locksAttested").checked=false;document.getElementById("locksAttestationRow").hidden=false;document.getElementById("approvalPanel").hidden=false;document.getElementById("approvalPanel").scrollIntoView({block:"start"});}
-      return;
-    }
-    approvalId=r.approvals?.[0]?.id||"";
-    output("Утверждённое поручение:\n"+(r.approvals?.[0]?.instruction||"")+"\n"+label);
-    approved=await confirmAction(("Отправить действующее утверждённое поручение через Telegram? ")+label);
-    if(!approved){output("Операция отменена.");return;}
-   }
    if(name==="auto"||name==="manual"){approved=await confirmAction("Изменить режим только Control Center?");if(!approved)return;}
    if(name==="priority"){
     const current=await api("command",{command:name,id});
@@ -308,20 +286,6 @@ Object.entries(commands).forEach(([name,label])=>{
 });
 document.getElementById("queueShow").onclick=async()=>{if(busy)return;setBusy(true);try{const d=await api("queue");output((d.queue.length?d.queue.map(a=>a.repository+" · "+(a.source||"OHCC")+" · "+a.command+" · P"+a.priority+" · "+a.mode+" · "+a.valid_until).join("\n"):"Очередь готовых поручений пуста.")+"\n\n"+(d.intents||[]).map(i=>i.repository+" · "+i.command+" · "+(i.status==="REGISTERED"?"Зарегистрировано":i.status==="EXPIRED"?"Истёк срок":"Ожидает допуска")+" · "+(i.detail||"")+"\n"+(i.body||"")).join("\n\n"));}catch(e){output(e.message)}finally{setBusy(false)}};
 document.getElementById("queueRun").onclick=async()=>{if(busy)return;setBusy(true);try{if(!await confirmAction("Запустить одно следующее утверждённое поручение по приоритету?"))return;const d=await api("run_next",{approved:true});output(d.text||d.message);}catch(e){output(e.message)}finally{setBusy(false)}};
-document.getElementById("cancelApproval").onclick=()=>{document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";};
-document.getElementById("saveApproval").onclick=async()=>{
- if(busy||!approvalTask||selected.value!==approvalTask)return;
- const instruction=document.getElementById("instructionText").value.trim();
- if(!instruction){output("Введите точное поручение.");return;}
- if(!document.getElementById("locksAttested").checked){output("Подтвердите LOCKS.");return;}
- setBusy(true);try{
-  if(!await confirmAction("Утвердить это точное поручение на 1 час? После утверждения запустите команду отдельно."))return;
-  if(selected.value!==approvalTask)throw Error("Проект изменился.");
-  const data=await api("approve_instruction",{id:approvalTask,command:approvalCommand,instruction,approved:true,locksAttested:document.getElementById("locksAttested").checked,binding:approvalBinding});
-  document.getElementById("approvalPanel").hidden=true;approvalTask="";approvalCommand="";
-  output(data.message+"\nID: "+(data.approvalId||data.intentId||"не подтверждён"));
- }catch(e){output(e.message)}finally{setBusy(false)}
-};
 document.getElementById("cancelPriority").onclick=()=>{document.getElementById("priorityPanel").hidden=true;priorityTask="";};
 document.getElementById("savePriority").onclick=async()=>{
  if(busy||!priorityTask)return;
