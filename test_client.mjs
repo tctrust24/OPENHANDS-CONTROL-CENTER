@@ -5,9 +5,9 @@ class E{constructor(tag){this.tagName=tag;this.children=[];this.dataset={};this.
 const find=(e,p)=>{if(!e||typeof e!=="object")return null;if(p(e))return e;for(const c of e.children||[]){const x=find(c,p);if(x)return x}return null};
 const byText=(e,v)=>find(e,x=>x.tagName==="button"&&x.textContent===v);
 const text=e=>!e?"":typeof e==="string"?e:(e.textContent||"")+" "+(e.children||[]).map(text).join(" ");
-function fixture({auth=true,active=false,gate=false,disabled=false,cost=false,docs=true}={}){
+function fixture({auth=true,active=false,gate=false,disabled=false,cost=false,docs=true,recovered=false,unresolved=false}={}){
  const ids=Object.fromEntries(["#screen","#notice","#modal","#modal-content","#refresh"].map(k=>[k,new E("div")]));const nav=["home","projects","reports","commands","settings"].map(k=>{const el=new E("button");el.dataset.page=k;return el});
- const project={id:"a".repeat(32),name:"TEST PROJECT",repository:"tctrust24/test-project",branch:"main",execution:active?"RUNNING":"FINISHED",sandbox:"READY"};
+ const project={id:"a".repeat(32),name:"TEST PROJECT",repository:"tctrust24/test-project",branch:unresolved?null:"main",identitySource:recovered?"OPENHANDS_RESULT_GITHUB":unresolved?"UNRESOLVED":"OPENHANDS_LIVE",identityEvidenceSha:recovered?"b".repeat(40):null,execution:active?"RUNNING":"FINISHED",sandbox:"READY"};
  const sha="b".repeat(40),requests=[],clipboard=[];
  const document={querySelector:q=>ids[q],querySelectorAll:q=>nav,createElement:t=>new E(t)};
  const window={Telegram:auth?{WebApp:{initData:"mock",ready(){},expand(){}}}:undefined,addEventListener(){}};
@@ -18,10 +18,10 @@ function fixture({auth=true,active=false,gate=false,disabled=false,cost=false,do
  case "structured_report":return Response.json({ok:true,report:{state:"REPORTED",percent:80,total:10,pass:8,fail:1,open:1,groups:[{kind:"browser",total:10,pass:8,fail:1,open:1}],issues:[{id:"A",stage:"2",status:"fail"}],detail:"Reported",lastDeveloperMessage:{text:"test result",timestamp:"2026-01-01"}}});
  case "command":return Response.json({ok:true,operations:[]});
  case "configure_policy":{gate=false;pinfo.policy.exclusive=true;pinfo.policy.stopGate=false;return Response.json({ok:true,message:"Rules saved"});}
- case "quick_preview":if(disabled)return Response.json({ok:false,error:"OHCC_WRITE_DISABLED"},{status:400});if(gate)return Response.json({ok:false,error:"Нужно подтвердить правила проекта в Telegram один раз для текущего GitHub HEAD."},{status:400});if(cost)return Response.json({ok:false,error:"COST_UNVERIFIED"},{status:400});return Response.json(active?{ok:true,alreadyRunning:true,message:"already working"}:{ok:true,project,binding:{instruction:"instruction",restriction:"restriction"},requestId:"req",message:"preview"});
+ case "quick_preview":if(unresolved)return Response.json({ok:false,error:"IDENTITY_UNRESOLVED"},{status:400});if(disabled)return Response.json({ok:false,error:"OHCC_WRITE_DISABLED"},{status:400});if(gate)return Response.json({ok:false,error:"Нужно подтвердить правила проекта в Telegram один раз для текущего GitHub HEAD."},{status:400});if(cost)return Response.json({ok:false,error:"COST_UNVERIFIED"},{status:400});return Response.json(active?{ok:true,alreadyRunning:true,message:"already working"}:{ok:true,project,binding:{instruction:"instruction",restriction:"restriction"},requestId:"req",message:"preview"});
  case "quick_launch":return Response.json({ok:true,message:"Accepted"});
  case "notifications":return Response.json({ok:true,notifications:[]});
- case "self_test":return Response.json({ok:true,version:"6.0-RC2",writeEnabled:true,checks:{telegram:{ok:true},github:{ok:true}}});
+ case "self_test":return Response.json({ok:true,version:"6.0-RC3",writeEnabled:true,checks:{telegram:{ok:true},github:{ok:true}}});
  default:return Response.json({ok:true,message:"done"});}};
  const context=vm.createContext({document,window,location:{search:""},navigator:{clipboard:{writeText:async t=>clipboard.push(t)}},fetch,Response,AbortController,URLSearchParams,setTimeout,clearTimeout,console});vm.runInContext(code,context);
  const tick=()=>new Promise(r=>setTimeout(r,5));return {ids,nav,requests,clipboard,tick};
@@ -34,7 +34,7 @@ test("one confirmed launch invokes correct API",async()=>{const f=fixture();awai
 test("active worker never shows launch confirm",async()=>{const f=fixture({active:true});await f.tick();f.nav[1].onclick();find(f.ids["#screen"],x=>x.className==="project").onclick();await f.tick();byText(f.ids["#screen"],"Запустить / продолжить").onclick();await f.tick();assert.equal(f.ids["#modal"].open,false);assert.ok(!f.requests.some(x=>x.action==="quick_launch"));});
 test("reports navigation reads notifications",async()=>{const f=fixture();await f.tick();f.nav[2].onclick();await f.tick();assert.ok(f.requests.some(x=>x.action==="notifications"));assert.match(text(f.ids["#screen"]),/TEST PROJECT/);});
 test("all command templates clickable",async()=>{const f=fixture();await f.tick();f.nav[3].onclick();const list=f.ids["#screen"].children.filter(x=>x.className==="card");assert.equal(list.length,18);for(const c of list){await byText(c,"Скопировать команду").onclick();}assert.equal(f.clipboard.length,18);assert.ok(f.clipboard.every(s=>s.length>100));});
-test("settings checks version and integration",async()=>{const f=fixture();await f.tick();f.nav[4].onclick();await f.tick();assert.match(text(f.ids["#screen"]),/6.0-RC2/);assert.match(text(f.ids["#screen"]),/PASS/);});
+test("settings checks version and integration",async()=>{const f=fixture();await f.tick();f.nav[4].onclick();await f.tick();assert.match(text(f.ids["#screen"]),/6.0-RC3/);assert.match(text(f.ids["#screen"]),/PASS/);});
 test("client actions present in server",async()=>{const server=await fs.readFile(new URL("./supabase/functions/openhands-control-center/index.ts",import.meta.url),"utf8");const actions=[...new Set([...code.matchAll(/api\("([^"]+)"/g)].map(m=>m[1]))];for(const a of actions)assert.ok(server.includes('body.action==="'+a+'"')||server.includes('body.action === "'+a+'"'),a);assert.ok(server.includes('const PROJECT_URL = "https://ebhvdcncwxymbonwonzh.supabase.co"'));});
 
 
@@ -43,3 +43,7 @@ test("policy gate directly opens project rules, no premature write",async()=>{co
 test("no docs means no permission or launch",async()=>{const f=fixture({gate:true,docs:false});await openLaunch(f);assert.match(text(f.ids["#modal-content"]),/Нет подтверждённых инженерных/);assert.ok(!byText(f.ids["#modal-content"],"Сохранить и подготовить поручение"));assert.ok(!f.requests.some(x=>x.action==="configure_policy"||x.action==="quick_launch"));});
 test("server disabled clear diagnostic",async()=>{const f=fixture({disabled:true});await openLaunch(f);assert.match(text(f.ids["#modal-content"]),/На сервере отключена/);assert.ok(!f.requests.some(x=>x.action==="quick_launch"));});
 test("unknown cost no launch",async()=>{const f=fixture({cost:true});await openLaunch(f);assert.match(text(f.ids["#modal-content"]),/Не подтверждена стоимость/);assert.ok(!f.requests.some(x=>x.action==="quick_launch"));});
+
+
+test("recovered identity displayed as evidence, not live metadata",async()=>{const f=fixture({recovered:true});await openLaunch(f);assert.match(text(f.ids["#screen"]),/Привязка восстановлена по отчёту OpenHands и GitHub/);assert.ok(!f.requests.some(x=>x.action==="quick_launch"));});
+test("unresolved identity clearly stops wrong-project dispatch",async()=>{const f=fixture({unresolved:true});await openLaunch(f);assert.match(text(f.ids["#modal-content"]),/Привязка среды не установлена/);assert.ok(!f.requests.some(x=>x.action==="quick_launch"));});
