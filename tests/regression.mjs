@@ -6,7 +6,7 @@ let handle; const env={TELEGRAM_BOT_TOKEN:'test-token',TELEGRAM_OWNER_ID:'123456
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>handle=f};
 const id='11111111111141118111111111111111';
 const project={id,selected_repository:'tctrust24/TEST',selected_branch:'main',execution_status:'RUNNING',sandbox_status:'RUNNING'};
-let mutations=0; let webhook=""; let installations=0;
+let readTimeouts=0,readAttempts=0;let mutations=0; let webhook=""; let installations=0;
 globalThis.fetch=async (url,opts={})=>{
  url=new URL(url);
  if(url.hostname==="api.telegram.org"){
@@ -14,6 +14,7 @@ globalThis.fetch=async (url,opts={})=>{
   if(url.pathname.endsWith("/setWebhook")){const b=JSON.parse(opts.body);assert.equal(b.secret_token,"test-hook");assert.equal(b.drop_pending_updates,false);webhook=b.url;installations++;return Response.json({ok:true,result:true});}
  }
  if(opts.method&&opts.method!=='GET') {mutations++;throw Error('unexpected write')}
+ if(url.pathname.endsWith('/app-conversations/search')){readAttempts++;if(readTimeouts>0){readTimeouts--;throw new DOMException('Signal timed out.','TimeoutError');}}
  if(url.pathname.endsWith('/app-conversations/search'))return Response.json({items:[project,{id:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}]});
  if(url.pathname.endsWith('/app-conversations'))return Response.json([project]);
  if(url.pathname.endsWith('/ohcc_operations'))return Response.json([]);
@@ -51,3 +52,10 @@ webhook="https://existing.example/webhook";w=await request({action:"webhook_setu
 webhook="";w=await request({action:"webhook_setup",initData:signed(),approved:true});assert.equal(w.status,200);assert.equal((await w.json()).webhookRegistered,true);assert.equal(installations,1);
 w=await request({action:"webhook_status",initData:signed()});assert.equal((await w.json()).webhookRegistered,true);
 console.log("PASS 5 webhook scenarios; mocked Telegram only");
+
+readTimeouts=1;let initial=readAttempts;
+r=await request({action:'list',initData:signed()});assert.equal(r.status,200);assert.equal(readAttempts-initial,2);
+readTimeouts=2;initial=readAttempts;
+r=await request({action:'list',initData:signed()});assert.equal(r.status,400);const timeout=await r.json();assert.match(timeout.error,/READ_TIMEOUT: OpenHands/);assert.equal(readAttempts-initial,2);
+assert.equal(mutations,0);
+console.log('PASS timeout retry read twice, explicit Russian failure, no mutation');
