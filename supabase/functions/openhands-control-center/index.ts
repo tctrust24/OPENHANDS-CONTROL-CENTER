@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC8";
+const VERSION = "6.0-RC9";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -663,6 +663,27 @@ async function activeProfile(raw:any){
  try{return parseActiveProfile(await openhands(path));}
  catch(e){throw Error("MODEL_UNVERIFIED: не удалось прочитать активный профиль OpenHands ("+(e instanceof Error?e.message:"нет ответа")+")");}
 }
+// Only non-sensitive flags: never request plaintext or encrypted secret content.
+function credentialFlags(data:any){
+ const booleanOrNull=(value:any)=>typeof value==="boolean"?value:null;
+ return {apiKeySet:booleanOrNull(data?.api_key_set),providerConnectionBroken:booleanOrNull(data?.provider_connection_broken),providerLinked:typeof data?.provider_connection_id==="string"&&!!data.provider_connection_id?true:null};
+}
+async function credentialProbe(raw:any,p:any,profile:any){
+ const org=raw?.organization_id??raw?.org_id??ENV("OHCC_OPENHANDS_ORG_ID");
+ const path=org?"/api/organizations/"+encodeURIComponent(org)+"/profiles":"/api/v1/settings/profiles";
+ let cloud=null,runtime=null,cloudError=null,runtimeError=null;
+ try{
+  const x=await openhands(path),a=x.profiles?.find((r:any)=>r.name===profile.name);
+  if(a)cloud=credentialFlags(a);
+ }catch{cloudError="Профиль Cloud недоступен";}
+ try{
+  const base=new URL(agentEventUrl(raw,p.agentId??p.id)).origin;
+  const r=await fetch(base+"/api/profiles",{headers:{"X-Session-API-Key":raw.session_api_key,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
+  if(!r.ok)runtimeError="HTTP "+r.status;
+  else{const x=await r.json();const a=x.profiles?.find((r:any)=>r.name===profile.name);runtime=a?credentialFlags(a):null;runtimeError=a?null:"Профиль отсутствует в runtime";}
+ }catch{runtimeError="Метаданные runtime недоступны";}
+ return {cloud,runtime,cloudError,runtimeError};
+}
 async function runtimeRouter(raw:any,p:any,method="GET",suffix="",body?:any){
  if(!["READY","RUNNING"].includes(p.sandbox)||typeof raw.session_api_key!=="string"||!raw.session_api_key)throw Error("MODEL_SWITCH_FAILED: runtime недоступен");
  const url=agentEventUrl(raw,p.agentId??p.id).replace(/\/events$/,"")+"/model_router"+suffix;
@@ -822,7 +843,7 @@ async function reconcile(p:any) {
           const fresh=summarize(await rawProject(p.id));
           if(!TERMINAL.has(fresh.execution)||fresh.sandbox==="STARTING"||fresh.id!==p.id)continue;
           if(found)await patchOperation(row.request_id,"VERIFIED",fresh.execution==="ERROR"?"Доставка подтверждена событием OpenHands; разработчик в ERROR. "+(failure?.reason??"Причина не подтверждена."):"Доставка подтверждена событием OpenHands; текущий статус: "+russianState(fresh.execution)+". QA не подтверждён.");
-          else if(terminalAccepted(row,fresh))await patchOperation(row.request_id,"VERIFIED","HTTP "+row.http_status+" — команда принята; два чтения OpenHands: "+russianState(fresh.execution)+"/"+russianState(fresh.sandbox)+". Событие доставки не найдено, результат разработки и QA не подтверждены. Новый запуск разрешён после повторной проверки.");
+          else if(terminalAccepted(row,fresh))await patchOperation(row.request_id,"VERIFIED","HTTP "+row.http_status+" — команда принята; два чтения OpenHands: "+russianState(fresh.execution)+"/"+russianState(fresh.sandbox)+". "+(fresh.execution==="ERROR"&&failure?failure.reason+". ":"")+"Событие доставки не найдено, результат разработки и QA не подтверждены. Новый запуск разрешён после повторной проверки.");
         }
       }catch{/* Unknown delivery or unavailable live state retains duplicate protection. */}
     }
@@ -1015,7 +1036,8 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
     if(body.preview===true){
       try{const x=await previewQuick(p.id,"continue");preview={ok:true,alreadyRunning:x.alreadyRunning??false,first:x.binding?.first??null,profile:x.binding?.profileName??null,model:x.binding?.model??null};}catch(e){preview={ok:false,error:e instanceof Error?e.message:"Не подтверждено"};}
     }
-    return json({ok:!!active&&!!router,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},active,router,activeError,routerError,preview});
+    const credentials=body.credentials===true&&active&&router?await credentialProbe(raw,p,active):null;
+    return json({ok:!!active&&!!router,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},active,router,activeError,routerError,preview,credentials});
   }
   // Narrow diagnostic using the existing authenticated monitor: no dispatch, notification or AUTO.
   if(body.reconcileOnly===true){
