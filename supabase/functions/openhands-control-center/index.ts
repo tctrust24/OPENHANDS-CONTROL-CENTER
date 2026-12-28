@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC7";
+const VERSION = "6.0-RC8";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -367,9 +367,9 @@ async function getProject(id: string) {
 const DB_KEY = ENV("SUPABASE_SERVICE_ROLE_KEY");
 const ACTIVE = new Set(["RUNNING","STARTING","UNKNOWN","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION","PAUSED","STUCK","DELETING"]);
 const TERMINAL = new Set(["FINISHED","STOPPED","ERROR","IDLE"]);
-const ZERO_MODEL = "openhands/deepseek-v4.1-flash";
+
 const WRITE_COMMANDS = new Set(["continue","fix","test","browser","ui","security","audit","build","resume"]);
-function exactZero(v:unknown){return v===0|| (typeof v==="string"&&/^0(?:\.0+)?$/.test(v));}
+
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 function uuid(id:string) { return id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"); }
 function safeText(value:unknown, max=200) {
@@ -531,12 +531,16 @@ async function routeAuthority(p:any,raw:any){
  if(policies.length!==1||policy.repository!==p.repository||policy.branch!==p.branch||policy.stop_gate!==false||policy.exclusive_control!==true||policy.external_restriction!==LOCAL_POLICY_MARKER||typeof policy.restriction!=="string"||!policy.restriction.trim())throw Error("Нужно подтвердить правила проекта в Telegram один раз для текущего GitHub HEAD.");
  const head=await githubHead(p);
  if(head!==policy.checked_sha)throw Error("GitHub HEAD изменился. Повторно проверьте LOCKS.");
- return {...policy,restriction:policy.restriction,project_id:p.id,head_sha:head,model_name:ZERO_MODEL};
+ const profile=await activeProfile(raw);
+ // Normalize only the old generic UI boilerplate, never user-authored or GitHub project constraints.
+ const oldDefault="Соблюдать действующие инструкции и LOCKS из подтверждённых документов GitHub HEAD "+head+". Не менять исходное ТЗ, не обходить STOP-GATE, не повторять PASS, не создавать среды, не останавливать работающие задачи, не использовать платные ресурсы.";
+ const restriction=policy.restriction===oldDefault?oldDefault.replace("не использовать платные ресурсы.","не использовать другие платные ресурсы; стоимость выбранной владельцем модели регулируется OpenHands. Проектные ограничения GitHub сохраняются."):policy.restriction;
+ return {...policy,restriction,project_id:p.id,head_sha:head,profile,model_name:profileBinding(profile)};
 }
 async function approvedCandidates(p:any,route:any,cmd:string,ownReservation=""){
  const rows=await db("ohcc_approvals",{task_id:"eq."+p.id,enabled:"eq.true",command:"eq."+cmd,owner_id:"eq."+OWNER_ID,valid_until:"gt."+new Date().toISOString(),select:"*",limit:"100"});
  if(rows.length>=100)throw Error("Очередь утверждений неполна");
- const matched=rows.filter((a:any)=>a.project_id===p.id&&a.repository===p.repository&&a.branch===p.branch&&String(a.generation)===String(route.generation)&&a.head_sha===route.head_sha&&a.model_name===ZERO_MODEL);
+ const matched=rows.filter((a:any)=>a.project_id===p.id&&a.repository===p.repository&&a.branch===p.branch&&String(a.generation)===String(route.generation)&&a.head_sha===route.head_sha&&a.model_name===route.model_name);
  const eligible:any[]=[];
  for(const a of matched){
   if(a.depends_on){const parent=await db("ohcc_operations",{request_id:"eq."+a.depends_on,task_id:"eq."+p.id,phase:"eq.VERIFIED",command:"eq.resume",select:"request_id,phase"});if(parent.length!==1||parent[0].phase!=="VERIFIED")continue;}
@@ -562,8 +566,9 @@ const PROJECT_OUTCOMES: Record<string,string> = {
 function presetInstruction(p:any,cmd:string,route:any){
  const outcome="Используй только утверждённое ТЗ и последний подтверждённый этап именно этой существующей беседы/ветки. Не подменяй существующие критерии шаблоном OHCC.";
  return [(cmd==="resume"?"Возобновить только существующую песочницу, не создавать новую.":INSTRUCTIONS[cmd]||"Продолжить утверждённое поручение."),
+ "Активный профиль OpenHands: "+route.profile.name+" · "+route.profile.model+". Токены выбранной модели оплачиваются по тарифу OpenHands/провайдера; другие платные ресурсы не разрешены.",
  "Проект: "+p.repository+" / "+p.branch+"; GitHub HEAD: "+route.head_sha+".",outcome,
- "Перед любыми изменениями сверить действующее ТЗ, актуальный HEAD, последний независимо принятый этап и незакрытые критерии. Выполнить только следующий разрешённый объём, не повторять PASS и не придумывать этапы. Если этап, критерии, STOP-GATE или 0 USD невозможно подтвердить — остановиться с точным доказательством блокировки, не обходить ограничения. По завершении вернуть фактический отчёт, критерии PASS/FAIL/OPEN, HEAD и ссылки на проверяемые артефакты. Если утверждён .ohcc/plan.json (schema ohcc.plan.v1), опубликуй .ohcc/report.json со schema ohcc.report.v1, tested_commit (SHA проверенного кода), stage, summary, results [{id,status,evidence,detail}]; не меняй знаменатель и не маркируй PASS без доказательства. Если плана нет — сохрани существующий отчёт, не выдумывай критерии. Сохранить исходники и отчёт в существующей ветке при разрешении ТЗ."
+ "Перед любыми изменениями сверить действующее ТЗ, актуальный HEAD, последний независимо принятый этап и незакрытые критерии. Выполнить только следующий разрешённый объём, не повторять PASS и не придумывать этапы. Если этап, критерии, STOP-GATE невозможно подтвердить — остановиться с точным доказательством блокировки, не обходить ограничения. По завершении вернуть фактический отчёт, критерии PASS/FAIL/OPEN, HEAD и ссылки на проверяемые артефакты. Если утверждён .ohcc/plan.json (schema ohcc.plan.v1), опубликуй .ohcc/report.json со schema ohcc.report.v1, tested_commit (SHA проверенного кода), stage, summary, results [{id,status,evidence,detail}]; не меняй знаменатель и не маркируй PASS без доказательства. Если плана нет — сохрани существующий отчёт, не выдумывай критерии. Сохранить исходники и отчёт в существующей ветке при разрешении ТЗ."
  ].join("\n");
 }
 async function previewQuick(id:string,cmd:string){
@@ -579,8 +584,8 @@ async function previewQuick(id:string,cmd:string){
  const firstInstruction=presetInstruction(p,first,route);
  // Same state/cost validation as actual dispatch; synthetic record is not stored.
  await checkWrite(raw,first,"preview",{route,approvals:[{id:"preview"}]});
- const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction};
- return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:first!==cmd?"Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
+ const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
+ return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:first!==cmd?"Активный профиль: "+route.profile.name+". Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
 }
 async function deterministicUuid(value:any){
  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify(value))));
@@ -608,7 +613,7 @@ async function quickLaunch(body:any){
  if(JSON.stringify(body.binding)!==JSON.stringify(b))throw Error("Состояние или допуск изменились. Откройте команду заново.");
  const firstId=await deterministicUuid(["quick",id,body.requestId,b.first]);
  const secondId=await deterministicUuid(["quick",id,body.requestId,cmd]);
- const common={task_id:id,project_id:id,repository:p.repository,branch:p.branch,generation:b.generation,head_sha:b.head,model_name:ZERO_MODEL,owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()};
+ const common={task_id:id,project_id:id,repository:p.repository,branch:p.branch,generation:b.generation,head_sha:b.head,model_name:b.modelBinding,owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()};
  const first={...common,id:firstId,command:b.first,body:b.firstInstruction,depends_on:null};
  const rows:any[]=[first];
  if(b.first!==cmd)rows.push({...common,id:secondId,command:cmd,body:b.instruction,depends_on:await approvalRequestId(id,firstId,b.first)});
@@ -636,43 +641,53 @@ async function ownerIntents(){
 async function createApproval(id:string,cmd:string,body:unknown,confirmed:boolean,locksAttested=false,binding?:any){
  if(!confirmed||!locksAttested||!WRITE_COMMANDS.has(cmd)||typeof body!=="string"||!body.trim()||body.length>11900)throw Error("Подтвердите точное поручение и LOCKS");
  const raw=await rawProject(id),p=summarize(raw),route=await routeAuthority(p,raw);
- if(binding?.head!==route.head_sha||binding?.project!==p.id||binding?.restriction!==route.restriction||String(binding?.generation)!==String(route.generation))throw Error("Версия или ограничения изменились");
- const rows=await db("ohcc_approvals",{},"POST",{task_id:p.id,project_id:p.id,repository:p.repository,branch:p.branch,generation:route.generation,head_sha:route.head_sha,model_name:ZERO_MODEL,command:cmd,body:body.trim(),owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()});
+ if(binding?.modelBinding!==route.model_name||binding?.head!==route.head_sha||binding?.project!==p.id||binding?.restriction!==route.restriction||String(binding?.generation)!==String(route.generation))throw Error("Версия или ограничения изменились");
+ const rows=await db("ohcc_approvals",{},"POST",{task_id:p.id,project_id:p.id,repository:p.repository,branch:p.branch,generation:route.generation,head_sha:route.head_sha,model_name:route.model_name,command:cmd,body:body.trim(),owner_id:OWNER_ID,valid_until:new Date(Date.now()+3600000).toISOString()});
  return {ok:true,registered:true,approvalId:rows[0].id,message:"Поручение Telegram сохранено на один час."};
 }
-// SDK exposes accumulated USD cost either as metrics or per-usage statistics.
-// If app metadata omits the model or cost, consult the existing runtime read-only.
-function costRecord(value:any):boolean|null{
- if(value==null)return null;
- if(typeof value!=="object"||Array.isArray(value))return false;
- if(value.accumulated_cost==null)return null;
- if(!exactZero(value.accumulated_cost))return false;
- const currency=value.cost_by_currency;
- return currency==null||typeof currency==="object"&&!Array.isArray(currency)&&(Object.keys(currency).length===0||Object.keys(currency).length===1&&exactZero(currency.USD));
+// The owner chooses the active LLM profile in OpenHands, not in Telegram.
+// Only profile metadata is read; provider credentials never leave OpenHands.
+function profileBinding(profile:any){return JSON.stringify([profile.name,profile.model]);}
+function parseActiveProfile(data:any){
+ const name=data?.active_profile;
+ if(typeof name!=="string"||!name||name.length>200||!Array.isArray(data?.profiles))throw Error("MODEL_UNVERIFIED: активный профиль OpenHands не подтверждён");
+ const matches=data.profiles.filter((x:any)=>x?.name===name);
+ const model=matches[0]?.model;
+ if(matches.length!==1||typeof model!=="string"||!model||model.length>300)throw Error("MODEL_UNVERIFIED: модель активного профиля не подтверждена");
+ return {name,model};
 }
-function costFacts(data:any){
- const models=[data.model_name,data.llm_model,typeof data.model==="string"?data.model:null,data.agent?.llm?.model].filter(x=>x!=null);
- const costs:(boolean|null)[]=[costRecord(data.metrics)];
- const usage=data.stats?.usage_to_metrics;
- if(usage!=null)costs.push(typeof usage==="object"&&!Array.isArray(usage)&&Object.keys(usage).length>0&&Object.values(usage).every(x=>costRecord(x)===true));
- return {models,costs:costs.filter(x=>x!==null)};
+async function activeProfile(raw:any){
+ const org=raw?.organization_id??raw?.org_id??ENV("OHCC_OPENHANDS_ORG_ID");
+ if(org&&!UUID.test(String(org)))throw Error("MODEL_UNVERIFIED: организация OpenHands не подтверждена");
+ const path=org?"/api/organizations/"+encodeURIComponent(org)+"/profiles":"/api/v1/settings/profiles";
+ try{return parseActiveProfile(await openhands(path));}
+ catch(e){throw Error("MODEL_UNVERIFIED: не удалось прочитать активный профиль OpenHands ("+(e instanceof Error?e.message:"нет ответа")+")");}
 }
-async function costEvidence(raw:any,p:any,cmd:string){
- const facts=costFacts(raw);
- if(facts.models.some(x=>x!==ZERO_MODEL)||facts.costs.some(x=>x===false))return false;
- if(facts.models.length&&facts.costs.length)return true;
- if(cmd==="resume"||!raw.session_api_key||!["READY","RUNNING"].includes(p.sandbox))return false;
- try{
-  const url=agentEventUrl(raw,p.agentId??p.id).replace(/\/events$/,"");
-  const response=await requestWithDeadline(url,{headers:{"X-Session-API-Key":raw.session_api_key,Accept:"application/json"},redirect:"error"},"OpenHands runtime: текущая модель и метрики",true,10000);
-  if(!response.ok)return false;
-  const live=await response.json();
-  if(normalizeId(live.id??live.conversation_id)!==(p.agentId??p.id))return false;
-  const execution=executionState(live);
-  if(!TERMINAL.has(execution))return false;
-  const extra=costFacts(live),models=[...facts.models,...extra.models],costs=[...facts.costs,...extra.costs];
-  return models.length>0&&models.every(x=>x===ZERO_MODEL)&&costs.length>0&&costs.every(x=>x===true);
- }catch{return false;}
+async function runtimeRouter(raw:any,p:any,method="GET",suffix="",body?:any){
+ if(!["READY","RUNNING"].includes(p.sandbox)||typeof raw.session_api_key!=="string"||!raw.session_api_key)throw Error("MODEL_SWITCH_FAILED: runtime недоступен");
+ const url=agentEventUrl(raw,p.agentId??p.id).replace(/\/events$/,"")+"/model_router"+suffix;
+ const r=await fetch(url,{method,headers:{"X-Session-API-Key":raw.session_api_key,Accept:"application/json",...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:"error",signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("MODEL_SWITCH_FAILED: OpenHands model router HTTP "+r.status);
+ const value=await r.json();
+ if(!Array.isArray(value?.routes))throw Error("MODEL_SWITCH_FAILED: ответ маршрутизатора не подтверждён");
+ return value;
+}
+function routerMatches(router:any,profile:any){
+ const route=router.routes.filter((x:any)=>x.name===profile.name);
+ return router.enabled===true&&router.selection?.mode==="manual"&&router.selection?.manual_route_name===profile.name&&route.length===1&&route[0].model===profile.model;
+}
+async function ensureSelectedProfile(raw:any,p:any,profile:any){
+ if(!TERMINAL.has(p.execution))throw Error("EXECUTION_STATE: работающий разработчик не переключается");
+ let router=await runtimeRouter(raw,p);
+ if(routerMatches(router,profile))return;
+ if(!router.routes.some((r:any)=>r.name===profile.name)){
+  await runtimeRouter(raw,p,"POST","/routes",{profile_name:profile.name,route_name:profile.name,base_route_name:"default"});
+  router=await runtimeRouter(raw,p);
+ }
+ const route=router.routes.filter((r:any)=>r.name===profile.name);
+ if(route.length!==1||route[0].model!==profile.model)throw Error("MODEL_SWITCH_FAILED: профиль runtime не соответствует активной модели OpenHands");
+ await runtimeRouter(raw,p,"PATCH","",{selection:{mode:"manual",manual_route_name:profile.name}});
+ if(!routerMatches(await runtimeRouter(raw,p),profile))throw Error("MODEL_SWITCH_FAILED: переключение модели не подтверждено");
 }
 async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:any;approvals:any[]},ownReservation="") {
   const p=summarize(raw),route=preflight?.route??await routeAuthority(p,raw);
@@ -680,8 +695,7 @@ async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:a
   const chosen=approvalId?matches.filter((a:any)=>a.id===approvalId):matches;
   if(chosen.length!==1)throw Error(chosen.length?"APPROVAL_SELECT: выберите одно конкретное поручение":"APPROVAL_MISSING: нет действующего поручения для этой команды");
 
-  const evidence=await costEvidence(raw,p,cmd);
-  if(route.model_name!==ZERO_MODEL||!evidence)throw Error("COST_UNVERIFIED: модель или актуальная стоимость 0 USD не подтверждены");
+  if(!route.profile||route.model_name!==profileBinding(route.profile))throw Error("MODEL_UNVERIFIED: активная модель не подтверждена");
   if(cmd==="resume"){
     if(p.sandbox!=="PAUSED")throw Error("RESUME_STATE: среда не подтверждена как PAUSED");
     if(!TERMINAL.has(p.execution)&&p.execution!=="UNKNOWN"&&p.execution!=="PAUSED")throw Error("Среда может выполнять поручение; восстановление не выполнено");
@@ -750,12 +764,19 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
     // Re-read direct OpenHands state and the local policy after the sibling scan.
     raw=await rawProject(id);
     checked=await checkWrite(raw,cmd,approval.id,undefined,requestId);
-    if(String(checked.route.generation)!==String(route.generation)||checked.route.restriction!==route.restriction||checked.route.head_sha!==route.head_sha)throw Error("Допуск изменился до отправки");
+    if(String(checked.route.generation)!==String(route.generation)||checked.route.restriction!==route.restriction||checked.route.head_sha!==route.head_sha||checked.route.model_name!==route.model_name)throw Error("Допуск изменился до отправки");
     if(fromAuto)await assertAuto(checked.p,checked.route.generation);
     if(checked.approval.id!==approval.id||checked.p.repository!==p.repository||checked.p.branch!==p.branch||checked.p.agentId!==p.agentId) throw Error("Маршрут изменился");
     const isResume=cmd==="resume";
+    if(!isResume){
+      await ensureSelectedProfile(raw,checked.p,checked.route.profile);
+      raw=await rawProject(id);
+      checked=await checkWrite(raw,cmd,approval.id,undefined,requestId);
+      if(checked.route.model_name!==route.model_name||checked.route.head_sha!==route.head_sha||String(checked.route.generation)!==String(route.generation)||checked.route.restriction!==route.restriction||checked.p.agentId!==p.agentId||checked.p.repository!==p.repository||checked.p.branch!==p.branch)throw Error("Маршрут или выбранная модель изменились до отправки");
+      if(!routerMatches(await runtimeRouter(raw,checked.p),checked.route.profile))throw Error("MODEL_SWITCH_FAILED: активная модель изменилась в runtime");
+    }
     const url=isResume?"https://app.all-hands.dev/api/v1/sandboxes/"+encodeURIComponent(raw.sandbox_id)+"/resume":agentEventUrl(raw,p.agentId??p.id);
-    const instruction=checked.approval.body+"\n\nОграничения проекта: "+(checked.route.restriction??"")+"\nСохрани ТЗ, LOCKS, STOP-GATE, SMART R5.2. Не меняй модель, не используй платные ресурсы, не создавай среды, не меняй внешние контроллеры. ID поручения OHCC:"+requestId;
+    const instruction=checked.approval.body+"\n\nОграничения проекта: "+(checked.route.restriction??"")+"\nСохрани ТЗ, LOCKS, STOP-GATE, SMART R5.2. Используй выбранную владельцем активную модель OpenHands; не переключай модель, не используй другие платные ресурсы; ограничения расходов из GitHub сохраняются, не создавай среды, не меняй внешние контроллеры. ID поручения OHCC:"+requestId;
     if(!isResume&&(!raw.session_api_key||typeof raw.session_api_key!=="string")) throw Error("Ключ сессии runtime отсутствует");
     const marked=await db("ohcc_operations",{request_id:"eq."+requestId,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+JOURNAL_VERSION},"PATCH",{dispatch_started_at:new Date().toISOString(),updated_at:new Date().toISOString(),sandbox_id:isResume?raw.sandbox_id:null});
     if(marked.length!==1)throw Error("Резервирование истекло или изменилось. Отправки не было.");
@@ -853,7 +874,7 @@ const GLOBAL_COMMANDS=new Set(["start","help","projects","sync","settings"]);
 async function readiness(p:any,command="continue",approvalId="",knownRaw?:any){
  let route:any=null,approvals:any[]=[],reason:string|null=null;
  try{const raw=knownRaw??await rawProject(p.id);await reconcile(summarize(raw));route=await routeAuthority(p,raw);approvals=await approvedCandidates(p,route,command);await checkWrite(raw,command,approvalId,{route,approvals});await checkSibling(p);const pending=await db("ohcc_operations",{phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"repository",limit:"1000"});if(pending.length>=1000||pending.some((x:any)=>String(x.repository).toLowerCase()===p.repository?.toLowerCase()))throw Error("Есть незавершённая операция этого репозитория. Откройте историю; повтор запрещён.");}catch(e){reason=e instanceof Error?e.message:"Ошибка проверки";}
- return {allowed:reason===null,reason,canApprove:!!route,currentApprovals:approvals.length,approvals:approvals.map(a=>({id:a.id,source:"OHCC",command,expires:a.valid_until,instruction:a.body})),approvalBinding:route?{project:p.id,generation:route.generation,head:route.head_sha,restriction:route.restriction}:null,stopGate:route?.stop_gate??null,restriction:route?.restriction??null};
+ return {allowed:reason===null,reason,canApprove:!!route,currentApprovals:approvals.length,approvals:approvals.map(a=>({id:a.id,source:"OHCC",command,expires:a.valid_until,instruction:a.body})),approvalBinding:route?{project:p.id,generation:route.generation,head:route.head_sha,restriction:route.restriction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model}:null,stopGate:route?.stop_gate??null,restriction:route?.restriction??null};
 }
 function russianState(value:any){
   const names:Record<string,string>={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется",RESERVED:"Зарезервировано",ACCEPTED:"Принято сервером",UNCERTAIN:"Требует сверки",REJECTED:"Отклонено",VERIFIED:"Подтверждена доставка"};
@@ -985,6 +1006,17 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
     const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
     if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
   }else await ensureMonitorConfig();
+  if(body.modelProbe===true){
+    const raw=await rawProject(String(body.id||"")),p=summarize(raw);
+    let active=null,router=null,activeError=null,routerError=null;
+    try{active=await activeProfile(raw);}catch(e){activeError=e instanceof Error?e.message:"MODEL_UNVERIFIED";}
+    try{const x=await runtimeRouter(raw,p);router={enabled:x.enabled,selection:x.selection,routes:x.routes.map((r:any)=>({name:r.name,model:r.model}))};}catch(e){routerError=e instanceof Error?e.message:"MODEL_SWITCH_FAILED";}
+    let preview=null;
+    if(body.preview===true){
+      try{const x=await previewQuick(p.id,"continue");preview={ok:true,alreadyRunning:x.alreadyRunning??false,first:x.binding?.first??null,profile:x.binding?.profileName??null,model:x.binding?.model??null};}catch(e){preview={ok:false,error:e instanceof Error?e.message:"Не подтверждено"};}
+    }
+    return json({ok:!!active&&!!router,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},active,router,activeError,routerError,preview});
+  }
   // Narrow diagnostic using the existing authenticated monitor: no dispatch, notification or AUTO.
   if(body.reconcileOnly===true){
     const id=String(body.requestId??"");
