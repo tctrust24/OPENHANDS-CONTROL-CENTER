@@ -955,6 +955,20 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
     const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
     if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
   }else await ensureMonitorConfig();
+  // Narrow diagnostic using the existing authenticated monitor: no dispatch, notification or AUTO.
+  if(body.reconcileOnly===true){
+    const id=String(body.requestId??"");
+    if(!UUID.test(id))return fail("Некорректный ID операции",400);
+    const rows=await db("ohcc_operations",{request_id:"eq."+id,select:"request_id,task_id,command,phase,detail,http_status,dispatch_started_at"});
+    if(rows.length!==1)return fail("Операция не найдена",404);
+    const p=summarize(await rawProject(rows[0].task_id));
+    let diagnostic=await reconcile(p).catch(()=>null);
+    if(p.execution==="ERROR"&&!diagnostic){
+      try{diagnostic=classifyAgentError(await recentEvents(p.id,rows[0].dispatch_started_at),Date.parse(rows[0].dispatch_started_at));}catch{}
+    }
+    const current=await db("ohcc_operations",{request_id:"eq."+id,select:"request_id,command,phase,detail,http_status"});
+    return json({ok:true,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},observation:observedExecution(p),diagnostic,operation:current[0]??null});
+  }
   const sampled_at=new Date().toISOString();
   const projects:any[]=[];let cursor="";const seen=new Set<string>(),cursors=new Set<string>();
 
