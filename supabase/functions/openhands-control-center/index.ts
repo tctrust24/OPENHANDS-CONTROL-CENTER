@@ -440,9 +440,10 @@ function deliveredEvent(items:any[],row:any){
 function classifyAgentError(items:any[],since:number){
  const e=items.filter(e=>["AgentErrorEvent","ErrorEvent","ConversationErrorEvent"].includes(e?.kind)&&eventAfter(e,since)).sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
  if(!e)return null;
- const value=typeof e.error==="string"?e.error:typeof e.message==="string"?e.message:typeof e.detail==="string"?e.detail:"";
+ const code=typeof e.code==="string"&&/^(?:[A-Za-z][A-Za-z0-9_]{0,70}(?:Error|Exception)|[A-Z_]{3,48})$/.test(e.code)?e.code:null;
+ const value=[code, e.error,e.message,e.detail].filter(x=>typeof x==="string").join(" ");
  const checks:[RegExp,string][]=[[/\b429\b|rate.?limit|too many requests/i,"Ограничение частоты запросов (rate limit)"],[/\b402\b|insufficient (?:quota|balance|funds)|budget exceeded|billing/i,"Ограничение баланса или квоты модели"],[/\b401\b|invalid api key|authentication/i,"Ошибка авторизации модели"],[/\b403\b|forbidden|permission denied/i,"Отказ в доступе"],[/\b404\b|model not found|unknown model/i,"Модель или ресурс не найден"],[/context.length|context window/i,"Превышено окно контекста"],[/timeout|timed out/i,"Тайм-аут исполнения"],[/validationerror|validation error|invalid tool/i,"Ошибка валидации запроса или инструмента"]];
- return {kind:e.kind,timestamp:e.timestamp,reason:checks.find(([re])=>re.test(value))?.[1]??"OpenHands зарегистрировал ошибку; точная причина не классифицирована"};
+ return {kind:e.kind,timestamp:e.timestamp,code,reason:checks.find(([re])=>re.test(value))?.[1]??(code?"Код ошибки OpenHands: "+code:"OpenHands зарегистрировал ошибку; точная причина не классифицирована")};
 }
 function observedExecution(p:any){
  return {execution:p.execution,sandbox:p.sandbox,observedAt:new Date().toISOString(),message:p.execution==="ERROR"?"OpenHands сообщает ошибку разработчика. Среда: "+russianState(p.sandbox)+". HTTP 200 не означает успешное выполнение.":p.execution==="RUNNING"?"OpenHands сообщает: разработчик работает.":null};
