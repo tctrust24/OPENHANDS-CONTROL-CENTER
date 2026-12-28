@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC5";
+const VERSION = "6.0-RC6";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -420,13 +420,29 @@ async function runtimeEventPage(raw:any,p:any,params:Record<string,string>){
  if(!Array.isArray(items))throw Error("Unknown runtime events format");
  return {items,next:data?.next_page_id};
 }
-async function recentEvents(id:string,since?:string){
+async function recentEvents(id:string,since?:string,row?:any){
  const raw=await rawProject(id),p=summarize(raw);
  const params:Record<string,string>={limit:"50",sort_order:"TIMESTAMP_DESC",...(since?{timestamp__gte:since}:{})};
- try{return (await runtimeEventPage(raw,p,params)).items;}catch{}
- // Cloud event index may be delayed or fail; use its documented search as fallback.
- const data=await openhands("/api/v1/conversation/"+p.id+"/events/search",params),items=Array.isArray(data)?data:data?.items;
- if(!Array.isArray(items))throw Error("События OpenHands недоступны");
+ const items:any[]=[];
+ let runtimeRead=false;
+ try{
+   const page=await runtimeEventPage(raw,p,params);
+   items.push(...page.items);runtimeRead=true;
+   if(!row||deliveredEvent(items,row))return items;
+ }catch{}
+ // An empty runtime page is not proof of absence. Search the cloud index too.
+ let cursor="";const seen=new Set<string>();
+ try{
+   for(let i=0;i<3;i++){
+     const data=await openhands("/api/v1/conversation/"+p.id+"/events/search",{...params,...(cursor?{page_id:cursor}:{})});
+     const page=Array.isArray(data)?data:data?.items;
+     if(!Array.isArray(page))throw Error("События OpenHands недоступны");
+     items.push(...page);
+     if(!row||deliveredEvent(items,row))break;
+     cursor=cursorValue(data?.next_page_id)||"";
+     if(!cursor||seen.has(cursor))break;seen.add(cursor);
+   }
+ }catch(e){if(!runtimeRead&&!items.length)throw e;}
  return items;
 }
 function eventAfter(e:any,since:number){
@@ -435,7 +451,13 @@ function eventAfter(e:any,since:number){
 }
 function deliveredEvent(items:any[],row:any){
  const marker="ID поручения OHCC:"+row.request_id,since=Date.parse(row.dispatch_started_at);
- return items.find(e=>e?.kind==="MessageEvent"&&(e.source??e.message?.role)==="user"&&eventAfter(e,since)&&JSON.stringify(e.message??e.content??{}).includes(marker))??null;
+ return items.find(e=>e?.kind==="MessageEvent"&&(e.source??e.message?.role)==="user"&&eventAfter(e,since)&&JSON.stringify([e.message,e.content]).includes(marker))??null;
+}
+// HTTP acceptance + repeated fresh terminal state releases only old accepted
+// non-resume operations. This is not a claim that development or QA succeeded.
+function terminalAccepted(row:any,p:any,now=Date.now()){
+ const started=Date.parse(row.dispatch_started_at);
+ return row.command!=="resume"&&row.phase==="ACCEPTED"&&Number.isInteger(row.http_status)&&row.http_status>=200&&row.http_status<300&&Number.isFinite(started)&&now-started>=300000&&TERMINAL.has(p.execution)&&["READY","RUNNING","PAUSED"].includes(p.sandbox)&&row.task_id===p.id;
 }
 function classifyAgentError(items:any[],since:number){
  const e=items.filter(e=>["AgentErrorEvent","ErrorEvent","ConversationErrorEvent"].includes(e?.kind)&&eventAfter(e,since)).sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
@@ -756,7 +778,7 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
   }
 }
 async function reconcile(p:any) {
-  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase,detail,created_at,dispatch_started_at,journal_version,sandbox_id"});
+  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase,detail,created_at,dispatch_started_at,journal_version,sandbox_id,http_status"});
   let diagnostic:any=null;
   for(const row of rows) {
     if(row.phase==="RESERVED"&&[42,JOURNAL_VERSION].includes(row.journal_version)&&!row.dispatch_started_at){
@@ -769,12 +791,19 @@ async function reconcile(p:any) {
       await patchOperation(row.request_id,"VERIFIED","Песочница доступна по live readback; QA не подтверждён.");
     } else if(row.command!=="resume"&&["FINISHED","STOPPED","ERROR","IDLE"].includes(p.execution)){
       try{
-        const items=await recentEvents(p.id,row.dispatch_started_at);
+        let items:any[]=[];
+        try{items=await recentEvents(p.id,row.dispatch_started_at,row);}catch{/* Terminal check below requires a separate successful live read. */}
         const found=deliveredEvent(items,row);
         const failure=p.execution==="ERROR"?classifyAgentError(items,Date.parse(found?.timestamp??row.dispatch_started_at)):null;
         if(failure)diagnostic=failure;
-        if(found)await patchOperation(row.request_id,"VERIFIED",p.execution==="ERROR"?"Доставка подтверждена событием OpenHands; разработчик в ERROR. "+(failure?.reason??"Причина не подтверждена."):"Доставка подтверждена событием OpenHands; текущий статус: "+russianState(p.execution)+". QA не подтверждён.");
-      }catch{/* Readback outage never converts acceptance into failure or authorizes another POST. */}
+        if(found||terminalAccepted(row,p)){
+          // Never release a reservation based on a stale historical snapshot.
+          const fresh=summarize(await rawProject(p.id));
+          if(!TERMINAL.has(fresh.execution)||fresh.sandbox==="STARTING"||fresh.id!==p.id)continue;
+          if(found)await patchOperation(row.request_id,"VERIFIED",fresh.execution==="ERROR"?"Доставка подтверждена событием OpenHands; разработчик в ERROR. "+(failure?.reason??"Причина не подтверждена."):"Доставка подтверждена событием OpenHands; текущий статус: "+russianState(fresh.execution)+". QA не подтверждён.");
+          else if(terminalAccepted(row,fresh))await patchOperation(row.request_id,"VERIFIED","HTTP "+row.http_status+" — команда принята; два чтения OpenHands: "+russianState(fresh.execution)+"/"+russianState(fresh.sandbox)+". Событие доставки не найдено, результат разработки и QA не подтверждены. Новый запуск разрешён после повторной проверки.");
+        }
+      }catch{/* Unknown delivery or unavailable live state retains duplicate protection. */}
     }
   }
   return diagnostic;
