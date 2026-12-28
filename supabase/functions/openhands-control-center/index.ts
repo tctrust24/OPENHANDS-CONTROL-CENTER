@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC4";
+const VERSION = "6.0-RC5";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -409,6 +409,44 @@ async function rawProject(id:string) {
   return (await recoverBindings(x))[0];
 }
 
+// Recent-first, bounded read-only runtime query. Never send a message or retry POST.
+async function runtimeEventPage(raw:any,p:any,params:Record<string,string>){
+ if(!["READY","RUNNING"].includes(p.sandbox)||!raw.session_api_key||typeof raw.session_api_key!=="string")throw Error("Runtime events unavailable");
+ const url=new URL(agentEventUrl(raw,p.agentId??p.id)+"/search");
+ for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
+ const response=await fetch(url,{headers:{"X-Session-API-Key":raw.session_api_key,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(7000)});
+ if(!response.ok)throw Error("Runtime events HTTP "+response.status);
+ const data=await response.json(),items=Array.isArray(data)?data:data?.items;
+ if(!Array.isArray(items))throw Error("Unknown runtime events format");
+ return {items,next:data?.next_page_id};
+}
+async function recentEvents(id:string,since?:string){
+ const raw=await rawProject(id),p=summarize(raw);
+ const params:Record<string,string>={limit:"50",sort_order:"TIMESTAMP_DESC",...(since?{timestamp__gte:since}:{})};
+ try{return (await runtimeEventPage(raw,p,params)).items;}catch{}
+ // Cloud event index may be delayed or fail; use its documented search as fallback.
+ const data=await openhands("/api/v1/conversation/"+p.id+"/events/search",params),items=Array.isArray(data)?data:data?.items;
+ if(!Array.isArray(items))throw Error("События OpenHands недоступны");
+ return items;
+}
+function eventAfter(e:any,since:number){
+ const stamp=Date.parse(e?.timestamp??"");
+ return Number.isFinite(stamp)&&Number.isFinite(since)&&stamp>=since-1000;
+}
+function deliveredEvent(items:any[],row:any){
+ const marker="ID поручения OHCC:"+row.request_id,since=Date.parse(row.dispatch_started_at);
+ return items.find(e=>e?.kind==="MessageEvent"&&(e.source??e.message?.role)==="user"&&eventAfter(e,since)&&JSON.stringify(e.message??e.content??{}).includes(marker))??null;
+}
+function classifyAgentError(items:any[],since:number){
+ const e=items.filter(e=>["AgentErrorEvent","ErrorEvent","ConversationErrorEvent"].includes(e?.kind)&&eventAfter(e,since)).sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
+ if(!e)return null;
+ const value=typeof e.error==="string"?e.error:typeof e.message==="string"?e.message:typeof e.detail==="string"?e.detail:"";
+ const checks:[RegExp,string][]=[[/\b429\b|rate.?limit|too many requests/i,"Ограничение частоты запросов (rate limit)"],[/\b402\b|insufficient (?:quota|balance|funds)|budget exceeded|billing/i,"Ограничение баланса или квоты модели"],[/\b401\b|invalid api key|authentication/i,"Ошибка авторизации модели"],[/\b403\b|forbidden|permission denied/i,"Отказ в доступе"],[/\b404\b|model not found|unknown model/i,"Модель или ресурс не найден"],[/context.length|context window/i,"Превышено окно контекста"],[/timeout|timed out/i,"Тайм-аут исполнения"],[/validationerror|validation error|invalid tool/i,"Ошибка валидации запроса или инструмента"]];
+ return {kind:e.kind,timestamp:e.timestamp,reason:checks.find(([re])=>re.test(value))?.[1]??"OpenHands зарегистрировал ошибку; точная причина не классифицирована"};
+}
+function observedExecution(p:any){
+ return {execution:p.execution,sandbox:p.sandbox,observedAt:new Date().toISOString(),message:p.execution==="ERROR"?"OpenHands сообщает ошибку разработчика. Среда: "+russianState(p.sandbox)+". HTTP 200 не означает успешное выполнение.":p.execution==="RUNNING"?"OpenHands сообщает: разработчик работает.":null};
+}
 async function events(id:string, all=false) {
   const items:any[]=[],seen=new Set<string>();let cursor="";
   do{
@@ -717,7 +755,8 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
   }
 }
 async function reconcile(p:any) {
-  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase,created_at,dispatch_started_at,journal_version,sandbox_id"});
+  const rows=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"request_id,task_id,command,phase,detail,created_at,dispatch_started_at,journal_version,sandbox_id"});
+  let diagnostic:any=null;
   for(const row of rows) {
     if(row.phase==="RESERVED"&&[42,JOURNAL_VERSION].includes(row.journal_version)&&!row.dispatch_started_at){
       if(Date.now()-Date.parse(row.created_at)>300000)await db("ohcc_operations",{request_id:"eq."+row.request_id,phase:"eq.RESERVED",dispatch_started_at:"is.null",journal_version:"eq."+row.journal_version},"PATCH",{phase:"REJECTED",detail:"Резерв истёк до отправки; требуется новое утверждение",updated_at:new Date().toISOString()});
@@ -728,12 +767,16 @@ async function reconcile(p:any) {
     if(row.command==="resume"&&["READY","RUNNING"].includes(p.sandbox)&&row.sandbox_id&&p.sandboxId===row.sandbox_id){
       await patchOperation(row.request_id,"VERIFIED","Песочница доступна по live readback; QA не подтверждён.");
     } else if(row.command!=="resume"&&["FINISHED","STOPPED","ERROR","IDLE"].includes(p.execution)){
-      const items=await events(p.id,true);
-      const marker="ID поручения OHCC:"+row.request_id;
-      const found=items.some(e=>e.kind==="MessageEvent"&&e.source==="user"&&JSON.stringify(e.message??e.content??{}).includes(marker)&&(!e.timestamp||Date.parse(e.timestamp)>=Date.parse(row.dispatch_started_at)-1000));
-      if(found)await patchOperation(row.request_id,"VERIFIED","Поручение найдено; агент не выполняет работу. QA не подтверждён.");
+      try{
+        const items=await recentEvents(p.id,row.dispatch_started_at);
+        const found=deliveredEvent(items,row);
+        const failure=p.execution==="ERROR"?classifyAgentError(items,Date.parse(found?.timestamp??row.dispatch_started_at)):null;
+        if(failure)diagnostic=failure;
+        if(found)await patchOperation(row.request_id,"VERIFIED",p.execution==="ERROR"?"Доставка подтверждена событием OpenHands; разработчик в ERROR. "+(failure?.reason??"Причина не подтверждена."):"Доставка подтверждена событием OpenHands; текущий статус: "+russianState(p.execution)+". QA не подтверждён.");
+      }catch{/* Readback outage never converts acceptance into failure or authorizes another POST. */}
     }
   }
+  return diagnostic;
 }
 
 async function telegram(
@@ -850,7 +893,7 @@ async function execute(command:string,id="",approved=false,requestId="",priority
   const p=await getProject(id);
   if(command==="github") {if(!p.repository)throw Error("Репозиторий не подтверждён"); return {ok:true,url:"https://github.com/"+p.repository};}
   if(command==="status") {try{await reconcile(p)}catch{/* Status remains available without journal or events. */} return {ok:true,project:p};}
-  if(command==="history"){await reconcile(p).catch(()=>{});return {ok:true,operations:await db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100"})};}
+  if(command==="history"){const diagnostic=await reconcile(p).catch(()=>null);return {ok:true,project:p,observation:observedExecution(p),diagnostic,operations:await db("ohcc_operations",{task_id:"eq."+p.id,order:"created_at.desc",limit:"100"})};}
   if(command==="priority"){
     if(priority===undefined){
       const local=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"priority"});
@@ -926,7 +969,7 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
   if(!projects.length)throw Error("Нет подтверждённых проектов");
   const pending=await db("ohcc_operations",{phase:"in.(ACCEPTED,UNCERTAIN,RESERVED)",select:"task_id",limit:"100"});
   const pendingIds=new Set(pending.map((x:any)=>x.task_id));
-  for(const p of projects.filter(p=>pendingIds.has(p.id)).slice(0,5))try{await reconcile(summarize(await rawProject(p.id)));}catch{/* Next monitor tick may reconcile. */}
+  for(const p of projects.filter(p=>pendingIds.has(p.id)).slice(0,5))try{const live=summarize(await rawProject(p.id));const diagnostic=await reconcile(live);if(live.execution==="ERROR")console.info("OHCC_EXECUTION_ERROR",JSON.stringify({taskId:live.id,sandbox:live.sandbox,diagnostic}));}catch{/* Next monitor tick may reconcile. */}
   // Don't overwrite a previous active observation with an inconclusive poll.
   // A contradictory RUNNING/PAUSED observation is a confirmed pause, not a confirmed completed task.
   const observations=projects.filter(p=>p.execution!=="UNKNOWN"||p.sandbox==="PAUSED")
@@ -1045,7 +1088,7 @@ function lastDeveloperMessage(items:any[]){
 }
 async function structuredReport(id:string){
  const raw=await rawProject(id),p=summarize(raw),head=await githubHead(p);
- const [plan,report,last]=await Promise.all([repoFile(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),events(p.id).then(lastDeveloperMessage).catch(()=>null)]);
+ const [plan,report,last]=await Promise.all([repoFile(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),recentEvents(p.id).then(lastDeveloperMessage).catch(()=>null)]);
  const current=await reportCurrent(p,report,head).catch(()=>false);
  const evidence=evidenceReport(plan,report,head,current);
  const legacy=evidence.state!=="REPORTED"?await legacyReport(p,head):null;
@@ -1061,7 +1104,13 @@ async function projectOverview(id:string){
 }
 async function projectFollowup(id:string){
  if(!writesEnabled())throw Error("Запуск отключён серверной настройкой");
- const p=await getProject(id);await reconcile(p);
+ const p=await getProject(id);
+ const diagnostic=await reconcile(p).catch(()=>null);
+ // An ERROR observation is not a network error and cannot trigger automatic re-send.
+ if(p.execution==="ERROR"){
+   const pending=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN,VERIFIED)",select:"request_id,phase,command,detail",order:"created_at.desc",limit:"1"});
+   return {ok:true,project:p,waiting:false,executionError:true,operation:pending[0]??null,diagnostic,message:"OpenHands сообщил ERROR. "+(diagnostic?.reason??"Точная причина пока не подтверждена.")+" Новая отправка не произведена."};
+ }
  if(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(p.execution))return {ok:true,project:p,waiting:false,message:"Разработчик уже выполняет работу; новая команда не отправлена."};
  const rows=await db("ohcc_approvals",{owner_id:"eq."+OWNER_ID,task_id:"eq."+p.id,depends_on:"not.is.null",enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),select:"*",limit:"100"});
  for(const a of rows){
@@ -1258,6 +1307,7 @@ Deno.serve(async (req: Request) => {
     );
   }
 });
+
 
 
 
