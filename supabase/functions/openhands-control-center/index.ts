@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC6";
+const VERSION = "6.0-RC7";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -1146,29 +1146,35 @@ async function projectOverview(id:string){
  const prefs=await db("ohcc_preferences",{task_id:"eq."+info.project.id,select:"priority,mode"}).catch(()=>[]);
  return {...info,documents,documentError,writeEnabled:writesEnabled(),mode:prefs[0]?.mode??"MANUAL",priority:prefs[0]?.priority??1,canConfigure:info.canConfigure&&documents.some(x=>x!==".ohcc/report.json"&&!/README\.md$/i.test(x))};
 }
-async function projectFollowup(id:string){
- if(!writesEnabled())throw Error("Запуск отключён серверной настройкой");
- const p=await getProject(id);
- const diagnostic=await reconcile(p).catch(()=>null);
- // An ERROR observation is not a network error and cannot trigger automatic re-send.
- if(p.execution==="ERROR"){
-   const pending=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN,VERIFIED)",select:"request_id,phase,command,detail",order:"created_at.desc",limit:"1"});
-   return {ok:true,project:p,waiting:false,executionError:true,operation:pending[0]??null,diagnostic,message:"OpenHands сообщил ERROR. "+(diagnostic?.reason??"Точная причина пока не подтверждена.")+" Новая отправка не произведена."};
- }
+async function projectFollowup(id:string, io={writesEnabled,getProject,reconcile,db,approvalRequestId,readiness,writeCommand}){
+ if(!io.writesEnabled())throw Error("Запуск отключён серверной настройкой");
+ const p=await io.getProject(id);
+ const diagnostic=await io.reconcile(p).catch(()=>null);
+ // A live error is terminal, not the same as a running developer. After a
+ // verified resume, an explicitly approved, unconsumed child may be sent once.
+ // A previously dispatched child is never replayed, even after ERROR.
  if(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(p.execution))return {ok:true,project:p,waiting:false,message:"Разработчик уже выполняет работу; новая команда не отправлена."};
- const rows=await db("ohcc_approvals",{owner_id:"eq."+OWNER_ID,task_id:"eq."+p.id,depends_on:"not.is.null",enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),select:"*",limit:"100"});
+ const rows=await io.db("ohcc_approvals",{owner_id:"eq."+OWNER_ID,task_id:"eq."+p.id,depends_on:"not.is.null",enabled:"eq.true",valid_until:"gt."+new Date().toISOString(),select:"*",order:"created_at.desc",limit:"100"});
+ if(rows.length>=100)throw Error("Очередь продолжений неполна");
  for(const a of rows){
-   const parent=await db("ohcc_operations",{request_id:"eq."+a.depends_on,task_id:"eq."+p.id,phase:"eq.VERIFIED",command:"eq.resume",select:"request_id"});
+   const parent=await io.db("ohcc_operations",{request_id:"eq."+a.depends_on,task_id:"eq."+p.id,phase:"eq.VERIFIED",command:"eq.resume",select:"request_id"});
    if(parent.length!==1)continue;
-   const rid=await approvalRequestId(p.id,a.id,a.command);
-   const prior=await db("ohcc_operations",{request_id:"eq."+rid,select:"request_id,phase"});
-   if(prior.length)return {...trackedOperation(prior[0]),ok:true,project:p,waiting:["RESERVED","ACCEPTED","UNCERTAIN"].includes(prior[0].phase)};
-   const ready=await readiness(p,a.command,a.id);
-   if(!ready.allowed)return {ok:true,project:p,waiting:true,message:ready.reason||"Ожидание готовности"};
-   const result=await writeCommand(a.command,p.id,true,crypto.randomUUID(),a.id);
-   return {...result,project:p,waiting:!!result.pending};
+   const rid=await io.approvalRequestId(p.id,a.id,a.command);
+   const prior=await io.db("ohcc_operations",{request_id:"eq."+rid,select:"request_id,phase,detail,command"});
+   if(prior.length){
+     const result=trackedOperation(prior[0]);
+     if(p.execution==="ERROR"){
+       return {...result,ok:true,project:p,waiting:false,executionError:true,diagnostic,message:"Поручение уже зарегистрировано; OpenHands сообщает ERROR. "+(diagnostic?.reason??"Причина не подтверждена.")+" Для новой попытки выберите «Запустить / продолжить»."};
+     }
+     return {...result,ok:true,project:p,waiting:result.pending};
+   }
+   const ready=await io.readiness(p,a.command,a.id);
+   if(!ready.allowed)return {ok:true,project:p,waiting:true,message:"Поручение утверждено, но пока не отправлено: "+(ready.reason||"Ожидание готовности")};
+   const result=await io.writeCommand(a.command,p.id,true,crypto.randomUUID(),a.id);
+   return {...result,project:p,waiting:!!result.pending,message:result.pending?"Утверждённое поручение отправлено после восстановления среды; ожидается сверка OpenHands.":result.message??result.error??"Операция зарегистрирована."};
  }
- const pending=await db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"request_id,phase,command"});
+ const pending=await io.db("ohcc_operations",{task_id:"eq."+p.id,phase:"in.(RESERVED,ACCEPTED,UNCERTAIN)",select:"request_id,phase,command"});
+ if(p.execution==="ERROR"&&!pending.length&&!rows.length)return {ok:true,project:p,waiting:false,executionError:true,diagnostic,message:"OpenHands сообщает ERROR. "+(diagnostic?.reason??"Причина не подтверждена.")+" Новое поручение можно подготовить кнопкой «Запустить / продолжить»."};
  return {ok:true,project:p,waiting:rows.length>0||pending.length>0,message:rows.length?"Восстановление ещё не подтверждено":pending.length?"Операция зарегистрирована; ожидается сверка OpenHands.":"Сверка завершена; нет ожидающих продолжений."};
 }
 
