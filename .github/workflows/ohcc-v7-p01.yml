@@ -1,0 +1,57 @@
+name: OHCC v7 P01 isolated QA
+on:
+  push:
+    branches: [ohcc-v7-development]
+    paths: ['.github/workflows/ohcc-v7-p01.yml']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: synthetic_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Verify baseline and typecheck
+        run: |
+          test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
+          cmp .ohcc/v7/baseline/RC18/index.ts supabase/functions/openhands-control-center/index.ts
+          deno check .ohcc/v7/baseline/RC18/index.ts
+          node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
+      - name: PostgreSQL concurrent reservation
+        env:
+          PGPASSWORD: synthetic_test_only
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGDATABASE: postgres
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -c "CREATE TABLE operations(request_id text PRIMARY KEY, repository text NOT NULL, phase text NOT NULL); CREATE UNIQUE INDEX one_pending_repo ON operations(lower(repository)) WHERE phase IN ('RESERVED','ACCEPTED','UNCERTAIN');"
+          psql -v ON_ERROR_STOP=1 -c "BEGIN; INSERT INTO operations VALUES ('a','Test/Repo','RESERVED'); SELECT pg_sleep(3); COMMIT;" > /tmp/first.log 2>&1 &
+          first=$!
+          sleep 1
+          if psql -v ON_ERROR_STOP=1 -c "INSERT INTO operations VALUES ('b','test/repo','RESERVED');" > /tmp/second.log 2>&1; then
+            echo "FAIL duplicate accepted"; exit 1
+          fi
+          wait "$first"
+          grep -q 'duplicate key value violates unique constraint' /tmp/second.log
+          test "$(psql -Atc 'SELECT count(*) FROM operations')" = 1
+          psql -v ON_ERROR_STOP=1 -c "UPDATE operations SET phase='VERIFIED'; INSERT INTO operations VALUES ('b','test/repo','RESERVED');"
+          echo "PASS concurrent reservation and subsequent launch"
