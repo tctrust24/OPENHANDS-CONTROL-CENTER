@@ -96,8 +96,9 @@ def sha256_file(path):
 
 
 def latest_matrix():
-    """The newest recorded matrix run, so this table is bound to the same tree."""
-    files = sorted(glob.glob(os.path.join(ROOT, ".ohcc/v7/evidence/env-qa-*.json")))
+    """The newest stamped matrix run, so this table is bound to the same tree."""
+    pattern = re.compile(r"env-qa-\d{8}T\d{6}Z\.json$")
+    files = sorted(p for p in glob.glob(os.path.join(ROOT, ".ohcc/v7/evidence/env-qa-*.json")) if pattern.search(p))
     for path in reversed(files):
         try:
             data = json.load(open(path))
@@ -108,13 +109,17 @@ def latest_matrix():
     return None, None
 
 
+TOOLS = ("deno", "postgrest", "postgres", "node", "chromium", "playwright", "python")
+
+
 def environment(log_dir):
     values = {}
     try:
         for line in open(os.path.join(ROOT, log_dir, "ENV.log")):
             if line.startswith("PASS "):
                 _, name, rest = line.split(" ", 2)
-                values[name] = rest.strip()
+                if name in TOOLS and name not in values:
+                    values[name] = rest.strip()
     except OSError:
         pass
     return values
@@ -136,6 +141,10 @@ def run(cmd):
 
 
 def main():
+    tested_commit = git("rev-parse", "HEAD")
+    tested_tree = git("rev-parse", "HEAD^{tree}")
+    tested_branch = git("rev-parse", "--abbrev-ref", "HEAD")
+    dirty_before = bool(git("status", "--porcelain", "--", ":!.ohcc/v7/evidence"))
     acc = json.load(open(ACC))
     rows = acc["criteria"]
     proven = {}
@@ -177,15 +186,17 @@ def main():
     counts = {}
     for e in table:
         counts[e["verdict"]] = counts.get(e["verdict"], 0) + 1
-    tested_commit = git("rev-parse", "HEAD")
-    dirty = bool(git("status", "--porcelain"))
+    dirty = dirty_before
+    dirty_after = bool(git("status", "--porcelain", "--", ":!.ohcc/v7/evidence"))
     matrix_path, matrix = latest_matrix()
     doc = {"schema": "ohcc.developer-verification.v2", "total": len(table), "counts": counts,
            "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
            "testedCommit": tested_commit,
-           "testedBranch": git("rev-parse", "--abbrev-ref", "HEAD"),
-           "testedTree": git("rev-parse", "HEAD^{tree}"),
+           "testedBranch": tested_branch,
+           "testedTree": tested_tree,
            "worktreeDirty": dirty,
+           "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
+           "worktreeDirtyAfterEvidence": dirty_after,
            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "matrix": ({"evidence": matrix_path, "stamp": matrix.get("stamp"), "commit": matrix.get("commit"),
                        "worktreeDirty": matrix.get("worktree_dirty"), "steps": len(matrix.get("steps", [])),
@@ -200,7 +211,8 @@ def main():
     with open(OUT_MD, "w") as fh:
         fh.write("# Developer verification — all %d criteria\n\n" % len(table))
         fh.write("Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.\n\n")
-        fh.write("Tested commit `%s` on `%s`, worktree dirty: %s, generated %s.\n\n" % (tested_commit, doc["testedBranch"], dirty, doc["generatedAt"]))
+        fh.write("Tested commit `%s` (tree `%s`) on `%s`, source worktree dirty before the run: %s, generated %s.\n\n" % (
+            tested_commit, tested_tree[:12], tested_branch, dirty, doc["generatedAt"]))
         if doc["matrix"]:
             fh.write("Bound matrix run `%s` (%s steps, %s assertions, %s failed, commit `%s`).\n\n" % (
                 doc["matrix"]["evidence"], doc["matrix"]["steps"], doc["matrix"]["assertions"], doc["matrix"]["failedSteps"], doc["matrix"]["commit"]))

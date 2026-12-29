@@ -2,7 +2,11 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Counts: ACCEPTED_BY_OWNER=11, BLOCKED=21, VERIFIED_LOCALLY=77
+Tested commit `e4ea9daae9100aba6fc78700cebb6f63bebc69a0` (tree `e10171563d57`) on `cc7-independent-engineering`, source worktree dirty before the run: True, generated 2026-12-29T20:00:03Z.
+
+Bound matrix run `.ohcc/v7/evidence/env-qa-20261229T195615Z.json` (35 steps, 497 assertions, 0 failed, commit `e4ea9daae9100aba6fc78700cebb6f63bebc69a0`).
+
+Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -67,14 +71,14 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=21, VERIFIED_LOCALLY=77
 | G08 | Исправление и повторное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | G09 | Подтверждение включения в сборку | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | G10 | История закрытия и повторного открытия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| H01 | Кнопочное меню | OPEN | BLOCKED | Telegram chat menu needs an authorised test recipient. |
-| H02 | Выбор проекта в чате | OPEN | BLOCKED | Telegram buttons need an authorised test recipient. |
-| H03 | Запуск без технических команд | OPEN | BLOCKED | Telegram project selection needs an authorised test recipient. |
+| H01 | Кнопочное меню | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
+| H02 | Выбор проекта в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
+| H03 | Запуск без технических команд | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H04 | Нативные голосовые сообщения | OPEN | BLOCKED | Voice needs a confirmed free STT quota. |
-| H05 | Изображения и документы | OPEN | BLOCKED | Attachments need an authorised test recipient. |
+| H05 | Изображения и документы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H06 | Распознавание в бесплатной квоте | OPEN | BLOCKED | STT needs a confirmed free quota; none is confirmed. |
-| H07 | Подтверждение и редактирование | OPEN | BLOCKED | Text confirmation needs an authorised test recipient. |
-| H08 | Отчёты и сборки в чате | OPEN | BLOCKED | Reports in chat need an authorised test recipient. |
+| H07 | Подтверждение и редактирование | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
+| H08 | Отчёты и сборки в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | I01 | Программные переходы этапов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I02 | Выбор команды по состоянию | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I03 | Адресные поручения по критериям | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
