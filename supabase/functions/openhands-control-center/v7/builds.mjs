@@ -28,20 +28,24 @@ export function listArchive(bytes) {
     if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
   }
   if (eocd < 0) throw Error("ARCHIVE_INVALID: не найден конец центрального каталога");
+  if (view.getUint16(eocd+4,true)!==0 || view.getUint16(eocd+6,true)!==0 || view.getUint16(eocd+8,true)!==view.getUint16(eocd+10,true) || eocd+22+view.getUint16(eocd+20,true)!==bytes.length) throw Error("ARCHIVE_INVALID: EOCD");
   const count = view.getUint16(eocd + 10, true);
   let offset = view.getUint32(eocd + 16, true);
-  const names = [], sizes = {};
+  if (offset + view.getUint32(eocd+12,true)!==eocd) throw Error("ARCHIVE_INVALID: directory size");
+  const names = [], sizes = Object.create(null);
   for (let n = 0; n < count; n++) {
-    if (view.getUint32(offset, true) !== 0x02014b50) throw Error("ARCHIVE_INVALID: повреждён центральный каталог");
+    if (offset+46>eocd || view.getUint32(offset, true) !== 0x02014b50) throw Error("ARCHIVE_INVALID: повреждён центральный каталог");
     const compressed = view.getUint32(offset + 20, true);
     const nameLength = view.getUint16(offset + 28, true);
     const extraLength = view.getUint16(offset + 30, true);
     const commentLength = view.getUint16(offset + 32, true);
     const name = new TextDecoder().decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
+    if (offset+46+nameLength+extraLength+commentLength>eocd || !name || names.includes(name) || name.startsWith('/') || name.includes('\\') || name.split('/').includes('..')) throw Error("ARCHIVE_INVALID: entry");
     names.push(name);
     sizes[name] = compressed;
     offset += 46 + nameLength + extraLength + commentLength;
   }
+  if (offset!==eocd) throw Error("ARCHIVE_INVALID: directory end");
   return {names, sizes, count};
 }
 
@@ -93,6 +97,6 @@ export function versionHistory(entries = []) {
 /** K08: a file may only be sent when an authorised recipient is known. */
 export function telegramDelivery({recipientAuthorized = false, entry} = {}) {
   if (!recipientAuthorized) return {state: "BLOCKED", code: "RECIPIENT_UNCONFIRMED", note: "Изолированный получатель Telegram не авторизован: отправка запрещена"};
-  if (!entry?.sha256) return {state: "BLOCKED", code: "ARCHIVE_UNVERIFIED", note: "Архив без подтверждённого SHA256 не отправляется"};
+  if (!/^[a-f0-9]{64}$/.test(String(entry?.sha256 ?? ''))) return {state: "BLOCKED", code: "ARCHIVE_UNVERIFIED", note: "Архив без подтверждённого SHA256 не отправляется"};
   return {state: "READY", code: "OK", file: entry.file, sha256: entry.sha256};
 }
