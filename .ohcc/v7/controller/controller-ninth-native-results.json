@@ -1,0 +1,77 @@
+{
+  "base": "452459d5c6d049e289a3cf2716b8190e141a8246",
+  "notebook": "e5d1b0e708ca8ad4555e6c98944b7798b00b0f66",
+  "patchedHandlerBlob": "2d11fae3b4b362f7aa1da6104698dfc57e214778",
+  "patches": [
+    "d4dc54d8ffbc617e67520f9fc2f05467282557a3",
+    "c8e7913f1163a06f8252ea3101db068973438e2b",
+    "4e8b11a905d3c1aa102217b4e1924a36b4a34279"
+  ],
+  "runtime": {
+    "provider": "Google Colab CPU, disposable",
+    "deno": "2.9.10",
+    "node": "24.24.0",
+    "postgresql": "16.16",
+    "postgrest": "12.2.3",
+    "chromium": "real Playwright browser",
+    "disconnected": true
+  },
+  "results": {
+    "denoCheck": "PASS",
+    "redaction": 27,
+    "catalogAndError": 7,
+    "version": 6,
+    "historyProjection": 2,
+    "activeGuardNative": 11,
+    "postgresQueue": 19,
+    "nativeRest": 7,
+    "chromium": 5,
+    "additionalRegressionSuites": "34 handler checks repeated for each of two new fixture suites; not counted twice"
+  },
+  "nativeRestTests": [
+    "E07 native Deno long report + existing event replay through exact PostgreSQL RPC",
+    "E07 native Deno direct panel has full answer and exact parity",
+    "E07 source cap explicit in actual HTTP",
+    "D08 real reviews valid other stage do not invalidate current stage",
+    "F08 real contradictory reviews do not become PASS",
+    "D08 real PostgREST 109 independent review rows",
+    "F08 real PostgREST ceiling fails closed"
+  ],
+  "browserTests": [
+    "Chromium report complete raw text equality",
+    "Chromium report tail and secret redaction",
+    "Chromium report delivery visible",
+    "Chromium mobile no horizontal document overflow",
+    "Chromium no renderer errors or escaped requests"
+  ],
+  "queueTests": [
+    "claim reserves SENDING with claimed_at attempt_id and claim_count",
+    "concurrent worker cannot claim a reserved row",
+    "stale attempt cannot finish the reservation",
+    "finish without attempt id is refused",
+    "owning worker finishes with its attempt id",
+    "fresh SENDING refuses RETRY even with attestations",
+    "stale attempt cannot release the reservation",
+    "invalid decision refused",
+    "retry requires absence attestation",
+    "retry requires proof that the worker is dead",
+    "proven-dead reservation returns PENDING with backoff",
+    "old attempt cannot close a newer reservation",
+    "owner confirm closes report notice and queue",
+    "abandon closes the reservation as UNCERTAIN",
+    "missing notice rolls the completion back",
+    "partial delivery becomes UNCERTAIN with detail and is never pending",
+    "reconciliation of a missing report is a no-op",
+    "stale SENDING is never reclaimed automatically",
+    "queue reconciliation leaves no test rows"
+  ],
+  "markers": [
+    "OHCC_CONTROLLER_REAL_REST_PASS 7",
+    "OHCC_CONTROLLER_BROWSER_PASS 5",
+    "OHCC_CONTROLLER_BROWSER_EXIT=0",
+    "OHCC_NINTH_INTEGRATION_FINISHED"
+  ],
+  "transientWarnings": "Initial PostgREST 503 resolved, package registry install warnings, final successful exit",
+  "scope": "Actual local Deno/PostgreSQL/PostgREST/Chromium, synthetic external provider reads and message sends. Exact candidate plus audit patches only; no real delivery or production deployment; user-owned free CPU runtime disconnected. Queue SQL uses sequential stale/concurrent-worker claims in same fixture; not a claim of separate process concurrency beyond existing evidence.",
+  "remaining": "External real Telegram destination; full production rollback; legacy storage redaction migration; unbounded/resumable provider history; independent integration into development branch."
+}
