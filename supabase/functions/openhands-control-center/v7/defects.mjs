@@ -74,7 +74,8 @@ export function verifyDefect(defect, {result, evidence, at} = {}) {
 export async function includeVerifiedBuild(defect, {repository, buildSha, version, at, verify} = {}) {
   if (!defect || typeof defect !== "object") fail("DEFECT_UNKNOWN");
   if (defect.repository !== repository || typeof verify !== "function") fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
-  if (buildSha !== defect.fixCommit && (await verify(repository, defect.fixCommit, buildSha)) !== true) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
+  if (defect.state !== "VERIFIED" || !defect.qaEvidence || !/^[a-f0-9]{40}$/.test(String(defect.fixCommit ?? ""))) fail("DEFECT_FIX_COMMIT_UNVERIFIED");
+  if ((await verify(repository, defect.fixCommit, buildSha)) !== true) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
   return includeInBuild(defect, {buildSha, version, at, ancestryVerified: true});
 }
 
