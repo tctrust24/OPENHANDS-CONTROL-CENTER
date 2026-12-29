@@ -1,0 +1,23 @@
+{
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "synthetic fixtures executed in JS; no live integration",
+  "names": [
+    "valid open report",
+    "foreign session",
+    "wrong commit",
+    "unapproved plan",
+    "self certified PASS",
+    "duplicate criterion",
+    "unknown criterion",
+    "independent review bound to build and plan"
+  ]
+}
