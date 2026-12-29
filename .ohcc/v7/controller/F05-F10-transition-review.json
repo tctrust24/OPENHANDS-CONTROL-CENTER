@@ -1,0 +1,21 @@
+{
+  "approvalCommit": "220076160143a9afbd8418b711546801b1614fe1",
+  "sourceBlob": "3c12ba8379594451d1b57756451bbb23ab1f9b17",
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "isolated transition predicate; not production enforcement",
+  "current": {
+    "eligible": false,
+    "accepted": 5,
+    "total": 109,
+    "otherPrerequisitesOpen": 34,
+    "F05": "OPEN",
+    "F10": "OPEN"
+  },
+  "productionAuthorized": false
+}
