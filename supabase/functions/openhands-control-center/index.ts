@@ -1,4 +1,4 @@
-import { discoverCatalog } from "./v7/catalog.mjs";
+import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -1385,9 +1385,26 @@ Deno.serve(async (req: Request) => {
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
     }
-    if(body.action==="v7_catalog"){
+    if(body.action==="v7_catalog"||body.action==="v7_catalog_select"){
       if(ENV("OHCC_V7_CATALOG_ENABLED")!=="true")return fail("Каталог v7 отключён",403);
-      return json({ok:true,...await discoverCatalog((cursor:string)=>listProjects(cursor,false))});
+      const prefs=await db("ohcc_v7_project_preferences",{select:"project_key,task_id,priority,verified_head"});
+      const primary=Object.fromEntries(prefs.map((p:any)=>[p.project_key,p.task_id]));
+      const catalog=await discoverCatalog((cursor:string)=>listProjects(cursor,false),primary);
+      if(body.action==="v7_catalog_select"){
+        if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
+        const choice=validateSelection(catalog,body.projectKey,body.taskId,body.priority);
+        const raw=await rawProject(choice.taskId),p=summarize(raw);
+        if(raw.archived===true||p.repository?.toLowerCase()!==choice.projectKey||p.branch!==catalog.projects.find((x:any)=>x.key===choice.projectKey)?.sessions.find((x:any)=>x.id===choice.taskId)?.branch)return fail("Идентичность среды изменилась",409);
+        const head=await githubHead(p);
+        await db("ohcc_v7_project_preferences",{on_conflict:"project_key"},"POST",{project_key:choice.projectKey,task_id:choice.taskId,priority:choice.priority,verified_head:head,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
+        return json({ok:true,message:"Выбор сохранён. Поручение не отправлено."});
+      }
+      for(const p of catalog.projects){
+        const pref=prefs.find((x:any)=>x.project_key===p.key&&x.task_id===p.primaryId);
+        p.priority=pref?.priority??null;
+      }
+      catalog.projects.sort((a:any,b:any)=>(b.priority??0)-(a.priority??0)||a.key.localeCompare(b.key));
+      return json({ok:true,...catalog});
     }
     if (body.action === "list") {
       return json({
