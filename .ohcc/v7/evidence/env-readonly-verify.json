@@ -1,14 +1,14 @@
 {
   "schema": "ohcc.readonly.verify.v1",
-  "generated": "2026-12-29T16:14:10Z",
-  "local_commit": "4b972b334ed5585625964fcd6394307734660306",
+  "generated": "2026-12-29T16:14:50Z",
+  "local_commit": "6fc4159597d09eb53f13e8b32caa53a0d9f43480",
   "mode": "read-only GET requests only; no writes, no deployment, no secret printed or stored",
   "github": {
     "api": "https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER",
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-development": "28ef2f8f7ec3a9054f22b27a10ee1def5a993c61"
+      "ohcc-v7-development": "6fc4159597d09eb53f13e8b32caa53a0d9f43480"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
@@ -77,8 +77,8 @@
         "tool_name"
       ],
       "kinds": [
-        "ObservationEvent",
-        "SecurityAnalysisEvent"
+        "ConversationStateUpdateEvent",
+        "ObservationEvent"
       ],
       "has_next_page_id": true,
       "page2": {
