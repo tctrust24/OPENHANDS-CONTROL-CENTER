@@ -237,3 +237,13 @@ Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after th
 - New `.ohcc/v7/env/make-visuals.mjs` renders 32 PNG (every screen plus the defect dialog, 390 and 1280, light and dark) with `SHA256SUMS` and `manifest.json`; `.ohcc/v7/tests/visual-package.test.mjs` re-verifies presence, PNG signature, width and every byte. C06 and C07 verified locally.
 - Independent suites (`gates`, `engineering`, `integration`, native readiness) now run as matrix step N19, the visual package as N20.
 - Final: matrix 33 steps / 466 assertions / 0 failed on `43486b6` (`.ohcc/v7/evidence/env-qa-20261229T190747Z.json`, `worktree_dirty=false`); verification 11 ACCEPTED_BY_OWNER / 77 VERIFIED_LOCALLY / 21 BLOCKED of 109.
+
+## CC7 nine fixes: verified, hardened, green (session 5)
+- Branch fast-forwarded from `dcec590` to `fafeba20` (nine independent fixes, server ancestry verifier, handler enforcement); local was an ancestor, so no history was rewritten.
+- Positive and negative coverage for every fix in `.ohcc/v7/tests/cc7-nine-fixes.test.mjs` (17 checks, runner step N21). The nine negatives shipped by the fixes stay; each now has a positive twin that must still be accepted.
+- `includeInBuild` signature: `(defect, {buildSha, version, at, ancestryVerified})`. Order is state, sha, version, then ancestry, so an invalid version still reports `DEFECT_VERSION_UNVERIFIED`. A build at another commit needs `ancestryVerified === true`, which only `includeVerifiedBuild` sets after the injected reader proves the fix commit is an ancestor.
+- Real ZIP unpack in `builds.mjs`: one central-directory parser, `extractArchive` inflates store and deflate entries, checks length and CRC32 against the directory, refuses absolute, backslash, dot, duplicate, encrypted and non-store/deflate entries, and enforces entry, total and ratio limits. `verifyArchive` re-extracts and compares per-file SHA256 from the manifest.
+- `verify.mjs` now has `verifyAncestryDetailed` (reason codes) and `provenBranches` (branches GitHub proves for a commit). Both refuse to guess: an unavailable provider yields no proof.
+- Telegram report: `Ветка (заявлена OpenHands)` and `Ветка (доказана GitHub)` are separate lines plus `Сверка ветки`. The claim is never overwritten by the proof, and an unproven branch is rendered as not proven.
+- Matrix step J13 no longer depends on its own in-flight record: it now requires a recorded green run with at least 450 assertions, while the runner exit code reports the current run.
+- Final on clean `1a49957`: 34 steps, 0 failed, 483 assertions, `worktree_dirty=false`, evidence `.ohcc/v7/evidence/env-qa-20261229T192650Z.json`; criteria 11 accepted / 77 verified locally / 21 blocked of 109; Deno 2.9.10 typecheck 0.

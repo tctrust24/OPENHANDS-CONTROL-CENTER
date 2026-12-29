@@ -1,0 +1,132 @@
+{
+  "schema": "ohcc.cc7.nine-fixes.verification.v1",
+  "testedCommit": "1a49957611756f4688a258ee3c2c35984284809c",
+  "branch": "cc7-independent-engineering",
+  "worktreeDirty": false,
+  "matrix": {
+    "evidence": ".ohcc/v7/evidence/env-qa-20261229T192650Z.json",
+    "result": "PASS",
+    "steps": 34,
+    "failed": 0,
+    "assertions": 483
+  },
+  "criteria": {
+    "total": 109,
+    "counts": {
+      "ACCEPTED_BY_OWNER": 11,
+      "BLOCKED": 21,
+      "VERIFIED_LOCALLY": 77
+    },
+    "failedTests": [],
+    "note": "local developer verification only; independent acceptance belongs to the controller and the owner"
+  },
+  "environment": {
+    "deno": "typescript typescript 6.0.3",
+    "postgrest": "PostgREST 12.2.3",
+    "postgres": "accepting connections",
+    "node": "v24.22.3 npm 12.2.2",
+    "chromium": "156.0.8078.129",
+    "playwright": "1.66.1",
+    "python": "3.13.15 git 2.47.3",
+    "candidate": "handler blob c951a97f4efe94f9bec32e360dfb0cd114798f72",
+    "RC18": "baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082",
+    "legacy": "monitor DDL blob 7cf6148e373a74fe445296c5db0058a184abf66b"
+  },
+  "testedBlobs": {
+    "supabase/functions/openhands-control-center/index.ts": "c951a97f4efe94f9bec32e360dfb0cd114798f72",
+    "supabase/functions/openhands-control-center/v7/builds.mjs": "69cab8c310edbd08e219d78978f5b2b7450d1104",
+    "supabase/functions/openhands-control-center/v7/verify.mjs": "fb641a8ce6ad10520a396d7ac023e67ad3d4cc75",
+    "supabase/functions/openhands-control-center/v7/defects.mjs": "d97f63b4b857022dcef6d75222868f51622b8ff1",
+    "supabase/functions/openhands-control-center/v7/reports.mjs": "cbfac81f658489ae2d20a24a3c628f32d5e9ed79",
+    ".ohcc/v7/tests/cc7-nine-fixes.test.mjs": "230aaa3a45de3b2d86c93bf2faf4dcb60fd40917",
+    ".ohcc/v7/env/qa-runner.sh": "5251d9c17c0ecdd270f14b65aefc8e4210f1f278"
+  },
+  "commands": [
+    {
+      "command": "bash .ohcc/v7/env/qa-runner.sh",
+      "exit": 0,
+      "evidence": "env-qa-20261229T192650Z.json"
+    },
+    {
+      "command": "python3 .ohcc/v7/env/make-verification.py",
+      "exit": 0,
+      "evidence": ".ohcc/v7/evidence/developer-verification.json"
+    },
+    {
+      "command": "env -u LD_LIBRARY_PATH deno check supabase/functions/openhands-control-center/index.ts",
+      "exit": 0,
+      "evidence": "env-qa-20261229T192650Z/D01.log"
+    },
+    {
+      "command": "node .ohcc/v7/tests/cc7-nine-fixes.test.mjs",
+      "exit": 0,
+      "evidence": "env-qa-20261229T192650Z/N21.log"
+    },
+    {
+      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+      "exit": 0,
+      "evidence": "env-qa-20261229T192650Z/N15.log"
+    },
+    {
+      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+      "exit": 0,
+      "evidence": "env-qa-20261229T192650Z/N14.log"
+    }
+  ],
+  "nineFixes": {
+    "binding session rule": [
+      "QA-001P",
+      "N10",
+      "N04"
+    ],
+    "teams admission types": [
+      "QA-002P",
+      "N17"
+    ],
+    "diagnostics quota and cost": [
+      "QA-007P",
+      "N13"
+    ],
+    "defect build ancestry": [
+      "QA-004P",
+      "QA-020",
+      "N15"
+    ],
+    "telegram delivery checksum": [
+      "QA-005P",
+      "N14"
+    ],
+    "archive header and entry guards": [
+      "QA-006P",
+      "QA-012",
+      "QA-013",
+      "QA-014",
+      "QA-015"
+    ],
+    "manifest per-file hashes": [
+      "QA-016",
+      "QA-017",
+      "N14"
+    ],
+    "server ancestry verifier": [
+      "QA-010",
+      "QA-011",
+      "QA-019"
+    ],
+    "branch identity in reports": [
+      "QA-018",
+      "PANEL1",
+      "N18"
+    ]
+  },
+  "realProvider": {
+    "call": "GET /repos/{repo}/compare/{base}...{head} and /commits/{sha}/branches-where-head",
+    "result": "main is an ancestor of cc7-independent-engineering; the reverse is refused; the proven branch is cc7-independent-engineering",
+    "mode": "read-only, no writes, no cost"
+  },
+  "limits": [
+    "no production writes, deployments or secrets",
+    "H01-H08 need an authorised isolated Telegram recipient",
+    "independent acceptance is not claimed by this file"
+  ]
+}
