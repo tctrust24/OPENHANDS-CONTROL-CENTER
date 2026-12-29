@@ -1,0 +1,38 @@
+{
+  "candidate": "586d5c46ddfcd16bf4d90cefe9aa5203e70d674d",
+  "blob": "129f06ae3bb977cfa8808b864022ebd7125921f4",
+  "results": [
+    {
+      "case": "visual tracked separately",
+      "pass": true
+    },
+    {
+      "case": "release missing review blocks publication",
+      "pass": true
+    },
+    {
+      "case": "all synthetic reviews present",
+      "pass": true
+    },
+    {
+      "case": "no approval blocks publication",
+      "pass": true
+    }
+  ],
+  "scope": "actual candidate function executed with synthetic reviews; not real visual or release acceptance",
+  "proposal": {
+    "F05": "P04 prerequisite: separate visual evidence tracking and fail-closed missing evidence. Full PASS only after P05 approved-render QA.",
+    "F10": "P04 prerequisite: distinct publication state, default deny and missing release review blocks. Full PASS only after P08 artifact QA.",
+    "transition": "Owner may authorize P05 after all other P01–P04 criteria pass and these two prerequisites independently pass; F05/F10 remain OPEN until full evidence. No denominator change; production STOP-GATE unchanged.",
+    "approved": false
+  },
+  "backupMetadata": {
+    "publicOhccPolicies": 0,
+    "monitorJobs": 1,
+    "activeJobs": 1,
+    "fiveMinute": true,
+    "scope": "read-only aggregate metadata, no cron command or secrets; not restorable backup"
+  },
+  "accepted": 5,
+  "total": 109
+}
