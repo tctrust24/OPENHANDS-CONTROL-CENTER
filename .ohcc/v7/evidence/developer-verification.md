@@ -2,7 +2,7 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Counts: ACCEPTED_BY_OWNER=11, BLOCKED=23, VERIFIED_LOCALLY=75
+Counts: ACCEPTED_BY_OWNER=11, BLOCKED=21, VERIFIED_LOCALLY=77
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -25,9 +25,9 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=23, VERIFIED_LOCALLY=75
 | C02 | 38 инженерных направлений | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C03 | Стандарт GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C04 | Логика управления до дизайна | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
-| C05 | Интерактивный прототип и утверждение | OPEN | BLOCKED | Approval is an owner action by definition. |
-| C06 | Полный пакет рендеров | OPEN | BLOCKED | Renders need the approved prototype. |
-| C07 | Сохранение визуальных материалов в GitHub | OPEN | BLOCKED | Design system is a design deliverable pending approval. |
+| C05 | Интерактивный прототип и утверждение | OPEN | BLOCKED | The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition. |
+| C06 | Полный пакет рендеров | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/visual-package.test.mjs |
+| C07 | Сохранение визуальных материалов в GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/visual-package.test.mjs |
 | C08 | Индивидуальные этапы и задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C09 | Специализированные критерии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C10 | Допуск инженерного пакета | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |

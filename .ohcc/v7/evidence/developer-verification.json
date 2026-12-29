@@ -3,8 +3,8 @@
  "total": 109,
  "counts": {
   "ACCEPTED_BY_OWNER": 11,
-  "BLOCKED": 23,
-  "VERIFIED_LOCALLY": 75
+  "BLOCKED": 21,
+  "VERIFIED_LOCALLY": 77
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
  "runs": [
@@ -183,6 +183,16 @@
     "J13"
    ],
    "log": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/visual-package.test.mjs",
+   "title": "visual package completeness and hashes",
+   "exitCode": 0,
+   "criteria": [
+    "C06",
+    "C07"
+   ],
+   "log": ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log"
   }
  ],
  "criteria": [
@@ -428,7 +438,7 @@
    "requirement": "Интерактивный прототип и утверждение",
    "acceptanceStatus": "OPEN",
    "verdict": "BLOCKED",
-   "reason": "Approval is an owner action by definition.",
+   "reason": "The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition.",
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/env-blockers.json"
@@ -438,23 +448,27 @@
    "id": "C06",
    "requirement": "Полный пакет рендеров",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Renders need the approved prototype.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/visual-package.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "C07",
    "requirement": "Сохранение визуальных материалов в GitHub",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Design system is a design deliverable pending approval.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/visual-package.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "C08",
