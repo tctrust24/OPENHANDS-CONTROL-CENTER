@@ -9,7 +9,7 @@ export function projectCatalog(sessions, primaryByProject = {}) {
   }
   const emitted = new Set();
   for (const s of sessions) {
-    if (!s || !s.id || emitted.has(s.id)) continue;
+    if (!s || typeof s.id !== "string" || !s.id || emitted.has(s.id)) continue;
     emitted.add(s.id);
     if (conflicts.has(s.id) || typeof s.repository !== "string" || !/^[\w.-]+\/[\w.-]+$/.test(s.repository) || typeof s.branch !== "string" || !s.branch.trim()) {
       unresolved.push({id:s.id,reason:conflicts.has(s.id)?"conflicting-session":"missing-identity"}); continue;
@@ -35,7 +35,7 @@ export async function discoverCatalog(fetchPage, primaryByProject = {}, maxPages
     const page=await fetchPage(cursor);
     if(!page || !Array.isArray(page.projects)) throw Error("Некорректная страница каталога");
     sessions.push(...page.projects);
-    if(!page.next) return projectCatalog(sessions,primaryByProject);
+    if(page.next===undefined||page.next===null||page.next==="") return projectCatalog(sessions,primaryByProject);
     if(typeof page.next!=="string") throw Error("Некорректный курсор");
     cursor=page.next;
   }
