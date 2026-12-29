@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:19:31Z",
-  "base_commit": "85e5c06821f771a929a9123589c93cb756315c55",
+  "generated": "2026-12-29T16:20:35Z",
+  "base_commit": "78f7ccf9da6c2facfd010e537f6df23d39bf34e7",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -13,7 +13,7 @@
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-development": "85e5c06821f771a929a9123589c93cb756315c55"
+      "ohcc-v7-development": "78f7ccf9da6c2facfd010e537f6df23d39bf34e7"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
@@ -53,7 +53,7 @@
   },
   "event_pagination": {
     "pages": 6,
-    "items": 502,
+    "items": 539,
     "empty_ids": 0,
     "duplicate_ids": 0,
     "cursors": 5,
@@ -93,8 +93,8 @@
       }
     ],
     "events": {
-      "input": 502,
-      "accepted": 502,
+      "input": 539,
+      "accepted": 539,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -225,7 +225,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 502,
+        "items": 539,
         "empty": 0
       }
     },
@@ -310,8 +310,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 502,
-          "accepted": 502,
+          "input": 539,
+          "accepted": 539,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
