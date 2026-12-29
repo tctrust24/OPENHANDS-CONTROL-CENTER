@@ -1,0 +1,105 @@
+{
+  "observed": "2026-12-29",
+  "tested_commit": "9d64748b50510a2abee6e5216dd276bad707859f",
+  "parent_candidate": "30e16bbb95914f3bd91b1d7b2ca1563d42adf460",
+  "notebook": ".ohcc/v7/tests/rollback-qa.ipynb",
+  "runner": "Google Colab CPU, 12.67 GB RAM, disposable, no accelerator",
+  "versions": {
+    "postgres": "16.16",
+    "postgrest": "12.2.3",
+    "deno": "2.9.10",
+    "node": "24.24.0"
+  },
+  "legacy_sql": {
+    "blob": "7cf6148e373a74fe445296c5db0058a184abf66b",
+    "scope": "Repository monitoring DDL prefix; cron scheduling excluded, no production data"
+  },
+  "restored_sources": {
+    "backend_rc18_blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+    "frontend_rc8_commit": "7eec8ce70895d99fbf519d5498b98343bab7ae77",
+    "frontend_blob": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a"
+  },
+  "observed_success_log": [
+    "PASS_PRE_MIGRATION_BACKUP_RESTORE",
+    "POSTGREST_READY",
+    "PASS candidate wraps actual RC18 observation function; v7 queue drained",
+    "OHCC_ROLLBACK_CANDIDATE_PASS",
+    "PASS_EXACT_BACKEND_FRONTEND_RESTORE",
+    "PASS restored RC18 does not duplicate pre-rollback terminal report",
+    "PASS restored RC18 processes next lifecycle with additive v7 tables retained",
+    "OHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}",
+    "PASS restored native RC18 health and v7 routes absent",
+    "PASS restored pinned RC8 frontend loads native RC18 catalog in Chromium",
+    "OHCC_ROLLBACK_RESTORED_PASS",
+    "OHCC_ROLLBACK_FINISHED"
+  ],
+  "runtime_disconnected_and_deleted": true,
+  "warnings": [
+    "Initial PostgREST readiness probe HTTP 503; subsequent request succeeded",
+    "apt mirror warning",
+    "npm install script advisory"
+  ],
+  "provider_contract": {
+    "openhands": {
+      "source": "https://app.all-hands.dev/openapi.json",
+      "version": "1.116.2",
+      "observed_get_routes": [
+        "/api/v1/app-conversations/search",
+        "/api/v1/conversation/{conversation_id}/events/search"
+      ],
+      "request": {
+        "page_id": "optional string",
+        "limit": "integer 1–100, default 100",
+        "event_filter": "timestamp__gte, timestamp__lt, sort_order and kind__eq are advertised"
+      },
+      "response": {
+        "AppConversationPage": [
+          "items",
+          "next_page_id"
+        ],
+        "EventPage": [
+          "items",
+          "next_page_id"
+        ]
+      },
+      "candidate_source_agrees": "Catalog and cloud event retrieval use the documented routes, page_id, limit=50, items and next_page_id. No authenticated payload or actual multi-page history tested in this run."
+    },
+    "github": {
+      "source": "Authenticated GitHub connector, branch and pinned contents read only",
+      "branch": "ohcc-v7-development",
+      "head": "9d64748b50510a2abee6e5216dd276bad707859f",
+      "file": ".ohcc/v7/acceptance.json",
+      "blob": "d1ca51c51301504ddc2fdb1fde96d239b29643ec",
+      "base64_bytes_match_local": true,
+      "git_blob_hash_match": true,
+      "scope": "Real repository data via connector; not candidate's own live credential/provider transport."
+    }
+  },
+  "limitations": [
+    "Actual legacy monitor schema prefix and local backup/restore only; complete deployed schema, currently deployed frontend identity and production deployment rollback not verified.",
+    "OpenHands, GitHub and Telegram during Colab tests were fixtures; no real Telegram message sent.",
+    "Independent owner/reviewer acceptance not performed."
+  ],
+  "criterion_disposition": {
+    "pass_unchanged": [
+      "A01",
+      "B05",
+      "B06",
+      "F07",
+      "F09"
+    ],
+    "open_unchanged": 104,
+    "partial_evidence": [
+      "A03",
+      "A08",
+      "B02",
+      "B03",
+      "B04",
+      "D05",
+      "D06",
+      "F08"
+    ]
+  },
+  "production_stop_gate": true,
+  "paid_resources_used": false
+}

@@ -25,7 +25,8 @@
       "requirement": "Резервирование и откат",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual disposable SQL rollback and earlier exact RC18 source restore; complete deployment rollback remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual disposable SQL rollback and earlier exact RC18 source restore; complete deployment rollback remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual Colab backup/restore and exact RC18 backend + pinned RC8 frontend rollback PASS; deployed schema/frontend identity and full production rollback remain OPEN."
       ]
     },
     {
@@ -59,7 +60,8 @@
       "requirement": "Обратная совместимость",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native health, default flags and earlier RC18 regression PASS; full deployed compatibility remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native health, default flags and earlier RC18 regression PASS; full deployed compatibility remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual restored RC18 monitor behavior and Chromium catalog PASS; complete deployed compatibility remains OPEN."
       ]
     },
     {
@@ -75,7 +77,8 @@
       "requirement": "Проверять проект, репозиторий и разработчика",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Synthetic provider identity and real verified preference REST persistence; live identity remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Synthetic provider identity and real verified preference REST persistence; live identity remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified pinned branch/file Git blob and bytes; OpenHands identity schema advertised. Candidate live integration remains OPEN."
       ]
     },
     {
@@ -83,7 +86,8 @@
       "requirement": "Разрешать привязки по доказательствам",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Missing owner confirmation denied; exact synthetic GitHub head persisted; actual provider evidence remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Missing owner confirmation denied; exact synthetic GitHub head persisted; actual provider evidence remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual GitHub connector retrieved exact pinned file, consistent Git hash; live candidate identity binding remains OPEN."
       ]
     },
     {
@@ -91,7 +95,8 @@
       "requirement": "Автообнаружение проектов",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Provider fixture catalog loaded through actual Deno; complete live pagination remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Provider fixture catalog loaded through actual Deno; complete live pagination remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands schema 1.116.2 confirms page_id/limit/items/next_page_id contract; authenticated multi-page catalog remains OPEN."
       ]
     },
     {
@@ -205,7 +210,8 @@
       "requirement": "История всех сессий",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual stored history retrieved in Chromium for synthetic provider, full live session history remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual stored history retrieved in Chromium for synthetic provider, full live session history remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands EventPage schema confirms advertised history route and parameters; authenticated complete history remains OPEN."
       ]
     },
     {
@@ -213,7 +219,8 @@
       "requirement": "Восстановление пропущенных событий",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands cursor contract agrees with cloud history retrieval; actual multi-page recovery remains OPEN."
       ]
     },
     {
@@ -335,7 +342,8 @@
       "requirement": "Не засчитывать неподтверждённое",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN."
       ]
     },
     {
