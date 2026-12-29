@@ -1,0 +1,62 @@
+{
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "method": "Extracted actual writeCommand, mocked all external dependencies; sequential cases only, not database concurrency.",
+  "tests": [
+    {
+      "scenario": "unapproved",
+      "calls": 0,
+      "phase": null,
+      "error": "Требуется подтверждение владельца и уникальный ID команды",
+      "pass": true
+    },
+    {
+      "scenario": "prior",
+      "calls": 0,
+      "phase": "VERIFIED",
+      "error": null,
+      "pass": true
+    },
+    {
+      "scenario": "conflict",
+      "calls": 0,
+      "phase": null,
+      "error": "ID команды уже используется",
+      "pass": true
+    },
+    {
+      "scenario": "duplicate-approval",
+      "calls": 0,
+      "phase": "ACCEPTED",
+      "error": null,
+      "pass": true
+    },
+    {
+      "scenario": "success",
+      "calls": 1,
+      "phase": "ACCEPTED",
+      "error": null,
+      "pass": true
+    },
+    {
+      "scenario": "http-error",
+      "calls": 1,
+      "phase": "UNCERTAIN",
+      "error": null,
+      "pass": true
+    },
+    {
+      "scenario": "timeout",
+      "calls": 1,
+      "phase": "UNCERTAIN",
+      "error": null,
+      "pass": true
+    },
+    {
+      "scenario": "reservation-lost",
+      "calls": 0,
+      "phase": null,
+      "error": "Резервирование истекло или изменилось. Отправки не было.",
+      "pass": true
+    }
+  ]
+}
