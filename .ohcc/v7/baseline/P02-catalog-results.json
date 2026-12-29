@@ -1,0 +1,34 @@
+{
+  "runtime": "V8 tool isolate",
+  "cases": [
+    [
+      "group",
+      true
+    ],
+    [
+      "unknown",
+      true
+    ],
+    [
+      "conflict",
+      true
+    ],
+    [
+      "primary",
+      true
+    ],
+    [
+      "no automatic selection",
+      true
+    ],
+    [
+      "active conflict",
+      true
+    ],
+    [
+      "dedup",
+      true
+    ]
+  ],
+  "scope": "pure projection only; not integrated or accepted"
+}
