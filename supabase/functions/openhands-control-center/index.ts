@@ -1731,10 +1731,21 @@ Deno.serve(async (req: Request) => {
       const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
       if(p.identityConflict||p.archived||!p.repository||!p.branch)return fail("Идентичность не подтверждена",409);
       const head=await githubHead(p);
+      const packageFile=await v7Artifact(p,".ohcc/engineering-package.json",head);
+      if(!packageFile)return fail("Инженерный пакет отсутствует",409);
+      const packageData=JSON.parse(new TextDecoder().decode(packageFile.bytes));
+      let progress:any=null;
       const result=await engineeringDispatch({project:p.repository,repository:p.repository,taskId:p.id,team:body.team,stage:body.stage},{
+        isStageAccepted:async(stageId:string)=>{
+          progress??=await v7Progress({id:p.id,action:"v7_progress"});
+          if(progress.head!==head||progress.state!=="REPORTED"||progress.planHash!==packageData.planHash||!Array.isArray(progress.rows))return false;
+          const stage=packageData.stages?.find((x:any)=>x.id===stageId);
+          if(!Array.isArray(stage?.criteria)||!stage.criteria.length)return false;
+          const rows=progress.rows.filter((r:any)=>r.stage===stageId);
+          return rows.length===stage.criteria.length&&stage.criteria.every((id:string)=>rows.filter((r:any)=>r.id===id&&r.state==="PASS").length===1);
+        },
         loadApprovedPackage:async()=>{
-          const artifact=await v7Artifact(p,".ohcc/engineering-package.json",head);
-          if(!artifact)return null;
+          const artifact=packageFile;
           const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+p.repository.toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+artifact.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
           if(approvals.length!==1)return null;
           const pkg=JSON.parse(new TextDecoder().decode(artifact.bytes));
