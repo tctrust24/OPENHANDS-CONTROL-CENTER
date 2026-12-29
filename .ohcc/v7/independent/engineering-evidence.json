@@ -1,0 +1,8 @@
+{
+  "source": "1e2ac7a4da82aa5d5b045da8002cfc343660e585",
+  "tests": "53405dcf83c64f6429f1741c6900df830ea6d4e0",
+  "runner": "V8 with ESM imports/exports adapted and strict equality shim",
+  "assertions": 25,
+  "failures": 0,
+  "scope": "pure fixture tests; no live provider, production or independent product acceptance"
+}
