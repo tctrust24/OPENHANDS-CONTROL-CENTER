@@ -9,9 +9,9 @@ import {deflateRawSync} from 'node:zlib';
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildEntry, verifyArchive, extractArchive, crc32, sha256} from '../../supabase/functions/openhands-control-center/v7/builds.mjs';
+import {buildEntry, verifyArchive, extractArchive, crc32, sha256} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const verifyOnly = process.argv.includes('--verify');
 const version = readFileSync(join(root, '.ohcc/v7/VERSION'), 'utf8').trim();
 const git = (...args) => execFileSync('git', args, {cwd: root, stdio: 'pipe'}).toString().trim();
