@@ -90,12 +90,33 @@ export function payloadFiles() {
   return [...new Set(files)].filter(isPayload).sort();
 }
 
+// The criteria table describes the run; it is regenerated after every commit, so it is
+// compared separately from the sources it reports on.
+const SELF_EVIDENCE = ['.ohcc/v7/evidence/developer-verification.json', '.ohcc/v7/evidence/developer-verification.md'];
+
 function payloadAt(commit) {
   return execFileSync('git', ['ls-tree', '-r', '--name-only', commit], {cwd: root, stdio: 'pipe'})
     .toString().split('\n').filter(isPayload).sort();
 }
 
-function qaReport() {
+function payloadHashesAt(commit) {
+  const out = {};
+  for (const name of payloadAt(commit)) {
+    if (SELF_EVIDENCE.includes(name)) continue;
+    out[name] = execFileSync('git', ['show', commit + ':' + name], {cwd: root, stdio: 'pipe'}).toString('base64');
+  }
+  return out;
+}
+
+function assertPayloadEquals(tableCommit, buildCommit) {
+  const a = payloadHashesAt(tableCommit), b = payloadHashesAt(buildCommit);
+  const names = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+  const drift = names.filter(n => a[n] !== b[n]);
+  if (drift.length) throw Error('PAYLOAD_DRIFT between the tested commit ' + tableCommit + ' and the build commit ' + buildCommit + ': ' + drift.join(', '));
+  return names.length;
+}
+
+function qaReport(head) {
   const dir = join(root, '.ohcc/v7/evidence');
   const latest = readdirSync(dir).filter(n => /^env-qa-\d{8}T\d{6}Z\.json$/.test(n)).sort().pop();
   assert.ok(latest, 'a stamped matrix run exists');
@@ -110,6 +131,11 @@ function qaReport() {
     'Tested branch: ' + table.testedBranch,
     'Evidence stamp: ' + (matrix.stamp ?? matrix.generatedAt ?? 'unknown'),
     'Verification generated: ' + (table.generatedAt ?? 'unknown'),
+    'Criteria table commit: ' + table.testedCommit,
+    'Archive source commit: ' + head,
+    'All source files of the archive are byte-identical between these two commits;',
+    'only the criteria table itself is regenerated, and that is proven by',
+    '`node .ohcc/v7/env/make-test-zip.mjs --prove-tree=<commit>`.',
     '',
     '## Matrix',
     '',
@@ -158,7 +184,7 @@ if (proveArg) {
 const head = git('rev-parse', 'HEAD');
 const dirty = git('status', '--porcelain', '--', ':!.ohcc/v7/evidence', ':!dist');
 const entries = payloadFiles().map(name => ({name, data: readFileSync(join(root, name))}));
-entries.push({name: 'QA-REPORT.md', data: Buffer.from(qaReport(), 'utf8')});
+entries.push({name: 'QA-REPORT.md', data: Buffer.from(qaReport(head), 'utf8')});
 const bytes = zipStore(entries);
 
 if (verifyOnly) {
@@ -174,7 +200,11 @@ if (verifyOnly) {
   console.log(JSON.stringify({verify: 'PASS', testedCommit: stored.testedCommit, currentHead: head, sha256: stored.sha256, crc32: stored.crc32, files: stored.files, size: stored.size}));
 } else {
   assert.equal(dirty, '', 'the worktree must be clean to bind the archive to a commit');
+  const tableCommit = JSON.parse(readFileSync(join(root, '.ohcc/v7/evidence/developer-verification.json'), 'utf8')).testedCommit;
+  const compared = assertPayloadEquals(tableCommit, head);
   const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: head, version, head, qaReport: 'QA-REPORT.md'});
+  entry.criteriaCommit = tableCommit;
+  entry.payloadCompared = compared;
   const result = await verifyArchive(entry, bytes);
   assert.equal(result.ok, true, 'the fresh archive verifies: ' + result.problems);
   mkdirSync(join(root, 'dist'), {recursive: true});
