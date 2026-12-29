@@ -1,23 +1,19 @@
 {
- "verify": "PASS",
- "details": [
-  {
-   "verify": "PASS",
-   "testedCommit": "d99d3e6865aaa167e66ace117b1793373b99228f",
-   "currentHead": "d99d3e6865aaa167e66ace117b1793373b99228f",
-   "sha256": "ffa5e4476e2a562612c8d34fc8bd275d0983b237adcdd04dedcd668a458b7f70",
-   "crc32": 3180974537,
-   "files": 45,
-   "size": 176297
-  },
-  {
-   "proveTree": "PASS",
-   "commit": "d99d3e6865aaa167e66ace117b1793373b99228f",
-   "tree": "1309092006de0ca306c725e7f55583124268fec2",
-   "files": 45,
-   "archiveSha256": "ffa5e4476e2a562612c8d34fc8bd275d0983b237adcdd04dedcd668a458b7f70",
-   "generated": "QA-REPORT.md"
-  }
- ],
- "proveTree": "PASS"
+ "verify": {
+  "verify": "PASS",
+  "testedCommit": "944f1a7f771bd30b4d44d66663dca3f751456b20",
+  "currentHead": "944f1a7f771bd30b4d44d66663dca3f751456b20",
+  "sha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
+  "crc32": 3614724500,
+  "files": 45,
+  "size": 176460
+ },
+ "proveTree": {
+  "proveTree": "PASS",
+  "commit": "944f1a7f771bd30b4d44d66663dca3f751456b20",
+  "tree": "734a6d9331bef28f07696d71d8d7c77d3ee95aa1",
+  "files": 45,
+  "archiveSha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
+  "generated": "QA-REPORT.md"
+ }
 }
