@@ -6,14 +6,19 @@
     {
       "id": "A01",
       "requirement": "Зафиксировать RC18",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/baseline/VERIFICATION.json",
+        "commit 4e26b237c982a1da5b542358028efd5d72dce7bf"
+      ]
     },
     {
       "id": "A02",
       "requirement": "Синхронизировать действующий сервер с GitHub",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        "commit 7eec8ce70895d99fbf519d5498b98343bab7ae77: development branch exact RC18; main not yet synchronized"
+      ]
     },
     {
       "id": "A03",
