@@ -1,0 +1,35 @@
+{
+  "runtime": "Node.js 22.16.0",
+  "method": "Local execution of manually transcribed RC18 authorize/equal/hmac/hex logic with native WebCrypto and independent node:crypto createHmac signing. Synthetic credentials only; not direct Deno execution.",
+  "tests": [
+    {
+      "id": "valid",
+      "pass": true
+    },
+    {
+      "id": "wrong-owner",
+      "pass": true
+    },
+    {
+      "id": "expired",
+      "pass": true
+    },
+    {
+      "id": "future",
+      "pass": true
+    },
+    {
+      "id": "wrong-key",
+      "pass": true
+    },
+    {
+      "id": "tampered",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "pass": true
+    }
+  ],
+  "productionChanged": false
+}
