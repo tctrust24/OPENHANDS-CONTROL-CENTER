@@ -28,7 +28,7 @@ const checks = [
   ["unknown stays unknown in Russian", report.delivery === "Отправлено" && panel.find(p => p.key === "independentlyVerified").value === "не подтверждена"],
   ["progress and delta are shown", text.includes("72% (отчёт разработчика)") && text.includes("12 п.п.")],
   ["full source is rendered", text.includes("Полный исходный ответ разработчика сохранён целиком.")],
-  ["binding agrees with the report", evaluateBinding({project: fixture.project, report: fixture.report, plan: {hash: fixture.verification.planHash, approved: true, stages: ["engineering"]}, build: {repository: fixture.project.repository, version: "v7.1", versionVerified: true, commit: fixture.report.testedCommit, commitVerified: true, qa: {repository: fixture.project.repository, commit: fixture.report.testedCommit, digest: "b".repeat(64), verified: true}}}).state === "VERIFIED"],
+  ["binding agrees with the report", evaluateBinding({project: fixture.project, report: fixture.report, plan: {hash: fixture.verification.planHash, approved: true, stages: ["engineering"]}, build: {repository: fixture.project.repository, version: "v7.1", versionVerified: true, commit: fixture.report.testedCommit, commitVerified: true, qa: {repository: fixture.project.repository, commit: fixture.report.testedCommit, stageCriteria: [fixture.report.stage === "engineering" ? "F1" : "F1"], reviews: [{id: "F1", status: "PASS", digest: "b".repeat(64), digestVerified: true}]}}}).state === "VERIFIED"],
   ["verification is rendered from the same table", panel.find(p => p.key === "verification").value.includes("QA подтверждена")],
 ];
 const failed = checks.filter(c => !c[1]);

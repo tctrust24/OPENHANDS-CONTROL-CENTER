@@ -30,7 +30,7 @@ run(){
 }
 
 run T01 "P03 full-source redaction (10 cases)" node .ohcc/v7/tests/redaction.test.mjs
-run T02 "P03 identity+QA binding, no hash substitution, legacy, long source (24 cases)" node .ohcc/v7/tests/report-binding.test.mjs
+run T02 "P03 identity+QA binding, reviewed FAIL, digest bytes, no substitution (28 cases)" node .ohcc/v7/tests/report-binding.test.mjs
 run T03 "P04 panel parity and Russian report fixtures (10 cases)" node .ohcc/v7/tests/panel-parity.test.mjs
 run T04 "P02/P03 real provider mapping units (12 cases)" node .ohcc/v7/tests/provider-mapping.test.mjs
 run T05 "P03 report projection regression (9 cases)" node .ohcc/v7/tests/reports.test.mjs

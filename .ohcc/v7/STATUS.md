@@ -100,3 +100,20 @@ D08-01 (hash substitution): `report-pipeline.mjs` used `input.planHash ?? report
 D08-02 (identity vs QA): commit existence plus a synthesized `commit:<sha>` version did not prove the tested build. Binding now separates two states. Identity requires: the report's own plan hash equal to the approved plan, exact repository match, the exact commit verified through GitHub, and a version declared by `.ohcc/report.json` (`versionVerified`); no synthesized values are accepted. QA requires independent owner-attested rows in `ohcc_v7_evidence_reviews` for that same commit and plan hash with a sha256 evidence digest. A report is VERIFIED only when identity and QA both hold; the rendered line names both parts separately. REST proves a fabricated commit (COMMIT_UNVERIFIED), a stale build (identity VERIFIED, QA UNVERIFIED), and restoration to VERIFIED once the evidence is corrected.
 
 Evidence: targeted 8 steps exit 0 (binding 24, call graph and no-substitution guards 13, parity 10, redaction 10, mapping 12, report regression 9, handler 45, Deno typecheck). Full matrix 14 steps / 171 assertions / 0 failed, I01 with 29 assertions including the five new REST regressions. Candidate handler blob `8dd00a2ece99…` (pins updated); deployed baseline remains `bc420c3e…` with `/health` = RC18 / 25 commands. Acceptance untouched: 5 PASS / 104 OPEN; P05–P09 frozen.
+
+## D08-02 closure and F05/F10 prerequisites (2026-12-29, sixth session)
+
+D08-02 is closed in the candidate. QA is now a policy in `v7/binding.mjs` (`evaluateQa`), not a truthiness flag:
+
+- every criterion of the report's stage must have exactly one owner-attested review for the same build and plan hash; missing coverage yields `QA_INCOMPLETE`, a criterion outside the stage yields `QA_CRITERION_MISMATCH`;
+- a review is accepted only after the handler re-reads the evidence bytes at the tested commit and recomputes their sha256 (`digestVerified`); a syntactically valid but unverified digest yields `QA_DIGEST_UNVERIFIED`;
+- `FAIL` reviews never become positive QA: one FAIL is `FAILED` (`QA_REVIEWED_FAIL`), PASS+FAIL for the same criterion is `CONTRADICTORY`;
+- the QA state is one of PASSED/FAILED/MISSING/CONTRADICTORY/UNVERIFIED and is rendered distinctly ("QA выявила FAIL" is not "QA не подтверждена");
+- `versionVerified` is no longer truthiness: the handler reads `package.json` at the tested commit and compares its version with the report's declared version (`VERSION_UNVERIFIED` otherwise). Constraint: a project without a root `package.json` stays UNVERIFIED (fail-closed); an owner decision on the manifest convention is required before real use.
+
+F05/F10 prerequisites are implemented in `v7/readiness.mjs` without changing the 109-criterion denominator and without activating P05:
+
+- `visual` is tracked separately (`ids`, `passed`, `missing`, `unverified`); visual criteria without evidence keep publication blocked;
+- `publication` is a distinct state `DENIED` (no approved plan, default deny) / `BLOCKED` (criteria failed or not passed, missing independent or release review, missing or unverified visual evidence) / `READY`; `publicationReady` is derived from it. Full PASS for F05 stays with approved-render QA (P05) and for F10 with artifact QA (P08).
+
+Evidence: full matrix 14 steps / 189 assertions / 0 failed. REST: reviewed FAIL → CONTRADICTORY over real PostgREST (reviews are append-only for the QA role: no UPDATE/DELETE grant), digest mismatch → QA_DIGEST_UNVERIFIED, review outside the stage → QA_CRITERION_MISMATCH, version mismatch → VERSION_UNVERIFIED, F05/F10 publication state and visual tracking. Handler harness adds 8 QA/version/monitor checks. Candidate handler blob `14428d152e62…` (pins updated). Acceptance untouched: 5 PASS / 104 OPEN.

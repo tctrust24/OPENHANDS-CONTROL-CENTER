@@ -29,6 +29,12 @@ export const BINDING_CODES = {
   ARCHIVE_SHA_INVALID: "Контрольная сумма сборки не подтверждена",
   ARCHIVE_UNVERIFIED: "Контрольная сумма сборки независимо не проверена",
   QA_MISSING: "Независимая проверка QA для этой сборки отсутствует",
+  QA_CRITERION_MISMATCH: "Проверка QA относится к критерию вне этапа отчёта",
+  QA_STATUS_INVALID: "Статус проверки QA не подтверждён",
+  QA_DIGEST_UNVERIFIED: "Дайджест доказательства QA не совпадает с файлом на этой сборке",
+  QA_CONTRADICTORY: "Проверки QA противоречат друг другу",
+  QA_REVIEWED_FAIL: "Независимая проверка QA зафиксировала FAIL",
+  QA_INCOMPLETE: "Не все критерии этапа независимо проверены",
   QA_REPOSITORY_MISMATCH: "Независимая проверка QA относится к другому репозиторию",
   QA_COMMIT_MISMATCH: "Независимая проверка QA относится к другой сборке",
   QA_DIGEST_INVALID: "Дайджест доказательства QA не подтверждён",
@@ -77,23 +83,16 @@ export function evaluateBinding({session, project, notice, report, plan, build} 
     }
   }
 
-  if (!build?.qa || typeof build.qa !== "object") deny(qa, "QA_MISSING");
-  else {
-    const qaRepository = text(build.qa.repository);
-    if (!qaRepository || (repository && qaRepository.toLowerCase() !== repository.toLowerCase())) deny(qa, "QA_REPOSITORY_MISMATCH");
-    const qaCommit = text(build.qa.commit);
-    if (!qaCommit || !SHA40.test(qaCommit) || !testedCommit || qaCommit.toLowerCase() !== testedCommit.toLowerCase()) deny(qa, "QA_COMMIT_MISMATCH");
-    if (!SHA64.test(String(build.qa.digest ?? ""))) deny(qa, "QA_DIGEST_INVALID");
-    if (build.qa.verified !== true) deny(qa, "QA_UNVERIFIED");
-  }
+  const qaResult = evaluateQa(build?.qa, testedCommit, repository);
+  qa.push(...qaResult.reasons);
 
-  const identityOk = identity.length === 0, qaOk = qa.length === 0;
+  const identityOk = identity.length === 0, qaOk = qaResult.state === "PASSED";
   const verified = identityOk && qaOk;
   return {
     state: verified ? "VERIFIED" : "UNVERIFIED",
     verified,
     identity: {state: identityOk ? "VERIFIED" : "UNVERIFIED", reasons: identity},
-    qa: {state: qaOk ? "VERIFIED" : "UNVERIFIED", reasons: qa},
+    qa: {state: qaResult.state, reasons: qa, reviewed: qaResult.reviewed, failed: qaResult.failed, missing: qaResult.missing},
     sessionId: sessionId && ID.test(sessionId) ? sessionId : null,
     stage,
     testedCommit: testedCommit && SHA40.test(testedCommit) ? testedCommit.toLowerCase() : null,
@@ -105,9 +104,42 @@ export function evaluateBinding({session, project, notice, report, plan, build} 
   };
 }
 
+// QA is positive only when every criterion of the report's stage has exactly one
+// owner-attested review whose bytes digest was recomputed at the tested commit, all PASS.
+export function evaluateQa(qa, testedCommit, repository) {
+  const reasons = [];
+  const deny = code => reasons.push({code, message: BINDING_CODES[code]});
+  const empty = {state: "MISSING", reasons: [{code: "QA_MISSING", message: BINDING_CODES.QA_MISSING}], reviewed: 0, failed: [], missing: []};
+  if (!qa || typeof qa !== "object") return empty;
+  const stageCriteria = (Array.isArray(qa.stageCriteria) ? qa.stageCriteria : []).filter(id => typeof id === "string" && id);
+  const reviews = Array.isArray(qa.reviews) ? qa.reviews : [];
+  const qaRepository = text(qa.repository);
+  if (!qaRepository || (repository && qaRepository.toLowerCase() !== repository.toLowerCase())) deny("QA_REPOSITORY_MISMATCH");
+  const qaCommit = text(qa.commit);
+  if (!qaCommit || !SHA40.test(qaCommit) || !testedCommit || qaCommit.toLowerCase() !== testedCommit.toLowerCase()) deny("QA_COMMIT_MISMATCH");
+  if (!stageCriteria.length) deny("QA_CRITERION_MISMATCH");
+  if (!reviews.length) { deny("QA_MISSING"); return {state: "MISSING", reasons, reviewed: 0, failed: [], missing: stageCriteria}; }
+  const byId = new Map();
+  let contradictory = false;
+  for (const r of reviews) {
+    if (!r || typeof r.id !== "string" || !stageCriteria.includes(r.id)) { deny("QA_CRITERION_MISMATCH"); continue; }
+    if (!["PASS", "FAIL"].includes(r.status)) { deny("QA_STATUS_INVALID"); continue; }
+    if (!SHA64.test(String(r.digest ?? "")) || r.digestVerified !== true) { deny("QA_DIGEST_UNVERIFIED"); continue; }
+    const previous = byId.get(r.id);
+    if (previous && previous.status !== r.status) { contradictory = true; deny("QA_CONTRADICTORY"); continue; }
+    if (!previous) byId.set(r.id, r);
+  }
+  const failed = [...byId.values()].filter(r => r.status === "FAIL").map(r => r.id);
+  if (failed.length) deny("QA_REVIEWED_FAIL");
+  const missing = stageCriteria.filter(id => !byId.has(id));
+  if (missing.length) deny("QA_INCOMPLETE");
+  const state = contradictory ? "CONTRADICTORY" : failed.length ? "FAILED" : reasons.length ? "UNVERIFIED" : "PASSED";
+  return {state, reasons, reviewed: byId.size, failed, missing};
+}
+
 export function legacyVerification() {
   return {state: "UNVERIFIED", verified: false, identity: {state: "UNVERIFIED", reasons: [{code: "LEGACY_REPORT", message: "Отчёт предыдущей версии: привязка не подтверждена"}]},
-    qa: {state: "UNVERIFIED", reasons: [{code: "LEGACY_REPORT", message: "Отчёт предыдущей версии: проверка QA не подтверждена"}]},
+    qa: {state: "MISSING", reasons: [{code: "LEGACY_REPORT", message: "Отчёт предыдущей версии: проверка QA не подтверждена"}], reviewed: 0, failed: [], missing: []},
     sessionId: null, stage: null, testedCommit: null, planHash: null, repository: null, buildVersion: null, archiveSha256: null,
     reasons: [{code: "LEGACY_REPORT", message: "Отчёт предыдущей версии: привязка не подтверждена"}]};
 }

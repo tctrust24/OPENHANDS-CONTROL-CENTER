@@ -45,7 +45,7 @@ const verificationText = v => {
     const reasons = (v?.reasons ?? []).map(r => r.message).filter(Boolean);
     const parts = [];
     if (v?.identity) parts.push("привязка " + (v.identity.state === "VERIFIED" ? "подтверждена" : "не подтверждена"));
-    if (v?.qa) parts.push("QA " + (v.qa.state === "VERIFIED" ? "подтверждена" : "не подтверждена"));
+    if (v?.qa) parts.push("QA " + ({PASSED: "подтверждена", FAILED: "выявила FAIL", MISSING: "не проводилась", CONTRADICTORY: "противоречива"}[v.qa.state] ?? "не подтверждена"));
     const head = parts.length ? parts.join(", ") : "не подтверждена";
     return reasons.length ? head + ": " + reasons.join("; ") : head;
   }

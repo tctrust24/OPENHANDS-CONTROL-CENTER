@@ -91,8 +91,8 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 8dd00a2ece9931cce3128db9b0147f688172afe2
-echo "PASS candidate handler blob 8dd00a2ece9931cce3128db9b0147f688172afe2"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 14428d152e62829b20d4c54fb6b090edd890cd38
+echo "PASS candidate handler blob 14428d152e62829b20d4c54fb6b090edd890cd38"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -172,9 +172,9 @@ step ENV "pinned versions and source blob hashes" bash "$TMP_ROOT/env.sh"
 step N01 "RC18 extracted unit regression (11 cases)" node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
 step N02 "isolated handler checks RC18/candidate/catalog/restore (45)" node .ohcc/v7/tests/handler-isolated.test.mjs
 step N03 "P02 catalog projection (22)" node .ohcc/v7/tests/catalog.test.mjs
-step N04 "P03/P04 monitor and readiness API (14)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
-step N05 "P04 readiness fixtures (15)" node .ohcc/v7/tests/readiness.test.mjs
-step N06 "P03 full-source redaction and verified binding (34)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
+step N04 "P03/P04 monitor, readiness and verified QA API (22)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
+step N05 "P04 readiness fixtures and F05/F10 gates (20)" node .ohcc/v7/tests/readiness.test.mjs
+step N06 "P03 full-source redaction and verified binding (38)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
 step N07 "P03/P04 panel parity and real provider mapping units (22)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
 
 # ---------------------------------------------------------------- 6. real SQL

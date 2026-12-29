@@ -31,6 +31,9 @@ globalThis.fetch=async (input,opts={})=>{
   if(u.pathname.endsWith('/contents/.ohcc/plan.json'))return response(artifact(JSON.stringify(plan)));
   if(u.pathname.endsWith('/contents/.ohcc/report.json'))return response(artifact(JSON.stringify(report)));
   if(u.pathname.endsWith('/contents/qa.txt'))return response(artifact(proof));
+  if(u.pathname.endsWith('/contents/package.json'))return response(artifact(JSON.stringify({version:'7.0.0'})));
+  if(/\/commits\/[0-9a-f]{40}$/.test(u.pathname))return response({sha:u.pathname.split('/').pop()});
+  if(u.pathname.includes('/compare/'))return response({status:'ahead',total_commits:1,files:[{filename:'.ohcc/report.json'}]});
   return Response.json({}, {status:404});
  }
  if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendMessage')){
@@ -95,6 +98,7 @@ await check('report and event API return durable history',async()=>{const h=awai
 env.OHCC_V7_READINESS_ENABLED='true';
 await check('P04 developer PASS cannot authorize publication',async()=>{const x=await request('v7_readiness');assert.equal(x.ok,true);assert.equal(x.percent,null);assert.equal(x.passed,0);assert.equal(x.publicationReady,false);});
 const planHash=hash(JSON.stringify(plan));
+report.plan_hash=planHash;report.version='7.0.0';
 await check('P04 rejects mismatched plan approval',async()=>{assert.equal((await request('v7_approve_plan',{approved:true,head,planHash:'0'.repeat(64)})).status,400);assert.equal(approvals.length,0);});
 await check('P04 exact plan approved but no criteria accepted',async()=>{const x=await request('v7_approve_plan',{approved:true,head,planHash});assert.equal(x.percent,0);assert.equal(x.planApproved,true);assert.equal(x.passed,0);});
 let preview;
@@ -104,4 +108,12 @@ await check('P04 rejects fake digest and unconfirmed independent review',async()
 await check('P04 one review accepted but publication locked',async()=>{const x=await request('v7_review_evidence',decision);assert.equal(x.passed,1);assert.equal(x.percent,33);assert.equal(x.releaseAuthorized,false);assert.equal(x.publicationReady,false);});
 await check('P04 progress persists and regression reopens criterion',async()=>{await request('v7_record_progress',{approved:true,head,planHash});assert.equal(progress[0].snapshot.percent,33);report.results[0].status='FAIL';const x=await request('v7_readiness');assert.equal(x.passed,0);assert.equal(x.rows[0].state,'FAIL');assert.equal(x.delta,-33);});
 await check('P04 review cannot accept developer FAIL',async()=>assert.equal((await request('v7_review_evidence',decision)).status,400));
+report.results[0].status='PASS';
+await check('P03 stop report verified through owner-attested QA',async()=>{const x=await request('v7_stop_report');assert.equal(x.report.verification.state,'VERIFIED',JSON.stringify(x.report.verification));assert.equal(x.report.verification.qa.state,'PASSED');});
+await check('P03 reviewed FAIL blocks verification',async()=>{reviews[0].status='FAIL';const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'FAILED');assert.equal(x.report.verification.state,'UNVERIFIED');reviews[0].status='PASS';});
+await check('P03 contradictory reviews are rejected',async()=>{reviews.unshift({...reviews[0],review_id:'dup',status:'FAIL'});const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'CONTRADICTORY');reviews.shift();});
+await check('P03 digest that does not match the file is rejected',async()=>{const saved=reviews[0].evidence_hash;reviews[0].evidence_hash='9'.repeat(64);const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_DIGEST_UNVERIFIED'),JSON.stringify(x.report.verification));reviews[0].evidence_hash=saved;});
+await check('P03 review outside the stage is rejected',async()=>{reviews.unshift({...reviews[0],review_id:'out',criterion_id:'R1'});const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_CRITERION_MISMATCH'));reviews.shift();});
+await check('P03 version must come from the tested commit bytes',async()=>{report.version='9.9.9';const x=await request('v7_stop_report');assert.ok(x.report.verification.identity.reasons.some(r=>r.code==='VERSION_UNVERIFIED'),JSON.stringify(x.report.verification));report.version='7.0.0';});
+await check('P03 monitor report carries the QA state',async()=>{assert.ok(reports[0].report.verification.qa&&['PASSED','FAILED','MISSING','CONTRADICTORY','UNVERIFIED'].includes(reports[0].report.verification.qa.state));});
 console.log(JSON.stringify({passed:count,scope:'actual handler; all upstreams and persistence simulated; no production writes'}));

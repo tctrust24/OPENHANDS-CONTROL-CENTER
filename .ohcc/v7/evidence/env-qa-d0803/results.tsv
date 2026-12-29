@@ -1,0 +1,14 @@
+ENV	1	8	0	pinned versions and source blob hashes	bash /tmp/ohcc-qa.WMBuRi/env.sh
+N01	0	11	0	RC18 extracted unit regression (11 cases)	node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
+N02	0	45	0	isolated handler checks RC18/candidate/catalog/restore (45)	node .ohcc/v7/tests/handler-isolated.test.mjs
+N03	0	22	0	P02 catalog projection (22)	node .ohcc/v7/tests/catalog.test.mjs
+N04	0	21	0	P03/P04 monitor, readiness and verified QA API (22)	node .ohcc/v7/tests/monitor-readiness-api.test.mjs
+N05	0	20	0	P04 readiness fixtures and F05/F10 gates (20)	node .ohcc/v7/tests/readiness.test.mjs
+N06	0	0	0	P03 full-source redaction and verified binding (38)	bash -c node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs
+N07	0	0	0	P03/P04 panel parity and real provider mapping units (22)	bash -c node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs
+DB1	0	3	1	real PostgreSQL 17 schema fixtures for P02-P04	bash /tmp/ohcc-qa.WMBuRi/db.sh
+D01	0	0	1	Deno 2.9.10 typecheck of candidate function	env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno check supabase/functions/openhands-control-center/index.ts
+I01	1	18	32	native Deno + real PostgREST P03/P04 REST and Chromium UI	env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
+B01	0	8	1	Chromium UI catalog with intercepted REST	node .ohcc/v7/tests/catalog-browser.test.mjs
+R01	0	5	0	legacy monitoring backup and restore on real PostgreSQL	bash /tmp/ohcc-qa.WMBuRi/rollback.sh
+R02	0	7	1	native Deno candidate lifecycle then exact RC18/RC8 restore	bash /tmp/ohcc-qa.WMBuRi/rollback-native.sh

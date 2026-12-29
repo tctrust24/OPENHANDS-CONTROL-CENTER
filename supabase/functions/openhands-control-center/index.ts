@@ -1235,12 +1235,14 @@ function lastDeveloperMessage(items:any[]){
 async function v7BindingEvidence(p:any,report:any){
  const out:{plan:any,build:any}={plan:null,build:null};
  const head=report?.head,tested=report?.testedCommit;
+ let planCriteria:any[]=[];
  if(typeof head==="string"&&/^[a-f0-9]{40}$/.test(head)){
   try{
    const planFile=await v7Artifact(p,".ohcc/plan.json",head);
    if(planFile){
     const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
-    const stages=[...new Set((Array.isArray(data.criteria)?data.criteria:[]).map((c:any)=>c?.stage).filter((x:any)=>typeof x==="string"&&x.trim()))];
+    planCriteria=Array.isArray(data.criteria)?data.criteria:[];
+    const stages=[...new Set(planCriteria.map((c:any)=>c?.stage).filter((x:any)=>typeof x==="string"&&x.trim()))];
     const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+planFile.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
     out.plan={hash:planFile.hash,approved:approvals.length===1,stages};
    }
@@ -1252,15 +1254,27 @@ async function v7BindingEvidence(p:any,report:any){
    const commit:any=await githubJson(p,"/commits/"+tested,true);
    commitVerified=!!commit&&String(commit.sha??"").toLowerCase()===tested.toLowerCase();
   }catch{commitVerified=false;}
+  // The version must match the build manifest at the tested commit, never synthesized.
+  let artifactVersion:any=null;
+  try{
+   const file=await v7Artifact(p,"package.json",tested);
+   if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));if(typeof data?.version==="string"&&data.version.trim())artifactVersion=data.version.trim().slice(0,80);}
+  }catch{artifactVersion=null;}
   let qa:any=null;
   if(out.plan){
    try{
-    const reviews=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_hash,status,reviewed_at",order:"reviewed_at.desc",limit:"200"});
-    const digest=reviews.map((r:any)=>String(r.evidence_hash??"")).find((h:string)=>/^[a-f0-9]{64}$/.test(h));
-    qa={repository:p.repository,commit:tested,digest:digest??null,verified:reviews.length>0&&!!digest,reviews:reviews.length};
+    const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at",order:"reviewed_at.desc",limit:"200"});
+    const stageCriteria=planCriteria.filter((c:any)=>c?.stage===report?.stage).map((c:any)=>c.id);
+    const reviews:any[]=[];
+    for(const row of rows.slice(0,50)){
+     let digestVerified=false;
+     try{const artifact=await v7Artifact(p,row.evidence_path,tested);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;}catch{digestVerified=false;}
+     reviews.push({id:row.criterion_id,status:row.status,path:row.evidence_path,digest:row.evidence_hash,digestVerified});
+    }
+    qa={repository:p.repository,commit:tested,planHash:out.plan.hash,stageCriteria,reviews};
    }catch{qa=null;}
   }
-  out.build={repository:p.repository??null,commit:tested,commitVerified,version:report?.version??null,versionVerified:!!report?.version,qa};
+  out.build={repository:p.repository??null,commit:tested,commitVerified,version:artifactVersion,versionVerified:!!artifactVersion&&artifactVersion===report?.version,qa};
  }
  return out;
 }

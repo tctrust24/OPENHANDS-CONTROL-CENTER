@@ -8,7 +8,10 @@ import {renderStopReport} from "../../../supabase/functions/openhands-control-ce
 
 const commit = "c".repeat(40), planHash = "e".repeat(64), digest = "f".repeat(64);
 const plan = {hash: planHash, approved: true, stages: ["engineering"]};
-const qa = {repository: "owner/repo", commit, digest, verified: true};
+const qa = {repository: "owner/repo", commit, stageCriteria: ["k1", "k2"], reviews: [
+  {id: "k1", status: "PASS", digest, digestVerified: true},
+  {id: "k2", status: "PASS", digest, digestVerified: true}]};
+const qaWith = change => ({...qa, reviews: change(qa.reviews)});
 const build = {repository: "owner/repo", commit, commitVerified: true, version: "v7.1", versionVerified: true, qa};
 const project = {id: "aa-bb", repository: "owner/repo", branch: "dev", execution: "FINISHED", sandbox: "READY"};
 const longAnswer = "Полный ответ разработчика. " + "Строка результата номер 42. ".repeat(700) + "token: abcdef123456";
@@ -24,7 +27,7 @@ const text = renderStopReport(substituted);
 const legacy = legacyVerification();
 
 const checks = [
-  ["verified when identity and QA both hold", verified.state === "VERIFIED" && verified.identity.state === "VERIFIED" && verified.qa.state === "VERIFIED"],
+  ["verified when identity and QA both hold", verified.state === "VERIFIED" && verified.identity.state === "VERIFIED" && verified.qa.state === "PASSED"],
   ["strict bindReport accepts verified input", bindReport(base).bound === true],
   ["pipeline never substitutes a plan hash", substituted.verification.state === "UNVERIFIED" && substituted.verification.reasons.some(r => r.code === "PLAN_HASH_MISSING")],
   ["missing report hash stays missing", codes({...base, report: {...report, planHash: undefined}}).includes("PLAN_HASH_MISSING")],
@@ -41,12 +44,16 @@ const checks = [
   ["missing QA keeps identity verified but overall unverified", evaluateBinding({...base, build: {...build, qa: undefined}}).state === "UNVERIFIED" && bucket({...base, build: {...build, qa: undefined}}, "qa").includes("QA_MISSING")],
   ["QA for another commit is rejected", bucket({...base, build: {...build, qa: {...qa, commit: "a".repeat(40)}}}, "qa").includes("QA_COMMIT_MISMATCH")],
   ["QA for another repository is rejected", bucket({...base, build: {...build, qa: {...qa, repository: "other/repo"}}}, "qa").includes("QA_REPOSITORY_MISMATCH")],
-  ["QA without a digest is rejected", bucket({...base, build: {...build, qa: {...qa, digest: "nope"}}}, "qa").includes("QA_DIGEST_INVALID")],
-  ["unverified QA is rejected", bucket({...base, build: {...build, qa: {...qa, verified: false}}}, "qa").includes("QA_UNVERIFIED")],
+  ["QA digest that was not recomputed is rejected", evaluateBinding({...base, build: {...build, qa: qaWith(rs => rs.map((r, i) => i ? r : {...r, digestVerified: false}))}}).qa.state === "UNVERIFIED"],
+  ["reviewed FAIL is reported as FAILED", evaluateBinding({...base, build: {...build, qa: qaWith(rs => rs.map((r, i) => i ? r : {...r, status: "FAIL"}))}}).qa.state === "FAILED"],
+  ["reviewed FAIL never becomes verified", evaluateBinding({...base, build: {...build, qa: qaWith(rs => rs.map((r, i) => i ? r : {...r, status: "FAIL"}))}}).state === "UNVERIFIED"],
+  ["contradictory reviews are rejected", evaluateBinding({...base, build: {...build, qa: qaWith(rs => [...rs, {...rs[0], status: "FAIL"}])}}).qa.state === "CONTRADICTORY"],
+  ["criterion outside the stage is rejected", bucket({...base, build: {...build, qa: qaWith(rs => [...rs, {id: "zz", status: "PASS", digest, digestVerified: true}])}}, "qa").includes("QA_CRITERION_MISMATCH")],
+  ["incomplete stage coverage is rejected", evaluateBinding({...base, build: {...build, qa: qaWith(rs => rs.slice(0, 1))}}).qa.missing.includes("k2")],
   ["strict bindReport refuses unverified input", (() => { try { bindReport({...base, report: {...report, planHash: undefined}}); return false; } catch { return true; } })()],
   ["long redacted source is preserved whole", substituted.rawChars > 8000 && !substituted.raw.includes("abcdef123456") && substituted.sourceTruncated === false],
   ["render separates identity from QA", text.includes("привязка не подтверждена") && text.includes("QA подтверждена")],
-  ["legacy reports carry both states", legacy.state === "UNVERIFIED" && legacy.identity.state === "UNVERIFIED" && legacy.qa.state === "UNVERIFIED"],
+  ["legacy reports carry both states", legacy.state === "UNVERIFIED" && legacy.identity.state === "UNVERIFIED" && legacy.qa.state === "MISSING"],
   ["verified render names plan and build", renderStopReport({...substituted, verification: verified}).includes("QA подтверждена")],
 ];
 const failed = checks.filter(c => !c[1]);

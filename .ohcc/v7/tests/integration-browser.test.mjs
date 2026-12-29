@@ -53,7 +53,7 @@ try{
  await catalog();
  await dialog.getByRole('button',{name:'Готовность выбранного проекта'}).click();
  await dialog.getByText('Готовность проекта',{exact:true}).waitFor();
- check('Chromium P04 persisted snapshot and regression',(await dialog.innerText()).includes('Принято: 0 из 3')&&(await dialog.innerText()).includes('Публикация не готова'));
+ check('Chromium P04 persisted snapshot and regression',(await dialog.innerText()).includes('Принято: 0 из 4')&&(await dialog.innerText()).includes('Публикация не готова'));
  check('Chromium mobile no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  check('Chromium no renderer errors or escaped requests',errors.length===0&&unexpected.length===0);
  console.log('OHCC_REAL_BROWSER_PASS '+count);

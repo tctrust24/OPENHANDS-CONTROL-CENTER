@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:44:01Z",
-  "base_commit": "3f6baf1b96dce9ea1eb92a35e2793610ef1b22a6",
+  "generated": "2026-12-29T16:56:07Z",
+  "base_commit": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -13,12 +13,12 @@
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-controller-audit": "70fb22f01fc7623a3b6b092787cc16ff38e60b13",
-      "ohcc-v7-development": "3f6baf1b96dce9ea1eb92a35e2793610ef1b22a6"
+      "ohcc-v7-controller-audit": "7eb398f79172f638b94d5296444fbf07901194fb",
+      "ohcc-v7-development": "8422ba1e394dd866ef5afeab298d56f25d9449e0"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
-        "match": true,
+        "match": false,
         "status": 200
       },
       "ohcc-v7-development:.ohcc/v7/baseline/RC18/index.ts": {
@@ -53,11 +53,11 @@
     "status": 200
   },
   "event_pagination": {
-    "pages": 10,
-    "items": 985,
+    "pages": 13,
+    "items": 1253,
     "empty_ids": 0,
     "duplicate_ids": 0,
-    "cursors": 9,
+    "cursors": 12,
     "stuck": false,
     "sort_broken": 0,
     "complete": true,
@@ -100,12 +100,12 @@
       }
     ],
     "eventsMapped": {
-      "input": 985,
-      "valid": 985
+      "input": 1253,
+      "valid": 1253
     },
     "events": {
-      "input": 985,
-      "accepted": 985,
+      "input": 1253,
+      "accepted": 1253,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -137,7 +137,7 @@
     {
       "id": "GH-BLOB",
       "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
-      "ok": true,
+      "ok": false,
       "detail": {
         "status": 200
       }
@@ -242,7 +242,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 985,
+        "items": 1253,
         "empty": 0
       }
     },
@@ -267,8 +267,8 @@
       "check": "event cursors advanced and were bounded",
       "ok": true,
       "detail": {
-        "cursors": 9,
-        "pages": 10
+        "cursors": 12,
+        "pages": 13
       }
     },
     {
@@ -340,8 +340,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 985,
-          "accepted": 985,
+          "input": 1253,
+          "accepted": 1253,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
@@ -373,7 +373,9 @@
       "detail": {}
     }
   ],
-  "failed": 0,
-  "failed_ids": [],
-  "result": "PASS"
+  "failed": 1,
+  "failed_ids": [
+    "GH-BLOB"
+  ],
+  "result": "FAIL"
 }

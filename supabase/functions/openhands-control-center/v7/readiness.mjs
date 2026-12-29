@@ -25,8 +25,26 @@ export function readiness(plan,evidence,head,previous=null,authority=null){
   for(const [map,key] of [[groups,item.kind],[stages,item.stage]]){const g=map[key]??={total:0,pass:0,fail:0};g.total++;if(pass)g.pass++;if(state==="FAIL")g.fail++;}
  }
  const passed=rows.filter(x=>x.state==="PASS").length;
+ const visualIds=plan.filter(x=>x.kind==="visual").map(x=>x.id);
+ const visual={tracked:visualIds.length>0,ids:visualIds,passed:0,missing:[],unverified:[]};
+ for(const id of visualIds){const row=rows.find(r=>r.id===id);if(!row||row.claimed===null)visual.missing.push(id);else if(row.state!=="PASS")visual.unverified.push(id);else visual.passed++;}
  const signature=JSON.stringify(plan.map(x=>[x.id,x.stage,x.kind]).sort((a,b)=>a[0].localeCompare(b[0])));
  const planHash=approved?authority.planHash:null;
  const percent=approved?Math.floor(passed*100/plan.length):null;
- return {head,signature,planHash,planApproved:approved,groups,stages,rows,passed,total:plan.length,percent,delta:approved&&previous?.planHash===planHash&&previous.signature===signature&&Number.isInteger(previous.percent)?percent-previous.percent:null,publicationReady:approved&&passed===plan.length&&!!groups.independent&&!!groups.release};
+ // F05/F10 prerequisites: publication is a separate state, default deny, and visual or
+ // release evidence that is missing blocks it instead of being ignored.
+ const publication=(()=>{
+  if(!approved)return{state:"DENIED",reasons:[{code:"PLAN_NOT_APPROVED"}]};
+  const reasons=[];
+  const failed=rows.filter(r=>r.state==="FAIL").map(r=>r.id);
+  const open=rows.filter(r=>r.state!=="PASS").map(r=>r.id);
+  if(failed.length)reasons.push({code:"CRITERIA_FAILED",ids:failed.slice(0,50)});
+  if(open.length)reasons.push({code:"CRITERIA_NOT_PASSED",ids:open.slice(0,50)});
+  if(!groups.independent)reasons.push({code:"INDEPENDENT_REVIEW_MISSING"});
+  if(!groups.release)reasons.push({code:"RELEASE_REVIEW_MISSING"});
+  if(visual.tracked&&visual.missing.length)reasons.push({code:"VISUAL_EVIDENCE_MISSING",ids:visual.missing.slice(0,50)});
+  else if(visual.tracked&&visual.unverified.length)reasons.push({code:"VISUAL_EVIDENCE_UNVERIFIED",ids:visual.unverified.slice(0,50)});
+  return{state:reasons.length?"BLOCKED":"READY",reasons};
+ })();
+ return {head,signature,planHash,planApproved:approved,groups,stages,rows,passed,total:plan.length,percent,delta:approved&&previous?.planHash===planHash&&previous.signature===signature&&Number.isInteger(previous.percent)?percent-previous.percent:null,visual,publication,publicationReady:publication.state==="READY"};
 }

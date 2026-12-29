@@ -319,7 +319,11 @@
       "id": "F05",
       "requirement": "Визуальное QA",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        "P04 prerequisite: readiness tracks visual criteria separately (visual.ids/missing/unverified) and publication is blocked when visual evidence is missing or unverified; full PASS only after approved-render QA (P05).",
+        ".ohcc/v7/tests/readiness.test.mjs: 'F05 visual evidence tracked separately', 'F05 missing visual evidence fails closed'.",
+        ".ohcc/v7/tests/integration-real-rest.mjs: 'P04 F05/F10 publication state and visual tracking over REST'."
+      ]
     },
     {
       "id": "F06",
@@ -359,7 +363,9 @@
       "requirement": "Готовность публикации отдельно",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Publication remains locked even after synthetic accepted review; full readiness assessment remains OPEN."
+        "P04 prerequisite: publication is a distinct state (DENIED/BLOCKED/READY); default DENY without an approved plan; missing release review, failed or open criteria and missing visual evidence block publication; full PASS only after P08 artifact QA.",
+        ".ohcc/v7/tests/readiness.test.mjs: 'F10 publication default deny', 'F10 missing release review blocks publication', 'F10 publication state is distinct'.",
+        ".ohcc/v7/tests/integration-real-rest.mjs: 'P04 F05/F10 publication state and visual tracking over REST'."
       ]
     },
     {

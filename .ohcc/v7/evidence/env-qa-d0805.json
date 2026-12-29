@@ -1,0 +1,138 @@
+{
+  "schema": "ohcc.env.qa.v1",
+  "stamp": "d0805",
+  "branch": "ohcc-v7-development",
+  "commit": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
+  "steps": [
+    {
+      "id": "ENV",
+      "command": "bash /tmp/ohcc-qa.aa1Zyj/env.sh",
+      "description": "pinned versions and source blob hashes",
+      "exit_code": 0,
+      "assertions": 12,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/ENV.log"
+    },
+    {
+      "id": "N01",
+      "command": "node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts",
+      "description": "RC18 extracted unit regression (11 cases)",
+      "exit_code": 0,
+      "assertions": 11,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N01.log"
+    },
+    {
+      "id": "N02",
+      "command": "node .ohcc/v7/tests/handler-isolated.test.mjs",
+      "description": "isolated handler checks RC18/candidate/catalog/restore (45)",
+      "exit_code": 0,
+      "assertions": 45,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N02.log"
+    },
+    {
+      "id": "N03",
+      "command": "node .ohcc/v7/tests/catalog.test.mjs",
+      "description": "P02 catalog projection (22)",
+      "exit_code": 0,
+      "assertions": 22,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N03.log"
+    },
+    {
+      "id": "N04",
+      "command": "node .ohcc/v7/tests/monitor-readiness-api.test.mjs",
+      "description": "P03/P04 monitor, readiness and verified QA API (22)",
+      "exit_code": 0,
+      "assertions": 21,
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N04.log"
+    },
+    {
+      "id": "N05",
+      "command": "node .ohcc/v7/tests/readiness.test.mjs",
+      "description": "P04 readiness fixtures and F05/F10 gates (20)",
+      "exit_code": 0,
+      "assertions": 20,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N05.log"
+    },
+    {
+      "id": "N06",
+      "command": "bash -c node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs",
+      "description": "P03 full-source redaction and verified binding (38)",
+      "exit_code": 0,
+      "assertions": 0,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N06.log"
+    },
+    {
+      "id": "N07",
+      "command": "bash -c node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs",
+      "description": "P03/P04 panel parity and real provider mapping units (22)",
+      "exit_code": 0,
+      "assertions": 0,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/N07.log"
+    },
+    {
+      "id": "DB1",
+      "command": "bash /tmp/ohcc-qa.aa1Zyj/db.sh",
+      "description": "real PostgreSQL 17 schema fixtures for P02-P04",
+      "exit_code": 0,
+      "assertions": 3,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/DB1.log"
+    },
+    {
+      "id": "D01",
+      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno check supabase/functions/openhands-control-center/index.ts",
+      "description": "Deno 2.9.10 typecheck of candidate function",
+      "exit_code": 0,
+      "assertions": 0,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/D01.log"
+    },
+    {
+      "id": "I01",
+      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs",
+      "description": "native Deno + real PostgREST P03/P04 REST and Chromium UI",
+      "exit_code": 1,
+      "assertions": 21,
+      "seconds": 31,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/I01.log"
+    },
+    {
+      "id": "B01",
+      "command": "node .ohcc/v7/tests/catalog-browser.test.mjs",
+      "description": "Chromium UI catalog with intercepted REST",
+      "exit_code": 0,
+      "assertions": 8,
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/B01.log"
+    },
+    {
+      "id": "R01",
+      "command": "bash /tmp/ohcc-qa.aa1Zyj/rollback.sh",
+      "description": "legacy monitoring backup and restore on real PostgreSQL",
+      "exit_code": 0,
+      "assertions": 5,
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/R01.log"
+    },
+    {
+      "id": "R02",
+      "command": "bash /tmp/ohcc-qa.aa1Zyj/rollback-native.sh",
+      "description": "native Deno candidate lifecycle then exact RC18/RC8 restore",
+      "exit_code": 0,
+      "assertions": 7,
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-d0805/R02.log"
+    }
+  ],
+  "failed_steps": 1,
+  "total_assertions": 175,
+  "result": "FAIL"
+}
