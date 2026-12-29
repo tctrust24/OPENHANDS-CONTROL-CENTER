@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {IDS,acceptEvidence,verifyBuild,stageCriteria} from "./integration.mjs";
+const identity={sha:"a".repeat(40),repo:"owner/repo",developer:"dev"};
+const criteria=IDS.map(id=>({id,status:"PASS"}));
+const evidence=IDS.map(id=>({id,...identity,reviewer:"qa",exitCode:0,contradiction:false,digest:"b".repeat(64),command:"fixture"}));
+const trust={verify:async()=>true,verifyBuild:async()=>true,verifyDefect:async()=>true};
+const base={identity,criteria,evidence,trust};
+assert.equal((await acceptEvidence(base)).releaseReady,true);
+for(const patch of [{trust:null},{trust:{verify:async()=>false}},{trust:{verify:async()=>{throw Error("offline")}}},{evidence:[...evidence,evidence[0]]},{criteria:criteria.slice(1)},{evidence:[{...evidence[0],reviewer:"dev"},...evidence.slice(1)]},{evidence:[{...evidence[0],sha:"c".repeat(40)},...evidence.slice(1)]}])assert.equal((await acceptEvidence({...base,...patch})).releaseReady,false);
+const build={sha:identity.sha,repo:identity.repo,digest:"b".repeat(64),type:"TEST"};
+const defects=[{id:"D-1",status:"CLOSED",testedSha:identity.sha,buildDigest:build.digest}];
+const b={identity,build,defects,trust};
+assert.equal(await verifyBuild(b),true);
+for(const patch of [{build:{...build,sha:"c".repeat(40)}},{defects:[{...defects[0],status:"OPEN"}]},{defects:[...defects,...defects]},{trust:{...trust,verifyBuild:async()=>false}},{trust:{...trust,verifyDefect:async()=>false}}])assert.equal(await verifyBuild({...b,...patch}),false);
+const plan={approved:true,stages:[{id:"P01",criteria:["A02"]}]};
+assert.equal(stageCriteria("P01",plan).length,1);
+assert.equal(stageCriteria("P01",{...plan,approved:false}).length,0);
+assert.equal(stageCriteria("P01",{approved:true,stages:[{id:"P01",criteria:["Z99"]}]}).length,0);
