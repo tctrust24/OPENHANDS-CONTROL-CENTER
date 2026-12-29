@@ -1,0 +1,52 @@
+PASS G09-src-artifact the source identity and the artifact identity are separate values
+PASS K03-full-zip every original file and the version are listed with its own hash
+PASS K03-substitution a tampered artifact, a swapped file and a rewritten source hash are refused
+FAIL G09-persistence the manifest is stored in real PostgreSQL 17 and read back unchanged
+<ref *1> Error: spawnSync psql ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:85:25)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:88:3
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:12:15)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:83:7 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync psql',
+  path: 'psql',
+  spawnargs: [ '-q', '-c', 'drop database if exists ohcc_builds' ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+<ref *1> Error: spawnSync psql ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:85:25)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:88:3
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:12:15)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-persistence.test.mjs:83:7 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync psql',
+  path: 'psql',
+  spawnargs: [ '-q', '-c', 'drop database if exists ohcc_builds' ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v24.22.3

@@ -40,35 +40,24 @@ TESTS = [
     ("node .ohcc/v7/tests/product-qa-browser.test.mjs", "product QA matrix in Chromium"),
     ("node .ohcc/v7/tests/visual-package.test.mjs", "visual package completeness and hashes"),
     ("node .ohcc/v7/tests/chat-criteria.test.mjs", "chat surface: menu, picker, launch, attachments, confirm and report file"),
+    ("node .ohcc/v7/tests/cc7-nine-fixes.test.mjs", "nine fixed defects with real ZIP, ancestry and branch identity"),
+    ("node .ohcc/v7/tests/ai-adapter.test.mjs", "free AI adapter: offline analysis and refusals"),
+    ("node .ohcc/v7/tests/builds-persistence.test.mjs", "build source/artifact identity and real PostgreSQL manifest"),
+    ("node .ohcc/v7/tests/renders-browser.test.mjs", "real Chromium renders with PNG hashes"),
+    ("node .ohcc/v7/tests/cc7-gap-criteria.test.mjs", "labelled evidence for the remaining criteria"),
+    ("node .ohcc/v7/tests/cc7-ui-evidence.test.mjs", "UI evidence: journey, visuals, render compare, audio, video"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.
 BLOCKED = {
-    "A02": "Deployed source bytes and schema need the Supabase service credential; production reads are outside the STOP-GATE.",
-    "A03": "Rollback of the deployed environment is a production action; only the local rehearsal is allowed.",
-    "A05": "Continuity of the deployed token values is an owner attestation; the local contract is proven unchanged.",
-    "B05": "Live identity of deployed sessions is provider data; the mapping is proven, the deployed values are not read.",
-    "B06": "Deployed priority values are production data; the local persistence is proven.",
-    "B07": "Requires the deployed panel against live data; the local panel is proven.",
-    "B08": "Requires the deployed panel against live data.",
-    "C05": "The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition.",
-    "C10": "Gate proven and refusing: the real package is not admitted because the design direction (C05) is not approved by the owner. The admission package needs C01-C09.",
-    "E01": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
-    "E02": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
-    "F04": "Owner-attested review of the current build cannot be produced by the developer.",
-    "F05": "Owner-attested review records are owner data.",
-    "F06": "Independent acceptance is an owner action.",
-    "F07": "Deployed owner review is owner data.",
-    "F09": "Deployed regression state is owner data.",
-    "H04": "Voice needs a confirmed free STT quota.",
-    "H06": "STT needs a confirmed free quota; none is confirmed.",
-    "I05": "Answer analysis needs a free AI quota; none is confirmed, and paid fallback is forbidden.",
-    "J03": "Same as J01.",
-    "J07": "Sound assets are product deliverables pending owner approval.",
-    "J08": "Video assets are product deliverables pending owner approval.",
-    "J09": "Same as J01.",
-    "J10": "Same as J01.",
-    "J14": "The admission protocol needs the independent controller run.",
+    "A02": "Synchronising the deployed server with GitHub needs the production service credential and a deployment action; both are outside the STOP-GATE. The unauthenticated call is refused with 401, which is recorded.",
+    "A05": "Continuity of the deployed token values is an owner attestation over production secrets; only the local contract is proven.",
+    "B07": "The general overview against live production sessions needs production credentials; the projection is proven on the real code path.",
+    "B08": "The deployed panel against live data needs production credentials; the local panel is proven in Chromium.",
+    "C10": "Admission of the engineering package requires the owner-approved design direction (C05) plus C01-C09 acceptance; the gate itself is proven and refusing.",
+    "E01": "Transport of the automatic report needs an authorised Telegram test recipient; generation and queueing are proven.",
+    "E02": "Transport of the Russian report needs an authorised Telegram test recipient; the text pipeline is proven.",
+    "H04": "A native Telegram voice message needs a real bot with an authorised test destination; the intake path is proven.",
 }
 
 
@@ -80,6 +69,32 @@ LIMITS = {
     "H05": "Size check, download path and hashing are proven with a captured update; a live upload is not exercised.",
     "H07": "Confirm and edit are proven on the captured draft; live delivery is not exercised.",
     "H08": "The report document is proven through the sendDocument payload; live delivery is not exercised.",
+    "A01": "The RC18 baseline is pinned by SHA256 and a change is refused; the deployed copy is not read.",
+    "A03": "A reservation and a rollback of real files and real rows are rehearsed locally; rolling back the deployed environment is a production action and stays blocked.",
+    "A07": "Every active lifecycle state refuses a second launch in the real controller module; the live deployment is not exercised.",
+    "B05": "The primary developer is projected and validated per project on the real catalog code; live session identities are not read.",
+    "B06": "Priority bounds 1..100 are proven on the real validator; deployed priority values are not read.",
+    "C05": "The preparation gate refuses a prototype without an owner approval and never authorises a launch; approving the design direction is the owner decision.",
+    "C06": "Five real Chromium renders at 360/768/1024/1440 and dark are produced with PNG SHA256; owner approval of the design is separate.",
+    "F04": "A real Chromium journey (overview, projects, detail, QA tab, back) passes; owner-attested review of the build is separate.",
+    "F05": "Contrast, font size and touch height are measured in the browser; owner visual review is separate.",
+    "F06": "Self acceptance, foreign reviewers, non-independent reviews and forged digests are refused by the real readiness module; the owner attestation itself is an owner action.",
+    "F07": "Readiness history and its delta are computed by the real module; the deployed history is owner data.",
+    "F09": "A regression turns PASS into FAIL, the readiness drops and publication is blocked; the deployed state is not read.",
+    "G09": "Source and artifact identities are separate, the manifest is persisted in real PostgreSQL 17 and read back; the deployed registry is not written.",
+    "K03": "The archive is bound to the exact tested revision, every file is hashed, and a tampered artifact, a swapped file or a rewritten source hash are refused.",
+    "I04": "The offline analyser is deterministic and needs no key; a live provider call is not exercised because no authorised free endpoint exists.",
+    "I05": "Contradictions, unsupported claims and blockers are detected on real texts; the model-assisted path is the same adapter that is refused without a key.",
+    "I06": "A claim with a log is accepted and a bare claim is not; the live model is not exercised.",
+    "I10": "The product analysis works with no external AI at all; the live model is not exercised.",
+    "L06": "Missing key, missing model and a paid configuration are refused; no live provider is called.",
+    "L07": "No paid fallback exists: the adapter refuses a non-free configuration and performs no network call; the live provider is not exercised.",
+    "H06": "Voice intake is refused without a confirmed free recognition quota and nothing is downloaded; no live speech service is configured.",
+    "J03": "Every approved render matches its recorded hash, a fresh render is comparable and an injected change is detected; two builds of the same page are not byte compared.",
+    "J07": "A real WAV generated in the page plays to completion in Chromium; audio hardware output is not measured.",
+    "J08": "A real webm recorded from a canvas decodes and its clock advances in Chromium; audio hardware output is not measured.",
+    "J10": "GitHub answers for real read-only and Telegram is reported as unconfigured with no token in source; the live chat is not exercised.",
+    "J14": "The UI shows an unconfirmed acceptance as a dash and never as a percentage; the independent controller run is separate.",
 }
 
 
@@ -126,7 +141,15 @@ def environment(log_dir):
 
 
 def run(cmd):
-    proc = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True)
+    # The browser suites need the pinned Chromium, exactly as qa-runner.sh exports it.
+    env = dict(os.environ)
+    chromium = env.get("CHROMIUM_PATH") or ("/usr/lib/chromium/chromium" if os.path.exists("/usr/lib/chromium/chromium") else "")
+    if chromium:
+        env["CHROMIUM_PATH"] = chromium
+    prefix = env.get("OHCC_ENV_PREFIX") or os.path.expanduser("~/.ohcc-env")
+    env.setdefault("NODE_PATH", os.path.join(prefix, "nodeqa", "node_modules"))
+    env.setdefault("PLAYWRIGHT_BROWSERS_PATH", os.path.join(prefix, "browsers"))
+    proc = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, env=env)
     out = proc.stdout + proc.stderr
     ids = []
     for line in out.splitlines()[::-1]:

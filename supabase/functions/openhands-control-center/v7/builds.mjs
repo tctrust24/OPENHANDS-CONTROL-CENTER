@@ -136,9 +136,14 @@ export async function buildEntry({channel, bytes, testedCommit, version, qaRepor
   const archive = await extractArchive(bytes);
   const missing = REQUIRED.filter(name => !archive.files.some(f => f.name === name));
   if (missing.length) throw Error("ARCHIVE_INCOMPLETE: " + missing.join(", "));
+  // G09: the identity of the source tree is separate from the identity of the artifact,
+  // so a swapped archive can never pass for the tested sources.
+  const sourceSha256 = await sha256(new TextEncoder().encode(
+    [version, testedCommit, ...archive.files.map(f => f.name + ":" + f.sha256).sort()].join("\n")));
   return {
     channel, version, testedCommit, builtAt: builtAt ?? null,
     ancestry: "SAME_COMMIT",
+    sourceSha256,
     file: channel === "TEST" ? "ohcc-test.zip" : "ohcc-store.zip",
     size: bytes.length, sha256: await sha256(bytes), crc32: crc32(bytes),
     files: archive.count, fileHashes: Object.fromEntries(archive.files.map(f => [f.name, f.sha256])),
@@ -149,6 +154,12 @@ export async function buildEntry({channel, bytes, testedCommit, version, qaRepor
 
 /** K04: re-verify a stored archive against its manifest entry, entry by entry. */
 export async function verifyArchive(entry, bytes) {
+  if (entry && entry.sourceSha256 && entry.files && entry.version) {
+    const names = Object.keys(entry.fileHashes || {});
+    const sourceSha256 = await sha256(new TextEncoder().encode(
+      [entry.version, entry.testedCommit, ...names.map(n => n + ":" + entry.fileHashes[n]).sort()].join("\n")));
+    if (sourceSha256 !== entry.sourceSha256) return {ok: false, problems: ["source:" + entry.version]};
+  }
   const problems = [];
   if (bytes.length !== entry.size) problems.push("size");
   if (await sha256(bytes) !== entry.sha256) problems.push("sha256");

@@ -1,0 +1,34 @@
+PASS QA-001P a fully bound report is still verified after the session rule tightened
+PASS QA-002P the real package is admitted and every substitution is refused
+PASS QA-007P a confirmed amount is reported and every unusable value stays unobserved
+PASS QA-004P a build is accepted only from the fix commit or from a server-proven descendant
+PASS QA-005P Telegram accepts only a real checksum and a confirmed recipient
+PASS QA-006P a real deflated archive unpacks with per-file CRC32 and SHA256
+PASS QA-012 a stored archive is unpacked without decompression and a directory entry is skipped
+PASS QA-013 traversal, absolute and backslash names are refused before any write
+PASS QA-014 duplicates, encrypted flags and unsupported methods are refused
+PASS QA-015 a wrong CRC32, a wrong length and a bomb ratio are refused
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'source:7.0.0'
+-   'entry:QA-REPORT.md'
+  ]
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-nine-fixes.test.mjs:175:12
+    at async check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-nine-fixes.test.mjs:13:41)
+    at async file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-nine-fixes.test.mjs:166:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'source:7.0.0' ],
+  expected: [ 'entry:QA-REPORT.md' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

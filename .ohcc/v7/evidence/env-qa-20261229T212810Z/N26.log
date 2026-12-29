@@ -1,0 +1,50 @@
+PASS A01 the RC18 baseline is pinned by hash and any change is refused
+FAIL A03-local a reservation and a rollback restore real files and real rows
+<ref *1> Error: spawnSync psql ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:68:25)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:71:3
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:17:15)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:40:7 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync psql',
+  path: 'psql',
+  spawnargs: [ '-q', '-c', 'drop database if exists ohcc_rollback_local' ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+<ref *1> Error: spawnSync psql ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:68:25)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:71:3
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:17:15)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:40:7 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync psql',
+  path: 'psql',
+  spawnargs: [ '-q', '-c', 'drop database if exists ohcc_rollback_local' ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v24.22.3

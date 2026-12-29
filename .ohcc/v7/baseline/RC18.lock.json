@@ -1,0 +1,7 @@
+{
+ "file": ".ohcc/v7/baseline/RC18/index.ts",
+ "sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+ "bytes": 114258,
+ "pinnedAt": "2026-12-29T20:30:00Z",
+ "rule": "RC18 is immutable. Any byte change must be recorded here by the owner, never by a build."
+}

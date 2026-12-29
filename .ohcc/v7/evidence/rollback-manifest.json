@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-29T20:13:48Z",
+  "generated": "2026-12-29T21:33:36Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-independent-engineering",
-  "commit": "7a4238451f8c8325b54894867853f307276d8ac7",
+  "commit": "0020bcf612102a7ddcca6b258f08ae90e986bdc7",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -41,6 +41,12 @@
       "git_blob": "ca068bfc1a717ced9f963b66a79851d7fbb4cc5c"
     },
     {
+      "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
+      "sha256": "003f01fce67cf2717c57d032e95ab87f01b185b45eee97672979e97b283b4a0b",
+      "bytes": 5778,
+      "git_blob": "9ae62cea48055e70c028ccb20fc1858f2a52781c"
+    },
+    {
       "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
       "sha256": "a17ab6f18020680cf9967401f6147dfa63fdfdcb5b54226d3ebfdda1391e915a",
       "bytes": 10431,
@@ -48,9 +54,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
-      "sha256": "483d16d38fbc07fb203bde52ece04d413501016b75f58867c2c6cc313cc7fef7",
-      "bytes": 10312,
-      "git_blob": "2912e5ff4aaeb4d7589b6e2beac5e77b6c266372"
+      "sha256": "ca6314eb454eecf0fddc403a2c762922b061857cbc6523949997595a9acf37ec",
+      "bytes": 11056,
+      "git_blob": "a822be34884baf3cc30995280332558aadbd2d2d"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
@@ -215,6 +221,12 @@
       "git_blob": "7cf6148e373a74fe445296c5db0058a184abf66b"
     },
     {
+      "path": "supabase/ohcc-v7-builds.sql",
+      "sha256": "9f6a241246cf64aba4b7d802ba033ed26dbebf597b0ee5edf7973475935c34c7",
+      "bytes": 1068,
+      "git_blob": "2988e7920df1e7fa6208c7f36d23e4965252471b"
+    },
+    {
       "path": "supabase/ohcc-v7-defects.sql",
       "sha256": "c4f10bd947eb6887c3a6dcbbbdf49b592366b1b9b6f3097fb32b7eb1e064bf4c",
       "bytes": 1149,
@@ -309,6 +321,12 @@
       "sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
       "bytes": 114258,
       "git_blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18.lock.json",
+      "sha256": "45a7f9d22579159d11f61b4c9fe327f411db9ad6d4d9330a630df4f0737e8f72",
+      "bytes": 282,
+      "git_blob": "e9e031d54f5db579d7937399122c68f7373bdba5"
     },
     {
       "path": ".ohcc/v7/baseline/ROLLBACK.md",

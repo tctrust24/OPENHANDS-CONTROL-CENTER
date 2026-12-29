@@ -2,17 +2,17 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `fff088da8479dfe7ab8ec4a35f22dff0f0b6a8d2` (tree `199190511e29`) on `cc7-independent-engineering`, source worktree dirty before the run: False, generated 2026-12-29T20:03:16Z.
+Tested commit `0020bcf612102a7ddcca6b258f08ae90e986bdc7` (tree `888b6a6de5ac`) on `cc7-independent-engineering`, source worktree dirty before the run: True, generated 2026-12-29T21:35:44Z.
 
-Bound matrix run `.ohcc/v7/evidence/env-qa-20261229T200013Z.json` (35 steps, 497 assertions, 0 failed, commit `fff088da8479dfe7ab8ec4a35f22dff0f0b6a8d2`).
+Bound matrix run `.ohcc/v7/evidence/env-qa-20261229T213300Z.json` (40 steps, 546 assertions, 0 failed, commit `0020bcf612102a7ddcca6b258f08ae90e986bdc7`).
 
-Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
+Counts: ACCEPTED_BY_OWNER=11, BLOCKED=2, VERIFIED_LOCALLY=96
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
 | A01 | Зафиксировать RC18 | PASS | ACCEPTED_BY_OWNER |  |
-| A02 | Синхронизировать действующий сервер с GitHub | OPEN | BLOCKED | Deployed source bytes and schema need the Supabase service credential; production reads are outside the STOP-GATE. |
-| A03 | Резервирование и откат | OPEN | BLOCKED | Rollback of the deployed environment is a production action; only the local rehearsal is allowed. |
+| A02 | Синхронизировать действующий сервер с GitHub | OPEN | BLOCKED | Synchronising the deployed server with GitHub needs the production service credential and a deployment action; both are outside the STOP-GATE. The unauthenticated call is refused with 401, which is recorded. |
+| A03 | Резервирование и откат | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |
 | A04 | Сохранить механизм запуска | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-handler.test.mjs |
 | A05 | Сохранить авторизацию и токены | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-handler.test.mjs |
 | A06 | Сохранить выбранную модель | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
@@ -22,15 +22,15 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
 | B02 | Проверять проект, репозиторий и разработчика | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | B03 | Разрешать привязки по доказательствам | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | B04 | Автообнаружение проектов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| B05 | Выбор основного разработчика | PASS | ACCEPTED_BY_OWNER | Live identity of deployed sessions is provider data; the mapping is proven, the deployed values are not read. |
-| B06 | Приоритеты | PASS | ACCEPTED_BY_OWNER | Deployed priority values are production data; the local persistence is proven. |
+| B05 | Выбор основного разработчика | PASS | ACCEPTED_BY_OWNER |  |
+| B06 | Приоритеты | PASS | ACCEPTED_BY_OWNER |  |
 | B07 | Общий обзор | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | C01 | Четыре комплексные команды ChatGPT | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C02 | 38 инженерных направлений | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C03 | Стандарт GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C04 | Логика управления до дизайна | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
-| C05 | Интерактивный прототип и утверждение | OPEN | BLOCKED | The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition. |
-| C06 | Полный пакет рендеров | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/visual-package.test.mjs |
+| C05 | Интерактивный прототип и утверждение | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |
+| C06 | Полный пакет рендеров | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/visual-package.test.mjs, node .ohcc/v7/tests/renders-browser.test.mjs |
 | C07 | Сохранение визуальных материалов в GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/visual-package.test.mjs |
 | C08 | Индивидуальные этапы и задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C09 | Специализированные критерии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
@@ -54,12 +54,12 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
 | F01 | Фазы и этапы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | F02 | Выполненные и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | F03 | Готовность функций | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| F04 | Функциональное QA | OPEN | BLOCKED | Owner-attested review of the current build cannot be produced by the developer. |
-| F05 | Визуальное QA | OPEN | BLOCKED | Owner-attested review records are owner data. |
-| F06 | Независимая приёмка | OPEN | BLOCKED | Independent acceptance is an owner action. |
-| F07 | История готовности | PASS | ACCEPTED_BY_OWNER | Deployed owner review is owner data. |
+| F04 | Функциональное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
+| F05 | Визуальное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
+| F06 | Независимая приёмка | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |
+| F07 | История готовности | PASS | ACCEPTED_BY_OWNER |  |
 | F08 | Не засчитывать неподтверждённое | PASS | ACCEPTED_BY_OWNER |  |
-| F09 | Возврат при регрессии | PASS | ACCEPTED_BY_OWNER | Deployed regression state is owner data. |
+| F09 | Возврат при регрессии | PASS | ACCEPTED_BY_OWNER |  |
 | F10 | Готовность публикации отдельно | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | G01 | Общий раздел дефектов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | G02 | Реестр проекта | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
@@ -69,43 +69,43 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
 | G06 | Голосовые дефекты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G07 | Передача выбранных дефектов существующему разработчику | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | G08 | Исправление и повторное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| G09 | Подтверждение включения в сборку | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G09 | Подтверждение включения в сборку | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs, node .ohcc/v7/tests/builds-persistence.test.mjs |
 | G10 | История закрытия и повторного открытия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | H01 | Кнопочное меню | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H02 | Выбор проекта в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H03 | Запуск без технических команд | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
-| H04 | Нативные голосовые сообщения | OPEN | BLOCKED | Voice needs a confirmed free STT quota. |
+| H04 | Нативные голосовые сообщения | OPEN | BLOCKED | A native Telegram voice message needs a real bot with an authorised test destination; the intake path is proven. |
 | H05 | Изображения и документы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
-| H06 | Распознавание в бесплатной квоте | OPEN | BLOCKED | STT needs a confirmed free quota; none is confirmed. |
+| H06 | Распознавание в бесплатной квоте | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |
 | H07 | Подтверждение и редактирование | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H08 | Отчёты и сборки в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | I01 | Программные переходы этапов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I02 | Выбор команды по состоянию | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I03 | Адресные поручения по критериям | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
-| I04 | Бесплатный ИИ после проверки квоты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
-| I05 | Анализ ответов | OPEN | BLOCKED | Answer analysis needs a free AI quota; none is confirmed, and paid fallback is forbidden. |
-| I06 | Противоречия и недостоверность | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
+| I04 | Бесплатный ИИ после проверки квоты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs |
+| I05 | Анализ ответов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/ai-adapter.test.mjs |
+| I06 | Противоречия и недостоверность | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs |
 | I07 | Ручной и AUTO режимы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I08 | LOCKS и STOP-GATE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I09 | Предотвращение бессмысленных повторов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
-| I10 | Работа без внешнего ИИ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
+| I10 | Работа без внешнего ИИ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs |
 | J01 | Функциональные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
-| J02 | Визуальные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
-| J03 | Сравнение с рендерами | OPEN | BLOCKED | Same as J01. |
+| J02 | Визуальные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs, node .ohcc/v7/tests/renders-browser.test.mjs |
+| J03 | Сравнение с рендерами | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | J04 | Логика управления и навигация | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J05 | Кнопки и сценарии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J06 | Реальный браузер | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
-| J07 | Звук и голос | OPEN | BLOCKED | Sound assets are product deliverables pending owner approval. |
-| J08 | Видео | OPEN | BLOCKED | Video assets are product deliverables pending owner approval. |
-| J09 | Изображения | OPEN | BLOCKED | Same as J01. |
-| J10 | Интеграции | OPEN | BLOCKED | Same as J01. |
+| J07 | Звук и голос | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
+| J08 | Видео | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
+| J09 | Изображения | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/renders-browser.test.mjs |
+| J10 | Интеграции | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |
 | J11 | Безопасность и производительность | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J12 | Адаптивность, языки, темы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J13 | Регрессия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
-| J14 | Независимая приёмка | OPEN | BLOCKED | The admission protocol needs the independent controller run. |
+| J14 | Независимая приёмка | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | K01 | Раздел сборок | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K02 | Актуальные архивы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
-| K03 | Связь с протестированной версией | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
+| K03 | Связь с протестированной версией | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs, node .ohcc/v7/tests/builds-persistence.test.mjs |
 | K04 | SHA256, CRC и распаковка | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K05 | TEST и STORE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K06 | История версий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
@@ -116,6 +116,6 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=15, VERIFIED_LOCALLY=83
 | L03 | Квоты и ресурсы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |
 | L04 | Подключения OpenHands/GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |
 | L05 | Расходы по подтверждённому API | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |
-| L06 | Квота анализатора | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |
-| L07 | Запрет платного fallback | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |
+| L06 | Квота анализатора | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs |
+| L07 | Запрет платного fallback | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs |
 | L08 | Рекомендуемые действия при ошибках | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs |

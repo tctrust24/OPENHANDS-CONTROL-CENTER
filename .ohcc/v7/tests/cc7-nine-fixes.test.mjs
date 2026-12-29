@@ -170,7 +170,14 @@ open(p, 'wb').write(bytes(b))
     assert.deepEqual(await verifyArchive(entry, real).then(r => [r.ok, r.problems]), [true, []]);
     const swapped = Object.fromEntries(Object.entries(entry.fileHashes));
     swapped['QA-REPORT.md'] = 'e'.repeat(64);
-    const bad = await verifyArchive({...entry, fileHashes: swapped}, real);
+    // Rewriting a per-file hash breaks the source identity first: that is the stronger check.
+    const rewritten = await verifyArchive({...entry, fileHashes: swapped}, real);
+    assert.equal(rewritten.ok, false);
+    assert.deepEqual(rewritten.problems, ['source:7.0.0']);
+    // Even with a self-consistent source digest the per-file loop still catches the swap.
+    const names = Object.keys(swapped);
+    const forged = createHash('sha256').update([entry.version, entry.testedCommit, ...names.map(n => n + ':' + swapped[n]).sort()].join('\n')).digest('hex');
+    const bad = await verifyArchive({...entry, fileHashes: swapped, sourceSha256: forged}, real);
     assert.equal(bad.ok, false);
     assert.deepEqual(bad.problems, ['entry:QA-REPORT.md']);
   });

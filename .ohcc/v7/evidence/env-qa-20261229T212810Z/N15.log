@@ -1,0 +1,37 @@
+PASS G01 one shared defect section groups every project without mixing them
+PASS G02 each project keeps its own registry, newest first
+PASS G03 numbers are unique and monotonic per project
+PASS G04 the GitHub document is byte stable and survives a real git commit
+PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised
+PASS G06 a voice defect cannot exist without its attachment
+PASS G07 a selected defect is handed to the existing developer and nobody else
+PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect
+PASS G09 inclusion in a build needs a verified fix, a commit and a version
+PASS G10 closing and reopening keep the whole history with reasons
+node:internal/child_process:1191
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync psql ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:147:29)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:150:5
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:13:47)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:145:9 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync psql',
+  path: 'psql',
+  spawnargs: [ '-q', '-c', 'drop database if exists ohcc_defects' ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v24.22.3

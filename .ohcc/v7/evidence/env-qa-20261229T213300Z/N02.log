@@ -1,0 +1,52 @@
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS RC18 health
+PASS RC18 owner HMAC
+PASS RC18 missing auth
+PASS RC18 foreign owner
+PASS RC18 stale auth
+PASS RC18 tampered auth
+PASS RC18 duplicate auth fields
+PASS RC18 foreign origin
+PASS RC18 rejected webhook
+PASS RC18 create/stop forbidden
+PASS RC18 no upstream calls
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS v7 health
+PASS v7 owner HMAC
+PASS v7 missing auth
+PASS v7 foreign owner
+PASS v7 stale auth
+PASS v7 tampered auth
+PASS v7 duplicate auth fields
+PASS v7 foreign origin
+PASS v7 rejected webhook
+PASS v7 create/stop forbidden
+PASS v7 no upstream calls
+PASS v7 webhook sends the button menu to the owner
+PASS v7 webhook ignores a foreign chat without any call
+PASS v7 webhook rejects a wrong secret
+PASS v7 feature flags default off
+PASS v7 paginated catalog reads both sessions
+PASS v7 selection needs owner confirmation
+PASS v7 selection fails without GitHub evidence
+PASS v7 selection persists and is returned by API
+PASS v7 archived session cannot remain primary or be selected
+PASS v7 changed branch invalidates saved primary
+PASS v7 conflicting repo identity is unresolved
+PASS v7 priority bounds reject zero and 101
+PASS only synthetic preference write allowed
+PASS restore exact RC18 source and re-import handler
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS restored RC18 health
+PASS restored RC18 owner HMAC
+PASS restored RC18 missing auth
+PASS restored RC18 foreign owner
+PASS restored RC18 stale auth
+PASS restored RC18 tampered auth
+PASS restored RC18 duplicate auth fields
+PASS restored RC18 foreign origin
+PASS restored RC18 rejected webhook
+PASS restored RC18 create/stop forbidden
+PASS restored RC18 no upstream calls
+PASS restored RC18 does not expose v7 routes
+{"passed":48,"scope":"exact handler with synthetic Deno and upstreams; not production, Deno or PostgreSQL acceptance"}
