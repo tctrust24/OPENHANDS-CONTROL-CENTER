@@ -1,0 +1,14 @@
+{
+  "observed": "2026-12-29",
+  "tested_commit": "cab805af3931d5e4fb48aa0590450b97b7f31f55",
+  "notebook": ".ohcc/v7/tests/deno-recheck.ipynb",
+  "runner": "Google Colab CPU, disposable, no accelerator",
+  "deno": {"version":"2.9.10","typescript":"6.0.3","candidate_check_exit":0,"completion_marker":"OHCC_DENO_RECHECK_FINISHED"},
+  "pinned_handler_blob":"95a2509e28b074ff6453e990906bd374aadad340",
+  "pinned_readiness_blob":"129f06ae3bb977cfa8808b864022ebd7125921f4",
+  "regression":{"handler":45,"monitor_readiness_api":14,"readiness":15,"rc18":11,"all_passed":true},
+  "scope":"Actual Deno typecheck of candidate. Node regression uses simulated Deno and upstreams/persistence. First run real Deno HTTP, PostgreSQL and Chromium results retained separately; historical RC18 typecheck FAIL unchanged. No live provider delivery or owner acceptance.",
+  "runtime_disconnected_and_deleted":true,
+  "production_stop_gate":true,
+  "acceptance":"A01 PASS; 108 OPEN; P05-P09 paused"
+}
