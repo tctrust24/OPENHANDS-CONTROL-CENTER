@@ -1,0 +1,15 @@
+{
+  "candidate": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "cases": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "falsePositive": true,
+  "scope": "actual binding function with synthetic inputs; handler review predicate reproduced from source",
+  "decision": {
+    "D08_01": "targeted checks pass; pipeline source preserves hash",
+    "D08_02": "OPEN: FAIL review with valid digest qualifies as verified; version truthiness insufficient"
+  }
+}
