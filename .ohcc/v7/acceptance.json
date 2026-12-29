@@ -55,7 +55,8 @@
       "status": "PASS",
       "evidence": [
         ".ohcc/v7/controller/controller-active-guard-results.json (42e518dc460b0a96bf290bc20bcfb346fbd0c585): independent 11/11 native Deno HTTP on 24d83afdf22a5a26e61d51c63d2856ae919b66af; active lifecycle states and duplicate/owner negative checks; no external writes. Revalidate upon handler changes; not deployment approval.",
-        ".ohcc/v7/baseline/P01-guard-results.json: baseline sibling and pagination safeguards."
+        ".ohcc/v7/baseline/P01-guard-results.json: baseline sibling and pagination safeguards.",
+        "Independent re-run 11/11 on 08b9554eb5b3ed7fea027750f4938b17b5ab7cda and after redaction change 452459d5c6d049e289a3cf2716b8190e141a8246: node Deno shim, synthetic read-only upstreams; native re-run requested from developer."
       ]
     },
     {
@@ -347,10 +348,11 @@
     {
       "id": "F08",
       "requirement": "Не засчитывать неподтверждённое",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN.",
-        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN."
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN.",
+        "Independent native Deno/PostgreSQL/PostgREST tests: .ohcc/v7/controller/controller-integration-results.json (d6a20d1b9921c706316ed9b408dd785f9865da04), real contradictory reviews and server ceiling both fail closed. Integrated code on bc1573d, actual native CN1 and I01 logs (08b9554eb5b3ed7fea027750f4938b17b5ab7cda); 65/65 pinned files verified independently; independent exact handler Node re-run 34/34 including F08, no false PASS. Narrow criterion acceptance for candidate; not full external evidence/owner acceptance or deployment sign-off, F06 remains OPEN."
       ]
     },
     {
