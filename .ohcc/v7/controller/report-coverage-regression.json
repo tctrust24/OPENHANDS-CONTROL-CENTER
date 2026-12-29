@@ -1,0 +1,30 @@
+{
+  "tests": [
+    [
+      "empty report rejected",
+      true
+    ],
+    [
+      "partial report rejected",
+      true
+    ],
+    [
+      "complete report accepted",
+      true
+    ],
+    [
+      "duplicate rejected",
+      true
+    ],
+    [
+      "empty trusted scope rejected",
+      true
+    ],
+    [
+      "unreviewed pass rejected",
+      true
+    ]
+  ],
+  "scope": "executed old and new independent controller source; not production handler",
+  "productCriteriaClosed": 0
+}
