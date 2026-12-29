@@ -85,7 +85,8 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Typecheck baseline
+      - name: Typecheck pinned historical baseline (diagnostic; pre-existing errors retained)
+        continue-on-error: true
         run: deno check .ohcc/v7/baseline/RC18/index.ts
       - name: Typecheck v7 candidate
         run: deno check supabase/functions/openhands-control-center/index.ts

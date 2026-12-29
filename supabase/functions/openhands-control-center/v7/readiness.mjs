@@ -6,6 +6,7 @@ export function validatePlan(plan){
  if(!Array.isArray(plan)||!plan.length||plan.length>2000||plan.some(x=>!x||typeof x.id!=="string"||!/^[a-zA-Z0-9_-]{1,80}$/.test(x.id)||typeof x.stage!=="string"||!x.stage.trim()||x.stage.length>160||!kinds.includes(x.kind))||new Set(plan.map(x=>x.id)).size!==plan.length)throw Error("Некорректный план");
  return plan;
 }
+/** @param {{planApproved:boolean,planHash:string,owner:string,reviews:Array<{id:string,commit:string,planHash:string,digest:string,path:string,reviewer:string,independent:boolean,status:string}>}|null} [authority] */
 export function readiness(plan,evidence,head,previous=null,authority=null){
  validatePlan(plan);
  if(!sha(head)||!Array.isArray(evidence))throw Error("Версия или доказательства не подтверждены");

@@ -109,7 +109,7 @@ async function hmac(
 ): Promise<Uint8Array> {
   const cryptoKey = await crypto.subtle.importKey(
     "raw",
-    key,
+    new Uint8Array(key),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
@@ -352,7 +352,7 @@ async function listProjects(cursor = "", register=true, v7=false) {
 
   const unique=new Map<string,any>();
   for(const item of await recoverBindings(items)){
-    const p=v7?v7Session(item):summarize(item);
+    const p:ReturnType<typeof summarize>&{archived?:boolean;identityConflict?:boolean}=v7?v7Session(item):summarize(item);
     const previous=unique.get(p.id);
     if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox||previous.archived!==p.archived||previous.identityConflict!==p.identityConflict))throw Error("Противоречивые данные среды; список неполный");
     unique.set(p.id,p);
@@ -616,7 +616,9 @@ async function deterministicUuid(value:any){
  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify(value))));
  digest[6]=(digest[6]&15)|64;digest[8]=(digest[8]&63)|128;return uuid(hex(digest.slice(0,16)));
 }
-function trackedOperation(row:any){
+type DispatchOutcome={ok:boolean;pending:boolean;deliveryConfirmed:boolean;phase:string;requestId:string;operation?:unknown;duplicate?:boolean;message?:string;error?:string;httpStatus?:number};
+type QueueOutcome=Partial<DispatchOutcome>&{ok:boolean};
+function trackedOperation(row:any):DispatchOutcome{
  const pending=["RESERVED","UNCERTAIN","ACCEPTED"].includes(row.phase);
  return {ok:pending||row.phase==="VERIFIED",pending,deliveryConfirmed:row.phase==="VERIFIED"&&row.command==="resume",phase:row.phase,requestId:row.request_id,operation:row,duplicate:true,message:pending?"Операция зарегистрирована; ожидается сверка OpenHands. Повтор не требуется.":row.phase==="VERIFIED"?"Сверка завершена. Проверьте результат в истории.":"Операция отклонена до отправки.",error:pending||row.phase==="VERIFIED"?undefined:"Операция отклонена до отправки."};
 }
@@ -780,7 +782,7 @@ async function assertAuto(p:any, generation:any){
  const prefs=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"mode,auto_generation"});
  if(prefs.length!==1||prefs[0].mode!=="AUTO"||String(prefs[0].auto_generation)!==String(generation))throw Error("AUTO отключён или поколение допуска изменилось");
 }
-async function writeCommand(cmd:string,id:string,approved:boolean,requestId:string,approvalId="",fromAuto=false) {
+async function writeCommand(cmd:string,id:string,approved:boolean,requestId:string,approvalId="",fromAuto=false):Promise<DispatchOutcome> {
   if(!approved||!UUID.test(requestId)) throw Error("Требуется подтверждение владельца и уникальный ID команды");
   const prior=await db("ohcc_operations",{request_id:"eq."+requestId,select:"request_id,task_id,command,phase,detail"});
   if(prior.length) {
@@ -951,7 +953,7 @@ async function localQueue(){
  const consumed=ids.length?await db("ohcc_operations",{request_id:"in.("+ids.join(",")+")",select:"request_id"}):[];
  return local.filter((a:any,i:number)=>!consumed.some((o:any)=>o.request_id===ids[i])).sort((a:any,b:any)=>b.priority-a.priority||String(a.created_at).localeCompare(String(b.created_at)));}
 
-async function runNext(approved:boolean){
+async function runNext(approved:boolean):Promise<QueueOutcome>{
  if(!approved)throw Error("Требуется подтверждение запуска очереди владельцем");
  const queue=(await localQueue()).filter((a:any)=>a.mode==="AUTO");
  if(!queue.length)return {ok:true,message:"Нет действующих поручений в режиме AUTO."};

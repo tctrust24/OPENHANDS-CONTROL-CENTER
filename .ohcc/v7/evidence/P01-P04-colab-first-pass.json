@@ -1,0 +1,11 @@
+{
+  "tested_commit":"d997189d7e7c7628402986c7b772d03aa6b65c55",
+  "runner":"Google Colab CPU, Python 3, 12.67 GB RAM, no accelerator",
+  "notebook_commit":"621ce4663723abf91d000c579a22d9677a30af16",
+  "observed":"2026-12-29",
+  "postgres":{"version":"16.16","exit":0,"concurrent_reservation":"PASS","staging_sql_P02_P03_P04":"PASS","transaction_rollback":"observed"},
+  "deno":{"version":"2.9.10","typescript":"6.0.3","baseline_check_exit":1,"baseline_errors":8,"candidate_check_exit":1,"candidate_errors":11,"runtime_exit":0,"health":"PASS","unauthorized_api":"PASS"},
+  "node":{"version":"24.24.0","handler_45":"PASS","p03_p04_14":"PASS"},
+  "chromium":{"exit":0,"catalog_browser_cases":8,"scope":"real Chromium, simulated Telegram and REST"},
+  "limitations":"Disposable real PostgreSQL and Deno HTTP, simulated external services, browser actual with mocked upstreams. Type checking failed; no live integration or independent acceptance. No production changes."
+}
