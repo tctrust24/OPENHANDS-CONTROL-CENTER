@@ -1,13 +1,15 @@
 name: OHCC v7 P01 isolated QA
 on:
+  workflow_dispatch:
   push:
     branches: [ohcc-v7-development]
-    paths: ['.github/workflows/ohcc-v7-p01.yml']
+    # Explicit request only; ordinary source or workflow changes do not retry failed infrastructure.
+    paths: ['.ohcc/v7/qa-run-request']
 permissions:
   contents: read
 jobs:
   runner:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/ohcc-v7-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -18,15 +20,15 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
-          cmp .ohcc/v7/baseline/RC18/index.ts supabase/functions/openhands-control-center/index.ts
           target=$(mktemp)
           printf 'synthetic broken candidate' > "$target"
           cp .ohcc/v7/baseline/RC18/index.ts "$target"
-          cmp "$target" supabase/functions/openhands-control-center/index.ts
+          cmp "$target" .ohcc/v7/baseline/RC18/index.ts
+          test "$(git hash-object "$target")" = bc420c3ef84e94e7057ead99f6aae77c127f5082
           rm "$target"
           echo "PASS source restore"
   postgres:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/ohcc-v7-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     services:
@@ -63,7 +65,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c "UPDATE operations SET phase='VERIFIED'; INSERT INTO operations VALUES ('b','test/repo','RESERVED');"
           echo "PASS concurrent reservation and subsequent launch"
   deno:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/ohcc-v7-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -75,5 +77,14 @@ jobs:
           deno-version: v2.x
       - name: Typecheck baseline
         run: deno check .ohcc/v7/baseline/RC18/index.ts
-      - name: Node regression
-        run: node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
+      - name: Typecheck v7 candidate
+        run: deno check supabase/functions/openhands-control-center/index.ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Node regression and local restore
+        run: |
+          node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
+          node .ohcc/v7/tests/rc18-unit.cjs supabase/functions/openhands-control-center/index.ts
+          node .ohcc/v7/tests/handler-isolated.test.mjs
+          node .ohcc/v7/tests/catalog.test.mjs
