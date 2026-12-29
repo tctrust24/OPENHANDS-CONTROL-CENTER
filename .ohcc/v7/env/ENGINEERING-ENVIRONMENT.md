@@ -1,0 +1,140 @@
+# OHCC 7.0 — engineering environment (phase ENV)
+
+Dedicated, disposable, zero-cost environment for `ohcc-v7-development`.
+Everything here runs inside one sandbox: loopback services, synthetic credentials, no
+production endpoint, no paid resource, no other repository.
+
+Files:
+
+| file | purpose |
+| --- | --- |
+| `environment-lock.json` | machine-readable pins: versions, URLs, sha256, apt snapshot, ports |
+| `bootstrap.sh` | idempotent install + smoke test of the pinned environment |
+| `qa-runner.sh` | runs the recorded P01–P04 regression matrix and writes evidence JSON |
+| `package.json`, `package-lock.json` | pinned npm dependencies (`playwright` 1.66.1) |
+
+## 1. What the sandbox already provides
+
+Measured on this runtime (Debian GNU/Linux 13 trixie, 4 vCPU, 15 GiB RAM, 50 GiB free):
+
+| tool | version | note |
+| --- | --- | --- |
+| Chromium | 156.0.8078.129 | pre-installed at `/usr/lib/chromium/chromium` |
+| Node.js / npm | 24.22.3 / 12.2.2 | pre-installed |
+| Python | 3.13.15 | pre-installed |
+| Git | 2.47.3 | pre-installed |
+| jq | 1.7 | pre-installed |
+| apt mirror | `snapshot.debian.org` at `20261207T000000Z` | already pinned in the image |
+
+Missing and installed by `bootstrap.sh`: `chromium-sandbox`, `postgresql-17`,
+`postgresql-client-17`, `unzip`, `sqlite3`, Deno, PostgREST, Playwright and its browser build.
+
+## 2. Install
+
+```bash
+bash .ohcc/v7/env/bootstrap.sh          # idempotent, ~5 s when caches exist
+```
+
+Pinned versions (all free, all inside this sandbox):
+
+| component | pin | source | integrity |
+| --- | --- | --- | --- |
+| chromium-sandbox | 156.0.8078.129-1~deb13u1 | Debian snapshot | apt signature |
+| postgresql-17 / client-17 | 17.12-0+deb13u1 | Debian snapshot | apt signature |
+| unzip / sqlite3 | 6.0-29+deb13u1 / 3.46.1-7+deb13u2 | Debian snapshot | apt signature |
+| Deno | 2.9.10 | GitHub release | sha256 `8ce63c…2b63`, equals the vendor-published `.sha256sum` |
+| PostgREST | 12.2.3 | GitHub release (static x64) | sha256 `9f7126…527c`, observed first download; the vendor publishes no checksum asset |
+| Playwright | 1.66.1 | npm lockfile | `integrity` in `package-lock.json` |
+| Playwright Chromium | build 1260 (Chrome 161.0.8219.4) | Playwright CDN | verified by Playwright installer |
+
+`chromium-sandbox` is the reason Chromium starts at all here: the sandbox kernel has no
+unprivileged user namespaces, so the setuid sandbox helper is required.
+
+Two Chromium builds are used on purpose:
+
+* system Chromium 156.0.8078.129 via `CHROMIUM_PATH` (`catalog-browser.test.mjs`) and via the
+  Playwright MCP `chrome` channel;
+* Playwright's own build 1260 for tests that call `chromium.launch()` without
+  `executablePath` (`integration-browser.test.mjs`, `rollback-browser.test.mjs`).
+
+## 3. Runtime layout
+
+```
+$HOME/.ohcc-env/
+├── bin/{deno,postgrest}      pinned binaries
+├── nodeqa/node_modules       playwright 1.66.1 (npm ci from the committed lockfile)
+├── browsers/                 playwright chromium-1260 + headless shell
+├── pgdata/                   disposable PostgreSQL 17 cluster, trust auth, 127.0.0.1:55432
+├── downloads/                verified archives (sha256 checked before use)
+├── logs/                     apt, npm, postgres, chromium smoke screenshot
+├── versions.txt              observed versions
+└── bootstrap-stamp.json      machine-readable result of the last bootstrap
+```
+
+Ports used, loopback only: `55432` PostgreSQL, `3000` PostgREST, `8000` Deno edge function
+(spawned by the QA tests), `8099` static smoke page.
+
+## 4. Playwright MCP and Chromium verification
+
+The MCP server is configured for the `chrome` channel at `/opt/google/chrome/chrome`, which
+did not exist. Two real problems were found and fixed:
+
+1. `/opt/google/chrome/chrome` missing → `bootstrap.sh` creates a symlink to the system
+   Chromium (no paid download).
+2. `Chromium sandboxing failed! No usable sandbox` → fixed by the pinned `chromium-sandbox`
+   package; the setuid helper `/usr/lib/chromium/chrome-sandbox` is required because the
+   kernel denies unprivileged user namespaces.
+
+After both fixes the MCP drove a real local page: `navigate` → `click` → DOM assertion →
+viewport screenshot (1280×720 PNG, sha256 `d4c0750a…ea44`, kept as
+`.ohcc/v7/evidence/env-mcp-chromium-smoke.png`). The single console error reported by the MCP
+was `GET /favicon.ico 404` from the throw-away smoke page, not a product defect.
+
+## 5. Running QA
+
+```bash
+bash .ohcc/v7/env/qa-runner.sh <stamp>
+```
+
+It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and returns
+`0` only when every step exits `0`. Steps:
+
+| id | what it proves |
+| --- | --- |
+| ENV | pinned versions present, pinned source blobs unchanged (`95a2509e`, `bc420c3e`, `7cf6148e`) |
+| N01 | RC18 extracted unit regression, 11 cases |
+| N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
+| N03 | P02 catalog projection, 22 cases |
+| N04 | P03/P04 monitor and readiness API, 14 checks |
+| N05 | P04 readiness fixtures, 15 cases |
+| DB1 | real PostgreSQL 17: staging SQL P02–P04 with transactional self-assertions and privilege guards |
+| D01 | native Deno 2.9.10 typecheck of the candidate function |
+| I01 | native Deno + real PostgREST: P03/P04 REST persistence 10 checks **plus** Chromium UI 6 checks |
+| B01 | Chromium UI catalog, 8 checks, intercepted REST |
+| R01 | legacy monitoring DDL (cron call stripped), real backup and restore, staging SQL applied |
+| R02 | native Deno candidate lifecycle, then exact RC18 backend + pinned RC8 frontend restore, RC18 health, no duplicate report |
+
+Assertion counts in the JSON are normalised from the test output (`PASS` lines, `N PASS`
+summaries, `{"ok":true}` arrays, `[name, true]` arrays).
+
+## 6. Isolation and safety rules encoded in the scripts
+
+* Only `127.0.0.1` services; the Deno tests run with `--allow-net=127.0.0.1:3000,127.0.0.1:8000`.
+* PostgreSQL is a disposable cluster under `$PREFIX/pgdata`, trust auth, never the system cluster.
+* No production credential is read or written; the tests use synthetic tokens
+  (`synthetic-bot`, `synthetic-oh`, `synthetic-db`) and synthetic upstreams.
+* `supabase/ohcc-stop-notifications.sql` is truncated before `select cron.schedule(` so no
+  scheduled job and no `net.http_post` can ever be created by QA.
+* Nothing is deployed; `OHCC_WRITE_DISABLED=true` in the handler tests keeps writes local.
+* The environment is rebuilt from `bootstrap.sh`; nothing relies on unreproducible manual steps.
+
+## 7. Known limits
+
+* Deno refuses to spawn a child process while `LD_LIBRARY_PATH` is present in its own
+  environment (`NotCapable: … LD_LIBRARY_PATH`). The sandbox image exports it, so the runner
+  unsets it for the Deno steps. This is an environment quirk, not a product issue.
+* PostgREST ships no published checksum, so its pin is a locally observed hash.
+* The deploy path guard in `rollback-native.mjs` (`/tmp/ohcc-rollback.*`) is kept; the runner
+  creates that directory instead of relaxing the test.
+* These runs prove local technical behaviour only. They do not prove live provider identity,
+  real Telegram delivery, deployed rollback or owner acceptance.

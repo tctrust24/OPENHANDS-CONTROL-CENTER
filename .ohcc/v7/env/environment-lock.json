@@ -1,0 +1,95 @@
+{
+  "schema": "ohcc.env.lock.v1",
+  "applies_to": "OPENHANDS-CONTROL-CENTER ohcc-v7-development, phases ENV and P01-P04",
+  "generated": "2026-12-29",
+  "network_policy": {
+    "outbound": [
+      "snapshot.debian.org (apt, pinned snapshot date)",
+      "github.com / api.github.com (release assets, read-only)",
+      "registry.npmjs.org (playwright packages)",
+      "crates/other registries: none"
+    ],
+    "loopback_only_at_runtime": [
+      "127.0.0.1:55432 PostgreSQL",
+      "127.0.0.1:3000 PostgREST",
+      "127.0.0.1:8000 Deno edge function served by QA tests",
+      "127.0.0.1:8099 static smoke page"
+    ],
+    "paid_services": "none",
+    "production_endpoints_contacted": "none"
+  },
+  "prefix_default": "$HOME/.ohcc-env",
+  "apt": {
+    "snapshot": "https://snapshot.debian.org/archive/debian/20261207T000000Z/",
+    "snapshot_security": "https://snapshot.debian.org/archive/debian-security/20261207T000000Z/",
+    "suite": "trixie",
+    "packages": {
+      "chromium-sandbox": "156.0.8078.129-1~deb13u1",
+      "postgresql-17": "17.12-0+deb13u1",
+      "postgresql-client-17": "17.12-0+deb13u1",
+      "unzip": "6.0-29+deb13u1",
+      "sqlite3": "3.46.1-7+deb13u2"
+    }
+  },
+  "binaries": {
+    "deno": {
+      "version": "2.9.10",
+      "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip",
+      "sha256": "8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63",
+      "sha256_source": "vendor-published deno-x86_64-unknown-linux-gnu.zip.sha256sum (identical file, verified)",
+      "typescript": "6.0.3"
+    },
+    "postgrest": {
+      "version": "12.2.3",
+      "url": "https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz",
+      "sha256": "9f71269e61ac3a940281e93ff415760f5957e430e475ba4c3889f3ede7d5527c",
+      "sha256_source": "observed first download; vendor publishes no checksum asset (GitHub API digest = null) - pin is local, not an upstream attestation"
+    }
+  },
+  "system_provided": {
+    "chromium": {
+      "path": "/usr/lib/chromium/chromium",
+      "version": "156.0.8078.129",
+      "note": "pre-installed in the disposable sandbox image; chromium-sandbox pin above is what makes the setuid sandbox usable",
+      "used_by": "tests honouring CHROMIUM_PATH and the Playwright MCP chrome channel bridge"
+    },
+    "node": "24.22.3",
+    "npm": "12.2.2",
+    "python3": "3.13.15",
+    "git": "2.47.3",
+    "jq": "1.7"
+  },
+  "npm": {
+    "manifest": ".ohcc/v7/env/package.json",
+    "lockfile": ".ohcc/v7/env/package-lock.json",
+    "install": "npm ci --prefix $PREFIX/nodeqa with PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1",
+    "pin": {
+      "playwright": "1.66.1",
+      "playwright-core": "1.66.1"
+    },
+    "browsers": {
+      "PLAYWRIGHT_BROWSERS_PATH": "$PREFIX/browsers",
+      "install": "node $PREFIX/nodeqa/node_modules/playwright/cli.js install chromium",
+      "pinned_builds": {
+        "chromium": "1260 (Chrome 161.0.8219.4)",
+        "chromium_headless_shell": "1260",
+        "ffmpeg": "1013"
+      },
+      "reason": "tests that call chromium.launch() without executablePath (integration-browser, rollback-browser) need Playwright's own build; checksum verification is performed by Playwright"
+    }
+  },
+  "postgresql_cluster": {
+    "initdb": "initdb -D $PREFIX/pgdata -U openhands --auth=trust -E UTF8 --locale=C",
+    "port": 55432,
+    "socket_dir": "/tmp",
+    "listen": "127.0.0.1",
+    "superuser": "openhands",
+    "disposable": true
+  },
+  "playwright_mcp": {
+    "channel_expected": "chrome",
+    "executable_expected": "/opt/google/chrome/chrome",
+    "bridge": "symlink /opt/google/chrome/chrome -> /usr/lib/chromium/chromium (no paid download); requires sudo and the chromium-sandbox pin",
+    "verified": "navigate + click + viewport screenshot on http://127.0.0.1:8099/"
+  }
+}

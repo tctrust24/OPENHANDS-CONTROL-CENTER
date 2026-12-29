@@ -1,0 +1,249 @@
+#!/usr/bin/env bash
+# OHCC 7.0 local QA runner - loopback only, disposable database, synthetic upstreams.
+# Runs the recorded P01-P04 regression matrix against the pinned environment from bootstrap.sh.
+# Writes .ohcc/v7/evidence/env-qa-<stamp>.json plus a per-step log directory.
+set -uo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+PREFIX="${OHCC_ENV_PREFIX:-$HOME/.ohcc-env}"
+PGPORT="${OHCC_PG_PORT:-55432}"
+STAMP="${1:-$(date -u +%Y%m%dT%H%M%SZ)}"
+OUT_DIR="$REPO/.ohcc/v7/evidence"
+LOG_DIR="$OUT_DIR/env-qa-$STAMP"
+RESULTS="$LOG_DIR/results.tsv"
+JSON="$OUT_DIR/env-qa-$STAMP.json"
+KEEP_TMP="${OHCC_KEEP_TMP:-0}"
+
+export NODE_PATH="$PREFIX/nodeqa/node_modules"
+export PLAYWRIGHT_BROWSERS_PATH="$PREFIX/browsers"
+export CHROMIUM_PATH=/usr/lib/chromium/chromium
+export PGHOST=127.0.0.1 PGPORT="$PGPORT" PGUSER=openhands PGDATABASE=postgres
+export PATH="$PREFIX/bin:/usr/lib/postgresql/17/bin:$PATH"
+REST_PID=""
+TMP_ROOT=$(mktemp -d /tmp/ohcc-qa.XXXXXX)
+# rollback-native.mjs enforces a /tmp/ohcc-rollback.* deploy root; keep that contract.
+ROLLBACK_ROOT=$(mktemp -d /tmp/ohcc-rollback.XXXXXX)
+DENO_ENV=(env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG)
+FINAL_RC=1
+
+mkdir -p "$LOG_DIR"
+: >"$RESULTS"
+
+cleanup() {
+  if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; fi
+  if [ "$KEEP_TMP" = 1 ]; then echo "[qa] kept $TMP_ROOT $ROLLBACK_ROOT"; else rm -rf "$TMP_ROOT" "$ROLLBACK_ROOT"; fi
+}
+trap cleanup EXIT
+
+step() { # id description command...
+  local id="$1" desc="$2"; shift 2
+  local log="$LOG_DIR/$id.log" start end rc passes
+  start=$(date +%s)
+  ( cd "$REPO" && "$@" ) >"$log" 2>&1
+  rc=$?
+  end=$(date +%s)
+  passes=$(count_assertions "$log")
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$rc" "$passes" "$((end-start))" "$desc" "$*" >>"$RESULTS"
+  if [ "$rc" -eq 0 ]; then
+    echo "[qa] PASS $id $desc ($passes assertions, $((end-start))s)"
+  else
+    echo "[qa] FAIL $id $desc rc=$rc log=$log"
+    tail -15 "$log" | sed 's/^/     /'
+  fi
+}
+
+count_assertions() { # normalises PASS lines, "N PASS" summaries, {"ok":true} arrays and ['name', true] arrays
+  python3 - "$1" <<'PY'
+import re, sys
+text = open(sys.argv[1], errors="replace").read()
+counts = [
+    len(re.findall(r"(?m)^PASS ", text)),
+    max([int(n) for n in re.findall(r"(?m)^(\d+) PASS$", text)], default=0),
+    len(re.findall(r'"ok":\s*true', text)),
+    len(re.findall(r"(?m)^\s*\[ '[^']*', true \],?$", text)),
+]
+print(max(counts))
+PY
+}
+
+start_rest() { # database
+  local db="$1"
+  if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; REST_PID=""; fi
+  PGRST_DB_URI="postgresql://openhands@127.0.0.1:$PGPORT/$db" PGRST_DB_SCHEMAS=public \
+  PGRST_DB_ANON_ROLE=service_role PGRST_SERVER_HOST=127.0.0.1 PGRST_SERVER_PORT=3000 \
+    "$PREFIX/bin/postgrest" >"$LOG_DIR/postgrest-$db.log" 2>&1 &
+  REST_PID=$!
+  for _ in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null 2>&1 && return 0; sleep 0.5; done
+  return 1
+}
+
+echo "[qa] repo=$REPO prefix=$PREFIX stamp=$STAMP"
+echo "[qa] postgres 127.0.0.1:$PGPORT chromium=$CHROMIUM_PATH"
+
+# ---------------------------------------------------------------- step scripts
+cat >"$TMP_ROOT/env.sh" <<'SH'
+set -e
+echo "PASS deno $(deno --version | head -1)"
+echo "PASS deno typescript $(deno --version | sed -n '3p')"
+echo "PASS postgrest $(postgrest --version)"
+echo "PASS postgres $(postgres --version | awk '{print $3}')"
+echo "PASS node $(node --version) npm $(npm --version)"
+echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
+echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
+echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 95a2509e28b074ff6453e990906bd374aadad340
+echo "PASS candidate handler blob 95a2509e28b074ff6453e990906bd374aadad340"
+test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
+echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
+test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
+echo "PASS legacy monitor DDL blob 7cf6148e373a74fe445296c5db0058a184abf66b"
+pg_isready -q -h 127.0.0.1 -p "$PGPORT"
+echo "PASS postgres accepting connections"
+SH
+
+cat >"$TMP_ROOT/db.sh" <<'SH'
+set -e
+# Roles are cluster-global: clear previous QA databases and roles so the fixture starts pristine.
+for db in ohcc_int ohcc_rollback ohcc_restore_test; do dropdb --if-exists "$db"; done
+psql -q -d postgres -c 'DROP ROLE IF EXISTS anon; DROP ROLE IF EXISTS authenticated; DROP ROLE IF EXISTS service_role;'
+createdb ohcc_int
+out=$(psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/isolated-sql.sql 2>&1)
+echo "$out" | grep -q 'PASS P02 P03 P04 schema/regression fixture'
+echo "PASS isolated staging SQL self-assertions (transactional, rolled back)"
+psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/integration-db.sql
+echo "PASS integration schema persisted in ohcc_int"
+echo "PASS PostgreSQL $(psql -Atc 'select current_setting('"'"'server_version'"'"')')"
+SH
+
+cat >"$TMP_ROOT/roles.sql" <<'SQL'
+DO $do$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+DO $do$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+DO $do$ BEGIN CREATE ROLE service_role BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+SQL
+
+cat >"$TMP_ROOT/rollback.sh" <<'SH'
+set -e
+dropdb --if-exists ohcc_rollback
+createdb ohcc_rollback
+psql -v ON_ERROR_STOP=1 -q -d ohcc_rollback -f "$ROLE_FIXTURE"
+python3 - "$LEGACY_SRC" "$LEGACY_OUT" <<'PY'
+import sys
+from pathlib import Path
+src = Path(sys.argv[1]).read_text()
+assert src.count("select cron.schedule(") == 1
+Path(sys.argv[2]).write_text(src.split("select cron.schedule(")[0])
+print("PASS cron scheduling stripped from legacy DDL")
+PY
+psql -v ON_ERROR_STOP=1 -q -d ohcc_rollback -f "$LEGACY_OUT"
+psql -v ON_ERROR_STOP=1 -q -d ohcc_rollback -c 'UPDATE ohcc_monitor_config SET scanned=17 WHERE id=1'
+echo "PASS legacy monitoring schema seeded with marker 17"
+pg_dump -Fc -f "$DUMP" ohcc_rollback
+dropdb --if-exists ohcc_restore_test
+createdb ohcc_restore_test
+pg_restore --exit-on-error -d ohcc_restore_test "$DUMP"
+test "$(psql -d ohcc_restore_test -Atc 'select scanned from ohcc_monitor_config where id=1')" = 17
+echo "PASS pre-migration backup restore preserved legacy marker"
+test "$(psql -d ohcc_restore_test -Atc "select count(*) from pg_tables where schemaname='public' and tablename like 'ohcc_v7_%'")" = 0
+echo "PASS restored copy contains no v7 tables"
+for sql in P02-preferences P03-history P03-history-rpc P04-progress; do
+  psql -v ON_ERROR_STOP=1 -q -d ohcc_rollback -f ".ohcc/v7/staging/$sql.sql"
+done
+echo "PASS staging SQL P02 P03 P04 applied to candidate database"
+SH
+
+cat >"$TMP_ROOT/rollback-native.sh" <<'SH'
+set -e
+# Deno refuses to spawn a child while LD_LIBRARY_PATH is present in its own environment.
+unset LD_LIBRARY_PATH LD_LIBRARY_PATH_ORIG
+deno run --allow-env --allow-read="$OHCC_DEPLOY_DIR" --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/rollback-native.mjs candidate
+cp .ohcc/v7/baseline/RC18/index.ts "$OHCC_DEPLOY_DIR/index.ts"
+git show "$FRONTEND_COMMIT:index.html" >"$OHCC_DEPLOY_DIR/index.html"
+test "$(git hash-object "$OHCC_DEPLOY_DIR/index.ts")" = bc420c3ef84e94e7057ead99f6aae77c127f5082
+echo "PASS restored exact RC18 backend blob"
+test "$(git hash-object "$OHCC_DEPLOY_DIR/index.html")" = d68933d2aaff08aaa5da47472ab0f8aa461e3d3a
+echo "PASS restored exact pinned RC8 frontend blob"
+deno run --allow-env --allow-read="$OHCC_DEPLOY_DIR" --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/rollback-native.mjs restored
+SH
+
+# ---------------------------------------------------------------- 0. environment
+step ENV "pinned versions and source blob hashes" bash "$TMP_ROOT/env.sh"
+
+# ---------------------------------------------------------------- 1-5. node regression
+step N01 "RC18 extracted unit regression (11 cases)" node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
+step N02 "isolated handler checks RC18/candidate/catalog/restore (45)" node .ohcc/v7/tests/handler-isolated.test.mjs
+step N03 "P02 catalog projection (22)" node .ohcc/v7/tests/catalog.test.mjs
+step N04 "P03/P04 monitor and readiness API (14)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
+step N05 "P04 readiness fixtures (15)" node .ohcc/v7/tests/readiness.test.mjs
+
+# ---------------------------------------------------------------- 6. real SQL
+step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
+
+# ---------------------------------------------------------------- 7. deno typecheck
+step D01 "Deno 2.9.10 typecheck of candidate function" "${DENO_ENV[@]}" deno check supabase/functions/openhands-control-center/index.ts
+
+# ---------------------------------------------------------------- 8. real REST + browser
+if start_rest ohcc_int; then echo "[qa] postgrest ready on ohcc_int"; else echo "[qa] postgrest failed to start on ohcc_int"; fi
+step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
+  "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
+
+# ---------------------------------------------------------------- 9. browser catalog
+step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
+
+# ---------------------------------------------------------------- 10. rollback rehearsal
+ROLE_FIXTURE="$TMP_ROOT/roles.sql"
+export ROLE_FIXTURE
+LEGACY_SRC="$REPO/supabase/ohcc-stop-notifications.sql"
+LEGACY_OUT="$TMP_ROOT/legacy-only.sql"
+DUMP="$TMP_ROOT/pre-v7.dump"
+export LEGACY_SRC LEGACY_OUT DUMP
+step R01 "legacy monitoring backup and restore on real PostgreSQL" bash "$TMP_ROOT/rollback.sh"
+
+OHCC_DEPLOY_DIR="$ROLLBACK_ROOT/deploy"
+FRONTEND_COMMIT=7eec8ce70895d99fbf519d5498b98343bab7ae77
+if ! git cat-file -e "$FRONTEND_COMMIT^{commit}" 2>/dev/null; then
+  echo "[qa] frontend base commit missing locally, fetching read-only"
+  git fetch -q origin "$FRONTEND_COMMIT" 2>/dev/null || true
+fi
+if git cat-file -e "$FRONTEND_COMMIT^{commit}" 2>/dev/null; then
+  mkdir -p "$OHCC_DEPLOY_DIR"
+  cp -r "$REPO/supabase/functions/openhands-control-center/." "$OHCC_DEPLOY_DIR/"
+  cp "$REPO/index.html" "$OHCC_DEPLOY_DIR/index.html"
+  export OHCC_DEPLOY_DIR FRONTEND_COMMIT
+  if start_rest ohcc_rollback; then echo "[qa] postgrest ready on ohcc_rollback"; else echo "[qa] postgrest failed to start on ohcc_rollback"; fi
+  step R02 "native Deno candidate lifecycle then exact RC18/RC8 restore" bash "$TMP_ROOT/rollback-native.sh"
+else
+  echo "[qa] SKIP R02 pinned frontend commit unavailable"
+  printf 'R02\t3\t0\t0\trollback skipped: pinned frontend commit unavailable\t-\n' >>"$RESULTS"
+fi
+
+# ---------------------------------------------------------------- summary
+python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" <<'PY'
+import json, subprocess, sys
+results, out, stamp, repo, logdir = sys.argv[1:6]
+steps, failed, total_pass = [], 0, 0
+for line in open(results):
+    line = line.rstrip("\n")
+    if not line:
+        continue
+    sid, rc, passes, secs, desc, cmd = line.split("\t")
+    rc, passes, secs = int(rc), int(passes), int(secs)
+    failed += rc != 0
+    total_pass += passes
+    steps.append({"id": sid, "command": cmd, "description": desc, "exit_code": rc,
+                  "assertions": passes, "seconds": secs, "log": f"{logdir}/{sid}.log"})
+def git(*args):
+    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout.strip()
+doc = {
+    "schema": "ohcc.env.qa.v1", "stamp": stamp,
+    "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "commit": git("rev-parse", "HEAD"),
+    "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
+    "steps": steps, "failed_steps": failed, "total_assertions": total_pass,
+    "result": "PASS" if failed == 0 else "FAIL",
+}
+open(out, "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} assertions={total_pass}")
+print(f"[qa] evidence {out}")
+PY
+
+if grep -q '"result": "PASS"' "$JSON"; then FINAL_RC=0; fi
+exit "$FINAL_RC"
