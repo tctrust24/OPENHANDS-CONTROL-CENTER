@@ -1415,6 +1415,13 @@ Deno.serve(async (req: Request) => {
     }
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
+    if(body.action==="v7_report_history"){
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
+      const id=normalizeId(String(body.id||""));
+      await rawProject(id);
+      const reports=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc",limit:"50"});
+      return json({ok:true,reports});
+    }
     if(body.action==="v7_stop_report"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const data=await structuredReport(String(body.id||""));
