@@ -1,0 +1,40 @@
+{
+  "baseline": "60da1b97ed15c6f70d8f0eb8869b347271b91eb3",
+  "browser": "Chromium 144.0.7559.96",
+  "runner": "Playwright local set_content",
+  "source_sha256": "b557c84be1e422fadab26b6f99c9a7a63256e911f3fe0e1f72494b3aad01b",
+  "assertions": 36,
+  "failures": 0,
+  "screenshots": 16,
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1280,
+      800
+    ]
+  ],
+  "scope": "Updated local offline prototype; source and PNGs not yet transferred to GitHub; no production acceptance",
+  "criteria": [
+    "C05",
+    "C06",
+    "F05",
+    "J03",
+    "J04"
+  ],
+  "checks": [
+    "7 navigation destinations per viewport",
+    "7 overflow checks per viewport",
+    "RUNNING disabled",
+    "back navigation",
+    "theme toggle",
+    "no page errors"
+  ],
+  "blockers": [
+    "file URL blocked by browser policy; used set_content",
+    "owner design approval pending",
+    "production integration pending"
+  ]
+}
