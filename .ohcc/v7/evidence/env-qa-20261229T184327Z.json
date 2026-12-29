@@ -1,21 +1,21 @@
 {
   "schema": "ohcc.env.qa.v1",
-  "stamp": "20261229T183709Z",
+  "stamp": "20261229T184327Z",
   "branch": "ohcc-v7-development",
-  "commit": "65ea7e955113ab16b1c717d9eb5b04b2641460fe",
-  "base_commit": "65ea7e955113ab16b1c717d9eb5b04b2641460fe",
+  "commit": "dc5b111691b2693a9367e2d9df28edcdf45150f2",
+  "base_commit": "dc5b111691b2693a9367e2d9df28edcdf45150f2",
   "worktree_dirty": true,
-  "worktree_fingerprint": "c22566ec68c0ab1add77620e43b23ec0a41efb62a75f5caa6b72ae31fffb58c6",
+  "worktree_fingerprint": "c9427ed34716524d68a547b7f091c391d8c2ed26fb618a8d74685219c04c619b",
   "tested_blobs": {
     ".ohcc/v7/env/ENGINEERING-ENVIRONMENT.md": "10cedacd2038fe0c2c76af50a4bcb6154bb48738",
     ".ohcc/v7/env/adapter-check.mjs": "7cace3689adc40f0acba7fc11dd5696c332eff35",
     ".ohcc/v7/env/bootstrap.sh": "92bc51d95ab07e7c5f39cf40f06ed2e1e96c6019",
     ".ohcc/v7/env/environment-lock.json": "b43e988840666b5e402b61f56fb0b9bbefad4ccd",
     ".ohcc/v7/env/make-criteria-evidence.py": "49ca7d3dffc1aedabb663ae8026b9b4d8b6eb1e0",
-    ".ohcc/v7/env/make-verification.py": "8e4e1025d77e25bb38cc03687c3cfc28475e761a",
+    ".ohcc/v7/env/make-verification.py": "e629a42f565b472e5adf98b7ec83a925b7a708ca",
     ".ohcc/v7/env/package-lock.json": "ddfcbc0a2634cb3ae3492d376c102ade0a73853b",
     ".ohcc/v7/env/package.json": "6b40154f92f2aff70a2b9c4f89768316fd0723fb",
-    ".ohcc/v7/env/qa-runner.sh": "2c67cf04a72c7e411870e3f50b0ecda2af67ddcc",
+    ".ohcc/v7/env/qa-runner.sh": "a699af24feb4761f1e0b0bce0119681761f67456",
     ".ohcc/v7/env/readonly-verify.py": "1567ca3db0c8f73b5067907cc8f3600eed4b9d0b",
     ".ohcc/v7/env/rollback-manifest.py": "5a0b599ef0fbe9006092ee2612e2a921303ebf2c",
     ".ohcc/v7/env/targeted-checks.sh": "60e1e1e0aedee359c98f152845220cb83303b171",
@@ -32,6 +32,8 @@
     ".ohcc/v7/tests/criteria-handler.test.mjs": "c410112b0c80949bdb13094819c7a288089e1534",
     ".ohcc/v7/tests/criteria-logic.test.mjs": "ca60c68e434619a587c22504c4a2d447809e3650",
     ".ohcc/v7/tests/criteria-panel-browser.test.mjs": "03d6674870bda139329d336b0d01e62bacaed563",
+    ".ohcc/v7/tests/defects-criteria.test.mjs": "e8ad62468ac7289e51981e7a9255044625df4820",
+    ".ohcc/v7/tests/defects-panel-browser.test.mjs": "a208ed50a1d5de1303c02c9c4eb48ef042750b2e",
     ".ohcc/v7/tests/deno-recheck.ipynb": "6a268aaa14d20d3577b2b2db8348604a54bbaf10",
     ".ohcc/v7/tests/diagnostics-criteria.test.mjs": "aac5b7c2cd0bfda2fa64b8d4c101f4360efd02df",
     ".ohcc/v7/tests/fixtures/provider-shape.json": "9d54750163d44040ae52b0504b8663bc883c50cc",
@@ -60,6 +62,7 @@
     ".ohcc/v7/tests/rollback-browser.test.mjs": "f8fef471a4c082b07318e55d8f859aa770382e1b",
     ".ohcc/v7/tests/rollback-native.mjs": "eb7f96cdaa6e438177f22e8d179f6e118fcaabd4",
     ".ohcc/v7/tests/rollback-qa.ipynb": "a3c427f9813402b5568a11bbc542bc003f71cae9",
+    ".ohcc/v7/tests/teams-criteria.test.mjs": "f56bbe01e221b2ecba9b7d3bdc64ebe001585ed1",
     ".ohcc/v7/tests/version-manifest.test.mjs": "fbc249d73a80cda02a538cb3fae16b6d5df82ec8",
     "index.html": "95d70e11b8940f4462df111a5a7e10afaa87ad3a",
     "supabase/functions/openhands-control-center/index.ts": "fb6815ab9f015468a73d8913fa7972436c4ef0da",
@@ -67,6 +70,7 @@
     "supabase/functions/openhands-control-center/v7/builds.mjs": "8994197ca2fa6b6fd9095c071d43ed64b9c71d6d",
     "supabase/functions/openhands-control-center/v7/catalog.mjs": "d51f309d82b65b56ac96d0e2f8c099b8dd480e58",
     "supabase/functions/openhands-control-center/v7/controller.mjs": "d24d33d016873332ec382aefc690c07b2142c649",
+    "supabase/functions/openhands-control-center/v7/defects.mjs": "3520219b5190eaf88a1d048d3a33b6a866097e91",
     "supabase/functions/openhands-control-center/v7/diagnostics.mjs": "df36c1814eee06eb9e294a478b5ef7d9a0450cf1",
     "supabase/functions/openhands-control-center/v7/events.mjs": "f9623eab471a1083ae15309e8647f2b92d97b415",
     "supabase/functions/openhands-control-center/v7/history.mjs": "ffa647bc721071313d78f0ec18e1add9f9166a6c",
@@ -79,20 +83,22 @@
     "supabase/functions/openhands-control-center/v7/report-pipeline.mjs": "0f846d2b7895921faeb93030c3dc3e086ec55527",
     "supabase/functions/openhands-control-center/v7/reports.mjs": "784821f04ed68ad7486e611f8ab7f514d4d78e4f",
     "supabase/functions/openhands-control-center/v7/stop-delivery.mjs": "12a7ff3f80babdbba8f89d5c5f4efc3d70149b12",
+    "supabase/functions/openhands-control-center/v7/teams.mjs": "6482cba60f0ce32cd83d41887ff207ba27175a18",
     "supabase/functions/openhands-control-center/v7/version-manifest.mjs": "70925bdbeb49c8b1c49ed89d0149477cfbf84029",
     "supabase/ohcc-owner-intents-3.7.sql": "8aeebc1a6972c50e08997d98ecd70e8b7daf86f1",
-    "supabase/ohcc-stop-notifications.sql": "7cf6148e373a74fe445296c5db0058a184abf66b"
+    "supabase/ohcc-stop-notifications.sql": "7cf6148e373a74fe445296c5db0058a184abf66b",
+    "supabase/ohcc-v7-defects.sql": "c811f217657d728bae8b6c8a5df5e819b41132df"
   },
   "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
   "steps": [
     {
       "id": "ENV",
-      "command": "bash /tmp/ohcc-qa.Z5rq0d/env.sh",
+      "command": "bash /tmp/ohcc-qa.kf7ngl/env.sh",
       "description": "pinned versions and source blob hashes",
       "exit_code": 0,
       "assertions": 12,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/ENV.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/ENV.log"
     },
     {
       "id": "N01",
@@ -101,7 +107,7 @@
       "exit_code": 0,
       "assertions": 11,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N01.log"
     },
     {
       "id": "N02",
@@ -110,7 +116,7 @@
       "exit_code": 0,
       "assertions": 45,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N02.log"
     },
     {
       "id": "N03",
@@ -119,7 +125,7 @@
       "exit_code": 0,
       "assertions": 22,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N03.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N03.log"
     },
     {
       "id": "N04",
@@ -127,8 +133,8 @@
       "description": "P03/P04 monitor, readiness and verified QA API (34)",
       "exit_code": 0,
       "assertions": 34,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N04.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N04.log"
     },
     {
       "id": "N05",
@@ -137,7 +143,7 @@
       "exit_code": 0,
       "assertions": 20,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N05.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N05.log"
     },
     {
       "id": "N06",
@@ -145,8 +151,8 @@
       "description": "P03 full-source redaction and verified binding (41)",
       "exit_code": 0,
       "assertions": 58,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N06.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N06.log"
     },
     {
       "id": "N07",
@@ -155,7 +161,7 @@
       "exit_code": 0,
       "assertions": 22,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N07.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N07.log"
     },
     {
       "id": "N08",
@@ -164,7 +170,7 @@
       "exit_code": 0,
       "assertions": 22,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N08.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N08.log"
     },
     {
       "id": "N09",
@@ -173,7 +179,7 @@
       "exit_code": 0,
       "assertions": 12,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N09.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N09.log"
     },
     {
       "id": "N10",
@@ -182,7 +188,7 @@
       "exit_code": 0,
       "assertions": 26,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N10.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N10.log"
     },
     {
       "id": "N11",
@@ -191,7 +197,7 @@
       "exit_code": 0,
       "assertions": 3,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N11.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N11.log"
     },
     {
       "id": "N12",
@@ -200,7 +206,7 @@
       "exit_code": 0,
       "assertions": 9,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N12.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N12.log"
     },
     {
       "id": "N13",
@@ -209,7 +215,7 @@
       "exit_code": 0,
       "assertions": 8,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N13.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N13.log"
     },
     {
       "id": "N14",
@@ -218,16 +224,16 @@
       "exit_code": 0,
       "assertions": 8,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N14.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N14.log"
     },
     {
       "id": "DB1",
-      "command": "bash /tmp/ohcc-qa.Z5rq0d/db.sh",
+      "command": "bash /tmp/ohcc-qa.kf7ngl/db.sh",
       "description": "real PostgreSQL 17 schema fixtures for P02-P04",
       "exit_code": 0,
       "assertions": 3,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/DB1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/DB1.log"
     },
     {
       "id": "D01",
@@ -236,7 +242,7 @@
       "exit_code": 0,
       "assertions": 0,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/D01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/D01.log"
     },
     {
       "id": "I01",
@@ -244,8 +250,8 @@
       "description": "native Deno + real PostgREST P03/P04 REST and Chromium UI",
       "exit_code": 0,
       "assertions": 37,
-      "seconds": 32,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/I01.log"
+      "seconds": 33,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/I01.log"
     },
     {
       "id": "RM1",
@@ -253,8 +259,8 @@
       "description": "safe rollback manifest without secrets",
       "exit_code": 0,
       "assertions": 3,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/RM1.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/RM1.log"
     },
     {
       "id": "DB2",
@@ -263,7 +269,7 @@
       "exit_code": 0,
       "assertions": 19,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/DB2.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/DB2.log"
     },
     {
       "id": "B01",
@@ -272,7 +278,7 @@
       "exit_code": 0,
       "assertions": 8,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/B01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/B01.log"
     },
     {
       "id": "B02",
@@ -281,7 +287,7 @@
       "exit_code": 0,
       "assertions": 9,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/B02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/B02.log"
     },
     {
       "id": "PANEL1",
@@ -290,7 +296,7 @@
       "exit_code": 0,
       "assertions": 12,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/PANEL1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/PANEL1.log"
     },
     {
       "id": "N15",
@@ -298,8 +304,8 @@
       "description": "defect registry on real PostgreSQL 17 and real git (11)",
       "exit_code": 0,
       "assertions": 11,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N15.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N15.log"
     },
     {
       "id": "N16",
@@ -308,7 +314,7 @@
       "exit_code": 0,
       "assertions": 8,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N16.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N16.log"
     },
     {
       "id": "N17",
@@ -317,34 +323,43 @@
       "exit_code": 0,
       "assertions": 7,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/N17.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N17.log"
+    },
+    {
+      "id": "N18",
+      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+      "description": "product QA matrix in real Chromium: functional, visual, navigation, buttons, security, widths (8)",
+      "exit_code": 0,
+      "assertions": 9,
+      "seconds": 2,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/N18.log"
     },
     {
       "id": "R01",
-      "command": "bash /tmp/ohcc-qa.Z5rq0d/rollback.sh",
+      "command": "bash /tmp/ohcc-qa.kf7ngl/rollback.sh",
       "description": "legacy monitoring backup and restore on real PostgreSQL",
       "exit_code": 0,
       "assertions": 5,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/R01.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/R01.log"
     },
     {
       "id": "R02",
-      "command": "bash /tmp/ohcc-qa.Z5rq0d/rollback-native.sh",
+      "command": "bash /tmp/ohcc-qa.kf7ngl/rollback-native.sh",
       "description": "native Deno candidate lifecycle then exact RC18/RC8 restore",
       "exit_code": 0,
       "assertions": 7,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/R02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/R02.log"
     },
     {
       "id": "CN0",
-      "command": "bash /tmp/ohcc-qa.Z5rq0d/ctrl-db.sh",
+      "command": "bash /tmp/ohcc-qa.kf7ngl/ctrl-db.sh",
       "description": "isolated controller database for independent acceptance",
       "exit_code": 0,
       "assertions": 1,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/CN0.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/CN0.log"
     },
     {
       "id": "CN1",
@@ -353,10 +368,10 @@
       "exit_code": 0,
       "assertions": 12,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T183709Z/CN1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261229T184327Z/CN1.log"
     }
   ],
   "failed_steps": 0,
-  "total_assertions": 454,
+  "total_assertions": 463,
   "result": "PASS"
 }

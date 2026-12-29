@@ -209,6 +209,7 @@ step PANEL1 "Chromium report panel shows the message field table (12)" node .ohc
 step N15 "defect registry on real PostgreSQL 17 and real git (11)" node .ohcc/v7/tests/defects-criteria.test.mjs
 step N16 "defect registry in Chromium: shared section, per project numbers, history" node .ohcc/v7/tests/defects-panel-browser.test.mjs
 step N17 "four teams, 38 directions, GitHub standard and admission gate (7)" node .ohcc/v7/tests/teams-criteria.test.mjs
+step N18 "product QA matrix in real Chromium: functional, visual, navigation, buttons, security, widths (8)" node .ohcc/v7/tests/product-qa-browser.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

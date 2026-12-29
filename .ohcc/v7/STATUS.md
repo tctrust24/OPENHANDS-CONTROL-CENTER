@@ -222,3 +222,10 @@ Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after th
 - Handler: `v7_defects` action (list/create/assign/fix/verify/build/close/reopen) behind `OHCC_V7_DEFECTS_ENABLED` and the write switch.
 - New evidence: `.ohcc/v7/tests/defects-criteria.test.mjs` (real PostgreSQL 17 on a disposable database + a real git commit), `.ohcc/v7/tests/defects-panel-browser.test.mjs` (real Chromium), `.ohcc/v7/tests/teams-criteria.test.mjs`.
 - Closed as VERIFIED_LOCALLY: C01-C04, C08-C10, G01-G10. C05-C07 stay BLOCKED on the owner's design approval; C10 is verified as a gate but the real package is not admitted.
+
+## J-block product QA matrix in real Chromium (same session)
+- New `.ohcc/v7/tests/product-qa-browser.test.mjs` measures the real panel instead of asserting from source: Chromium engine version, six sections, text contrast ratio, layout width, heading boxes, exactly one current nav section, every button wired, a create-and-cancel scenario, a real refresh round trip, hostile server text staying text, no storage secrets, first-paint duration, three widths, Russian language, real dark theme, and the green regression matrix on this HEAD.
+- Verified locally: J01, J02, J04, J05, J06, J11, J12, J13.
+- Still blocked by design or by provider access: J03 (needs the owner-approved renders), J07/J08 (audio and video need real media devices), J09 (image assets), J10 (real integrations), J14 (independent acceptance).
+- Matrix: 31 steps / 463 assertions / 0 failed (`.ohcc/v7/evidence/env-qa-20261229T184327Z.json`).
+- Verification after this increment: 11 ACCEPTED_BY_OWNER, 75 VERIFIED_LOCALLY, 23 BLOCKED of 109.

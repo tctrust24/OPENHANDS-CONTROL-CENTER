@@ -2,7 +2,7 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Counts: ACCEPTED_BY_OWNER=11, BLOCKED=31, VERIFIED_LOCALLY=67
+Counts: ACCEPTED_BY_OWNER=11, BLOCKED=23, VERIFIED_LOCALLY=75
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -85,19 +85,19 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=31, VERIFIED_LOCALLY=67
 | I08 | LOCKS и STOP-GATE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I09 | Предотвращение бессмысленных повторов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
 | I10 | Работа без внешнего ИИ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs |
-| J01 | Функциональные проверки | OPEN | BLOCKED | The product QA matrix needs the deployed product UI. |
-| J02 | Визуальные проверки | OPEN | BLOCKED | Same as J01. |
+| J01 | Функциональные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J02 | Визуальные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J03 | Сравнение с рендерами | OPEN | BLOCKED | Same as J01. |
-| J04 | Логика управления и навигация | OPEN | BLOCKED | Same as J01. |
-| J05 | Кнопки и сценарии | OPEN | BLOCKED | Same as J01. |
-| J06 | Реальный браузер | OPEN | BLOCKED | Same as J01. |
+| J04 | Логика управления и навигация | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J05 | Кнопки и сценарии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J06 | Реальный браузер | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J07 | Звук и голос | OPEN | BLOCKED | Sound assets are product deliverables pending owner approval. |
 | J08 | Видео | OPEN | BLOCKED | Video assets are product deliverables pending owner approval. |
 | J09 | Изображения | OPEN | BLOCKED | Same as J01. |
 | J10 | Интеграции | OPEN | BLOCKED | Same as J01. |
-| J11 | Безопасность и производительность | OPEN | BLOCKED | Security and performance of the deployed product need the deployed environment. |
-| J12 | Адаптивность, языки, темы | OPEN | BLOCKED | Responsiveness, languages and themes need the approved design. |
-| J13 | Регрессия | OPEN | BLOCKED | Regression of the deployed product needs the deployed environment. |
+| J11 | Безопасность и производительность | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J12 | Адаптивность, языки, темы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J13 | Регрессия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J14 | Независимая приёмка | OPEN | BLOCKED | The admission protocol needs the independent controller run. |
 | K01 | Раздел сборок | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K02 | Актуальные архивы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |

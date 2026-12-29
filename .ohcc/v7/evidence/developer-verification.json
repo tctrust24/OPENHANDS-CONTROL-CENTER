@@ -3,8 +3,8 @@
  "total": 109,
  "counts": {
   "ACCEPTED_BY_OWNER": 11,
-  "BLOCKED": 31,
-  "VERIFIED_LOCALLY": 67
+  "BLOCKED": 23,
+  "VERIFIED_LOCALLY": 75
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
  "runs": [
@@ -167,6 +167,22 @@
     "C10"
    ],
    "log": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+   "title": "product QA matrix in Chromium",
+   "exitCode": 0,
+   "criteria": [
+    "J06",
+    "J01",
+    "J02",
+    "J04",
+    "J05",
+    "J11",
+    "J12",
+    "J13"
+   ],
+   "log": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
   }
  ],
  "criteria": [
@@ -1162,23 +1178,27 @@
    "id": "J01",
    "requirement": "Функциональные проверки",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "The product QA matrix needs the deployed product UI.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J02",
    "requirement": "Визуальные проверки",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J03",
@@ -1195,34 +1215,40 @@
    "id": "J04",
    "requirement": "Логика управления и навигация",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J05",
    "requirement": "Кнопки и сценарии",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J06",
    "requirement": "Реальный браузер",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J07",
@@ -1272,34 +1298,40 @@
    "id": "J11",
    "requirement": "Безопасность и производительность",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Security and performance of the deployed product need the deployed environment.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J12",
    "requirement": "Адаптивность, языки, темы",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Responsiveness, languages and themes need the approved design.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J13",
    "requirement": "Регрессия",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Regression of the deployed product needs the deployed environment.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J14",

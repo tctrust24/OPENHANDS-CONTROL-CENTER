@@ -34,6 +34,7 @@ TESTS = [
     ("node .ohcc/v7/tests/defects-criteria.test.mjs", "P06 defect registry on PostgreSQL and git"),
     ("node .ohcc/v7/tests/defects-panel-browser.test.mjs", "P06 defect registry in Chromium"),
     ("node .ohcc/v7/tests/teams-criteria.test.mjs", "P05 teams, directions, standard and admission gate"),
+    ("node .ohcc/v7/tests/product-qa-browser.test.mjs", "product QA matrix in Chromium"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.
@@ -65,19 +66,11 @@ BLOCKED = {
     "H07": "Text confirmation needs an authorised test recipient.",
     "H08": "Reports in chat need an authorised test recipient.",
     "I05": "Answer analysis needs a free AI quota; none is confirmed, and paid fallback is forbidden.",
-    "J01": "The product QA matrix needs the deployed product UI.",
-    "J02": "Same as J01.",
     "J03": "Same as J01.",
-    "J04": "Same as J01.",
-    "J05": "Same as J01.",
-    "J06": "Same as J01.",
     "J07": "Sound assets are product deliverables pending owner approval.",
     "J08": "Video assets are product deliverables pending owner approval.",
     "J09": "Same as J01.",
     "J10": "Same as J01.",
-    "J11": "Security and performance of the deployed product need the deployed environment.",
-    "J12": "Responsiveness, languages and themes need the approved design.",
-    "J13": "Regression of the deployed product needs the deployed environment.",
     "J14": "The admission protocol needs the independent controller run.",
 }
 
