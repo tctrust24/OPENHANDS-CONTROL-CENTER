@@ -1,0 +1,11 @@
+{
+  "deployment": 44,
+  "version": "6.0-RC18",
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "sourceExactMatch": true,
+  "sourceChars": 103110,
+  "secretPatternScan": "no matches; not exhaustive",
+  "productionChanged": false,
+  "rollbackTest": "OPEN",
+  "next": "Compare RC18 with main RC9; inventory launch routes and baseline regression tests before deployment"
+}
