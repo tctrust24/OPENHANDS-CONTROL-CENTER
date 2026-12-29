@@ -1,3 +1,4 @@
+import {verifyAncestry} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
@@ -1628,7 +1629,7 @@ Deno.serve(async (req: Request) => {
       const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
         :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
-        :op==="build"?includeInBuild(current,{buildSha:String(body.buildSha||""),version:String(body.version||""),at})
+        :op==="build"?await includeVerifiedBuild(current,projectKey,String(body.buildSha||""),String(body.version||""),at)
         :op==="close"?closeDefect(current,{at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
         :null;
@@ -1747,3 +1748,8 @@ Deno.serve(async (req: Request) => {
 
 
 
+
+async function includeVerifiedBuild(current:any,repository:string,buildSha:string,version:string,at:string){
+ if(current.repository!==repository || !await verifyAncestry(repository,current.fixCommit,buildSha,async (repo:string,path:string)=>githubJson({repository:repo},path)))throw Error("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
+ return includeInBuild(current,{buildSha,version,at,ancestryVerified:true});
+}
