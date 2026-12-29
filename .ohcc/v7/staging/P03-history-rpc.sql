@@ -16,7 +16,7 @@ begin
 end $$;
 create or replace function public.ohcc_v7_claim_report(p_task text,p_stop text)
 returns setof public.ohcc_v7_stop_reports language sql security invoker set search_path=public,pg_temp as $$
- update ohcc_v7_stop_reports set delivery='SENDING' where task_id=p_task and stop_event_id=p_stop and delivery='PENDING' returning *;
+ update ohcc_v7_stop_reports set delivery='SENDING',claimed_at=now() where task_id=p_task and stop_event_id=p_stop and delivery='PENDING' returning *;
 $$;
 revoke all on function public.ohcc_v7_persist_page(text,jsonb,text,text),public.ohcc_v7_claim_report(text,text) from public,anon,authenticated;
 grant execute on function public.ohcc_v7_persist_page(text,jsonb,text,text),public.ohcc_v7_claim_report(text,text) to service_role;
@@ -51,7 +51,7 @@ create or replace function public.ohcc_v7_finish_report(p_task text,p_stop text,
 returns boolean language plpgsql security invoker set search_path=public,pg_temp as $$
 begin
  if p_state not in ('SENT','UNCERTAIN') then raise exception 'invalid delivery outcome'; end if;
- update public.ohcc_v7_stop_reports set delivery=p_state
+ update public.ohcc_v7_stop_reports set delivery=p_state,claimed_at=null
  where task_id=p_task and stop_event_id=p_stop and delivery='SENDING';
  if not found then return false; end if;
  update public.ohcc_notifications set delivery=p_state where id::text=p_stop and task_id=p_task and not is_test;
@@ -82,3 +82,36 @@ $$;
 revoke all on function public.ohcc_v7_defer_stop(text,text) from public,anon,authenticated;
 grant execute on function public.ohcc_v7_defer_stop(text,text) to service_role;
 grant update(attempts,retry_after) on public.ohcc_v7_stop_queue to service_role;
+
+-- Owner reconciliation for a reserved SENDING row. There is no automatic path from
+-- SENDING back to PENDING: only an explicit owner decision may retry, and RETRY also
+-- requires the owner to attest that the message is absent from the chat.
+create or replace function public.ohcc_v7_reconcile_sending(p_task text,p_stop text,p_decision text,p_absent boolean)
+returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $$
+declare r public.ohcc_v7_stop_reports%rowtype; age_seconds numeric;
+begin
+ if p_decision not in ('CONFIRM_SENT','RETRY','ABANDON') then raise exception 'invalid decision'; end if;
+ select * into r from public.ohcc_v7_stop_reports where task_id=p_task and stop_event_id=p_stop for update;
+ if not found then return jsonb_build_object('ok',false,'state','MISSING'); end if;
+ if r.delivery<>'SENDING' then return jsonb_build_object('ok',false,'state',r.delivery); end if;
+ age_seconds=extract(epoch from now()-coalesce(r.claimed_at,r.created_at));
+ if p_decision='CONFIRM_SENT' then
+  update public.ohcc_v7_stop_reports set delivery='SENT',claimed_at=null where task_id=p_task and stop_event_id=p_stop;
+  update public.ohcc_notifications set delivery='SENT' where id::text=p_stop and task_id=p_task and not is_test;
+  delete from public.ohcc_v7_stop_queue where task_id=p_task and stop_event_id=p_stop;
+  return jsonb_build_object('ok',true,'state','SENT','age_seconds',round(age_seconds));
+ elsif p_decision='RETRY' then
+  if p_absent is not true then raise exception 'retry requires owner attestation'; end if;
+  update public.ohcc_v7_stop_reports set delivery='PENDING',claimed_at=null where task_id=p_task and stop_event_id=p_stop;
+  update public.ohcc_v7_stop_queue set attempts=least(attempts+1,1000),retry_after=now()+make_interval(secs=>60)
+   where task_id=p_task and stop_event_id=p_stop;
+  return jsonb_build_object('ok',true,'state','PENDING','age_seconds',round(age_seconds));
+ else
+  update public.ohcc_v7_stop_reports set delivery='UNCERTAIN',claimed_at=null where task_id=p_task and stop_event_id=p_stop;
+  update public.ohcc_notifications set delivery='UNCERTAIN' where id::text=p_stop and task_id=p_task and not is_test;
+  delete from public.ohcc_v7_stop_queue where task_id=p_task and stop_event_id=p_stop;
+  return jsonb_build_object('ok',true,'state','UNCERTAIN','age_seconds',round(age_seconds));
+ end if;
+end $$;
+revoke all on function public.ohcc_v7_reconcile_sending(text,text,text,boolean) from public,anon,authenticated;
+grant execute on function public.ohcc_v7_reconcile_sending(text,text,text,boolean) to service_role;

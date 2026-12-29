@@ -5,6 +5,7 @@ import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
+import { validateReconcile, reconcileView } from "./v7/queue.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -1629,6 +1630,18 @@ Deno.serve(async (req: Request) => {
       const reports=rows.map((row:any)=>({...row,report:{...(row.report??{}),verification:row.report?.verification??legacyVerification()}}));
       const queued=await db("ohcc_v7_stop_queue",{task_id:"eq."+id,select:"stop_event_id,created_at",order:"created_at.desc",limit:"50"});
       return json({ok:true,reports:reports.slice(0,50),queued,next:reports.length>50?offset+50:null});
+    }
+    if(body.action==="v7_reconcile_queue"){
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
+      const id=normalizeId(String(body.id||""));
+      await rawProject(id);
+      if(body.decision===undefined){
+       const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,delivery:"eq.SENDING",select:"stop_event_id,delivery,claimed_at,created_at",order:"claimed_at.asc",limit:"50"});
+       return json({ok:true,...reconcileView(rows)});
+      }
+      const decision=validateReconcile(String(body.decision||""),body.ownerAttested,body.absentFromChat);
+      const result=await db("rpc/ohcc_v7_reconcile_sending",{},"POST",{p_task:id,p_stop:String(body.stopEventId||""),p_decision:decision,p_absent:body.absentFromChat===true});
+      return json({ok:true,decision,result:Array.isArray(result)?result[0]:result});
     }
     if(["v7_readiness","v7_approve_plan","v7_evidence_preview","v7_review_evidence","v7_record_progress"].includes(body.action)){
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);

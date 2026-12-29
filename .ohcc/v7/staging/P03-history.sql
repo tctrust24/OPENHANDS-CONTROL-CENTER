@@ -9,6 +9,7 @@ create table public.ohcc_v7_event_cursors (
 create table public.ohcc_v7_stop_reports (
  task_id text not null, stop_event_id text not null, report jsonb not null,
  delivery text not null default 'PENDING' check(delivery in ('PENDING','SENDING','SENT','UNCERTAIN')),
+ claimed_at timestamptz,
  created_at timestamptz not null default now(), primary key(task_id,stop_event_id)
 );
 alter table public.ohcc_v7_events enable row level security;

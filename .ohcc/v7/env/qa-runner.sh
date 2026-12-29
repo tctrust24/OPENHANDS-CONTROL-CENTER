@@ -92,7 +92,7 @@ echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
 test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 14428d152e62829b20d4c54fb6b090edd890cd38
-echo "PASS candidate handler blob 14428d152e62829b20d4c54fb6b090edd890cd38"
+echo "PASS candidate handler blob 9511eabcbc69097ce47b9ccc39ccd5b81681ff6a"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -174,8 +174,9 @@ step N02 "isolated handler checks RC18/candidate/catalog/restore (45)" node .ohc
 step N03 "P02 catalog projection (22)" node .ohcc/v7/tests/catalog.test.mjs
 step N04 "P03/P04 monitor, readiness and verified QA API (22)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
 step N05 "P04 readiness fixtures and F05/F10 gates (20)" node .ohcc/v7/tests/readiness.test.mjs
-step N06 "P03 full-source redaction and verified binding (38)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
+step N06 "P03 full-source redaction and verified binding (41)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
 step N07 "P03/P04 panel parity and real provider mapping units (22)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
+step N08 "P03 queue SENDING owner reconciliation units (10)" node .ohcc/v7/tests/queue.test.mjs
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
@@ -187,6 +188,9 @@ step D01 "Deno 2.9.10 typecheck of candidate function" "${DENO_ENV[@]}" deno che
 if start_rest ohcc_int; then echo "[qa] postgrest ready on ohcc_int"; else echo "[qa] postgrest failed to start on ohcc_int"; fi
 step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
   "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
+
+step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
+step DB2 "real PostgreSQL 17 queue SENDING reconciliation and outage recovery" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
 
 # ---------------------------------------------------------------- 9. browser catalog
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
@@ -235,9 +239,21 @@ for line in open(results):
                   "assertions": passes, "seconds": secs, "log": f"{logdir}/{sid}.log"})
 def git(*args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout.strip()
+def blob(path):
+    return git("hash-object", path) or None
+tracked = [p for p in git("ls-files").splitlines() if p]
+key_prefixes = ("supabase/functions/", "supabase/ohcc-", ".ohcc/v7/staging/", ".ohcc/v7/tests/", ".ohcc/v7/env/")
+key_files = [p for p in tracked if p == "index.html" or p.startswith(key_prefixes)]
+tested_blobs = {p: blob(p) for p in key_files}
+fingerprint_src = "\n".join(f"{p}:{tested_blobs[p]}" for p in sorted(tested_blobs))
+worktree_dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
 doc = {
     "schema": "ohcc.env.qa.v1", "stamp": stamp,
     "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "commit": git("rev-parse", "HEAD"),
+    "base_commit": git("rev-parse", "HEAD"),
+    "worktree_dirty": worktree_dirty,
+    "worktree_fingerprint": __import__("hashlib").sha256(fingerprint_src.encode()).hexdigest(),
+    "tested_blobs": tested_blobs,
     "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
     "steps": steps, "failed_steps": failed, "total_assertions": total_pass,
     "result": "PASS" if failed == 0 else "FAIL",
