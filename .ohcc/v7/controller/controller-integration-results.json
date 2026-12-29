@@ -1,0 +1,63 @@
+{
+  "schema": "ohcc.controller.integration.v1",
+  "date": "2026-12-29",
+  "developer": {
+    "head": "24d83afdf22a5a26e61d51c63d2856ae919b66af",
+    "tested_commit": "01ebef53458984e392d269b512a93b0ea0a95730",
+    "evidence": ".ohcc/v7/evidence/env-qa-d0812.json",
+    "steps": 17,
+    "assertions": 277,
+    "failed": 0,
+    "independently_matched_git_blobs": 62,
+    "total_blobs": 62,
+    "scope": "Developer-reported native test results, independently verified GitHub blob attribution; not independently executed 277."
+  },
+  "controller": {
+    "base": "192e376c7bddb823a4b141a802ef263b6c99491d",
+    "patch_sha256": "d4b49d8c0bca4088880fa9cc00e83c68f766494a8ddd4a8c6b20026748afe814",
+    "patched_handler_blob": "71a15dcd8beebda88a9c8f820ebed98bd22634d7",
+    "notebook_commit": "eafeb8d868030ba431aaae7e8e8acbc7339f0d08",
+    "notebook_path": ".ohcc/v7/controller/controller-integration.ipynb",
+    "environment": "Google Colab CPU, PostgreSQL 16.16, PostgREST 12.2.3, Deno 2.9.10, Node 24.24.0, real Chromium Playwright; all OpenHands/GitHub/Telegram request bodies synthetic; loopback SQL/HTTP only; no production writes; runtime disconnected and deleted after test",
+    "native_deno_typecheck": "PASS",
+    "real_rest_pass": 7,
+    "real_browser_pass": 5,
+    "exit": 0,
+    "finished_marker": "OHCC_CONTROLLER_INTEGRATION_FINISHED",
+    "actual_output": [
+      "PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC",
+      "PASS E07 native Deno direct panel has full answer and exact parity",
+      "PASS E07 source cap explicit in actual HTTP",
+      "PASS D08 real reviews valid other stage do not invalidate current stage",
+      "PASS F08 real contradictory reviews do not become PASS",
+      "PASS D08 real PostgREST 109 independent review rows",
+      "PASS F08 real PostgREST ceiling fails closed",
+      "OHCC_CONTROLLER_REAL_REST_PASS 7",
+      "PASS Chromium report complete raw text equality",
+      "PASS Chromium report tail and secret redaction",
+      "PASS Chromium report delivery visible",
+      "PASS Chromium mobile no horizontal document overflow",
+      "PASS Chromium no renderer errors or escaped requests",
+      "OHCC_CONTROLLER_BROWSER_PASS 5",
+      "OHCC_CONTROLLER_BROWSER_EXIT=0",
+      "OHCC_CONTROLLER_INTEGRATION_FINISHED"
+    ],
+    "transient_warning": "PostgREST startup probe HTTP 503; retry reached POSTGREST_READY; final exit 0."
+  },
+  "remaining": {
+    "status": "OPEN",
+    "why": "Patch tested on pinned 192e376 but not yet incorporated into developer HEAD 24d83af; external provider fixtures not live, >200000 chars explicitly truncated, deployed rollback and actual Telegram test still unproven.",
+    "queue_race": "Developer DB2 case 4 calls RETRY immediately after claim; actual developer SQL allows fresh SENDING to return PENDING without attempt fencing, risking double sending. Eighth assignment accepted, includes required negative/concurrency tests."
+  },
+  "official_acceptance": {
+    "PASS": 5,
+    "OPEN": 104,
+    "total": 109,
+    "changed": false
+  },
+  "production": {
+    "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
+    "stop_gate": true,
+    "paid_resources_added": false
+  }
+}

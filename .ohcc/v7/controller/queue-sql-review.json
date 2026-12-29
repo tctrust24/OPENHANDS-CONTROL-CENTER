@@ -1,0 +1,16 @@
+{
+  "candidate": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "blob": "311b9a71c13aac070b3beddab79d80a9c26ef6da",
+  "checks": {
+    "atomicObservation": true,
+    "pendingOnly": true,
+    "retryBound": true,
+    "atomicClaim": true,
+    "finishReserved": true,
+    "restricted": true
+  },
+  "scope": "static source assertions only; local PostgreSQL executable unavailable",
+  "risk": "SENDING after process crash is intentionally not retried; owner reconciliation required. No new SQL execution or acceptance.",
+  "accepted": 5,
+  "total": 109
+}

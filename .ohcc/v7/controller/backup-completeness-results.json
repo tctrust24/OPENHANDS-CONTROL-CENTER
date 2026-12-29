@@ -1,0 +1,35 @@
+{
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "records": [
+    {
+      "kind": "backend",
+      "verified": true,
+      "reference": "ab25735033cce45b472d4b5c4148b3bf4f990fd6",
+      "containsSecrets": false
+    },
+    {
+      "kind": "rollbackRehearsal",
+      "verified": true,
+      "reference": "3221b16367af4492dfadd079e73496c4e0bc5647",
+      "containsSecrets": false
+    }
+  ],
+  "actual": {
+    "ready": false,
+    "missing": [
+      "frontend",
+      "schema",
+      "configuration",
+      "secretContinuity"
+    ],
+    "invalid": []
+  },
+  "limitations": "Prior audit references reused; no new production backup or secret export. Isolated rollback rehearsal is not production restoration."
+}

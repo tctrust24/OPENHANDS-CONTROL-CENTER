@@ -1,0 +1,25 @@
+{
+  "candidate": "586d5c46ddfcd16bf4d90cefe9aa5203e70d674d",
+  "executed": [
+    {
+      "case": "missing report plan hash",
+      "actual": "UNVERIFIED",
+      "expected": "UNVERIFIED"
+    },
+    {
+      "case": "same report with server substituted approved hash",
+      "actual": "VERIFIED",
+      "expected": "UNVERIFIED at pipeline boundary"
+    }
+  ],
+  "staticFinding": "handler synthesizes build version from commit and tests existence only",
+  "dispatch": "accepted existing session 077da792-f29e-4bf6-ad84-15964c8fb4d5",
+  "phaseDependencies": {
+    "F05": "P04 can prove visual QA tracking and evidence model; actual approved-render comparison remains P05. Do not mark full criterion PASS without evidence.",
+    "F10": "P04 can prove separate publication readiness state and default deny; actual archive validation remains P08. Do not mark full criterion PASS without evidence.",
+    "gate": "No change to approved matrix or freeze; owner approval needed if gate scope must be clarified."
+  },
+  "backup": "No new backup evidence in this cycle",
+  "accepted": 5,
+  "total": 109
+}

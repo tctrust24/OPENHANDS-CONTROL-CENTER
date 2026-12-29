@@ -1,0 +1,32 @@
+{
+  "base": "6555186276e9cf5b3e3f16ee2dc63f58b01fc03d",
+  "source": "supabase/functions/openhands-control-center/v7/binding.mjs",
+  "blob": "e7161f254817e6d8322991a782e464655aa55494",
+  "tests": [
+    [
+      "duplicate review reproduced and fixed",
+      true
+    ],
+    [
+      "duplicate plan criterion rejected",
+      true
+    ],
+    [
+      "valid",
+      true
+    ],
+    [
+      "FAIL",
+      true
+    ],
+    [
+      "digest mismatch",
+      true
+    ],
+    [
+      "missing",
+      true
+    ]
+  ],
+  "scope": "candidate source fix isolated from active developer branch; integration pending"
+}

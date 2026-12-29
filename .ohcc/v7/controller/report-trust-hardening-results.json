@@ -1,0 +1,19 @@
+{
+  "cases": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "names": [
+    "null report",
+    "null criterion",
+    "contradictory reviews",
+    "missing digest",
+    "valid independent review",
+    "foreign repository"
+  ],
+  "scope": "synthetic JS tests; digest format only, independent byte verification still required"
+}

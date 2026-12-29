@@ -1,0 +1,34 @@
+{
+  "criterion": "A07",
+  "result": "PASS",
+  "scope": "isolated exact candidate runtime; all provider reads synthetic, no external writes; not deployment or upstream availability approval",
+  "testedCommit": "24d83afdf22a5a26e61d51c63d2856ae919b66af",
+  "handlerBlob": "9511eabcbc69097ce47b9ccc39ccd5b81681ff6a",
+  "testCommit": "4e2d623a371f4c06f60d6d9496df0ac12e88a3be",
+  "notebookCommit": "70001b9769df29d2a4b05d265be216cd580accb3",
+  "environment": "Google Colab CPU, Deno 2.9.10 native loopback HTTP",
+  "denoCheck": "PASS",
+  "localNode": "11/11",
+  "native": "11/11",
+  "cases": [
+    "RUNNING quick preview never starts",
+    "RUNNING approved quick launch never sends",
+    "STARTING quick preview never starts",
+    "STARTING approved quick launch never sends",
+    "WAITING_FOR_CONFIRMATION quick preview never starts",
+    "WAITING_FOR_CONFIRMATION approved quick launch never sends",
+    "AWAITING_CONFIRMATION quick preview never starts",
+    "AWAITING_CONFIRMATION approved quick launch never sends",
+    "double click with pending journal returns duplicate, not new operation",
+    "foreign signed owner cannot preview/launch",
+    "absence of explicit owner confirmation never sends"
+  ],
+  "marker": "OHCC_A07_NATIVE_FINISHED",
+  "runtimeDisconnected": true,
+  "productionModified": false,
+  "limitations": [
+    "No live provider mutation, no production deployment; synthetic reads; re-run after handler changes.",
+    "Pending journal duplicate test is not a proof of all concurrent race conditions. A04/A05/A08 and delivery-claim fencing remain separately open."
+  ],
+  "priorBaseline": ".ohcc/v7/baseline/P01-guard-results.json"
+}

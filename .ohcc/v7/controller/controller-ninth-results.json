@@ -1,0 +1,59 @@
+{
+  "testedDeveloperHead": "08b9554eb5b3ed7fea027750f4938b17b5ab7cda",
+  "developerEvidence": {
+    "commit": "bc1573d849ab444ca5f85822d11b8e9eb6ec817a",
+    "reportedAssertions": 346,
+    "verifiedPinnedFiles": 65,
+    "matching": 65,
+    "independentFullRerun": false
+  },
+  "independentNode": {
+    "checks": 134,
+    "failures": 0,
+    "scope": "exact candidate, synthetic upstream and Node Deno shim, no production accesses",
+    "sets": {
+      "activeGuard": 11,
+      "queue": 22,
+      "redaction": 11,
+      "monitorReadiness": 34,
+      "readiness": 20,
+      "catalog": 22,
+      "reports": 9,
+      "history": 5
+    }
+  },
+  "integratedRedaction": {
+    "commit": "7e786f53e45cad1ea68cb32d4ec9a49207aeee95",
+    "testsCommit": "452459d5c6d049e289a3cf2716b8190e141a8246",
+    "redactionChecks": 27,
+    "failures": 0,
+    "regression": {
+      "monitorReadiness": 34,
+      "reports": 9,
+      "activeGuard": 11
+    },
+    "scope": "independent Node; native rerun required; no real tokens used"
+  },
+  "nextPatch": {
+    "base": "452459d5c6d049e289a3cf2716b8190e141a8246",
+    "patchCommit": "d4dc54d8ffbc617e67520f9fc2f05467282557a3",
+    "testCommit": "d871b4bee05bed70f2c8eec9ecb59db0abcafa16",
+    "before": {
+      "pass": 2,
+      "fail": 5
+    },
+    "after": {
+      "pass": 7,
+      "fail": 0
+    },
+    "regression": {
+      "catalog": 22,
+      "history": 5,
+      "monitor": 3,
+      "monitorReadiness": 34,
+      "redaction": 27
+    },
+    "limitations": "local tested, not integrated in development while existing developer running; synthetic credential-shaped test text only; not full external provider acceptance"
+  },
+  "productionModified": false
+}

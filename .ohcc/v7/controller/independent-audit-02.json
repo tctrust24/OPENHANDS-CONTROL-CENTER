@@ -1,0 +1,35 @@
+{
+  "base": "ab25735033cce45b472d4b5c4148b3bf4f990fd6",
+  "developerHead": "7b8317f92e8b45f645fe7335d0fb55b34f040688",
+  "rpc": {
+    "name": "ohcc_observe_states",
+    "securityDefiner": false,
+    "anonExecute": false,
+    "authenticatedExecute": false,
+    "serviceExecute": true,
+    "scope": "public routines named ohcc_ or referencing ohcc_ in source"
+  },
+  "matrixTests": {
+    "names": [
+      "actual matrix",
+      "wrong total",
+      "duplicate ID",
+      "PASS without evidence",
+      "invalid status"
+    ],
+    "results": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "limitations": [
+    "No RPC invocation or production mutation",
+    "Matrix validator checks integrity only, not truth of evidence",
+    "Full backup completeness and frontend identity remain open"
+  ],
+  "accepted": 5,
+  "total": 109
+}

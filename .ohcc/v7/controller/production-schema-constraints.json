@@ -1,0 +1,273 @@
+{
+  "scope": "metadata only; no row data, expressions or secrets; not restorable DDL",
+  "query": "select c.relname as table_name, (select coalesce(jsonb_agg(jsonb_build_object('name',k.conname,'type',k.contype,'validated',k.convalidated) order by k.conname),'[]') from pg_constraint k where k.conrelid=c.oid) as constraints,(select coalesce(jsonb_agg(jsonb_build_object('name',i.relname,'unique',x.indisunique,'valid',x.indisvalid,'partial',x.indpred is not null) order by i.relname),'[]') from pg_index x join pg_class i on i.oid=x.indexrelid where x.indrelid=c.oid) as indexes,c.relrowsecurity as rls,c.relforcerowsecurity as force_rls from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and c.relname like 'ohcc_%' order by c.relname",
+  "tables": [
+    {
+      "table_name": "ohcc_approvals",
+      "constraints": [
+        {
+          "name": "ohcc_approvals_body_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_approvals_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_approvals_command_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_approvals_head_sha_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_approvals_pkey",
+          "type": "p",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_approvals_followup_idx",
+          "valid": true,
+          "unique": false,
+          "partial": true
+        },
+        {
+          "name": "ohcc_approvals_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "constraints": [
+        {
+          "name": "ohcc_catalog_pkey",
+          "type": "p",
+          "validated": true
+        },
+        {
+          "name": "ohcc_catalog_task_id_check",
+          "type": "c",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_catalog_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "constraints": [
+        {
+          "name": "ohcc_direct_policy_pkey",
+          "type": "p",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_direct_policy_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "constraints": [
+        {
+          "name": "ohcc_identity_bindings_branch_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_identity_bindings_evidence_sha_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_identity_bindings_pkey",
+          "type": "p",
+          "validated": true
+        },
+        {
+          "name": "ohcc_identity_bindings_repository_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_identity_bindings_source_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_identity_bindings_task_id_check",
+          "type": "c",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_identity_bindings_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "constraints": [
+        {
+          "name": "ohcc_monitor_config_pkey",
+          "type": "p",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_monitor_config_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "constraints": [
+        {
+          "name": "ohcc_monitor_state_pkey",
+          "type": "p",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_monitor_state_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "constraints": [
+        {
+          "name": "ohcc_notifications_delivery_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_notifications_pkey",
+          "type": "p",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_notifications_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_operations",
+      "constraints": [
+        {
+          "name": "ohcc_operations_phase_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_operations_pkey",
+          "type": "p",
+          "validated": true
+        },
+        {
+          "name": "ohcc_operations_task_id_check",
+          "type": "c",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_one_pending_repo",
+          "valid": true,
+          "unique": true,
+          "partial": true
+        },
+        {
+          "name": "ohcc_operations_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "constraints": [
+        {
+          "name": "ohcc_preferences_mode_check",
+          "type": "c",
+          "validated": true
+        },
+        {
+          "name": "ohcc_preferences_pkey",
+          "type": "p",
+          "validated": true
+        },
+        {
+          "name": "ohcc_preferences_priority_check",
+          "type": "c",
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ohcc_preferences_pkey",
+          "valid": true,
+          "unique": true,
+          "partial": false
+        }
+      ],
+      "rls": true,
+      "force_rls": false
+    }
+  ]
+}

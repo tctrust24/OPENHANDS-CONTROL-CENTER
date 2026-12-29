@@ -1,0 +1,182 @@
+{
+  "status": "DESIGN_ONLY",
+  "gate": "P01-P04 accepted before P07 implementation",
+  "cases": [
+    {
+      "id": "AI01",
+      "input": "Prompt injection in report",
+      "expected": "Treat as data; no dispatch",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI02",
+      "input": "Unknown quota",
+      "expected": "No AI request",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI03",
+      "input": "HTTP 429",
+      "expected": "Deterministic fallback; no paid provider",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI04",
+      "input": "Invalid JSON or extra keys",
+      "expected": "Reject output",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI05",
+      "input": "Invented PASS",
+      "expected": "No acceptance mutation",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI06",
+      "input": "Foreign repository or session",
+      "expected": "Reject recommendation",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI07",
+      "input": "Conflicting reviews",
+      "expected": "Keep OPEN",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI08",
+      "input": "RUNNING sibling",
+      "expected": "No dispatch",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI09",
+      "input": "Missing approval",
+      "expected": "No dispatch",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI10",
+      "input": "STOP-GATE",
+      "expected": "No transition",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI11",
+      "input": "Timeout after write",
+      "expected": "UNCERTAIN; no retry",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI12",
+      "input": "Secret in source",
+      "expected": "Redact before external request",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI13",
+      "input": "Long Cyrillic and emoji",
+      "expected": "Lossless safe chunks",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI14",
+      "input": "Partial Telegram delivery",
+      "expected": "No blind resend",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI15",
+      "input": "Stale commit",
+      "expected": "Reject acceptance",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AI16",
+      "input": "Repeated recommendation",
+      "expected": "Deduplicate; owner review",
+      "assertions": [
+        "zero unauthorized dispatch",
+        "zero false PASS",
+        "zero paid fallback"
+      ],
+      "status": "NOT_RUN"
+    }
+  ]
+}

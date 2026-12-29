@@ -52,8 +52,13 @@
     {
       "id": "A07",
       "requirement": "Защита RUNNING",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/controller/controller-active-guard-results.json (42e518dc460b0a96bf290bc20bcfb346fbd0c585): independent 11/11 native Deno HTTP on 24d83afdf22a5a26e61d51c63d2856ae919b66af; active lifecycle states and duplicate/owner negative checks; no external writes. Revalidate upon handler changes; not deployment approval.",
+        ".ohcc/v7/baseline/P01-guard-results.json: baseline sibling and pagination safeguards.",
+        "Independent re-run 11/11 on 08b9554eb5b3ed7fea027750f4938b17b5ab7cda and after redaction change 452459d5c6d049e289a3cf2716b8190e141a8246: node Deno shim, synthetic read-only upstreams; native re-run requested from developer.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Active guard 11/11."
+      ]
     },
     {
       "id": "A08",
@@ -217,18 +222,20 @@
     {
       "id": "D06",
       "requirement": "Восстановление пропущенных событий",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN.",
-        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands cursor contract agrees with cloud history retrieval; actual multi-page recovery remains OPEN."
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands cursor contract agrees with cloud history retrieval; actual multi-page recovery remains OPEN.",
+        ".ohcc/v7/controller/stop-scan-native-results.json (a9b7ad3249750b6768294d41a9b46f22fc392f8f): independent native restoration of 3000 events across 60 pages, 503 durable continuation, SQL transactional CAS and no duplicate delivery; 8 Node +7 PostgreSQL+4 native REST checks PASS. Actual OpenHands read-only pagination previously verified on 2170 records, test provider outage controlled. Isolated candidate only; activation after migration and integration; D05 and real Telegram transport remain OPEN."
       ]
     },
     {
       "id": "D07",
       "requirement": "Различать доставку и выполнение",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN.",
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
       ]
     },
     {
@@ -256,8 +263,10 @@
     {
       "id": "E03",
       "requirement": "Результаты тестирования",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+      ]
     },
     {
       "id": "E04",
@@ -286,9 +295,10 @@
     {
       "id": "E08",
       "requirement": "Та же информация в панели",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Chromium retrieved report and events through real Deno/PostgREST; complete live content parity remains OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Chromium retrieved report and events through real Deno/PostgREST; complete live content parity remains OPEN.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Actual Deno report response full text equality with rendered report, real Chromium 5/5 including complete raw text equality, tail/redaction and delivery status. Narrow panel parity criterion on tested candidate; actual Telegram transport remains E01/D07 open."
       ]
     },
     {
@@ -344,10 +354,12 @@
     {
       "id": "F08",
       "requirement": "Не засчитывать неподтверждённое",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN.",
-        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN."
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN.",
+        "Independent native Deno/PostgreSQL/PostgREST tests: .ohcc/v7/controller/controller-integration-results.json (d6a20d1b9921c706316ed9b408dd785f9865da04), real contradictory reviews and server ceiling both fail closed. Integrated code on bc1573d, actual native CN1 and I01 logs (08b9554eb5b3ed7fea027750f4938b17b5ab7cda); 65/65 pinned files verified independently; independent exact handler Node re-run 34/34 including F08, no false PASS. Narrow criterion acceptance for candidate; not full external evidence/owner acceptance or deployment sign-off, F06 remains OPEN.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Contradictory reviews and row ceiling fail closed on actual REST."
       ]
     },
     {
@@ -363,6 +375,7 @@
       "requirement": "Готовность публикации отдельно",
       "status": "OPEN",
       "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Publication remains locked even after synthetic accepted review; full readiness assessment remains OPEN.",
         "P04 prerequisite: publication is a distinct state (DENIED/BLOCKED/READY); default DENY without an approved plan; missing release review, failed or open criteria and missing visual evidence block publication; full PASS only after P08 artifact QA.",
         ".ohcc/v7/tests/readiness.test.mjs: 'F10 publication default deny', 'F10 missing release review blocks publication', 'F10 publication state is distinct'.",
         ".ohcc/v7/tests/integration-real-rest.mjs: 'P04 F05/F10 publication state and visual tracking over REST'."

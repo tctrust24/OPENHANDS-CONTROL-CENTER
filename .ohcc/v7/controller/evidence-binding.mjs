@@ -1,0 +1,2 @@
+// observed must originate from independent authenticated GitHub reads, not developer input.
+export const validateEvidenceBinding = (e,observed)=>!!e&&!!observed&&/^[a-f0-9]{40}$/.test(e.commit)&&/^[a-f0-9]{40}$/.test(e.blob)&&e.repository==="tctrust24/OPENHANDS-CONTROL-CENTER"&&e.repository===observed.repository&&e.commit===observed.commit&&e.path===observed.path&&e.blob===observed.blob&&observed.commitResolved===true;

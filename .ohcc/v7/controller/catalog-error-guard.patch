@@ -1,0 +1,57 @@
+--- a/supabase/functions/openhands-control-center/v7/catalog.mjs
++++ b/supabase/functions/openhands-control-center/v7/catalog.mjs
+@@ -19,7 +19,7 @@
+     groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null});
+   }
+   const projects=[...groups].map(([key,items])=>{
+-    const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING"].includes(s.execution)||s.sandbox==="STARTING"));
++    const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(s.execution)||s.sandbox==="STARTING"));
+     const binding=Object.hasOwn(primaryByProject,key)?primaryByProject[key]:null;
+     const primary=items.find(s=>!s.archived&&binding&&s.id===binding.id&&s.branch===binding.branch)??null;
+     return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1};
+--- a/supabase/functions/openhands-control-center/v7/history.mjs
++++ b/supabase/functions/openhands-control-center/v7/history.mjs
+@@ -1,3 +1,4 @@
++import {redactText} from "./redact.mjs";
+ // Dependency-injected recovery; checkpoint only after durable page persistence.
+ export async function recoverHistory(taskId,io,maxPages=50){
+  let cursor=await io.checkpoint(taskId), seen=new Set(), count=0;
+@@ -24,5 +25,5 @@
+  // UNCERTAIN, never in a resend.
+  const attempt=row.attempt_id??null;
+  try{const receipt=await io.send(row.report);if(!receipt||receipt.ok!==true)throw Error("Нет подтверждения доставки");await io.mark(key,"SENT",attempt);return "SENT";}
+- catch(e){try{await io.mark(key,"UNCERTAIN",attempt,String(e?.message??"Неопределённая доставка").slice(0,200));}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
++ catch(e){try{await io.mark(key,"UNCERTAIN",attempt,redactText(String(e?.message??"Неопределённая доставка"), {maxChars:200}));}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
+ }
+--- a/supabase/functions/openhands-control-center/v7/monitor.mjs
++++ b/supabase/functions/openhands-control-center/v7/monitor.mjs
+@@ -1,3 +1,4 @@
++import {redactText} from "./redact.mjs";
+ import {recoverHistory,deliverReport} from "./history.mjs";
+ export async function monitorStopped(task,io){
+  if(!task||!["FINISHED","ERROR","STOPPED"].includes(task.execution))return {state:"SKIPPED"};
+@@ -9,7 +10,7 @@
+   try {
+    report=await io.buildReport(task,stop);
+   } catch (e) {
+-   report={taskId:task.id,degraded:true,reason:"Отчёт не построен; остановка сохранена",error:String(e?.message??e).slice(0,200),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
++   report={taskId:task.id,degraded:true,reason:"Отчёт не построен; остановка сохранена",error:redactText(String(e?.message??e), {maxChars:200}),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
+   }
+   await io.ensureReport(task.id,stop.id,report);
+  }
+--- a/supabase/functions/openhands-control-center/v7/stop-delivery.mjs
++++ b/supabase/functions/openhands-control-center/v7/stop-delivery.mjs
+@@ -1,3 +1,4 @@
++import {redactText} from "./redact.mjs";
+ // Server adapter: durable cloud history replay, immutable stop report and atomic delivery.
+ // No provider cursor is trusted across polls: restart at page one, replay IDs, commit each page.
+ import {recoverHistory, deliverReport} from "./history.mjs";
+@@ -45,7 +46,7 @@
+   try {
+    report=await io.buildReport(notice,observed);
+   } catch (e) {
+-   report={taskId:key.taskId,degraded:true,reason:"Отчёт не построен; уведомление сохранено",error:String(e?.message??e).slice(0,200),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
++   report={taskId:key.taskId,degraded:true,reason:"Отчёт не построен; уведомление сохранено",error:redactText(String(e?.message??e), {maxChars:200}),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
+   }
+   await io.ensureReport(key,report);
+   row=await io.findReport(key);

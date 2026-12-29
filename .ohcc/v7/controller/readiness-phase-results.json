@@ -1,0 +1,36 @@
+{
+  "scope": "P04 phase/stage and remaining task visibility; actual Node 24.24.0, isolated candidate; external upstreams mocked in handler suite; not production",
+  "base": "452459d5c6d049e289a3cf2716b8190e141a8246",
+  "patch_commit": "fb729e8dd5251356c33a686db3057163fe90e0e9",
+  "test_commits": [
+    "781ecbfae42714d3cd285ed8ee5b6ba2aef3103c",
+    "bd8558cea48f6807706dfd60c02bb3d2dc1e7c87"
+  ],
+  "results": {
+    "phase_unit": {
+      "pass": 8,
+      "fail": 0
+    },
+    "readiness_regression": {
+      "pass": 20,
+      "fail": 0
+    },
+    "handler_regression": {
+      "pass": 34,
+      "fail": 0
+    },
+    "chromium": {
+      "status": "BLOCKED",
+      "reason": "Chromium wrapper exists but /usr/lib/chromium/chromium executable absent; launch exited 127; no assertions executed"
+    }
+  },
+  "plan_file": {
+    "ref": "452459d5c6d049e289a3cf2716b8190e141a8246",
+    "path": ".ohcc/plan.json",
+    "status": "404 Not Found"
+  },
+  "criteria": "F01/F02/F03 remain OPEN until candidate integrated and real end-to-end/visual evidence accepted",
+  "production_writes": 0,
+  "model_changes": 0,
+  "token_changes": 0
+}

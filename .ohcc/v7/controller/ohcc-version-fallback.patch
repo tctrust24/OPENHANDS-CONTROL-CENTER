@@ -1,0 +1,23 @@
+--- a/supabase/functions/openhands-control-center/index.ts
++++ b/supabase/functions/openhands-control-center/index.ts
+@@ -1,3 +1,4 @@
++import { parseVersionManifest } from "./v7/version-manifest.mjs";
+ import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
+ import { processStopNotice } from "./v7/stop-delivery.mjs";
+ import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+@@ -1263,6 +1264,15 @@
+   try{
+    const file=await v7Artifact(p,"package.json",tested);
+    if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));if(typeof data?.version==="string"&&data.version.trim())artifactVersion=data.version.trim().slice(0,80);}
++   else if(String(p.repository).toLowerCase()==="tctrust24/openhands-control-center"){
++    // Only the Control Center's own dedicated manifest, at the exact tested
++    // commit. Other projects retain the existing package.json contract.
++    const manifestFile=await v7Artifact(p,".ohcc/version.json",tested);
++    if(manifestFile){
++     const manifest=parseVersionManifest(new TextDecoder().decode(manifestFile.bytes));
++     if(manifest.project.toLowerCase()===String(p.repository).toLowerCase())artifactVersion=manifest.version;
++    }
++   }
+   }catch{artifactVersion=null;}
+   let qa:any=null;
+   if(out.plan){
