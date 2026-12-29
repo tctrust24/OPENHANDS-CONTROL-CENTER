@@ -1,0 +1,70 @@
+{
+  "runtime": "V8 isolate",
+  "cases": [
+    {
+      "name": "group",
+      "ok": true
+    },
+    {
+      "name": "unknown",
+      "ok": true
+    },
+    {
+      "name": "numeric ID rejected",
+      "ok": true
+    },
+    {
+      "name": "conflict",
+      "ok": true
+    },
+    {
+      "name": "primary",
+      "ok": true
+    },
+    {
+      "name": "no implicit primary",
+      "ok": true
+    },
+    {
+      "name": "active conflict",
+      "ok": true
+    },
+    {
+      "name": "dedup",
+      "ok": true
+    },
+    {
+      "name": "pagination",
+      "ok": true
+    },
+    {
+      "name": "selection",
+      "ok": true
+    },
+    {
+      "name": "cursor loop",
+      "ok": true
+    },
+    {
+      "name": "page limit",
+      "ok": true
+    },
+    {
+      "name": "false cursor",
+      "ok": true
+    },
+    {
+      "name": "foreign selection",
+      "ok": true
+    },
+    {
+      "name": "invalid priority",
+      "ok": true
+    },
+    {
+      "name": "fractional priority",
+      "ok": true
+    }
+  ],
+  "limitations": "No PostgreSQL, Deno or browser execution"
+}
