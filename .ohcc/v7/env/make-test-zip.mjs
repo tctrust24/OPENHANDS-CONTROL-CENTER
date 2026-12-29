@@ -193,7 +193,11 @@ if (verifyOnly) {
   const archive = readFileSync(archivePath);
   const result = await verifyArchive(stored, archive);
   assert.equal(result.ok, true, 'the stored archive still matches its manifest: ' + result.problems);
-  const rebuilt = await extractArchive(bytes);
+  // The report names the commit the archive was built from, so the rebuild must use it,
+  // not the current HEAD.
+  const rebuiltEntries = entries.filter(e => e.name !== 'QA-REPORT.md')
+    .concat([{name: 'QA-REPORT.md', data: Buffer.from(qaReport(stored.testedCommit), 'utf8')}]);
+  const rebuilt = await extractArchive(zipStore(rebuiltEntries));
   assert.deepEqual(Object.fromEntries(rebuilt.files.map(f => [f.name, f.sha256])), stored.fileHashes, 'a rebuild from the current tree yields the same file hashes');
   assert.equal(crc32(archive), stored.crc32);
   assert.equal(await sha256(archive), stored.sha256);
