@@ -207,3 +207,18 @@ Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after th
 Блокеры (полный список с причинами — в `developer-verification.md`): Telegram-транспорт и меню/кнопки/вложения (нет авторизованного изолированного получателя), голос и STT (нет подтверждённой бесплатной квоты), анализ ответов ИИ (квота не подтверждена, платный fallback запрещён), реестр дефектов и продуктовые J-критерии (нужны развёрнутые таблицы и UI), дизайн C01–C10 и ассеты (решение владельца), приёмка F04–F06/J14 (действие владельца), развёрнутая идентичность A02/A03/B05–B08 (production запрещён STOP-GATE).
 
 Не выполнено намеренно: production-записи, деплой, изменения `main`, новые таски, платные ресурсы, копирование секретов, доступ к другим проектам. Наблюдаемая стоимость: 0.
+
+## Integration of the controller audit branch (2026-12-29, merge 65ea7e9)
+- DIVERGED confirmed by the owner: 25 commits here / 74 on `ohcc-v7-controller-audit`, merge base 30cf7f3. A local backup ref `backup/ohcc-v7-local-374ab93` was created before any integration; no force push was used.
+- `git merge --no-ff` resolved two conflicts by meaning: `acceptance.json` keeps the controller's independent decisions verbatim (A01, A07, B05, B06, D06, D07, E03, E08, F07, F08, F09 = PASS), `controller-native.mjs` keeps the audit version with the browser path corrected to the file that exists.
+- The audit branch contained no product source change, so the candidate handler and panel are the same code the developer tests describe.
+- Matrix on the merged HEAD: 30 steps / 454 assertions / 0 failed (`.ohcc/v7/evidence/env-qa-20261229T183709Z.json`).
+- Regenerated verification: 11 ACCEPTED_BY_OWNER, 67 VERIFIED_LOCALLY, 31 BLOCKED of 109. Owner acceptance now takes precedence over developer verification in the generator.
+
+## P05/P06 product increment (same session)
+- `v7/defects.mjs` + `supabase/ohcc-v7-defects.sql`: defect registry with per-project numbering, attachments with SHA-256, voice defects, handoff to the existing developer, QA re-run with reopen, build inclusion, close/reopen history, and a byte-stable GitHub document.
+- `v7/teams.mjs`: four teams, 38 engineering directions, the GitHub standard and the admission gate. The gate refuses the real package with the single reason DESIGN_NOT_APPROVED, which is the honest state.
+- Panel: new "Дефекты" section with a project selector, registry, severity/state labels, history dialog and the allowed transitions per state.
+- Handler: `v7_defects` action (list/create/assign/fix/verify/build/close/reopen) behind `OHCC_V7_DEFECTS_ENABLED` and the write switch.
+- New evidence: `.ohcc/v7/tests/defects-criteria.test.mjs` (real PostgreSQL 17 on a disposable database + a real git commit), `.ohcc/v7/tests/defects-panel-browser.test.mjs` (real Chromium), `.ohcc/v7/tests/teams-criteria.test.mjs`.
+- Closed as VERIFIED_LOCALLY: C01-C04, C08-C10, G01-G10. C05-C07 stay BLOCKED on the owner's design approval; C10 is verified as a gate but the real package is not admitted.

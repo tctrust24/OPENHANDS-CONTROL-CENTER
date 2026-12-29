@@ -95,8 +95,8 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 22f96eac4a9d22f3f23a54f04e6b184cbd29b51f
-echo "PASS candidate handler blob 22f96eac4a9d22f3f23a54f04e6b184cbd29b51f"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = fb6815ab9f015468a73d8913fa7972436c4ef0da
+echo "PASS candidate handler blob fb6815ab9f015468a73d8913fa7972436c4ef0da"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -206,6 +206,9 @@ step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" ba
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
 step B02 "Chromium owner reconciliation dialog with intercepted REST" node .ohcc/v7/tests/queue-ui-browser.test.mjs
 step PANEL1 "Chromium report panel shows the message field table (12)" node .ohcc/v7/tests/criteria-panel-browser.test.mjs
+step N15 "defect registry on real PostgreSQL 17 and real git (11)" node .ohcc/v7/tests/defects-criteria.test.mjs
+step N16 "defect registry in Chromium: shared section, per project numbers, history" node .ohcc/v7/tests/defects-panel-browser.test.mjs
+step N17 "four teams, 38 directions, GitHub standard and admission gate (7)" node .ohcc/v7/tests/teams-criteria.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

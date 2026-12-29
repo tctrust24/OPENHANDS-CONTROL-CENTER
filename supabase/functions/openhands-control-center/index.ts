@@ -7,6 +7,7 @@ import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
+import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -1605,6 +1606,35 @@ Deno.serve(async (req: Request) => {
       const config=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
+    }
+    if(body.action==="v7_defects"){
+      if(ENV("OHCC_V7_DEFECTS_ENABLED")!=="true")return fail("Реестр дефектов отключён",403);
+      const projectKey=String(body.projectKey||"").trim();
+      if(!/^[\w.-]+\/[\w.-]+$/.test(projectKey))return fail("Некорректный проект");
+      const rows=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,select:"number,payload,state",order:"number.desc",limit:"200"});
+      const defects=rows.map((row:any)=>({...row.payload,number:row.number,state:row.state}));
+      const op=String(body.op||"list");
+      if(op==="list")return json({ok:true,defects});
+      if(!writesEnabled())return fail("Запись отключена",403);
+      if(op==="create"){
+        const input:any={projectId:projectKey,repository:projectKey,title:body.title,description:body.description,severity:body.severity,kind:body.kind,attachments:body.attachments,reporter:String(body.reporter||""),defects,at:new Date().toISOString()};
+        const defect=createDefect(input);
+        await db("ohcc_v7_defects",{},"POST",{project_id:projectKey,number:defect.number,payload:defect,state:defect.state},"return=minimal");
+        return json({ok:true,defect});
+      }
+      const current=defects.find((d:any)=>d.number===String(body.number||""));
+      if(!current)return fail("Дефект не найден",404);
+      const at=new Date().toISOString();
+      const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
+        :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
+        :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
+        :op==="build"?includeInBuild(current,{buildSha:String(body.buildSha||""),version:String(body.version||""),at})
+        :op==="close"?closeDefect(current,{at})
+        :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
+        :null;
+      if(!next)return fail("Неизвестная операция");
+      await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+current.number},"PATCH",{payload:next,state:next.state},"return=minimal");
+      return json({ok:true,defect:next});
     }
     if(body.action==="v7_catalog"||body.action==="v7_catalog_select"){
       if(ENV("OHCC_V7_CATALOG_ENABLED")!=="true")return fail("Каталог v7 отключён",403);

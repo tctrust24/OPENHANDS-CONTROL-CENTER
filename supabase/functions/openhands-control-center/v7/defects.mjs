@@ -1,0 +1,118 @@
+// G01-G10: defect registry. Pure state machine plus a deterministic GitHub export;
+// nothing here talks to the network, the caller supplies the rows.
+export const SEVERITIES = ["BLOCKER", "CRITICAL", "MAJOR", "MINOR", "TRIVIAL"];
+export const KINDS = ["VISUAL", "VOICE", "TEXT", "DATA", "PERFORMANCE"];
+export const STATES = ["OPEN", "ASSIGNED", "FIXED", "VERIFIED", "IN_BUILD", "CLOSED", "REOPENED"];
+
+const fail = code => { throw Error(code); };
+
+/** G03: one counter per project, monotonic and gap free. */
+export function nextNumber(defects, projectId) {
+  const used = defects.filter(d => d.projectId === projectId).map(d => Number(d.number) || 0);
+  return String((used.length ? Math.max(...used) : 0) + 1).padStart(4, "0");
+}
+
+/** G01/G02/G05/G06: a defect always belongs to one project and keeps its attachments. */
+export function createDefect({projectId, repository, title, description = "", severity, kind = "TEXT", attachments = [], reporter, defects = [], at} = {}) {
+  if (!projectId) fail("DEFECT_PROJECT_REQUIRED");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(String(repository ?? ""))) fail("DEFECT_REPOSITORY_INVALID");
+  const text = String(title ?? "").trim();
+  if (text.length < 3 || text.length > 120) fail("DEFECT_TITLE_INVALID");
+  if (!SEVERITIES.includes(severity)) fail("DEFECT_SEVERITY_INVALID");
+  if (!KINDS.includes(kind)) fail("DEFECT_KIND_INVALID");
+  if (!reporter) fail("DEFECT_REPORTER_REQUIRED");
+  for (const item of attachments) {
+    if (!item?.name || !(item.size > 0) || !/^[a-f0-9]{64}$/.test(String(item.sha256 ?? ""))) fail("DEFECT_ATTACHMENT_INVALID");
+  }
+  if (kind === "VOICE" && !attachments.length) fail("DEFECT_VOICE_TRANSCRIPT_REQUIRED");
+  const number = nextNumber(defects, projectId);
+  const stamp = at ?? null;
+  return {
+    id: projectId + "#" + number, projectId, repository, number, title: text,
+    description: String(description).slice(0, 4000), severity, kind,
+    attachments: attachments.map(item => ({name: safeName(item.name), size: item.size, sha256: item.sha256})),
+    reporter, state: "OPEN", developer: null, fixCommit: null, qaEvidence: null,
+    build: null, history: [{state: "OPEN", at: stamp, by: reporter}],
+  };
+}
+
+const safeName = name => String(name).replace(/[^\w.\-]/g, "_").slice(0, 120);
+
+function move(defect, state, extra = {}, at) {
+  return {...defect, ...extra, state, history: [...defect.history, {state, at: at ?? null, by: extra.by ?? null}]};
+}
+
+/** G07: hand a defect to the developer that already works on the project. */
+export function assignDefect(defect, {developer, at} = {}) {
+  if (!developer) fail("DEFECT_DEVELOPER_REQUIRED");
+  if (!["OPEN", "REOPENED"].includes(defect.state)) fail("DEFECT_STATE_INVALID:" + defect.state);
+  return move(defect, "ASSIGNED", {developer, by: developer}, at);
+}
+
+/** G08: a fix is only a claim until an independent QA run verifies it. */
+export function markFixed(defect, {commit, at} = {}) {
+  if (defect.state !== "ASSIGNED") fail("DEFECT_STATE_INVALID:" + defect.state);
+  if (!/^[a-f0-9]{40}$/.test(String(commit ?? ""))) fail("DEFECT_FIX_COMMIT_UNVERIFIED");
+  return move(defect, "FIXED", {fixCommit: commit}, at);
+}
+
+export function verifyDefect(defect, {result, evidence, at} = {}) {
+  if (defect.state !== "FIXED") fail("DEFECT_STATE_INVALID:" + defect.state);
+  if (!["PASS", "FAIL"].includes(result)) fail("DEFECT_QA_RESULT_INVALID");
+  if (!evidence) fail("DEFECT_QA_EVIDENCE_REQUIRED");
+  if (result === "FAIL") {
+    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, reopenedReason: "Повторное QA не прошло"}, at);
+  }
+  return move(defect, "VERIFIED", {qaEvidence: evidence}, at);
+}
+
+/** G09: inclusion in a build needs a verified fix and a named build. */
+export function includeInBuild(defect, {buildSha, version, at} = {}) {
+  if (defect.state !== "VERIFIED") fail("DEFECT_STATE_INVALID:" + defect.state);
+  if (!/^[a-f0-9]{40}$/.test(String(buildSha ?? ""))) fail("DEFECT_BUILD_SHA_UNVERIFIED");
+  if (!/^\d+\.\d+\.\d+/.test(String(version ?? ""))) fail("DEFECT_VERSION_UNVERIFIED");
+  return move(defect, "IN_BUILD", {build: {buildSha, version}}, at);
+}
+
+/** G10: closing is explicit and reversible with a reason. */
+export function closeDefect(defect, {at} = {}) {
+  if (defect.state !== "IN_BUILD") fail("DEFECT_STATE_INVALID:" + defect.state);
+  return move(defect, "CLOSED", {}, at);
+}
+
+export function reopenDefect(defect, {reason, at} = {}) {
+  if (!reason) fail("DEFECT_REOPEN_REASON_REQUIRED");
+  if (!["CLOSED", "IN_BUILD", "VERIFIED"].includes(defect.state)) fail("DEFECT_STATE_INVALID:" + defect.state);
+  return move(defect, "REOPENED", {reopenedReason: String(reason).slice(0, 500), build: null}, at);
+}
+
+/** G02: the registry of one project, newest first. */
+export function projectRegistry(defects, projectId) {
+  return defects.filter(d => d.projectId === projectId)
+    .sort((a, b) => Number(b.number) - Number(a.number));
+}
+
+/** G01: the shared section groups every project without mixing them. */
+export function sharedRegistry(defects) {
+  const byProject = new Map();
+  for (const d of defects) {
+    if (!byProject.has(d.projectId)) byProject.set(d.projectId, []);
+    byProject.get(d.projectId).push(d);
+  }
+  return [...byProject].map(([projectId, rows]) => ({
+    projectId, repository: rows[0].repository, total: rows.length,
+    open: rows.filter(r => r.state !== "CLOSED").length,
+    defects: projectRegistry(rows, projectId),
+  })).sort((a, b) => a.projectId.localeCompare(b.projectId));
+}
+
+/** G04: a byte-stable document the product can commit to the project repository. */
+export function exportForGitHub(defects, projectId) {
+  const rows = projectRegistry(defects, projectId).map(d => ({
+    number: d.number, title: d.title, severity: d.severity, kind: d.kind, state: d.state,
+    developer: d.developer, fixCommit: d.fixCommit, build: d.build,
+    attachments: d.attachments.map(f => f.name), history: d.history,
+  }));
+  const body = JSON.stringify({schema: "ohcc.defects.v1", projectId, defects: rows}, null, 2) + "\n";
+  return {path: "ohcc/defects/" + projectId.replace(/[^\w.-]/g, "_") + ".json", content: body};
+}

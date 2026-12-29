@@ -2,7 +2,7 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Counts: ACCEPTED_BY_OWNER=5, BLOCKED=48, VERIFIED_LOCALLY=56
+Counts: ACCEPTED_BY_OWNER=11, BLOCKED=31, VERIFIED_LOCALLY=67
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Counts: ACCEPTED_BY_OWNER=5, BLOCKED=48, VERIFIED_LOCALLY=56
 | A04 | Сохранить механизм запуска | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-handler.test.mjs |
 | A05 | Сохранить авторизацию и токены | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-handler.test.mjs |
 | A06 | Сохранить выбранную модель | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| A07 | Защита RUNNING | OPEN | VERIFIED_LOCALLY | env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-net=127.0.0.1:8000,app.all-hands.dev,ebhvdcncwxymbonwonzh.supabase.co --allow-env --allow-read .ohcc/v7/controller/controller-active-guard.test.mjs |
+| A07 | Защита RUNNING | PASS | ACCEPTED_BY_OWNER |  |
 | A08 | Обратная совместимость | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-handler.test.mjs |
 | B01 | Разделить проекты и активные/исторические среды | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | B02 | Проверять проект, репозиторий и разработчика | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
@@ -21,32 +21,32 @@ Counts: ACCEPTED_BY_OWNER=5, BLOCKED=48, VERIFIED_LOCALLY=56
 | B05 | Выбор основного разработчика | PASS | ACCEPTED_BY_OWNER | Live identity of deployed sessions is provider data; the mapping is proven, the deployed values are not read. |
 | B06 | Приоритеты | PASS | ACCEPTED_BY_OWNER | Deployed priority values are production data; the local persistence is proven. |
 | B07 | Общий обзор | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
-| C01 | Четыре комплексные команды ChatGPT | OPEN | BLOCKED | Design and prototype work needs owner approval of the design direction first. |
-| C02 | 38 инженерных направлений | OPEN | BLOCKED | 38 directions are a design deliverable that the owner must approve. |
-| C03 | Стандарт GitHub | OPEN | BLOCKED | GitHub design standard is an owner decision. |
-| C04 | Логика управления до дизайна | OPEN | BLOCKED | Prototype pages need an approved design direction. |
+| C01 | Четыре комплексные команды ChatGPT | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
+| C02 | 38 инженерных направлений | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
+| C03 | Стандарт GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
+| C04 | Логика управления до дизайна | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | C05 | Интерактивный прототип и утверждение | OPEN | BLOCKED | Approval is an owner action by definition. |
 | C06 | Полный пакет рендеров | OPEN | BLOCKED | Renders need the approved prototype. |
 | C07 | Сохранение визуальных материалов в GitHub | OPEN | BLOCKED | Design system is a design deliverable pending approval. |
-| C08 | Индивидуальные этапы и задачи | OPEN | BLOCKED | Stage and task cards depend on the approved design. |
-| C09 | Специализированные критерии | OPEN | BLOCKED | Specialised criteria are an owner decision. |
-| C10 | Допуск инженерного пакета | OPEN | BLOCKED | The admission package needs C01-C09. |
+| C08 | Индивидуальные этапы и задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
+| C09 | Специализированные критерии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
+| C10 | Допуск инженерного пакета | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/teams-criteria.test.mjs |
 | D01 | Содержательные ответы OpenHands | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | D02 | Результат последней сессии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | D03 | Причина остановки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | D04 | Ошибки и блокеры | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | D05 | История всех сессий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| D06 | Восстановление пропущенных событий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| D07 | Различать доставку и выполнение | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
+| D06 | Восстановление пропущенных событий | PASS | ACCEPTED_BY_OWNER |  |
+| D07 | Различать доставку и выполнение | PASS | ACCEPTED_BY_OWNER |  |
 | D08 | Привязка результата к этапу и версии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | E01 | Автоотчёт после остановки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | E02 | Понятный русский язык | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| E03 | Результаты тестирования | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
+| E03 | Результаты тестирования | PASS | ACCEPTED_BY_OWNER |  |
 | E04 | Ошибки и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | E05 | Изменение готовности | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | E06 | Следующее действие | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | E07 | Полный исходный ответ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| E08 | Та же информация в панели | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
+| E08 | Та же информация в панели | PASS | ACCEPTED_BY_OWNER |  |
 | F01 | Фазы и этапы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | F02 | Выполненные и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | F03 | Готовность функций | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
@@ -54,19 +54,19 @@ Counts: ACCEPTED_BY_OWNER=5, BLOCKED=48, VERIFIED_LOCALLY=56
 | F05 | Визуальное QA | OPEN | BLOCKED | Owner-attested review records are owner data. |
 | F06 | Независимая приёмка | OPEN | BLOCKED | Independent acceptance is an owner action. |
 | F07 | История готовности | PASS | ACCEPTED_BY_OWNER | Deployed owner review is owner data. |
-| F08 | Не засчитывать неподтверждённое | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
+| F08 | Не засчитывать неподтверждённое | PASS | ACCEPTED_BY_OWNER |  |
 | F09 | Возврат при регрессии | PASS | ACCEPTED_BY_OWNER | Deployed regression state is owner data. |
 | F10 | Готовность публикации отдельно | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
-| G01 | Общий раздел дефектов | OPEN | BLOCKED | The defects registry needs a deployed table and the panel dialog; production writes are forbidden. |
-| G02 | Реестр проекта | OPEN | BLOCKED | Same as G01. |
-| G03 | Уникальные номера | OPEN | BLOCKED | Same as G01. |
-| G04 | Сохранение в GitHub | OPEN | BLOCKED | Same as G01. |
-| G05 | Скриншоты и файлы | OPEN | BLOCKED | Same as G01. |
-| G06 | Голосовые дефекты | OPEN | BLOCKED | Same as G01 plus Telegram transport. |
-| G07 | Передача выбранных дефектов существующему разработчику | OPEN | BLOCKED | Same as G01. |
-| G08 | Исправление и повторное QA | OPEN | BLOCKED | Same as G01. |
-| G09 | Подтверждение включения в сборку | OPEN | BLOCKED | Same as G01. |
-| G10 | История закрытия и повторного открытия | OPEN | BLOCKED | Same as G01. |
+| G01 | Общий раздел дефектов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G02 | Реестр проекта | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G03 | Уникальные номера | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
+| G04 | Сохранение в GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
+| G05 | Скриншоты и файлы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
+| G06 | Голосовые дефекты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
+| G07 | Передача выбранных дефектов существующему разработчику | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G08 | Исправление и повторное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G09 | Подтверждение включения в сборку | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G10 | История закрытия и повторного открытия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | H01 | Кнопочное меню | OPEN | BLOCKED | Telegram chat menu needs an authorised test recipient. |
 | H02 | Выбор проекта в чате | OPEN | BLOCKED | Telegram buttons need an authorised test recipient. |
 | H03 | Запуск без технических команд | OPEN | BLOCKED | Telegram project selection needs an authorised test recipient. |

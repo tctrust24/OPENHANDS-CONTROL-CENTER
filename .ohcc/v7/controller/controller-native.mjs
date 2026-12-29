@@ -134,6 +134,6 @@ try{
   const y=await request('v7_stop_report');assert.notEqual(y.report.verification.state,'VERIFIED');
  });
  console.log('OHCC_CONTROLLER_REAL_REST_PASS '+count);
- const result=await new Deno.Command('node',{args:['.ohcc/v7/tests/controller-browser.mjs'],env:{OHCC_LOCAL_API:local},stdout:'inherit',stderr:'inherit'}).output();
+ const result=await new Deno.Command('node',{args:['.ohcc/v7/controller/controller-browser.mjs'],env:{OHCC_LOCAL_API:local},stdout:'inherit',stderr:'inherit'}).output();
  console.log('OHCC_CONTROLLER_BROWSER_EXIT='+result.code);Deno.exit(result.code);
 }catch(e){console.error(e);Deno.exit(1);}

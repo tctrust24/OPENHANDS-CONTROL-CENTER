@@ -8,7 +8,7 @@
 </style></head>
 <body><header><div class="brand"><div class="mark">OH</div><div><h1>Control Center</h1><small id="head-sub">Управление разработкой</small></div></div><button id="refresh" class="icon-btn" aria-label="Обновить">↻</button></header>
 <main class="wrap"><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section></main>
-<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
+<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
 <dialog id="modal"><div id="modal-content"></div></dialog>
 <script>
 "use strict";
@@ -68,6 +68,51 @@ function projects(){append(screen,heading("Проекты"),caption("Групп�
  const s=el("input","search");s.placeholder="Найти проект или ветку";s.value=filter;s.setAttribute("aria-label","Поиск проектов");s.oninput=()=>{filter=s.value;renderList(list);};const select=el("select");select.setAttribute("aria-label","Фильтр состояния");for(const [v,t] of [["all","Все состояния"],["RUNNING","В работе"],["PAUSED","Приостановлены"],["ERROR","Ошибки"],["UNKNOWN","Не подтверждены"]]){const o=el("option","",t);o.value=v;select.append(o);}select.value=statusFilter;select.onchange=()=>{statusFilter=select.value;renderList(list)};const list=el("div","footer");append(screen,s,select,list);renderList(list);
 }
 function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
+
+let defects=null,defectsError="",defectRepo="",defectLoading=false;
+async function loadDefects(repo){defectRepo=repo;defects=null;defectsError="";render();try{const d=await api("v7_defects",{projectKey:repo});if(defectRepo!==repo)return;defects=Array.isArray(d.defects)?d.defects:[];}catch(e){if(defectRepo!==repo)return;defectsError=e.message;defects=[];}render();}
+const SEV={BLOCKER:"Блокирующий",CRITICAL:"Критический",MAJOR:"Значимый",MINOR:"Незначительный",TRIVIAL:"Мелочь"};
+const ST={OPEN:"Открыт",ASSIGNED:"Передан",FIXED:"Исправлен",VERIFIED:"QA пройдено",IN_BUILD:"В сборке",CLOSED:"Закрыт",REOPENED:"Открыт снова"};
+function defectRow(d){const b=btn("",()=>defectDialog(d),"project");append(b,row(el("strong","",d.number+" · "+d.title),el("span","pill "+tone(d.severity),SEV[d.severity]||d.severity)),caption((ST[d.state]||d.state)+" · "+d.kind+(d.developer?" · "+d.developer:"")+(d.attachments?.length?" · файлов: "+d.attachments.length:"")));return b}
+function defectsPage(){
+ const repos=[...new Set(groups().map(g=>g[0].repository).filter(Boolean))];
+ append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр и своя нумерация."));
+ if(!repos.length){screen.append(el("div","empty","Нет проектов с подтверждённым репозиторием"));return}
+ const sel=el("select");sel.setAttribute("aria-label","Проект реестра дефектов");for(const r of repos){const o=el("option","",r);o.value=r;sel.append(o)}
+ if(!repos.includes(defectRepo))defectRepo=repos[0];
+ sel.value=defectRepo;sel.onchange=()=>void loadDefects(sel.value);screen.append(sel);
+ if(defects===null){screen.append(el("div","empty","Загружаем реестр…"));if(!defectLoading){defectLoading=true;void loadDefects(defectRepo).finally(()=>{defectLoading=false})}return}
+ if(defectsError){screen.append(el("div","empty",defectsError));return}
+ const open=defects.filter(d=>d.state!=="CLOSED").length;
+ append(screen,group(metric(String(defects.length),"Всего дефектов"),metric(String(open),"Открытых")));
+ if(!defects.length)screen.append(el("div","empty","В этом проекте дефектов нет"));
+ for(const d of defects)screen.append(defectRow(d));
+ screen.append(btn("Новый дефект",()=>newDefect(),"primary full"));
+}
+function newDefect(){
+ const t=el("input"),s2=el("select"),k=el("select"),dsc=el("textarea");
+ t.placeholder="Короткое название";t.setAttribute("aria-label","Название дефекта");
+ for(const [v,n] of [["BLOCKER","Блокирующий"],["CRITICAL","Критический"],["MAJOR","Значимый"],["MINOR","Незначительный"],["TRIVIAL","Мелочь"]]){const o=el("option","",n);o.value=v;s2.append(o)}
+ s2.setAttribute("aria-label","Важность");s2.value="MAJOR";
+ for(const [v,n] of [["VISUAL","Визуальный"],["VOICE","Голосовой"],["TEXT","Текстовый"],["DATA","Данные"],["PERFORMANCE","Скорость"]]){const o=el("option","",n);o.value=v;k.append(o)}
+ k.setAttribute("aria-label","Тип дефекта");dsc.placeholder="Что произошло";dsc.setAttribute("aria-label","Описание дефекта");
+ modalShow(heading("Новый дефект"),caption("Номер присвоит реестр проекта "+defectRepo+"."),t,s2,k,dsc,btn("Сохранить",async()=>{try{await api("v7_defects",{projectKey:defectRepo,op:"create",title:t.value,severity:s2.value,kind:k.value,description:dsc.value});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}},"primary full"),btn("Отмена",closeModal,"secondary full"));
+}
+function defectDialog(d){
+ const box=el("div","stack");
+ append(box,title(d.number+" · "+d.title),caption((ST[d.state]||d.state)+" · "+(SEV[d.severity]||d.severity)+" · "+d.kind),caption(d.description||"Без описания"),caption("Разработчик: "+(d.developer||"не назначен")),caption("Исправление: "+(d.fixCommit?d.fixCommit.slice(0,12):"нет")),caption("Сборка: "+(d.build?d.build.version+" · "+String(d.build.buildSha).slice(0,12):"нет")),title("История"));
+ for(const h of d.history||[])box.append(caption((ST[h.state]||h.state)+" · "+date(h.at)));
+ const run=async payload=>{try{await api("v7_defects",{projectKey:defectRepo,number:d.number,...payload});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}};
+ const actions=el("div","actions");
+ if(["OPEN","REOPENED"].includes(d.state)){const inp=el("input");inp.placeholder="Исполнитель";inp.setAttribute("aria-label","Исполнитель");box.append(inp);actions.append(btn("Передать разработчику",()=>void run({op:"assign",developer:inp.value}),"primary"))}
+ if(d.state==="ASSIGNED"){const c=el("input");c.placeholder="Коммит исправления";c.setAttribute("aria-label","Коммит исправления");box.append(c);actions.append(btn("Отметить исправленным",()=>void run({op:"fix",commit:c.value}),"primary"))}
+ if(d.state==="FIXED"){const ev=el("input");ev.placeholder="Ссылка на доказательство QA";ev.setAttribute("aria-label","Доказательство QA");box.append(ev);actions.append(btn("QA пройдено",()=>void run({op:"verify",result:"PASS",evidence:ev.value}),"primary"));actions.append(btn("QA не пройдено",()=>void run({op:"verify",result:"FAIL",evidence:ev.value}),"secondary"))}
+ if(d.state==="VERIFIED"){const v=el("input");v.placeholder="Версия сборки";v.setAttribute("aria-label","Версия сборки");box.append(v);actions.append(btn("Включить в сборку",()=>void run({op:"build",buildSha:String(d.fixCommit||""),version:v.value}),"primary"))}
+ if(d.state==="IN_BUILD")actions.append(btn("Закрыть дефект",()=>void run({op:"close"}),"primary"));
+ if(["CLOSED","IN_BUILD","VERIFIED"].includes(d.state)){const r=el("input");r.placeholder="Причина повторного открытия";r.setAttribute("aria-label","Причина повторного открытия");box.append(r);actions.append(btn("Открыть снова",()=>void run({op:"reopen",reason:r.value}),"secondary"))}
+ append(box,actions);
+ modalShow(heading("Дефект "+d.number),box,btn("Закрыть",closeModal,"full secondary"));
+}
 function detail(){
  const p=current();if(!p){screen.append(btn("Назад",()=>nav("projects")));return}
  append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"),p.identitySource==="OPENHANDS_RESULT_GITHUB"?caption("Привязка восстановлена по отчёту OpenHands и GitHub."):null);
@@ -253,7 +298,7 @@ function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="settings")settingsPage();}
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="defects")defectsPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
 

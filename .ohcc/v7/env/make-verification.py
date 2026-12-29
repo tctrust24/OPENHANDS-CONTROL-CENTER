@@ -31,6 +31,9 @@ TESTS = [
     ("node .ohcc/v7/tests/controller-criteria.test.mjs", "P07 controller"),
     ("node .ohcc/v7/tests/diagnostics-criteria.test.mjs", "P07 diagnostics"),
     ("node .ohcc/v7/tests/builds-criteria.test.mjs", "P08 builds"),
+    ("node .ohcc/v7/tests/defects-criteria.test.mjs", "P06 defect registry on PostgreSQL and git"),
+    ("node .ohcc/v7/tests/defects-panel-browser.test.mjs", "P06 defect registry in Chromium"),
+    ("node .ohcc/v7/tests/teams-criteria.test.mjs", "P05 teams, directions, standard and admission gate"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.
@@ -42,16 +45,10 @@ BLOCKED = {
     "B06": "Deployed priority values are production data; the local persistence is proven.",
     "B07": "Requires the deployed panel against live data; the local panel is proven.",
     "B08": "Requires the deployed panel against live data.",
-    "C01": "Design and prototype work needs owner approval of the design direction first.",
-    "C02": "38 directions are a design deliverable that the owner must approve.",
-    "C03": "GitHub design standard is an owner decision.",
-    "C04": "Prototype pages need an approved design direction.",
     "C05": "Approval is an owner action by definition.",
     "C06": "Renders need the approved prototype.",
     "C07": "Design system is a design deliverable pending approval.",
-    "C08": "Stage and task cards depend on the approved design.",
-    "C09": "Specialised criteria are an owner decision.",
-    "C10": "The admission package needs C01-C09.",
+    "C10": "Gate proven and refusing: the real package is not admitted because the design direction (C05) is not approved by the owner. The admission package needs C01-C09.",
     "E01": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
     "E02": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
     "F04": "Owner-attested review of the current build cannot be produced by the developer.",
@@ -59,16 +56,6 @@ BLOCKED = {
     "F06": "Independent acceptance is an owner action.",
     "F07": "Deployed owner review is owner data.",
     "F09": "Deployed regression state is owner data.",
-    "G01": "The defects registry needs a deployed table and the panel dialog; production writes are forbidden.",
-    "G02": "Same as G01.",
-    "G03": "Same as G01.",
-    "G04": "Same as G01.",
-    "G05": "Same as G01.",
-    "G06": "Same as G01 plus Telegram transport.",
-    "G07": "Same as G01.",
-    "G08": "Same as G01.",
-    "G09": "Same as G01.",
-    "G10": "Same as G01.",
     "H01": "Telegram chat menu needs an authorised test recipient.",
     "H02": "Telegram buttons need an authorised test recipient.",
     "H03": "Telegram project selection needs an authorised test recipient.",
@@ -135,14 +122,14 @@ def main():
     for row in rows:
         cid = row["id"]
         entry = {"id": cid, "requirement": row["requirement"], "acceptanceStatus": row["status"]}
-        if cid in proven:
-            entry.update(verdict="VERIFIED_LOCALLY", commands=proven[cid],
-                         evidence=[".ohcc/v7/evidence/developer-verification.md"],
-                         limit="Local sandbox evidence only; independent acceptance stays with the controller/owner.")
-        elif row["status"] == "PASS":
+        if row["status"] == "PASS":
             entry.update(verdict="ACCEPTED_BY_OWNER", commands=[], evidence=row.get("evidence", []))
             if cid in BLOCKED:
                 entry["deployedRemainder"] = BLOCKED[cid]
+        elif cid in proven:
+            entry.update(verdict="VERIFIED_LOCALLY", commands=proven[cid],
+                         evidence=[".ohcc/v7/evidence/developer-verification.md"],
+                         limit="Local sandbox evidence only; independent acceptance stays with the controller/owner.")
         elif cid in BLOCKED:
             entry.update(verdict="BLOCKED", reason=BLOCKED[cid], commands=[], evidence=[".ohcc/v7/evidence/env-blockers.json"])
         else:
