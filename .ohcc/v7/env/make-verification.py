@@ -35,6 +35,7 @@ TESTS = [
     ("node .ohcc/v7/tests/defects-panel-browser.test.mjs", "P06 defect registry in Chromium"),
     ("node .ohcc/v7/tests/teams-criteria.test.mjs", "P05 teams, directions, standard and admission gate"),
     ("node .ohcc/v7/tests/product-qa-browser.test.mjs", "product QA matrix in Chromium"),
+    ("node .ohcc/v7/tests/visual-package.test.mjs", "visual package completeness and hashes"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.
@@ -46,9 +47,7 @@ BLOCKED = {
     "B06": "Deployed priority values are production data; the local persistence is proven.",
     "B07": "Requires the deployed panel against live data; the local panel is proven.",
     "B08": "Requires the deployed panel against live data.",
-    "C05": "Approval is an owner action by definition.",
-    "C06": "Renders need the approved prototype.",
-    "C07": "Design system is a design deliverable pending approval.",
+    "C05": "The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition.",
     "C10": "Gate proven and refusing: the real package is not admitted because the design direction (C05) is not approved by the owner. The admission package needs C01-C09.",
     "E01": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
     "E02": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",

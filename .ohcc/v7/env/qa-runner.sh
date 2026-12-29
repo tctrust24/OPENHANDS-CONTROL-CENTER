@@ -211,6 +211,7 @@ step N16 "defect registry in Chromium: shared section, per project numbers, hist
 step N17 "four teams, 38 directions, GitHub standard and admission gate (7)" node .ohcc/v7/tests/teams-criteria.test.mjs
 step N18 "product QA matrix in real Chromium: functional, visual, navigation, buttons, security, widths (8)" node .ohcc/v7/tests/product-qa-browser.test.mjs
 step N19 "independent engineering suites: gates, engineering, integration, native readiness" bash -c 'set -e; for t in .ohcc/v7/independent/gates.test.mjs .ohcc/v7/independent/engineering.test.mjs .ohcc/v7/independent/integration.test.mjs supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs; do echo "RUN $t"; node "$t"; done'
+step N20 "visual package: completeness, presence and byte hashes (C06/C07)" node .ohcc/v7/tests/visual-package.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

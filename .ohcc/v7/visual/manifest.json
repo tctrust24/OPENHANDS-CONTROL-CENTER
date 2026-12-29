@@ -1,0 +1,309 @@
+{
+  "schema": "ohcc.visual.package.v1",
+  "generatedBy": ".ohcc/v7/env/make-visuals.mjs",
+  "chromium": "Chromium 156.0.8078.129",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1280,
+      900
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "files": [
+    {
+      "file": "1280-commands-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "commands",
+      "sha256": "5bf533c70fd5d9d65cd3b3d3ab40480df1a35644f33fa416fc688e53ad5411cc",
+      "bytes": 369645
+    },
+    {
+      "file": "1280-commands.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "commands",
+      "sha256": "ef9478dc38a812b9a532e402a90ae2b2d57980cfd0cc059a58fcb80b7375672f",
+      "bytes": 361642
+    },
+    {
+      "file": "1280-defect-dialog-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "defect-dialog",
+      "sha256": "44ce4f07b4002478f1e34a2112174263c87549451dbe388c54a99081b6dc6c95",
+      "bytes": 62001
+    },
+    {
+      "file": "1280-defect-dialog.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "defect-dialog",
+      "sha256": "ec4142e38fd1fad0d793223ea9b8d32b1ea3abcd221e8edb28cba045f417dea4",
+      "bytes": 61822
+    },
+    {
+      "file": "1280-defects-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "defects",
+      "sha256": "c3e3ad4da5be83af85069261e292ce8f3e0178460a8b39dcf8b4165f577bb474",
+      "bytes": 43872
+    },
+    {
+      "file": "1280-defects.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "defects",
+      "sha256": "f259c00c7d2c12dba4e046489682c2f2e53f71beff974125e480ae49000cf092",
+      "bytes": 43381
+    },
+    {
+      "file": "1280-detail-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "detail",
+      "sha256": "b767ab8ef772858761a125668115c20b32b3eb163831975c65e68b7be65f120f",
+      "bytes": 60176
+    },
+    {
+      "file": "1280-detail.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "detail",
+      "sha256": "a04b9d6823aae8a06a875d16b3717206fc44bbb57b6e35caf49c50a83895866b",
+      "bytes": 59222
+    },
+    {
+      "file": "1280-home-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "home",
+      "sha256": "78b80bbc1c3ffcc7a5e588012640cf70d06bb8a05948464a0108d2c08aa96b0b",
+      "bytes": 50289
+    },
+    {
+      "file": "1280-home.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "home",
+      "sha256": "0437a923c3a8c186ecebe58402e6a9f189edce14ecbd38f18452822182274714",
+      "bytes": 49897
+    },
+    {
+      "file": "1280-projects-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "projects",
+      "sha256": "d84b3bac7c9853edddc8779a6f58e14e66c5b1b9cf85d16847f427d8c66f96dc",
+      "bytes": 40769
+    },
+    {
+      "file": "1280-projects.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "projects",
+      "sha256": "5dbc42a0e312f1f1c5cbb8031c7ae5b63bf4dfc07c7b6c258ff7da54dcd21e79",
+      "bytes": 40233
+    },
+    {
+      "file": "1280-reports-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "reports",
+      "sha256": "90276b5c9f9b04c2105b6a91b6c2d0bd0080e7ba37a2aca1df5aa2f5d425aad5",
+      "bytes": 33548
+    },
+    {
+      "file": "1280-reports.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "reports",
+      "sha256": "dc0639a302e1f826d2e3b495ccc8c6453ac1b7ebf19a3b9e7ea748f39c7a28fe",
+      "bytes": 33244
+    },
+    {
+      "file": "1280-settings-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "settings",
+      "sha256": "614a18f67e06b43be3f25e25e28cc2f891d0cf43b384ef9a0800e4d606c135df",
+      "bytes": 55073
+    },
+    {
+      "file": "1280-settings.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "settings",
+      "sha256": "fc9e692ef9a99eb1de43d1933cfdf1b8786080a18f3ac07649ec0e3c3fd09245",
+      "bytes": 54224
+    },
+    {
+      "file": "390-commands-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "commands",
+      "sha256": "9de4f080d7837a7ca241d8f7314fbc21d074325bb431f1c92ddf3d6bf042dc36",
+      "bytes": 335567
+    },
+    {
+      "file": "390-commands.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "commands",
+      "sha256": "521892b70ee6a734206d3b0d86196924ed63a73c54b57ae385f5142b7a1dfd5e",
+      "bytes": 324779
+    },
+    {
+      "file": "390-defect-dialog-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "defect-dialog",
+      "sha256": "c00221561e707a61fde977f3517cc0ae2ddd66ad2364c760a2228388311512a0",
+      "bytes": 44203
+    },
+    {
+      "file": "390-defect-dialog.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "defect-dialog",
+      "sha256": "251f8a90c21627fc132dc9a8a64b09402391330b5c9c73143e77c5b1b6da6208",
+      "bytes": 43859
+    },
+    {
+      "file": "390-defects-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "defects",
+      "sha256": "8b51cd44eddb36ab93dcf30d95354354008fc46febe653b6520c0d400429feef",
+      "bytes": 38940
+    },
+    {
+      "file": "390-defects.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "defects",
+      "sha256": "9edf11ca696c3bea446f4dafa5c2ff3989bba0db101462e1bad1d91ea6903946",
+      "bytes": 38012
+    },
+    {
+      "file": "390-detail-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "detail",
+      "sha256": "7fd772393aabf6171e3c25bfc6a5947ea12a3975390f63275350394105164ca7",
+      "bytes": 52836
+    },
+    {
+      "file": "390-detail.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "detail",
+      "sha256": "3555964596b8a5149e44c5e1cd3634aaf9b8288d56489848becaf1b6a77b2095",
+      "bytes": 51694
+    },
+    {
+      "file": "390-home-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "home",
+      "sha256": "7b546c2aa6b3c2787ede85b5d824c987060058979f675cdf87cfeb47acc8abff",
+      "bytes": 43696
+    },
+    {
+      "file": "390-home.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "home",
+      "sha256": "834fc53cca98e5adf5a2623bf6e5ca695616caefa3467472ae2f63ab35ac4fb0",
+      "bytes": 42592
+    },
+    {
+      "file": "390-projects-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "projects",
+      "sha256": "74ee3aff615be0dabfb4b27577d2c4b3b12fe8976720574062c945d1d7c5280d",
+      "bytes": 36266
+    },
+    {
+      "file": "390-projects.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "projects",
+      "sha256": "cb73f15ff01a5dbc9af2b75e4b962786329fa8031e18269ef825cf6fb3240d97",
+      "bytes": 35475
+    },
+    {
+      "file": "390-reports-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "reports",
+      "sha256": "c84f2d39e6da968520e6b02c5c4f22a9768e92bf3920dc81e135c0830cc4e7c2",
+      "bytes": 29221
+    },
+    {
+      "file": "390-reports.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "reports",
+      "sha256": "7b5292303089b4df0d533dd38744e8e97848f1080f7637cfccbe49a3658249e2",
+      "bytes": 28776
+    },
+    {
+      "file": "390-settings-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "settings",
+      "sha256": "4ab7de01fdeeb19adb867e4b4c4e78a171a805f38e52fd564838c0066bcf5f3b",
+      "bytes": 48199
+    },
+    {
+      "file": "390-settings.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "settings",
+      "sha256": "4aeb1f4f1ab644c1558303e33abb5a3739285563d601dd87ed158bcc574a0a64",
+      "bytes": 46960
+    }
+  ]
+}
