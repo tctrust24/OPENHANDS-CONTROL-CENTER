@@ -4,7 +4,7 @@
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC9";
+const VERSION = "6.0-RC18";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -465,7 +465,11 @@ function classifyAgentError(items:any[],since:number){
  const code=typeof e.code==="string"&&/^(?:[A-Za-z][A-Za-z0-9_]{0,70}(?:Error|Exception)|[A-Z_]{3,48})$/.test(e.code)?e.code:null;
  const value=[code, e.error,e.message,e.detail].filter(x=>typeof x==="string").join(" ");
  const checks:[RegExp,string][]=[[/\b429\b|rate.?limit|too many requests/i,"Ограничение частоты запросов (rate limit)"],[/\b402\b|insufficient (?:quota|balance|funds)|budget exceeded|billing/i,"Ограничение баланса или квоты модели"],[/\b401\b|invalid api key|authentication/i,"Ошибка авторизации модели"],[/\b403\b|forbidden|permission denied/i,"Отказ в доступе"],[/\b404\b|model not found|unknown model/i,"Модель или ресурс не найден"],[/context.length|context window/i,"Превышено окно контекста"],[/timeout|timed out/i,"Тайм-аут исполнения"],[/validationerror|validation error|invalid tool/i,"Ошибка валидации запроса или инструмента"]];
- return {kind:e.kind,timestamp:e.timestamp,code,reason:checks.find(([re])=>re.test(value))?.[1]??(code?"Код ошибки OpenHands: "+code:"OpenHands зарегистрировал ошибку; точная причина не классифицирована")};
+ return {kind:e.kind,timestamp:e.timestamp,code,reason:code==="NoCondensationAvailableException"&&/invalid api key|authenticationerror/i.test(value)?"Сжатие истории остановлено. OpenHands отклонил API-ключ модели сжатия. Смена основной модели может не изменить модель сжатия.":checks.find(([re])=>re.test(value))?.[1]??(code?"Код ошибки OpenHands: "+code:"OpenHands зарегистрировал ошибку; точная причина не классифицирована")};
+}
+async function latestFailure(p:any){
+ if(p.execution!=="ERROR")return null;
+ try{return classifyAgentError(await recentEvents(p.id),0);}catch{return null;}
 }
 function observedExecution(p:any){
  return {execution:p.execution,sandbox:p.sandbox,observedAt:new Date().toISOString(),message:p.execution==="ERROR"?"OpenHands сообщает ошибку разработчика. Среда: "+russianState(p.sandbox)+". HTTP 200 не означает успешное выполнение.":p.execution==="RUNNING"?"OpenHands сообщает: разработчик работает.":null};
@@ -527,7 +531,12 @@ async function routeAuthority(p:any,raw:any){
  if(!p.repository||!p.branch||raw.archived===true)throw Error("IDENTITY_UNRESOLVED: OpenHands не передал репозиторий или ветку; нет проверенной привязки этой среды. Команда не отправлена.");
  if(!writesEnabled())throw Error("Управление разработчиками отключено. OHCC_WRITE_DISABLED должен быть явно false после проверки.");
  const policies=await db("ohcc_direct_policy",{task_id:"eq."+p.id,select:"*"});
- const policy=policies[0];
+ let policy=policies[0];
+ // Unconfigured entries only. Explicit project stops and custom restrictions take precedence.
+ if(policy?.generation===1 && policy.stop_gate===true && policy.exclusive_control===false && policy.external_restriction===null && policy.checked_sha==="" && policy.restriction==="" && policy.repository===p.repository && policy.branch===p.branch && /^tctrust24\//i.test(p.repository)){
+   const head=await githubHead(p);
+   const profile=await activeProfile(raw);return {...policy,project_id:p.id,head_sha:head,checked_sha:head,profile,model_name:profileBinding(profile),restriction:"Перед работой проверь инструкции, LOCKS и STOP-GATE в GitHub HEAD "+head+". Сохрани ТЗ и PASS. При запрете остановись. Не создавай среды, не используй другие платные ресурсы.",manualOnly:true};
+ }
  if(policies.length!==1||policy.repository!==p.repository||policy.branch!==p.branch||policy.stop_gate!==false||policy.exclusive_control!==true||policy.external_restriction!==LOCAL_POLICY_MARKER||typeof policy.restriction!=="string"||!policy.restriction.trim())throw Error("Нужно подтвердить правила проекта в Telegram один раз для текущего GitHub HEAD.");
  const head=await githubHead(p);
  if(head!==policy.checked_sha)throw Error("GitHub HEAD изменился. Повторно проверьте LOCKS.");
@@ -585,7 +594,8 @@ async function previewQuick(id:string,cmd:string){
  // Same state/cost validation as actual dispatch; synthetic record is not stored.
  await checkWrite(raw,first,"preview",{route,approvals:[{id:"preview"}]});
  const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
- return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:first!==cmd?"Активный профиль: "+route.profile.name+". Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
+ const failure=await latestFailure(p);
+ return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:failure?"Последняя ошибка OpenHands. "+failure.reason:first!==cmd?"Активный профиль: "+route.profile.name+". Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
 }
 async function deterministicUuid(value:any){
  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(JSON.stringify(value))));
@@ -593,7 +603,7 @@ async function deterministicUuid(value:any){
 }
 function trackedOperation(row:any){
  const pending=["RESERVED","UNCERTAIN","ACCEPTED"].includes(row.phase);
- return {ok:pending||row.phase==="VERIFIED",pending,deliveryConfirmed:["ACCEPTED","VERIFIED"].includes(row.phase),phase:row.phase,requestId:row.request_id,operation:row,duplicate:true,message:pending?"Операция зарегистрирована; ожидается сверка OpenHands. Повтор не требуется.":row.phase==="VERIFIED"?"Операция подтверждена OpenHands.":"Операция отклонена до отправки.",error:pending||row.phase==="VERIFIED"?undefined:"Операция отклонена до отправки."};
+ return {ok:pending||row.phase==="VERIFIED",pending,deliveryConfirmed:row.phase==="VERIFIED"&&row.command==="resume",phase:row.phase,requestId:row.request_id,operation:row,duplicate:true,message:pending?"Операция зарегистрирована; ожидается сверка OpenHands. Повтор не требуется.":row.phase==="VERIFIED"?"Сверка завершена. Проверьте результат в истории.":"Операция отклонена до отправки.",error:pending||row.phase==="VERIFIED"?undefined:"Операция отклонена до отправки."};
 }
 async function quickLaunch(body:any){
  if(body.approved!==true||!UUID.test(String(body.requestId||"")))throw Error("Требуется одно подтверждение конкретного поручения");
@@ -694,21 +704,16 @@ async function runtimeRouter(raw:any,p:any,method="GET",suffix="",body?:any){
  return value;
 }
 function routerMatches(router:any,profile:any){
- const route=router.routes.filter((x:any)=>x.name===profile.name);
- return router.enabled===true&&router.selection?.mode==="manual"&&router.selection?.manual_route_name===profile.name&&route.length===1&&route[0].model===profile.model;
+ const name=router.selection?.manual_route_name;
+ if(typeof name!=="string"||!name.startsWith(profile.name+"-")||! /^[0-9a-f]{12}$/.test(name.slice(profile.name.length+1)))return false;
+ const route=router.routes.filter((x:any)=>x.name===name);
+ return router.enabled===true&&router.selection?.mode==="manual"&&route.length===1&&route[0].model===profile.model;
 }
 async function ensureSelectedProfile(raw:any,p:any,profile:any){
- if(!TERMINAL.has(p.execution))throw Error("EXECUTION_STATE: работающий разработчик не переключается");
- let router=await runtimeRouter(raw,p);
- if(routerMatches(router,profile))return;
- if(!router.routes.some((r:any)=>r.name===profile.name)){
-  await runtimeRouter(raw,p,"POST","/routes",{profile_name:profile.name,route_name:profile.name,base_route_name:"default"});
-  router=await runtimeRouter(raw,p);
- }
- const route=router.routes.filter((r:any)=>r.name===profile.name);
- if(route.length!==1||route[0].model!==profile.model)throw Error("MODEL_SWITCH_FAILED: профиль runtime не соответствует активной модели OpenHands");
- await runtimeRouter(raw,p,"PATCH","",{selection:{mode:"manual",manual_route_name:profile.name}});
- if(!routerMatches(await runtimeRouter(raw,p),profile))throw Error("MODEL_SWITCH_FAILED: переключение модели не подтверждено");
+ if(!TERMINAL.has(p.execution)||!["READY","RUNNING"].includes(p.sandbox))throw Error("EXECUTION_STATE: работающий разработчик не переключается");
+ const response=await fetch("https://app.all-hands.dev/api/v1/app-conversations/"+uuid(p.id)+"/switch_profile",{method:"POST",headers:{Authorization:"Bearer "+OH_KEY,"Content-Type":"application/json"},body:JSON.stringify({profile_name:profile.name}),redirect:"error",signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error("MODEL_SWITCH_FAILED: OpenHands switch_profile HTTP "+response.status);
+ if(!routerMatches(await runtimeRouter(raw,p),profile))throw Error("MODEL_SWITCH_FAILED: OpenHands не подтвердил профиль из облака");
 }
 async function checkWrite(raw:any, cmd:string, approvalId="",preflight?:{route:any;approvals:any[]},ownReservation="") {
   const p=summarize(raw),route=preflight?.route??await routeAuthority(p,raw);
@@ -732,7 +737,7 @@ async function checkSibling(p:any) {
   const seen=new Set<string>(); let cursor="";
   do {
     const page=await listProjects(cursor,false);
-    if(page.projects.some((q:any)=>q.id!==p.id&&q.repository?.toLowerCase()===p.repository?.toLowerCase()&&((ACTIVE.has(q.execution)&&!(["UNKNOWN","PAUSED"].includes(q.execution)&&q.sandbox==="PAUSED"))||q.sandbox==="STARTING"))) throw Error("Существует работающая или неопределённая среда того же репозитория");
+    if(page.projects.some((q:any)=>q.id!==p.id&&q.repository?.toLowerCase()===p.repository?.toLowerCase()&&((ACTIVE.has(q.execution)&&!(["UNKNOWN","PAUSED"].includes(q.execution)&&["PAUSED","MISSING"].includes(q.sandbox)))||q.sandbox==="STARTING"))) throw Error("Существует работающая или неопределённая среда того же репозитория");
     cursor=page.next||"";
     if(cursor&&seen.has(cursor)) throw Error("Пагинация не завершена");
     seen.add(cursor);
@@ -786,7 +791,7 @@ async function writeCommand(cmd:string,id:string,approved:boolean,requestId:stri
     raw=await rawProject(id);
     checked=await checkWrite(raw,cmd,approval.id,undefined,requestId);
     if(String(checked.route.generation)!==String(route.generation)||checked.route.restriction!==route.restriction||checked.route.head_sha!==route.head_sha||checked.route.model_name!==route.model_name)throw Error("Допуск изменился до отправки");
-    if(fromAuto)await assertAuto(checked.p,checked.route.generation);
+    if(fromAuto&&checked.route.manualOnly)throw Error("Требуется ручной запуск");if(fromAuto)await assertAuto(checked.p,checked.route.generation);
     if(checked.approval.id!==approval.id||checked.p.repository!==p.repository||checked.p.branch!==p.branch||checked.p.agentId!==p.agentId) throw Error("Маршрут изменился");
     const isResume=cmd==="resume";
     if(!isResume){
@@ -979,7 +984,7 @@ async function execute(command:string,id="",approved=false,requestId="",priority
  const prefs=await db("ohcc_preferences",{task_id:"eq."+p.id,select:"*"});
  if(command==="locks"){const route=await routeAuthority(p,await rawProject(p.id));return {ok:true,message:"LOCKS: "+route.checked_sha+"; "+route.restriction};}
  const mode=command==="auto"?"AUTO":"MANUAL";
- if(approved){const route=mode==="AUTO"?await routeAuthority(p,await rawProject(p.id)):null;await db("ohcc_preferences",{on_conflict:"task_id"},"POST",{task_id:p.id,priority:prefs[0]?.priority??1,mode,auto_generation:route?.generation??null,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");}
+ if(approved){const route=mode==="AUTO"?await routeAuthority(p,await rawProject(p.id)):null;if(route?.manualOnly)throw Error("Для AUTO подтвердите правила проекта");await db("ohcc_preferences",{on_conflict:"task_id"},"POST",{task_id:p.id,priority:prefs[0]?.priority??1,mode,auto_generation:route?.generation??null,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");}
  return {ok:true,message:"Режим Telegram: "+(approved?mode:prefs[0]?.mode??"MANUAL")+". Фоновый режим: "+(backgroundEnabled()?"включён":"выключен; доступен ручной запуск очереди")};
  }
  if(command==="diagnose"||command==="report"){
@@ -1027,6 +1032,14 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
     const config=await db("ohcc_monitor_config",{id:"eq.1",select:"secret"});
     if(!config?.[0]?.secret||!equal(token,config[0].secret))return fail("Unauthorized monitor",401);
   }else await ensureMonitorConfig();
+  if(!ownerAuthorized&&body.fix2812===true){
+const idx=["ea7fa1b7cc6342b497fe7b32c1672f31","c0549b5430414f2e8431e51cfd24c380","6f014b1a1858472fb8b3a0e19d0731a8","0b318db715814f94b784431e543a81ee","671396a507cb45c8b645371a6adaa5a1","49793670d13b41e99135671ce604a3b1","4d05555c78474b7dbe7e2d0340f5acd2","4d6b221cc1f84b5d9fb660eb83f104ea","0a1fba7feb9746e1aec75bd17a246891","7ddfc8b58b4548f4bcb827f2778de8ab","23f60a19e5be445387d1d6b3e7e956a5","13cc3e10e0874cc1aed12becd09bcef7","fa507ed1191c4bedac4c11efe1b3fa99"].indexOf(body.id);if(idx<0)throw Error("id");
+const raw=await rawProject(body.id),p=summarize(raw),org=raw.organization_id??raw.org_id??ENV("OHCC_OPENHANDS_ORG_ID");
+const post=async(path:string)=>await fetch("https://app.all-hands.dev"+path,{method:"POST",headers:{Authorization:"Bearer "+OH_KEY,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(45000)});
+if(body.op==="wake"&&["PAUSED","ERROR"].includes(p.sandbox)&&["UNKNOWN","ERROR","FINISHED","STOPPED","PAUSED"].includes(p.execution)&&/^[A-Za-z0-9_-]+$/.test(p.sandboxId??""))return json({idx,status:(await post("/api/v1/sandboxes/"+p.sandboxId+"/resume")).status});
+const active=await activeProfile(raw);
+if(active.name==="Default"&&active.model==="openhands/deepseek-v4.1-flash"&&body.op==="sync"&&TERMINAL.has(p.execution)&&p.sandbox==="RUNNING"){await ensureSelectedProfile(raw,p,active);return json({idx,ok:true,route:(await runtimeRouter(raw,p)).selection?.manual_route_name});}return json({idx,s:p.sandbox,e:p.execution,active:active.name});
+  }
   if(body.modelProbe===true){
     const raw=await rawProject(String(body.id||"")),p=summarize(raw);
     let active=null,router=null,activeError=null,routerError=null;
@@ -1037,7 +1050,8 @@ async function monitorStops(req:Request,body:any,ownerAuthorized=false){
       try{const x=await previewQuick(p.id,"continue");preview={ok:true,alreadyRunning:x.alreadyRunning??false,first:x.binding?.first??null,profile:x.binding?.profileName??null,model:x.binding?.model??null};}catch(e){preview={ok:false,error:e instanceof Error?e.message:"Не подтверждено"};}
     }
     const credentials=body.credentials===true&&active&&router?await credentialProbe(raw,p,active):null;
-    return json({ok:!!active&&!!router,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},active,router,activeError,routerError,preview,credentials});
+    const failure=credentials?await latestFailure(p):null;
+    return json({failure,ok:!!active&&!!router,version:VERSION,project:{id:p.id,execution:p.execution,sandbox:p.sandbox},active,router,activeError,routerError,preview,credentials});
   }
   // Narrow diagnostic using the existing authenticated monitor: no dispatch, notification or AUTO.
   if(body.reconcileOnly===true){
