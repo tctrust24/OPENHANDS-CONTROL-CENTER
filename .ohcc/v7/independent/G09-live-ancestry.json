@@ -1,0 +1,47 @@
+{
+  "testedCommit": "190929c926f2fe9d30f5275e0b2f35c6aeb06d96",
+  "blobs": [
+    "473e24ac79231ddfb664c88ad9c230d06122bfed",
+    "fb641a8ce6ad10520a396d7ac023e67ad3d4cc75"
+  ],
+  "runtime": "V8, actual GitHub compare connector, fixture defect records",
+  "checks": [
+    {
+      "name": "ancestor",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "identical",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "reverse",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "unrelated branch",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong repository",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "nonexistent identical",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "scope": "ancestry gate only; no deployed server or DB mutation"
+}
