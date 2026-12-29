@@ -1,0 +1,12 @@
+file:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/v7/builds.mjs:133
+  if (head == null) throw Error("BUILD_HEAD_UNVERIFIED");
+                          ^
+
+Error: BUILD_HEAD_UNVERIFIED
+    at buildEntry (file:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/v7/builds.mjs:133:27)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/builds-criteria.test.mjs:27:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
