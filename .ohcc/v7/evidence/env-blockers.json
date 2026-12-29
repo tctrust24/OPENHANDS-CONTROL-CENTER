@@ -25,7 +25,8 @@
       "state": "BLOCKED",
       "reason": "GitHub Actions jobs on this account were not started because the account is locked by a billing issue (recorded in .ohcc/v7/evidence/P01-P04-ci-run-52533203818.json).",
       "not_faked": "No CI result is claimed. Local regression was used instead.",
-      "note": "No payment, billing setting or plan was changed."
+      "note": "No payment, billing setting or plan was changed.",
+      "local_scope": "J01/J13 are proven as local functional and regression checks (qa-runner 40 steps / 546 assertions, real Chromium). CI execution itself stays blocked."
     },
     {
       "id": "BLK-INDEPENDENT-ACCEPTANCE",
@@ -33,6 +34,14 @@
       "state": "OPEN - NOT DEVELOPER DECIDABLE",
       "reason": "Developer runs cannot certify acceptance. All 109 criteria keep their recorded status (5 PASS, 104 OPEN); acceptance.json was not modified in this session.",
       "unblock": "Controller/owner performs independent review against the evidence paths."
+    },
+    {
+      "id": "BLK-VOICE",
+      "criterion": "H04 (native Telegram voice message)",
+      "state": "BLOCKED",
+      "reason": "A native voice message needs a real bot with an authorised test destination. No TELEGRAM_BOT_TOKEN/TELEGRAM_OWNER_ID exists here and no voice transport was attempted.",
+      "not_faked": "The intake path was NOT exercised against Telegram. Only the local refusal path is proven: voice is refused without a confirmed free recognition quota (H06-local) and nothing is downloaded.",
+      "unblock": "Owner supplies a dedicated test bot and a test chat that may receive one voice message."
     }
   ],
   "resolved_this_session": [
@@ -75,5 +84,6 @@
       "finding": "GitHub commit existence and a synthesized version do not prove the tested build",
       "status": "fixed: version must be declared by the developer report (versionVerified), repository identity must match, and QA now requires independent owner-attested reviews bound to the exact commit and plan with a sha256 digest; identity and QA are reported separately"
     }
-  ]
+  ],
+  "updated": "2026-12-29T22:00Z"
 }

@@ -75,14 +75,24 @@ function collect(dir, out = []) {
   return out;
 }
 
+const FIXED = ['.ohcc/v7/VERSION', '.ohcc/v7/CONTROL.md', '.ohcc/v7/STATUS.md', '.ohcc/v7/acceptance.json',
+  '.ohcc/v7/env/environment-lock.json', '.ohcc/v7/env/bootstrap.sh', '.ohcc/v7/env/qa-runner.sh',
+  '.ohcc/v7/evidence/developer-verification.json', '.ohcc/v7/evidence/developer-verification.md'];
+
+export function isPayload(name) {
+  return name === 'index.html' || FIXED.includes(name)
+    || /^supabase\/[^/]+\.sql$/.test(name)
+    || /^supabase\/functions\/openhands-control-center\/.+\.(ts|mjs|json)$/.test(name);
+}
+
 export function payloadFiles() {
-  const files = ['index.html'];
-  files.push(...collect('supabase/functions/openhands-control-center', []).filter(name => /\.(ts|mjs|json)$/.test(name)));
-  files.push(...readdirSync(join(root, 'supabase')).filter(n => n.endsWith('.sql')).sort().map(n => 'supabase/' + n));
-  files.push('.ohcc/v7/VERSION', '.ohcc/v7/CONTROL.md', '.ohcc/v7/STATUS.md', '.ohcc/v7/acceptance.json',
-    '.ohcc/v7/env/environment-lock.json', '.ohcc/v7/env/bootstrap.sh', '.ohcc/v7/env/qa-runner.sh',
-    '.ohcc/v7/evidence/developer-verification.json', '.ohcc/v7/evidence/developer-verification.md');
-  return [...new Set(files)].filter(name => existsSync(join(root, name))).sort();
+  const files = collect('supabase', []).concat(collect('.ohcc/v7', []), ['index.html']);
+  return [...new Set(files)].filter(isPayload).sort();
+}
+
+function payloadAt(commit) {
+  return execFileSync('git', ['ls-tree', '-r', '--name-only', commit], {cwd: root, stdio: 'pipe'})
+    .toString().split('\n').filter(isPayload).sort();
 }
 
 function qaReport() {
@@ -120,14 +130,36 @@ function qaReport() {
   ].join('\n');
 }
 
+const manifestPath = join(root, 'dist/manifest.json');
+const archivePath = join(root, 'dist/ohcc-test.zip');
+
+// --prove-tree=<commit>: the archive must be byte-identical to the sources at that commit.
+const proveArg = process.argv.find(a => a.startsWith('--prove-tree='));
+if (proveArg) {
+  const commit = proveArg.split('=')[1] || git('rev-parse', 'HEAD');
+  assert.match(commit, /^[a-f0-9]{40}$/, 'a full commit sha is required');
+  const archive = await extractArchive(readFileSync(archivePath));
+  const names = archive.files.map(f => f.name).sort();
+  const expected = [...payloadAt(commit), 'QA-REPORT.md'].sort();
+  assert.deepEqual(names, expected, 'the archive holds exactly the payload of the tested tree');
+  const mismatched = [];
+  for (const file of archive.files) {
+    if (file.name === 'QA-REPORT.md') continue;
+    const blob = execFileSync('git', ['cat-file', 'blob', commit + ':' + file.name], {cwd: root, stdio: 'pipe'});
+    const digest = await sha256(blob);
+    if (digest !== file.sha256) mismatched.push(file.name);
+  }
+  assert.deepEqual(mismatched, [], 'every archived source byte equals the blob at ' + commit);
+  const tree = git('rev-parse', commit + '^{tree}');
+  console.log(JSON.stringify({proveTree: 'PASS', commit, tree, files: archive.count, archiveSha256: await sha256(readFileSync(archivePath)), generated: 'QA-REPORT.md'}));
+  process.exit(0);
+}
+
 const head = git('rev-parse', 'HEAD');
 const dirty = git('status', '--porcelain', '--', ':!.ohcc/v7/evidence', ':!dist');
 const entries = payloadFiles().map(name => ({name, data: readFileSync(join(root, name))}));
 entries.push({name: 'QA-REPORT.md', data: Buffer.from(qaReport(), 'utf8')});
 const bytes = zipStore(entries);
-
-const manifestPath = join(root, 'dist/manifest.json');
-const archivePath = join(root, 'dist/ohcc-test.zip');
 
 if (verifyOnly) {
   assert.ok(existsSync(manifestPath), 'dist/manifest.json exists');
