@@ -6,8 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
-  isolated:
-    if: github.event.repository.visibility == 'public'
+  runner:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baseline integrity and isolated restore
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
+          cmp .ohcc/v7/baseline/RC18/index.ts supabase/functions/openhands-control-center/index.ts
+          target=$(mktemp)
+          printf 'synthetic broken candidate' > "$target"
+          cp .ohcc/v7/baseline/RC18/index.ts "$target"
+          cmp "$target" supabase/functions/openhands-control-center/index.ts
+          rm "$target"
+          echo "PASS source restore"
+  postgres:
+    if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     services:
@@ -23,18 +42,6 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Verify baseline and typecheck
-        run: |
-          test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
-          cmp .ohcc/v7/baseline/RC18/index.ts supabase/functions/openhands-control-center/index.ts
-          deno check .ohcc/v7/baseline/RC18/index.ts
-          node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
       - name: PostgreSQL concurrent reservation
         env:
           PGPASSWORD: synthetic_test_only
@@ -55,3 +62,18 @@ jobs:
           test "$(psql -Atc 'SELECT count(*) FROM operations')" = 1
           psql -v ON_ERROR_STOP=1 -c "UPDATE operations SET phase='VERIFIED'; INSERT INTO operations VALUES ('b','test/repo','RESERVED');"
           echo "PASS concurrent reservation and subsequent launch"
+  deno:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Typecheck baseline
+        run: deno check .ohcc/v7/baseline/RC18/index.ts
+      - name: Node regression
+        run: node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
