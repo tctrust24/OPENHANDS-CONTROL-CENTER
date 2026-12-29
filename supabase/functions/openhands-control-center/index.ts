@@ -1,3 +1,4 @@
+import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
@@ -1703,6 +1704,11 @@ Deno.serve(async (req: Request) => {
     if(["v7_readiness","v7_approve_plan","v7_evidence_preview","v7_review_evidence","v7_record_progress"].includes(body.action)){
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
       return json(await v7Progress(body));
+    }
+    if(body.action==="v7_confirmed_branch"){
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      const branch=await confirmedBranch(p,githubHead,(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,(r:string,path:string)=>githubJson({repository:r},path)));
+      return json({ok:branch!==null,branch});
     }
     if(body.action==="v7_stop_report"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
