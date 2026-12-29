@@ -1,0 +1,36 @@
+{
+  "base": "452459d5c6d049e289a3cf2716b8190e141a8246",
+  "scope": "tested actual candidate handler with Node Deno shim, synthetic read-only provider and SQL/REST fixtures, no real secret input or production access",
+  "version": {
+    "patch": "c8e7913f1163a06f8252ea3101db068973438e2b",
+    "test": "8d0d1399e3e22486e50914c675aa84018fa63380",
+    "before": {
+      "pass": 5,
+      "fail": 1
+    },
+    "after": {
+      "pass": 6,
+      "fail": 0
+    },
+    "actualManifestBlob": "39e1ad3d45b5b1bdac638ad873927ac3968cbb92",
+    "policy": "OHCC only; fallback only when package.json absent; exact tested commit; match project; existing package authoritative; no other project changed"
+  },
+  "legacyHistory": {
+    "patch": "4e8b11a905d3c1aa102217b4e1924a36b4a34279",
+    "test": "4de5b2ab820b781f0042b347b8d27196489d8d65",
+    "before": {
+      "pass": 1,
+      "fail": 1
+    },
+    "after": {
+      "pass": 2,
+      "fail": 0
+    },
+    "limitations": "Read-side redaction prevents UI exposure; legacy immutable database payloads are not changed. Storage redaction/replay-compatible migration needs real PostgreSQL testing. Current max 50 pages at 50 events=2500 is fail-closed but cannot complete longer histories; real read-only evidence has 2170 events, so implement resumable per-stop scan without discarding history or duplicating delivery."
+  },
+  "regression": {
+    "monitorReadiness": 34,
+    "activeGuard": 11
+  },
+  "integration": "Audit only, existing developer RUNNING; rebase and native test before transfer; not complete D08 or D05/D06"
+}
