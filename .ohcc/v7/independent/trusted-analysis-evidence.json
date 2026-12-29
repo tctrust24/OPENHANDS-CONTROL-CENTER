@@ -1,0 +1,47 @@
+{
+  "testedCommit": "db914473e1fb5151677c86253564a16ef48b068c",
+  "testCommit": "bb6d14e1f0dd2902fc1d6bd1f990d26fb12bda1d",
+  "runner": "V8 async fixture adapters; no live provider calls",
+  "results": [
+    {
+      "name": "finish",
+      "pass": true
+    },
+    {
+      "name": "not accepted",
+      "pass": true
+    },
+    {
+      "name": "gap",
+      "pass": true
+    },
+    {
+      "name": "foreign",
+      "pass": true
+    },
+    {
+      "name": "source error",
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "pass": true
+    },
+    {
+      "name": "negative",
+      "pass": true
+    },
+    {
+      "name": "foreign receipt",
+      "pass": true
+    },
+    {
+      "name": "missing receipt",
+      "pass": true
+    },
+    {
+      "name": "running",
+      "pass": true
+    }
+  ]
+}
