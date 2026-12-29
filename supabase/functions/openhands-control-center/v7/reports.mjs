@@ -31,7 +31,7 @@ export function stopReport(input, redactFn){
   return {
     taskId: p.id ?? null,
     planHash: /^[a-f0-9]{64}$/i.test(String(r.planHash ?? r.plan_hash ?? "")) ? String(r.planHash ?? r.plan_hash).toLowerCase() : null,
-    repository: clean(p.repository), branch: clean(p.branch), execution: clean(p.execution), sandbox: clean(p.sandbox),
+    repository: clean(p.repository), branch: clean(p.branch), developmentBranch: "Не подтверждена", execution: clean(p.execution), sandbox: clean(p.sandbox),
     terminal, reason: clean(input.reason), stage: clean(r.stage), head: clean(r.head), testedCommit: clean(r.testedCommit),
     summary: clean(r.summary),
     raw: answer.text, rawChars: answer.text === "Не подтверждено" ? 0 : answer.text.length,
@@ -63,7 +63,8 @@ const verificationText = v => {
 export function reportLines(report){
   const lines = [
     {key: "repository", label: "Репозиторий", value: report.repository},
-    {key: "branch", label: "Ветка", value: report.branch},
+    {key: "branch", label: "Ветка среды", value: report.branch},
+    {key: "developmentBranch", label: "Подтверждённая ветка разработки", value: report.developmentBranch ?? "Не подтверждена"},
   ];
   if (report.observedAt) {
     lines.push({key: "observedAt", label: "Остановка", value: report.observedAt});
