@@ -1,0 +1,14 @@
+{
+  "run_id": 52533203818,
+  "commit": "645b024bd1fc50306a6a2169d51bf9c77f6ae3f3",
+  "workflow": "OHCC v7 P01 isolated QA",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {"name":"postgres","id":162531710179,"conclusion":"failure","steps":[],"logs":"404 BlobNotFound"},
+    {"name":"deno","id":162531710920,"conclusion":"failure","steps":[],"logs":"404 BlobNotFound"},
+    {"name":"runner","id":162531710985,"conclusion":"failure","steps":[],"logs":"404 BlobNotFound"}
+  ],
+  "assessment": "No demonstrated execution of any test step. Infrastructure failure is consistent with earlier smoke failures; root cause unavailable. Do not assign acceptance PASS or rerun blindly.",
+  "scope": "Public standard runner, development branch only; no production deployment or SQL applied."
+}
