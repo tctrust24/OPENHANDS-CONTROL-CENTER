@@ -1,0 +1,260 @@
+{
+  "head": "9c451262cbb9ee0a3edfff1e8486b11f35ead070",
+  "sourceBlob": "3c12ba8379594451d1b57756451bbb23ab1f9b17",
+  "rows": [
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "developerGap": "Deployed source bytes, schema and frontend artefact were not read (no service credential, production writes forbidden); full synchronisation stays unproven.",
+      "decision": "OPEN",
+      "next": "Compare exact deployed frontend and restorable schema; backend source already verified"
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "developerGap": "Rollback of the deployed environment was not rehearsed and is forbidden under the STOP-GATE.",
+      "decision": "OPEN",
+      "next": "Complete backup manifest, no production rollback required before promotion"
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "developerGap": "Live launch behaviour was not exercised: launch writes are prohibited.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "developerGap": "Continuity of the deployed authorisation and token values cannot be attested by the developer.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "developerGap": "Product-level model preservation criterion needs owner confirmation of the intended model.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "developerGap": "Not exercised against the deployed RUNNING environment (no production writes).",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "developerGap": "Full deployed backward compatibility is not proven.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "developerGap": "UI-level separation and historical/active presentation belong to later phases.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "developerGap": "Developer identity (who owns the session) is not asserted by the adapter and needs product-level evidence.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "developerGap": "Real binding decisions in production were not performed.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "developerGap": "AUTO discovery stays disabled by policy; enabling it is out of scope.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "developerGap": "Not re-verified in this session.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "developerGap": "Delivery to Telegram was not tested; content quality is a product criterion.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "developerGap": "The last session result rendering in the panel was not verified end to end.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "developerGap": "Requires a real stopped session of the deployed environment to confirm.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "developerGap": "Not verified in the deployed UI.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "developerGap": "Full cross-session history recovery in production is not proven.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "developerGap": "Missed-event recovery against a live outage was not simulated.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "developerGap": "Telegram delivery cannot be distinguished from execution without an authorised test destination.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "developerGap": "Not verified against the deployed stage/build data, and the deployed version 44 still runs the older report path; verification is therefore candidate-only until an authorised deploy.",
+      "decision": "OPEN",
+      "next": "Fix report hash provenance; independent negative integration test"
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "developerGap": "Sending a report requires the Telegram transport, which is blocked here.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "developerGap": "Full linguistic review by the owner was not performed.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "developerGap": "Test results shown to the owner in the panel were not verified live.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "developerGap": "Panel rendering not verified.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "developerGap": "Recording readiness changes in production is forbidden.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "developerGap": "Panel rendering not verified.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "developerGap": "Real Telegram message body not delivered; chunking of long reports is only unit-covered.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "developerGap": "Requires the deployed panel and an authorised session.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "developerGap": "Deployed stage data not read.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "developerGap": "Live project state not read.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "developerGap": "Independent judgement of readiness remains with the owner.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "developerGap": "Independent functional QA is not performed by the developer.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "developerGap": "Visual QA against approved renders belongs to P05 and is not done.",
+      "decision": "OPEN",
+      "next": "Clarify phase dependency without changing approved criterion"
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "developerGap": "Independent acceptance by controller/owner is required; no self-certification.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "developerGap": "Rule compliance is confirmed only by owner review.",
+      "decision": "OPEN",
+      "next": "Resolve stated gap with isolated or authorized read-only evidence"
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "developerGap": "Not evaluated; K-block belongs to P08.",
+      "decision": "OPEN",
+      "next": "Clarify phase dependency without changing approved criterion"
+    }
+  ],
+  "accepted": 5,
+  "notes": "No criterion promoted; developer gaps are not independently proven. D08 provenance requires review."
+}
