@@ -1706,6 +1706,21 @@ Deno.serve(async (req: Request) => {
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
       return json(await v7Progress(body));
     }
+    if(body.action==="v7_engineering_approve"){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true"||!writesEnabled())return fail("Утверждение отключено",403);
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      if(p.identityConflict||p.archived||!p.repository||!p.branch||p.execution!=="FINISHED")return fail("Среда не допущена",409);
+      const head=await githubHead(p);
+      const artifact=await v7Artifact(p,".ohcc/engineering-package.json",head);
+      if(!artifact||body.approved!==true||body.head!==head||body.digest!==artifact.hash)return fail("Подтвердите точный пакет и SHA256",409);
+      const pkg=JSON.parse(new TextDecoder().decode(artifact.bytes));
+      if(pkg.repository!==p.repository||pkg.taskId!==p.id||pkg.locks!==true||pkg.stopGate!==true)return fail("Пакет не соответствует среде",409);
+      const decision=await engineeringDispatch({project:p.repository,repository:p.repository,taskId:p.id,team:pkg.stages?.[0]?.team,stage:pkg.stages?.[0]?.id},{loadApprovedPackage:async()=>({...pkg,approved:true}),getTaskState:async()=>{const current=v7Session(await rawProject(p.id));return current.identityConflict||current.repository!==p.repository||current.branch!==p.branch?"UNKNOWN":current.execution;}});
+      if(!decision.ok||await githubHead(p)!==head)return fail("Пакет не прошёл допуск",409);
+      await db("ohcc_v7_approved_plans",{on_conflict:"project_key,branch,plan_hash"},"POST",{project_key:p.repository.toLowerCase(),branch:p.branch,plan_hash:artifact.hash,owner_id:OWNER_ID},"resolution=ignore-duplicates,return=representation");
+      const rows=await db("ohcc_v7_approved_plans",{project_key:"eq."+p.repository.toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+artifact.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+      return json({ok:rows.length===1,head,digest:artifact.hash,previewOnly:true});
+    }
     if(body.action==="v7_engineering_preview"){
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
       const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
