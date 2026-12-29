@@ -102,24 +102,12 @@ def own_session():
 
 
 # --------------------------------------------------------------------- provider
-def project_of(item):
-    """Same identity projection summarize() applies in the handler; unknown identity stays null."""
-    repo = item.get("selected_repository") or item.get("repository")
-    branch = item.get("selected_branch") or item.get("branch")
-    if not isinstance(repo, str) or "/" not in repo:
-        repo = None
-    if not isinstance(branch, str) or not branch.strip():
-        branch = None
-    execution = item.get("execution_status") or "UNKNOWN"
-    sandbox = item.get("sandbox_status") or "UNKNOWN"
-    return {
-        "id": item.get("id"),
-        "repository": repo,
-        "branch": branch,
-        "execution": execution,
-        "sandbox": sandbox,
-        "archived": execution == "ARCHIVED" or sandbox == "ARCHIVED",
-    }
+IDENTITY_FIELDS = ("id", "selected_repository", "selected_branch", "execution_status", "sandbox_status", "archived")
+
+
+def trim_item(item):
+    """Keep only identity fields: the real mapping happens in provider-map.mjs, not here."""
+    return {k: item.get(k) for k in IDENTITY_FIELDS if k in item}
 
 
 def provider_pages(headers):
@@ -142,7 +130,7 @@ def provider_pages(headers):
         seen_ids.update(ids)
         state["pages"] += 1
         state["items"] += len(items)
-        pages.append({"projects": [project_of(i) for i in items], "next": data.get("next_page_id") or None})
+        pages.append({"items": [trim_item(i) for i in items], "next": data.get("next_page_id") or None})
         nxt = data.get("next_page_id") or None
         if not nxt:
             state["complete"] = True
@@ -191,8 +179,7 @@ def event_pages(headers, conversation_id):
                 state["sort_broken"] += 1
             if parsed is not None:
                 last_ts = parsed
-            events.append({"id": i.get("id"), "taskId": conversation_id, "at": i.get("timestamp"),
-                           "kind": i.get("kind"), "text": None})
+            events.append({"id": i.get("id"), "timestamp": i.get("timestamp"), "kind": i.get("kind")})
         state["pages"] += 1
         state["items"] += len(items)
         nxt = data.get("next_page_id") or None
@@ -209,9 +196,9 @@ def event_pages(headers, conversation_id):
 
 
 # --------------------------------------------------------------------- adapters
-def run_adapters(pages, events):
+def run_adapters(pages, events, own_task_id):
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-    payload = {"pages": pages, "events": events}
+    payload = {"ownTaskId": own_task_id, "pages": pages, "events": events}
     fd, path = tempfile.mkstemp(prefix="ohcc-adapter-", suffix=".json")
     try:
         os.fchmod(fd, 0o600)
@@ -299,6 +286,9 @@ def main():
           pages=walk["pages"], items=walk["items"])
     check("PG-3", "no repeated conversation id across pages", walk["duplicates"] == 0, duplicates=walk["duplicates"])
     check("PG-4", "cursor advanced on every paged step", not walk["stuck"], cursors=walk["cursors"])
+    check("PG-5", "provider items carry the identity fields the real mapping needs",
+          bool(pages) and all("id" in p["items"][0] and ("selected_repository" in p["items"][0] or "selected_branch" in p["items"][0])
+                              for p in pages if p["items"]))
 
     events, est = ([], {"status": None, "pages": 0, "items": 0, "empty_ids": 0, "duplicate_ids": 0,
                         "cursors": 0, "stuck": True, "sort_broken": 0, "complete": False})
@@ -313,9 +303,13 @@ def main():
     check("EV-5", "event cursors advanced and were bounded", not est["stuck"] and est["complete"],
           cursors=est["cursors"], pages=est["pages"])
 
-    adapters = run_adapters(pages, events)
+    adapters = run_adapters(pages, events, own)
     doc["adapters"] = adapters
-    check("AD-CAT", "projectCatalog projects real sessions without duplicate emission",
+    mapped = adapters.get("mapped", {})
+    check("AD-MAP", "real mapping keeps every provider session with an id and no invented identity",
+          mapped.get("sessions") == walk["items"] and mapped.get("withoutId") == 0,
+          mapped=mapped)
+    check("AD-CAT", "projectCatalog projects the mapped real sessions without duplicate emission",
           adapters.get("direct", {}).get("sessionCount") == walk["items"], direct=adapters.get("direct"))
     check("AD-DISCOVER", "discoverCatalog walks the real cursors to the same catalog",
           adapters.get("discover", {}).get("ok") is True, discover=adapters.get("discover"))

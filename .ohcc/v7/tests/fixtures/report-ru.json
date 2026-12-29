@@ -1,0 +1,23 @@
+{
+  "project": {"id": "cc-77", "repository": "owner/repo", "branch": "ohcc-v7-development", "execution": "FINISHED", "sandbox": "READY"},
+  "reason": "OpenHands подтвердил завершение поручения; приёмка отдельно",
+  "report": {
+    "state": "REPORTED",
+    "stage": "engineering",
+    "testedCommit": "f17c0d2b3a4c5d6e7f8091a2b3c4d5e6f7081920",
+    "percent": 72,
+    "pass": 18,
+    "fail": 1,
+    "total": 25,
+    "summary": "Реализованы отчёты, этапы и привязка к сборке",
+    "issues": ["Не проверена живая доставка в Telegram"],
+    "lastDeveloperMessage": {"text": "Полный исходный ответ разработчика сохранён целиком."}
+  },
+  "previousPercent": 60,
+  "samePlan": true,
+  "delivery": "Отправлено",
+  "observedAt": "2026-12-29T10:00:00Z",
+  "retrievedAt": "2026-12-29T10:02:00Z",
+  "reportScope": "Только история остановки; версия и QA не подтверждены",
+  "answerScope": "Последний доступный ответ до остановки"
+}

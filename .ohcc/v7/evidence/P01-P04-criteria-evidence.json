@@ -240,7 +240,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "reconcileEvents accepted 502 real events from this session with zero duplicates and stable ordering.",
+      "evidence": "reconcileEvents accepted the real events of this session (614 at the latest read) with zero duplicates and stable ordering; the full developer answer is preserved after safe redaction (redact.mjs, 10 cases) with a sha256 digest and per-category redaction counts.",
       "gap": "Delivery to Telegram was not tested; content quality is a product criterion."
     },
     {
@@ -276,7 +276,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "History recovery adapter enforces per-page task id, non-empty id, advancing checkpoint and bounded pages; own-session history paging verified read-only (6 pages, 502 events, distinct ids).",
+      "evidence": "History recovery adapter enforces per-page task id, non-empty id, advancing checkpoint and bounded pages; own-session history paging verified read-only (7 pages / 614 events in the latest walk, distinct ids, sort held).",
       "gap": "Full cross-session history recovery in production is not proven."
     },
     {
@@ -303,8 +303,8 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "Result binding to stage and version is enforced by the handler guards covered in the 45 checks.",
-      "gap": "Not verified against the deployed stage data."
+      "evidence": "binding.mjs now binds a report to exactly one session, one stage of the approved plan and one build (commit + optional archive sha256), fail-closed with Russian errors; the pipeline entry boundStopReport() is covered by 11 targeted cases.",
+      "gap": "Not verified against the deployed stage/build data, and the deployed handler still uses the older report path (candidate only)."
     },
     {
       "id": "E01",
@@ -321,7 +321,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "Russian wording is used throughout the audited messages and error classifier.",
+      "evidence": "Panel and message render from one Russian field table (21 fields); a fixture test asserts every label and prose value is Russian and that unknown values read «не подтверждено/Не подтверждено» instead of stripping to English.",
       "gap": "Full linguistic review by the owner was not performed."
     },
     {
@@ -366,8 +366,8 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "The full source answer is preserved by the delivery adapter contract (unit-covered).",
-      "gap": "Real Telegram message body not delivered."
+      "evidence": "The full source answer is no longer truncated: redact.mjs keeps the whole text (9648 chars in the fixture test) and only replaces 10 secret categories, with rawSha256 and redaction counts stored; the message renderer emits the whole preserved text.",
+      "gap": "Real Telegram message body not delivered; chunking of long reports is only unit-covered."
     },
     {
       "id": "E08",
@@ -384,7 +384,7 @@
       "status": "OPEN",
       "phase": "P04",
       "in_scope": true,
-      "evidence": "Phase and stage model is exercised by monitor/readiness checks (14+15).",
+      "evidence": "Phase and stage model is exercised by monitor/readiness checks (14+15) and a reported stage must belong to the approved plan before a report is bound.",
       "gap": "Deployed stage data not read."
     },
     {

@@ -174,6 +174,8 @@ step N02 "isolated handler checks RC18/candidate/catalog/restore (45)" node .ohc
 step N03 "P02 catalog projection (22)" node .ohcc/v7/tests/catalog.test.mjs
 step N04 "P03/P04 monitor and readiness API (14)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
 step N05 "P04 readiness fixtures (15)" node .ohcc/v7/tests/readiness.test.mjs
+step N06 "P03 full-source redaction and report binding (19)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
+step N07 "P03/P04 panel parity and real provider mapping units (21)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"

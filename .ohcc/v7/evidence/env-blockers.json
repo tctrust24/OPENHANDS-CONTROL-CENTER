@@ -1,6 +1,6 @@
 {
   "schema": "ohcc.blockers.v1",
-  "generated": "2026-12-29T16:20Z",
+  "generated": "2026-12-29T16:26Z",
   "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
   "blockers": [
     {
@@ -39,6 +39,10 @@
     "Deployed /health read-only: version 6.0-RC18, commands 25, policy APPROVED_ONLY - equal to the repository VERSION and COMMANDS registry.",
     "Full pagination of the provider conversation list (3 pages, 28 sessions) and of this session's own event history (6 pages, 502 events): no duplicate ids, no stuck cursor, TIMESTAMP_DESC order held.",
     "Candidate adapters validated against real provider data: projectCatalog 28 sessions -> 12 projects; discoverCatalog replayed the real cursors to the same catalog; reconcileEvents accepted 502 events, deduped a full replay and flagged a conflicting duplicate.",
-    "Two defects in the developer verification tool itself were found and fixed (event page bound too small; adapter replay compared the wrong cursor)."
+    "Two defects in the developer verification tool itself were found and fixed (event page bound too small; adapter replay compared the wrong cursor).",
+    "P03 full source report preservation: redact.mjs keeps the whole answer (no 16000-char cut) and replaces 10 credential categories; 10 targeted cases, digest and counts stored.",
+    "P03/P04 stage, build and session binding implemented fail-closed (binding.mjs) and exposed through boundStopReport(); 11 targeted cases, Russian rejection messages.",
+    "P04 panel parity: panel JSON and Telegram text render from one 21-field Russian table; fixture test asserts exact equality and Russian wording.",
+    "P02/P03 real provider mapping: provider-map.mjs is the single mapping and is what the live read-only adapter check exercises (25/25 checks on real data)."
   ]
 }

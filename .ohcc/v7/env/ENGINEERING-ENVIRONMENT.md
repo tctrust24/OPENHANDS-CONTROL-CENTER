@@ -195,3 +195,30 @@ Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes o
 `/app-conversations/search` and `/conversation/{id}/events/search`, pagination advancing
 without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
 `execution_status`, `sandbox_status`) present. No token, title or event payload is stored.
+
+## 10. Targeted P03/P04 checks (no bootstrap, no full matrix)
+
+```bash
+bash .ohcc/v7/env/targeted-checks.sh <stamp>     # 7 steps, exit 0
+```
+
+Runs only the code paths changed in the current step and writes
+`.ohcc/v7/evidence/p03-p04-targeted-<stamp>.json` plus per-step logs. Current coverage:
+full-source redaction (10 cases), stage/build/session binding and the bound report pipeline
+(11), panel parity with Russian fixtures (9), real provider mapping units (12), the legacy
+report projection regression (9), the RC18 handler regression (45 checks) and the Deno
+typecheck of the changed tree.
+
+Candidate modules added for P03/P04:
+
+| module | purpose |
+| --- | --- |
+| `v7/redact.mjs` | keeps the whole developer answer, replaces 10 credential categories, returns per-category counts and a sha256 digest |
+| `v7/reports.mjs` | one Russian field table feeds both the panel projection and the Telegram text, so they cannot drift |
+| `v7/binding.mjs` | fail-closed binding of a report to one session, one approved stage and one build |
+| `v7/report-pipeline.mjs` | `boundStopReport()` = preserved report + binding in one call |
+| `v7/provider-map.mjs` | the single mapping from raw provider payloads to the candidate domain; used by the live read-only check, not a script-side copy |
+
+`adapter-check.mjs` now feeds the **raw** provider items through `provider-map.mjs` and then
+through the real adapters, so the live check exercises the same mapping the candidate uses.
+The fixtures under `.ohcc/v7/tests/fixtures/` are synthetic and labelled as such.
