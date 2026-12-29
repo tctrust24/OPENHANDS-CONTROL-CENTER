@@ -1,3 +1,4 @@
+import {verifyArchive} from "./v7/builds.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
@@ -1806,5 +1807,15 @@ Deno.serve(async (req: Request) => {
 
 
 async function includeBuildWithAncestry(current:any,repository:string,buildSha:string,version:string,at:string){
+ const p={repository};
+ const manifest=await repoFile(p,".ohcc/builds.json",buildSha);
+ const entries=manifest?.entries;
+ if(!Array.isArray(entries))throw Error("G09: реестр сборок отсутствует");
+ const matches=entries.filter((e:any)=>e.testedCommit===buildSha&&e.version===version&&e.channel==="TEST");
+ if(matches.length!==1)throw Error("G09: сборка не подтверждена");
+ const entry=matches[0];
+ if(!/^[a-f0-9]{64}$/.test(entry.sha256)||!Number.isSafeInteger(entry.crc32)||!entry.fileHashes)throw Error("G09: манифест не подтверждён");
+ const archive=await v7Artifact(p,"builds/ohcc-test.zip",buildSha);
+ if(!archive||archive.hash!==entry.sha256||!(await verifyArchive(entry,archive.bytes)).ok)throw Error("G09: архив не прошёл проверку");
  return await v7IncludeVerifiedBuild(current,{repository,buildSha,version,at,verify:(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,async (r:string,p:string)=>githubJson({repository:r},p,true))});
 }
