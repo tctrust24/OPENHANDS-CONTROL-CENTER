@@ -1,0 +1,31 @@
+{
+  "evidence": {
+    "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+    "commit": "7b8317f92e8b45f645fe7335d0fb55b34f040688",
+    "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
+    "blob": "5e35a30330fa6f58ad27cb758bd0272a66ce4c7b"
+  },
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "findings": [
+    "index.ts does not reference boundStopReport or provider-map.mjs",
+    "bindReport allows absent plan and build",
+    "SHA syntax alone does not establish GitHub identity"
+  ],
+  "backup": {
+    "procedureBlob": "709cdba257063660e364d926646d88e7f8a73552",
+    "remaining": [
+      "deployed frontend exact bytes",
+      "complete schema and configuration manifest",
+      "secret continuity without export"
+    ]
+  },
+  "accepted": 5,
+  "total": 109
+}
