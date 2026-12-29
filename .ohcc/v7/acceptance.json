@@ -232,9 +232,10 @@
     {
       "id": "D07",
       "requirement": "Различать доставку и выполнение",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN."
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN.",
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
       ]
     },
     {
@@ -262,8 +263,10 @@
     {
       "id": "E03",
       "requirement": "Результаты тестирования",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+      ]
     },
     {
       "id": "E04",
