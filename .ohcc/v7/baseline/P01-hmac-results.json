@@ -1,50 +1,7 @@
 {
   "runtime": "Node.js v22.16.0",
-  "method": "Executed locally with native WebCrypto and independent createHmac signing; manually transcribed RC18 functions, not full Deno route",
-  "scriptSha256": "13064e1ceeff33b50fe82d0a53b27be6964c01a2a85e86aece9cb8628820673a",
-  "tests": [
-    {
-      "id": "valid",
-      "actual": true,
-      "expected": true,
-      "pass": true
-    },
-    {
-      "id": "wrong-owner",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    },
-    {
-      "id": "expired",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    },
-    {
-      "id": "future",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    },
-    {
-      "id": "wrong-key",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    },
-    {
-      "id": "tampered",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    },
-    {
-      "id": "duplicate",
-      "actual": false,
-      "expected": false,
-      "pass": true
-    }
-  ],
+  "method": "Actually executed in local container using native WebCrypto and independent createHmac; manually transcribed RC18 functions, not full Deno route",
+  "stdout": "valid true PASS\nwrong-owner false PASS\nexpired false PASS\nfuture false PASS\nwrong-key false PASS\ntampered false PASS\nduplicate false PASS",
+  "exitCode": 0,
   "productionChanged": false
 }
