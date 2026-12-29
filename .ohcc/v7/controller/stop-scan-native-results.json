@@ -1,0 +1,36 @@
+{
+  "base": "452459d5c6d049e289a3cf2716b8190e141a8246",
+  "handlerBlob": "010a2f01116972ac66bda0c23e0e92ce92ea25e8",
+  "patch": "7c1c77b9bb2f97bfdc29f44390347b1f1a3f0616",
+  "otherPatches": [
+    "d4dc54d8ffbc617e67520f9fc2f05467282557a3",
+    "c8e7913f1163a06f8252ea3101db068973438e2b",
+    "4e8b11a905d3c1aa102217b4e1924a36b4a34279"
+  ],
+  "notebook": "c8605033a36908650e316dfa63c3c1188b9124a3",
+  "environment": "Free Google Colab CPU, Deno 2.9.10, PostgreSQL 16.16, PostgREST 12.2.3; loopback only, synthetic external upstream, runtime disconnected",
+  "denoCheck": "PASS",
+  "node": 8,
+  "sql": 7,
+  "nativeRest": 4,
+  "actualSqlChecks": [
+    "commits first event page and scan state together",
+    "stale scan revision cannot persist or advance",
+    "global cursor CAS fences second stop",
+    "conflicting event rolls back entire scan page",
+    "resumed page deduplicates replay and counts observed events exactly",
+    "already-built report cannot be rescanned",
+    "service role only mutation"
+  ],
+  "actualRestChecks": [
+    "native REST commits first eight pages without delivering an incomplete report",
+    "actual 503 leaves durable cursor after ten pages",
+    "real Deno and PostgREST resume 3000 events beyond previous cap",
+    "no duplicate report after resumable recovery"
+  ],
+  "markers": [
+    "OHCC_STOP_SCAN_NATIVE_PASS 4",
+    "OHCC_STOP_SCAN_INTEGRATION_FINISHED"
+  ],
+  "limits": "Controlled external fixture, not real provider outage; external provider read-only evidence shows 2170 events before. Maximum 2048 pages is explicit fail-closed guard. Activate OHCC_V7_RESUMABLE_SCAN_ENABLED only after staging migration and independent acceptance; no deployment. D05 full cross-session history, provider cursor invalidation and actual Telegram send remain OPEN."
+}
