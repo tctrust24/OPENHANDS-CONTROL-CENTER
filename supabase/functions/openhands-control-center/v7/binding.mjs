@@ -44,8 +44,8 @@ export const BINDING_CODES = {
 export function evaluateBinding({session, project, notice, report, plan, build} = {}) {
   const identity = [], qa = [];
   const deny = (bucket, code) => bucket.push({code, message: BINDING_CODES[code]});
-  const sessionId = normalizeId(session ?? project?.id ?? notice?.task_id ?? report?.taskId);
-  if (!sessionId || !ID.test(sessionId)) deny(identity, "SESSION_MISSING");
+  const sessionId = normalizeId(session ?? project?.id);
+  if (!sessionId || !ID.test(sessionId) || !project?.repository) deny(identity, "SESSION_MISSING");
   else {
     for (const other of [session, project?.id, report?.taskId, notice?.task_id]) {
       if (other != null && normalizeId(other) !== sessionId) { deny(identity, "FOREIGN_SESSION"); break; }
