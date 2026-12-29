@@ -117,3 +117,47 @@ F05/F10 prerequisites are implemented in `v7/readiness.mjs` without changing the
 - `publication` is a distinct state `DENIED` (no approved plan, default deny) / `BLOCKED` (criteria failed or not passed, missing independent or release review, missing or unverified visual evidence) / `READY`; `publicationReady` is derived from it. Full PASS for F05 stays with approved-render QA (P05) and for F10 with artifact QA (P08).
 
 Evidence: full matrix 14 steps / 189 assertions / 0 failed. REST: reviewed FAIL → CONTRADICTORY over real PostgREST (reviews are append-only for the QA role: no UPDATE/DELETE grant), digest mismatch → QA_DIGEST_UNVERIFIED, review outside the stage → QA_CRITERION_MISMATCH, version mismatch → VERSION_UNVERIFIED, F05/F10 publication state and visual tracking. Handler harness adds 8 QA/version/monitor checks. Candidate handler blob `14428d152e62…` (pins updated). Acceptance untouched: 5 PASS / 104 OPEN.
+
+## Seventh session: integrated strict QA, queue reconciliation, evidence attribution (2026-12-29)
+
+Integrated commit `192e376` (independently tested) was merged fast-forward: stage criteria must be
+non-empty, duplicate-free and equal in count to the filtered list, and any second review for the
+same criterion - even an identical one - makes QA `CONTRADICTORY`.
+
+**Queue SENDING owner reconciliation** (`v7/queue.mjs`, `v7_reconcile_sending`, handler action
+`v7_reconcile_queue`): a reserved SENDING row has no automatic path back to PENDING. The owner
+chooses `CONFIRM_SENT`, `RETRY` or `ABANDON`; `RETRY` additionally requires an attestation that the
+message is absent from the chat, otherwise the RPC raises. `claimed_at` records the reservation, the
+read-only mode of the action lists stale SENDING rows and never mutates them.
+
+Real isolated PostgreSQL 17 (`DB2`, 10 checks): claim reserves with a timestamp; blind RETRY is
+refused and leaves the state untouched; an invalid decision is refused; attested RETRY returns
+PENDING with backoff; reconciliation ignores non-SENDING rows; owner confirm closes report, notice
+and queue item; a Telegram outage is recorded as UNCERTAIN, removed from the queue and never
+pending again; a new stop after the outage is delivered normally; a two-hour-old SENDING row is
+never reclaimed by the pending query.
+
+**Rollback manifest** (`RM1`): `.ohcc/v7/evidence/rollback-manifest.json` lists 34 components with
+sha256 and git blobs, the pinned RC18/RC8/legacy DDL identities and the R01/R02 restore steps. It
+states `secrets_included: false` and `production_writes: none`, and the generator refuses to write
+the file if a credential marker appears. The deployed rollback itself is still NOT rehearsed.
+
+**Evidence attribution corrected.** The d0808 run recorded commit `8422ba1` while its tested content
+was an uncommitted working tree; it is now marked `SUPERSEDED` with that reason and points at the
+authoritative run. Runs now snapshot the tested tree before any step rewrites evidence:
+`commit`, `base_commit`, `worktree_dirty`, `worktree_fingerprint` and per-file `tested_blobs`
+(61 files). d0809 failed only on a stale handler blob pin in the ENV step (tooling defect, fixed in
+`af52b76`); d0810/d0811 were superseded by the corrected assertion counter and by the start-time
+snapshot.
+
+Authoritative run `d0812` at commit `01ebef5`: 17 steps, 277 assertions, 0 failed, `worktree_dirty:
+false`, fingerprint `d804d53dc162…`, handler blob `9511eabcbc69…`. REST negatives added and passing:
+identical duplicate review -> CONTRADICTORY, malformed plan stage criteria (duplicate id, empty
+stage) rejected, plus the existing digest, foreign-criterion, version and publication checks.
+
+**Version manifest**: `.ohcc/v7/VERSION-MANIFEST-OPTIONS.md` proposes three options (root
+`package.json`, `.ohcc/version.json`, signed release object) with a recommendation and explicitly
+leaves the decision to the owner. No global default was imposed; the check stays fail-closed.
+
+F05/F10 stay OPEN with their P04 prerequisites passing (readiness fixtures 20, REST publication
+state). Acceptance untouched: 5 PASS / 104 OPEN; P05-P09 frozen.

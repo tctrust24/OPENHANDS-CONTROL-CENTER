@@ -1,9 +1,0 @@
-PASS archived option visible but disabled
-PASS default primary unselected
-PASS 100 priority choices
-PASS exact approved synthetic selection
-PASS saved primary and priority displayed
-PASS no horizontal overflow at mobile width
-PASS no renderer errors or unmocked requests
-PASS v7 preview opt-in only
-{"passed":8,"scope":"actual Chromium UI; intercepted synthetic Telegram and REST; no production"}
