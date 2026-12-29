@@ -75,12 +75,12 @@ export function connectionState(observed = {}) {
 
 /** L03/L05/L06: nothing is invented when the provider exposes no quota or cost route. */
 export function quotaState(observed = null) {
-  if (observed == null) return {state: "UNOBSERVED", remaining: null, note: "Провайдер не отдал квоту: значение не подменяется нулём"};
+  if (typeof observed !== "number" || !Number.isFinite(observed) || observed < 0) return {state: "UNOBSERVED", remaining: null, note: "Провайдер не отдал квоту: значение не подменяется нулём"};
   return {state: "OBSERVED", remaining: observed, note: null};
 }
 
 export function costState({apiConfirmed = false, amount = null} = {}) {
-  if (!apiConfirmed) return {state: "NOT_OBSERVABLE", eur: null, note: "Расходы подтверждённым API не получены"};
+  if (apiConfirmed !== true || typeof amount !== "number" || !Number.isFinite(amount) || amount < 0) return {state: "NOT_OBSERVABLE", eur: null, note: "Расходы подтверждённым API не получены"};
   return {state: "CONFIRMED", eur: amount, note: null};
 }
 
