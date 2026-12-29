@@ -1,0 +1,4 @@
+import {engineeringDispatch} from "./engineering-dispatch.mjs";
+import assert from "node:assert/strict";
+const check=(a,b)=>assert.equal(a,b);
+const p={repository:"a/b",taskId:"t",approved:true,locks:true,stopGate:true,standard:{ok:true},design:{approved:true},control:{ok:true},criteria:["X99"],stages:[{id:"P01",team:"ANALITIKA",criteria:["X99"],directions:["D01"]}]};const q={project:"p",repository:"a/b",taskId:"t",team:"ANALITIKA",stage:"P01"};const src=p=>({loadApprovedPackage:async()=>p,getTaskState:async()=>"FINISHED"});check((await engineeringDispatch(q,src(p))).ok,false);check((await engineeringDispatch(q,src({...p,criteria:["C01"],stages:[{...p.stages[0],criteria:["C01"]}]}))).ok,true);

@@ -1,3 +1,6 @@
+import {verifyArchive} from "./v7/builds.mjs";
+import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
+import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
@@ -1723,6 +1726,55 @@ Deno.serve(async (req: Request) => {
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
       return json(await v7Progress(body));
     }
+    if(body.action==="v7_engineering_approve"){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true"||!writesEnabled())return fail("Утверждение отключено",403);
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      if(p.identityConflict||p.archived||!p.repository||!p.branch||p.execution!=="FINISHED")return fail("Среда не допущена",409);
+      const head=await githubHead(p);
+      const artifact=await v7Artifact(p,".ohcc/engineering-package.json",head);
+      if(!artifact||body.approved!==true||body.head!==head||body.digest!==artifact.hash)return fail("Подтвердите точный пакет и SHA256",409);
+      const pkg=JSON.parse(new TextDecoder().decode(artifact.bytes));
+      if(pkg.repository!==p.repository||pkg.taskId!==p.id||pkg.locks!==true||pkg.stopGate!==true)return fail("Пакет не соответствует среде",409);
+      const decision=await engineeringDispatch({project:p.repository,repository:p.repository,taskId:p.id,team:pkg.stages?.[0]?.team,stage:pkg.stages?.[0]?.id},{loadApprovedPackage:async()=>({...pkg,approved:true}),getTaskState:async()=>{const current=v7Session(await rawProject(p.id));return current.identityConflict||current.repository!==p.repository||current.branch!==p.branch?"UNKNOWN":current.execution;}});
+      if(!decision.ok||await githubHead(p)!==head)return fail("Пакет не прошёл допуск",409);
+      await db("ohcc_v7_approved_plans",{on_conflict:"project_key,branch,plan_hash"},"POST",{project_key:p.repository.toLowerCase(),branch:p.branch,plan_hash:artifact.hash,owner_id:OWNER_ID},"resolution=ignore-duplicates,return=representation");
+      const rows=await db("ohcc_v7_approved_plans",{project_key:"eq."+p.repository.toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+artifact.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+      return json({ok:rows.length===1,head,digest:artifact.hash,previewOnly:true});
+    }
+    if(body.action==="v7_engineering_preview"){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      if(p.identityConflict||p.archived||!p.repository||!p.branch)return fail("Идентичность не подтверждена",409);
+      const head=await githubHead(p);
+      const packageFile=await v7Artifact(p,".ohcc/engineering-package.json",head);
+      if(!packageFile)return fail("Инженерный пакет отсутствует",409);
+      const packageData=JSON.parse(new TextDecoder().decode(packageFile.bytes));
+      let progress:any=null;
+      const result=await engineeringDispatch({project:p.repository,repository:p.repository,taskId:p.id,team:body.team,stage:body.stage},{
+        isStageAccepted:async(stageId:string)=>{
+          progress??=await v7Progress({id:p.id,action:"v7_progress"});
+          if(progress.head!==head||progress.state!=="REPORTED"||progress.planHash!==packageData.planHash||!Array.isArray(progress.rows))return false;
+          const stage=packageData.stages?.find((x:any)=>x.id===stageId);
+          if(!Array.isArray(stage?.criteria)||!stage.criteria.length)return false;
+          const rows=progress.rows.filter((r:any)=>r.stage===stageId);
+          return rows.length===stage.criteria.length&&stage.criteria.every((id:string)=>rows.filter((r:any)=>r.id===id&&r.state==="PASS").length===1);
+        },
+        loadApprovedPackage:async()=>{
+          const artifact=packageFile;
+          const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+p.repository.toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+artifact.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+          if(approvals.length!==1)return null;
+          const pkg=JSON.parse(new TextDecoder().decode(artifact.bytes));
+          return {...pkg,approved:true};
+        },
+        getTaskState:async()=>{const current=v7Session(await rawProject(p.id));return current.identityConflict||current.repository!==p.repository||current.branch!==p.branch?"UNKNOWN":current.execution;}
+      });
+      return json({...result,head,previewOnly:true});
+    }
+    if(body.action==="v7_confirmed_branch"){
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      const branch=await confirmedBranch(p,githubHead,(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,(r:string,path:string)=>githubJson({repository:r},path)));
+      return json({ok:branch!==null,branch});
+    }
     if(body.action==="v7_stop_report"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const data=await structuredReport(String(body.id||""));
@@ -1769,5 +1821,15 @@ Deno.serve(async (req: Request) => {
 
 
 async function includeBuildWithAncestry(current:any,repository:string,buildSha:string,version:string,at:string){
+ const p={repository};
+ const manifest=await repoFile(p,".ohcc/builds.json",buildSha);
+ const entries=manifest?.entries;
+ if(!Array.isArray(entries))throw Error("G09: реестр сборок отсутствует");
+ const matches=entries.filter((e:any)=>e.testedCommit===buildSha&&e.version===version&&e.channel==="TEST");
+ if(matches.length!==1)throw Error("G09: сборка не подтверждена");
+ const entry=matches[0];
+ if(!/^[a-f0-9]{64}$/.test(entry.sha256)||!Number.isSafeInteger(entry.crc32)||!entry.fileHashes)throw Error("G09: манифест не подтверждён");
+ const archive=await v7Artifact(p,"builds/ohcc-test.zip",buildSha);
+ if(!archive||archive.hash!==entry.sha256||!(await verifyArchive(entry,archive.bytes)).ok)throw Error("G09: архив не прошёл проверку");
  return await v7IncludeVerifiedBuild(current,{repository,buildSha,version,at,verify:(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,async (r:string,p:string)=>githubJson({repository:r},p,true))});
 }

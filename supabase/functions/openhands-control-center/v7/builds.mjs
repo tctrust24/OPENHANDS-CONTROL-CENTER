@@ -130,16 +130,15 @@ export async function buildEntry({channel, bytes, testedCommit, version, qaRepor
   if (channel !== "TEST" && channel !== "STORE") throw Error("CHANNEL_UNKNOWN: " + channel);
   if (!/^[a-f0-9]{40}$/.test(String(testedCommit ?? ""))) throw Error("COMMIT_UNVERIFIED: сборка не привязана к протестированной версии");
   if (!/^\d+\.\d+\.\d+/.test(String(version ?? ""))) throw Error("VERSION_UNVERIFIED");
-  if (head != null) {
-    if (!/^[a-f0-9]{40}$/.test(String(head))) throw Error("HEAD_UNVERIFIED");
-    if (head !== testedCommit && ancestryVerified !== true) throw Error("BUILD_ANCESTRY_UNVERIFIED");
-  }
+  if (head == null) throw Error("BUILD_HEAD_UNVERIFIED");
+  if (!/^[a-f0-9]{40}$/.test(String(head))) throw Error("HEAD_UNVERIFIED");
+  if (head !== testedCommit) throw Error("BUILD_ANCESTRY_UNVERIFIED");
   const archive = await extractArchive(bytes);
   const missing = REQUIRED.filter(name => !archive.files.some(f => f.name === name));
   if (missing.length) throw Error("ARCHIVE_INCOMPLETE: " + missing.join(", "));
   return {
     channel, version, testedCommit, builtAt: builtAt ?? null,
-    ancestry: head == null ? "UNPROVEN" : head === testedCommit ? "SAME_COMMIT" : "VERIFIED_DESCENDANT",
+    ancestry: "SAME_COMMIT",
     file: channel === "TEST" ? "ohcc-test.zip" : "ohcc-store.zip",
     size: bytes.length, sha256: await sha256(bytes), crc32: crc32(bytes),
     files: archive.count, fileHashes: Object.fromEntries(archive.files.map(f => [f.name, f.sha256])),

@@ -175,28 +175,31 @@ open(p, 'wb').write(bytes(b))
     assert.deepEqual(bad.problems, ['entry:QA-REPORT.md']);
   });
 
-  await check('QA-017', 'a build from another head needs proven ancestry and says which kind it has', async () => {
+  await check('QA-017', 'an archive must come from exactly the tested revision; no other head is accepted', async () => {
     const commit = 'd'.repeat(40), head = 'f'.repeat(40);
     await assert.rejects(() => buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0', head}), /BUILD_ANCESTRY_UNVERIFIED/);
-    const descendant = await buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0', head, ancestryVerified: true});
-    assert.equal(descendant.ancestry, 'VERIFIED_DESCENDANT');
-    const bare = await buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0'});
-    assert.equal(bare.ancestry, 'UNPROVEN');
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0', head, ancestryVerified: true}), /BUILD_ANCESTRY_UNVERIFIED/, 'a descendant is not the tested revision');
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0'}), /BUILD_HEAD_UNVERIFIED/);
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0', head: 'abc'}), /HEAD_UNVERIFIED/);
+    const exact = await buildEntry({channel: 'TEST', bytes: real, testedCommit: commit, version: '7.0.0', head: commit});
+    assert.equal(exact.ancestry, 'SAME_COMMIT');
   });
 
   const {includeVerifiedBuild} = await import('../../../supabase/functions/openhands-control-center/v7/defects.mjs');
   await check('QA-020', 'the handler path for a build refuses a foreign repository and an unproven descendant', async () => {
-    const defect = {state: 'VERIFIED', repository: 'a/b', fixCommit: fix, history: []};
+    const defect = {state: 'VERIFIED', repository: 'a/b', fixCommit: fix, qaEvidence: {suite: 'QA', at: '2026-12-29T00:00:00Z'}, history: []};
     const calls = [];
     const verify = async (repo, base, head) => { calls.push([repo, base, head]); return true; };
     assert.equal((await includeVerifiedBuild(defect, {repository: 'a/b', buildSha: fix, version: '7.0.1', verify})).state, 'IN_BUILD');
-    assert.deepEqual(calls, [], 'the fix commit itself needs no provider round trip');
+    assert.deepEqual(calls, [['a/b', fix, fix]], 'even the identical commit is confirmed with the provider');
     assert.equal((await includeVerifiedBuild(defect, {repository: 'a/b', buildSha: other, version: '7.0.1', verify})).state, 'IN_BUILD');
-    assert.deepEqual(calls, [['a/b', fix, other]]);
+    assert.deepEqual(calls, [['a/b', fix, fix], ['a/b', fix, other]]);
     await assert.rejects(() => includeVerifiedBuild(defect, {repository: 'a/c', buildSha: other, version: '7.0.1', verify}), /ANCESTRY_UNVERIFIED/);
     await assert.rejects(() => includeVerifiedBuild(defect, {repository: 'a/b', buildSha: other, version: '7.0.1', verify: async () => false}), /ANCESTRY_UNVERIFIED/);
     await assert.rejects(() => includeVerifiedBuild(defect, {repository: 'a/b', buildSha: other, version: '7.0.1', verify: async () => { throw Error('offline'); }}), /offline/);
     await assert.rejects(() => includeVerifiedBuild(defect, {repository: 'a/b', buildSha: other, version: '7.0.1'}), /ANCESTRY_UNVERIFIED/);
+    await assert.rejects(() => includeVerifiedBuild({...defect, qaEvidence: null}, {repository: 'a/b', buildSha: other, version: '7.0.1', verify}), /DEFECT_FIX_COMMIT_UNVERIFIED/);
+    await assert.rejects(() => includeVerifiedBuild({...defect, state: 'FIXED'}, {repository: 'a/b', buildSha: other, version: '7.0.1', verify}), /DEFECT_FIX_COMMIT_UNVERIFIED/);
   });
 
   // ---------------------------------------------------------------- server Git ancestry

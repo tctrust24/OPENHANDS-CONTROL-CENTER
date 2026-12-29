@@ -1,0 +1,733 @@
+{
+  "version": "7.0",
+  "approved": "2026-12-29",
+  "total": 109,
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/baseline/VERIFICATION.json",
+        "commit 4e26b237c982a1da5b542358028efd5d72dce7bf"
+      ]
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "status": "OPEN",
+      "evidence": [
+        "commit 7eec8ce70895d99fbf519d5498b98343bab7ae77: development branch exact RC18; main not yet synchronized"
+      ]
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual disposable SQL rollback and earlier exact RC18 source restore; complete deployment rollback remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual Colab backup/restore and exact RC18 backend + pinned RC8 frontend rollback PASS; deployed schema/frontend identity and full production rollback remain OPEN."
+      ]
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno rejects unauthorized requests, prior synthetic HMAC checks; real credential continuity remains OPEN."
+      ]
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/controller/controller-active-guard-results.json (42e518dc460b0a96bf290bc20bcfb346fbd0c585): independent 11/11 native Deno HTTP on 24d83afdf22a5a26e61d51c63d2856ae919b66af; active lifecycle states and duplicate/owner negative checks; no external writes. Revalidate upon handler changes; not deployment approval.",
+        ".ohcc/v7/baseline/P01-guard-results.json: baseline sibling and pagination safeguards.",
+        "Independent re-run 11/11 on 08b9554eb5b3ed7fea027750f4938b17b5ab7cda and after redaction change 452459d5c6d049e289a3cf2716b8190e141a8246: node Deno shim, synthetic read-only upstreams; native re-run requested from developer.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Active guard 11/11."
+      ]
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native health, default flags and earlier RC18 regression PASS; full deployed compatibility remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual restored RC18 monitor behavior and Chromium catalog PASS; complete deployed compatibility remains OPEN."
+      ]
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Previous Chromium archived option and active selection tests; complete provider discovery remains OPEN."
+      ]
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Synthetic provider identity and real verified preference REST persistence; live identity remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified pinned branch/file Git blob and bytes; OpenHands identity schema advertised. Candidate live integration remains OPEN."
+      ]
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Missing owner confirmation denied; exact synthetic GitHub head persisted; actual provider evidence remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Actual GitHub connector retrieved exact pinned file, consistent Git hash; live candidate identity binding remains OPEN."
+      ]
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Provider fixture catalog loaded through actual Deno; complete live pagination remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands schema 1.116.2 confirms page_id/limit/items/next_page_id contract; authenticated multi-page catalog remains OPEN."
+      ]
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved select -> actual PostgREST/PostgreSQL -> GET catalog -> Chromium displays saved developer. This criterion tests selection/persistence, not live provider identity (B02/B03 remain OPEN)."
+      ]
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved priority 100 persisted and displayed by Chromium; prior PostgreSQL invalid 0 and API 0/101 denied."
+      ]
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual stored history retrieved in Chromium for synthetic provider, full live session history remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands EventPage schema confirms advertised history route and parameters; authenticated complete history remains OPEN."
+      ]
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands cursor contract agrees with cloud history retrieval; actual multi-page recovery remains OPEN.",
+        ".ohcc/v7/controller/stop-scan-native-results.json (a9b7ad3249750b6768294d41a9b46f22fc392f8f): independent native restoration of 3000 events across 60 pages, 503 durable continuation, SQL transactional CAS and no duplicate delivery; 8 Node +7 PostgreSQL+4 native REST checks PASS. Actual OpenHands read-only pagination previously verified on 2170 records, test provider outage controlled. Isolated candidate only; activation after migration and integration; D05 and real Telegram transport remain OPEN."
+      ]
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN.",
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+      ]
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno queue/defer/recovery/one simulated Telegram delivery; real Telegram remains OPEN."
+      ]
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Russian history rendered in actual Chromium; full report readability remains OPEN."
+      ]
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "status": "PASS",
+      "evidence": [
+        "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+      ]
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Chromium retrieved report and events through real Deno/PostgREST; complete live content parity remains OPEN.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Actual Deno report response full text equality with rendered report, real Chromium 5/5 including complete raw text equality, tail/redaction and delivery status. Narrow panel parity criterion on tested candidate; actual Telegram transport remains E01/D07 open."
+      ]
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "status": "OPEN",
+      "evidence": [
+        "P04 prerequisite: readiness tracks visual criteria separately (visual.ids/missing/unverified) and publication is blocked when visual evidence is missing or unverified; full PASS only after approved-render QA (P05).",
+        ".ohcc/v7/tests/readiness.test.mjs: 'F05 visual evidence tracked separately', 'F05 missing visual evidence fails closed'.",
+        ".ohcc/v7/tests/integration-real-rest.mjs: 'P04 F05/F10 publication state and visual tracking over REST'."
+      ]
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Fake digest/unattested review rejected; actual independent owner attestation remains OPEN."
+      ]
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual PostgREST/PostgreSQL saved progress snapshot, retrieved history used to calculate -33 point delta; Chromium receives persisted readiness snapshot."
+      ]
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN.",
+        ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN.",
+        "Independent native Deno/PostgreSQL/PostgREST tests: .ohcc/v7/controller/controller-integration-results.json (d6a20d1b9921c706316ed9b408dd785f9865da04), real contradictory reviews and server ceiling both fail closed. Integrated code on bc1573d, actual native CN1 and I01 logs (08b9554eb5b3ed7fea027750f4938b17b5ab7cda); 65/65 pinned files verified independently; independent exact handler Node re-run 34/34 including F08, no false PASS. Narrow criterion acceptance for candidate; not full external evidence/owner acceptance or deployment sign-off, F06 remains OPEN.",
+        ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Contradictory reviews and row ceiling fail closed on actual REST."
+      ]
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno/PostgREST: reviewed PASS became FAIL after controlled report regression, passed=0 and delta=-33; Chromium displays 0/3."
+      ]
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "status": "OPEN",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Publication remains locked even after synthetic accepted review; full readiness assessment remains OPEN.",
+        "P04 prerequisite: publication is a distinct state (DENIED/BLOCKED/READY); default DENY without an approved plan; missing release review, failed or open criteria and missing visual evidence block publication; full PASS only after P08 artifact QA.",
+        ".ohcc/v7/tests/readiness.test.mjs: 'F10 publication default deny', 'F10 missing release review blocks publication', 'F10 publication state is distinct'.",
+        ".ohcc/v7/tests/integration-real-rest.mjs: 'P04 F05/F10 publication state and visual tracking over REST'."
+      ]
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "status": "OPEN",
+      "evidence": []
+    }
+  ]
+}
