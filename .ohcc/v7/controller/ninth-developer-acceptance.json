@@ -1,0 +1,33 @@
+{
+  "build": "2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff",
+  "verification": "independent exact source re-run on Node 24.24.0",
+  "developer_run": {
+    "path": ".ohcc/v7/evidence/env-qa-20261229T180351Z.json",
+    "reported_assertions": 427,
+    "failed_steps": 0,
+    "source_pins": 65,
+    "matched": 65,
+    "scope": "developer's actual disposable environment, not independent full re-run"
+  },
+  "independent": {
+    "criteria_logic": 25,
+    "criteria_handler": 3,
+    "controller_criteria": 9,
+    "diagnostics_criteria": 8,
+    "builds_criteria": 8,
+    "total": 53,
+    "failed": 0,
+    "log": "==== criteria-logic\nPASS B01 catalog separates active, paused and archived sessions per project\nPASS B02 conflicting repository identity and missing branch are not accepted\nPASS B03 a report without plan hash, build and QA evidence is never bound\nPASS B04 discovery walks every page, rejects a repeated cursor and finds the projects\nPASS D01 the report carries the developer answer itself, not only a status\nPASS D02 the last session result and its summary are shown\nPASS D03 the stop reason is carried and the next action follows the state\nPASS D04 errors and blockers survive into the report and a build failure degrades honestly\nPASS D05 every session page is read and persisted before the next cursor is used\nPASS D06 recovery resumes from the durable checkpoint instead of restarting\nPASS D07 delivery state is separate from execution state\nPASS D08 stage, plan hash and tested commit are kept and the version is not substituted\nPASS E02 every report label and next action is Russian\nPASS E03 test results are shown, and unverified results are not invented\nPASS E05 readiness change is reported as a delta on the same plan only\nPASS E06 the next action is derived from the actual state\nPASS E07 the full source answer is preserved while credentials are removed\nPASS E08 panel and message use one field table\nPASS F01 the five preparation stages are ordered and the first incomplete one is next\nPASS F02 completed and remaining tasks are separated per stage\nPASS F03 function readiness is grouped by kind and stage\nPASS F08 unverified claims never count as readiness\nPASS F10 publication readiness is a separate state and fails closed\nPASS B02 the developer of every session is read from the provider and conflicts are flagged\nPASS A06 the model of every session is preserved read-only and never defaulted\n{\"criteria\":25,\"ids\":[\"B01\",\"B02\",\"B03\",\"B04\",\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"E02\",\"E03\",\"E05\",\"E06\",\"E07\",\"E08\",\"F01\",\"F02\",\"F03\",\"F08\",\"F10\",\"A06\"]}\n==== criteria-handler\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS A08 every legacy request keeps its status and shape on the candidate\nPASS A05 authorisation contract is unchanged and no credential literal is embedded\nPASS A04 launch stays a single owner-approved path and no new write route appeared\n{\"criteria\":3,\"ids\":[\"A08\",\"A05\",\"A04\"]}\n==== controller-criteria\nPASS I01 a finished phase advances to the next one without waiting an hour\nPASS I02 the team is chosen from the criterion block, not from a person\nPASS I03 an instruction can be addressed to a single criterion\nPASS I06 contradicting claims for one commit are detected deterministically\nPASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan\nPASS I08 LOCKS and STOP-GATE stop every production action\nPASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated\nPASS I10 the controller runs without any external AI\nPASS I04 a free-AI step is refused until the quota is confirmed\n{\"criteria\":9,\"ids\":[\"I01\",\"I02\",\"I03\",\"I06\",\"I07\",\"I08\",\"I09\",\"I10\",\"I04\"]}\n==== diagnostics-criteria\nPASS L01 every failure lands in one bounded redacted journal entry\nPASS L02 model authorisation failures are separated from owner authorisation\nPASS L03 quota and resource limits are classified and never invented\nPASS L04 connection health distinguishes failure from an unchecked connection\nPASS L05 cost is not observable without a confirmed API and is never zero-filled\nPASS L06 the analyzer stays closed until a free quota is confirmed\nPASS L07 a single confirmed profile is required and any fallback is refused\nPASS L08 every diagnostic code carries one Russian recommendation\n{\"criteria\":8,\"ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\"]}\n==== builds-criteria\nPASS K01 a build section entry is produced from a real archive\nPASS K02 the archive is current: it carries the tested commit and a version\nPASS K03 the build is bound to the tested version and its report\nPASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught\nPASS K05 TEST and STORE are separate channels and an unknown channel is refused\nPASS K06 the version history is newest first without duplicates\nPASS K07 the panel download link is stable and channel specific\nPASS K08 Telegram delivery is blocked without an authorised recipient\n{\"criteria\":8,\"ids\":[\"K01\",\"K02\",\"K03\",\"K04\",\"K05\",\"K06\",\"K07\",\"K08\"]}\n"
+  },
+  "reviewed_logs": [
+    ".ohcc/v7/evidence/env-qa-20261229T180351Z/PANEL1.log",
+    ".ohcc/v7/evidence/env-qa-20261229T180351Z/CN1.log",
+    ".ohcc/v7/evidence/env-qa-20261229T180351Z/I01.log",
+    ".ohcc/v7/evidence/env-qa-20261229T180351Z/DB2.log"
+  ],
+  "new_narrow_acceptance": [
+    "D07",
+    "E03"
+  ],
+  "limitations": "Synthetic upstreams; Telegram actual transport still OPEN. I/K/L module tests do not activate phases or prove integration. F01-F03 pending actual UI. Production untouched."
+}
