@@ -1,0 +1,3 @@
+PASS rollback manifest written with 35 hashed components
+PASS rollback manifest contains no secrets or credentials
+PASS rollback manifest records no production writes

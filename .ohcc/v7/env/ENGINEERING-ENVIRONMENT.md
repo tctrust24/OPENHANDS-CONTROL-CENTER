@@ -101,7 +101,7 @@ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and 
 
 | id | what it proves |
 | --- | --- |
-| ENV | pinned versions present, pinned source blobs unchanged (`a4e59e79` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
+| ENV | pinned versions present, pinned source blobs unchanged (`09214def` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
 | N01 | RC18 extracted unit regression, 11 cases |
 | N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
 | N03 | P02 catalog projection, 22 cases |
@@ -113,9 +113,21 @@ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and 
 | B01 | Chromium UI catalog, 8 checks, intercepted REST |
 | R01 | legacy monitoring DDL (cron call stripped), real backup and restore, staging SQL applied |
 | R02 | native Deno candidate lifecycle, then exact RC18 backend + pinned RC8 frontend restore, RC18 health, no duplicate report |
+| N08 | queue SENDING fencing units, 22 cases |
+| N09 | OHCC version manifest format, 12 cases |
+| B02 | Chromium owner reconciliation dialog, 9 checks, intercepted REST |
+| CN0 | dedicated disposable `ohcc_ctrl` database for the controller run |
+| CN1 | independent controller acceptance: 7 real PostgREST cases + 5 Chromium cases |
 
-Assertion counts in the JSON are normalised from the test output (`PASS` lines, `N PASS`
-summaries, `{"ok":true}` arrays, `[name, true]` arrays).
+Assertion counts in the JSON are normalised from the test output (`PASS`, `CONTROLLER PASS`
+and `FENCE PASS` lines, `N PASS` summaries, `{"ok":true}` arrays, `[name, true]` arrays).
+
+`CN1` runs the controller artifacts in `.ohcc/v7/controller/` natively: `controller-native.mjs`
+serves the real handler on `127.0.0.1:8000`, proxies `ohcc_v7_*` to PostgREST on `127.0.0.1:3000`
+against `ohcc_ctrl`, and drives `controller-browser.mjs` in Chromium. It is the last step because
+`CN0` clears every QA database before dropping the cluster-global roles.
+
+The full matrix currently reports 21 steps, 346 assertions, 0 failed.
 
 ## 6. Isolation and safety rules encoded in the scripts
 

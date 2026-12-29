@@ -37,9 +37,12 @@ export function redact(value, {maxChars = SAFETY_CAP} = {}) {
   }
   let truncated = false;
   if (text.length > maxChars) {
-    text = text.slice(0, maxChars);
+    const sanitizedLength = text.length;
+    const marker = ` …[обрезано: лимит ${maxChars} симв., исходный очищенный текст ${sanitizedLength} симв.]`;
+    let end = Math.max(0, maxChars - marker.length);
+    if (end > 0 && /[\uD800-\uDBFF]/.test(text[end-1])) end--;
+    text = (text.slice(0,end) + marker).slice(0,maxChars);
     truncated = true;
-    text += ` …[обрезано ${originalChars - maxChars} симв.]`;
   }
   return {text, redactions, truncated, originalChars};
 }

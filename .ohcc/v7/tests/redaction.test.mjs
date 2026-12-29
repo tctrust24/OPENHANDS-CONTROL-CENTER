@@ -32,7 +32,8 @@ const checks = [
   ["idempotent", redactText(r.text) === r.text],
   ["non-string safe", redactText(null) === "" && redactText(42) === ""],
   ["custom cap reports truncation", redact("x".repeat(50), {maxChars: 10}).truncated === true],
-  ["cap marker names the loss", redact("x".repeat(50), {maxChars: 10}).text.includes("обрезано 40")],
+  ["cap marker names the limit and the loss", (()=>{const r=redact("x".repeat(500),{maxChars:200});return r.text.includes("обрезано: лимит 200") && r.text.includes("500 симв.") && r.text.length<=200;})(),],
+  ["cap keeps a tiny limit bounded", redact("x".repeat(50), {maxChars: 10}).text.length <= 10],
 ];
 const failed = checks.filter(c => !c[1]);
 if (failed.length) throw Error(JSON.stringify(failed));

@@ -20,7 +20,7 @@ export function readiness(plan,evidence,head,previous=null,authority=null){
   const review=reviews.length===1?reviews[0]:null;
   const bound=!!e&&!!review&&digest(e.digest)&&e.digest===review.digest&&typeof e.path==="string"&&e.path===review.path&&review.reviewer===authority?.owner&&review.independent===true;
   const pass=bound&&e.status==="PASS"&&review.status==="PASS";
-  const state=pass?"PASS":e?.status==="FAIL"||review?.status==="FAIL"?"FAIL":"OPEN";
+  const state=pass?"PASS":e?.status==="FAIL"||reviews.some(r=>r.status==="FAIL")?"FAIL":"OPEN";
   rows.push({id:item.id,state,claimed:e?.status??null});
   for(const [map,key] of [[groups,item.kind],[stages,item.stage]]){const g=map[key]??={total:0,pass:0,fail:0};g.total++;if(pass)g.pass++;if(state==="FAIL")g.fail++;}
  }

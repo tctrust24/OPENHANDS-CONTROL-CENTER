@@ -160,8 +160,36 @@ async function v7HistoryDialog(id,offset=0){
   if(data.queued?.length)content.push(caption("Ожидают обработки или разрешения доставки: "+data.queued.length));
   if(offset)content.push(btn("Предыдущая страница",()=>void v7HistoryDialog(id,Math.max(0,offset-50))));
   if(data.next!=null)content.push(btn("Следующая страница",()=>void v7HistoryDialog(id,data.next)));
-  content.push(btn("Журнал событий",()=>void v7EventDialog(id)),btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+  content.push(btn("Журнал событий",()=>void v7EventDialog(id)),btn("Сверка очереди отправки",()=>void v7ReconcileDialog(id)),btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
  });
+}
+async function v7ReconcileDialog(id){
+ await working(async()=>{
+  const data=await api("v7_reconcile_queue",{id});
+  const content=[heading("Сверка очереди отправки"),caption(data.requiresOwnerDecision?"Зарезервированные отчёты требуют решения владельца.":"Зарезервированных отчётов нет.")];
+  for(const row of data.sending||[])content.push(card(title("Отчёт "+String(row.stopEventId||"не подтверждён").slice(0,8)),
+   caption("Попытка: "+String(row.attemptId||"не подтверждена").slice(0,8)+" · резервирований: "+(row.claimCount??"не подтверждено")),
+   caption("Возраст резервирования: "+(row.ageSeconds==null?"не подтверждён":row.ageSeconds+" с")),
+   caption(row.leaseActive?"Резервирование активно: повтор запрещён, доступны подтверждение или отказ.":"Резервирование устарело: повтор только после двух подтверждений."),
+   btn("Подтвердить отправку",()=>void v7ReconcileSend(id,row,"CONFIRM_SENT"),"primary full"),
+   btn("Закрыть как неопределённую, без повтора",()=>void v7ReconcileSend(id,row,"ABANDON"),"full secondary"),
+   row.leaseActive?caption("Повтор недоступен, пока резервирование активно."):btn("Разрешить повтор после подтверждений",()=>void v7ReconcileRetry(id,row),"full secondary")));
+  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+ });
+}
+async function v7ReconcileSend(id,row,decision,extra={}){
+ await working(async()=>{
+  const x=await api("v7_reconcile_queue",{id,stopEventId:row.stopEventId,decision,attemptId:row.attemptId,ownerAttested:true,...extra});
+  msg(x.message||(x.ok?"Решение применено.":"Решение не применено."),x.ok!==true);
+  if(x.ok)void v7ReconcileDialog(id);
+ });
+}
+function v7ReconcileRetry(id,row){
+ const absent=el("input"),dead=el("input");absent.type="checkbox";dead.type="checkbox";
+ const label=(box,text)=>{const l=el("label","row");l.append(box,el("span","",text));return l};
+ modalShow(heading("Повтор отправки"),caption("Повтор разрешён только если сообщения нет в чате и worker не работает."),label(absent,"Сообщение отсутствует в чате"),label(dead,"Worker мёртв, резервирование не завершится"),
+  btn("Подтвердить и разрешить повтор",()=>{if(!absent.checked||!dead.checked){msg("Нужны оба подтверждения.",true);return;}closeModal();void v7ReconcileSend(id,row,"RETRY",{absentFromChat:true,workerDead:true});},"primary full"),
+  btn("Отмена",closeModal,"full secondary"));
 }
 async function v7EventDialog(id,offset=0){
  await working(async()=>{

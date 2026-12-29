@@ -125,17 +125,27 @@ non-empty, duplicate-free and equal in count to the filtered list, and any secon
 same criterion - even an identical one - makes QA `CONTRADICTORY`.
 
 **Queue SENDING owner reconciliation** (`v7/queue.mjs`, `v7_reconcile_sending`, handler action
-`v7_reconcile_queue`): a reserved SENDING row has no automatic path back to PENDING. The owner
-chooses `CONFIRM_SENT`, `RETRY` or `ABANDON`; `RETRY` additionally requires an attestation that the
-message is absent from the chat, otherwise the RPC raises. `claimed_at` records the reservation, the
-read-only mode of the action lists stale SENDING rows and never mutates them.
+`v7_reconcile_queue`): a reserved SENDING row has no automatic path back to PENDING. Every claim now
+issues an `attempt_id` and increments `claim_count`; every finish is a compare-and-set on that id, so
+a stale worker can neither close nor release a newer reservation. The owner chooses
+`CONFIRM_SENT`, `RETRY` or `ABANDON` with that attempt id. `RETRY` additionally requires that the
+reservation lease (15 min) has expired, that the message is absent from the chat and that the worker
+is proven dead; otherwise the RPC raises. A partial delivery is closed as `UNCERTAIN` with
+`delivery_error` and never becomes pending again.
 
-Real isolated PostgreSQL 17 (`DB2`, 10 checks): claim reserves with a timestamp; blind RETRY is
-refused and leaves the state untouched; an invalid decision is refused; attested RETRY returns
-PENDING with backoff; reconciliation ignores non-SENDING rows; owner confirm closes report, notice
-and queue item; a Telegram outage is recorded as UNCERTAIN, removed from the queue and never
-pending again; a new stop after the outage is delivered normally; a two-hour-old SENDING row is
-never reclaimed by the pending query.
+Real isolated PostgreSQL 17 (`DB2`, 19 checks): claim reserves with timestamp, attempt id and claim
+counter; a concurrent worker cannot claim the row; a stale attempt cannot finish it; finish without
+an attempt id is refused; the owner finishes and leaves no residue; a fresh reservation refuses RETRY
+even with both attestations; a stale attempt cannot release the row; an invalid decision is refused;
+RETRY still needs the absence attestation and the dead-worker proof; a proven-dead reservation
+returns PENDING with backoff; an old attempt cannot close a newer reservation while the new one
+finishes normally; owner confirm closes report, notice and queue; ABANDON closes as UNCERTAIN and
+never retries; a missing notice rolls the completion back to SENDING; partial delivery keeps its
+detail; a missing report is a no-op; a two-hour-old SENDING row is never reclaimed.
+
+UI (`B02`, 9 Chromium checks): "Сверка очереди отправки" in the history dialog shows the attempt,
+claim count, age and lease state; confirm/abandon are always offered, retry only after the lease and
+only through a dialog that requires both confirmations, and the request carries the attempt id.
 
 **Rollback manifest** (`RM1`): `.ohcc/v7/evidence/rollback-manifest.json` lists 34 components with
 sha256 and git blobs, the pinned RC18/RC8/legacy DDL identities and the R01/R02 restore steps. It
@@ -161,3 +171,21 @@ leaves the decision to the owner. No global default was imposed; the check stays
 
 F05/F10 stay OPEN with their P04 prerequisites passing (readiness fixtures 20, REST publication
 state). Acceptance untouched: 5 PASS / 104 OPEN; P05-P09 frozen.
+
+**Independent controller acceptance, executed natively.** The controller artifacts from `202bd50`
+are now part of the branch under `.ohcc/v7/controller/` (unchanged except one relative path) and run
+inside the matrix as `CN0`/`CN1` against a dedicated disposable database: 7 real PostgREST cases plus
+5 Chromium cases, all passing (`OHCC_CONTROLLER_REAL_REST_PASS 7`,
+`OHCC_CONTROLLER_BROWSER_PASS 5`). The report-QA integration is byte-identical to the audited patch:
+`reports.mjs 784821f`, `redact.mjs 0d8b4c5`, `readiness.mjs 123c053`, `stop-delivery.mjs 12a7ff3`.
+
+**Version manifest for OHCC itself**: `.ohcc/version.json` (`ohcc.version.v1`, 7.0.0, build policy
+`testedCommit`) plus the pure validator `v7/version-manifest.mjs` and `N09` (12 checks). The handler
+still verifies `package.json` exactly as before - adopting `.ohcc/version.json` for QA binding stays
+an owner decision, so no project's behaviour changed.
+
+**Owner approval record**: `.ohcc/v7/controller/F05-F10-owner-approval.json` (from `2200761`) records
+the two transition conditions; F05/F10 remain OPEN and only serve as P04 prerequisites.
+
+Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after this commit; 21 steps,
+346 assertions, 0 failed, `worktree_dirty: false`.

@@ -2,6 +2,7 @@ import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/r
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
+import { redact } from "./v7/redact.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
@@ -1223,12 +1224,14 @@ async function reportCurrent(p:any,report:any,head:string){
 function redactDeveloperText(value:string){
  return value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g," ").replace(/(?:Bearer\s+|ghp_|github_pat_|sk-[A-Za-z0-9_-]*|xox[baprs]-)[A-Za-z0-9_.-]+/gi,"[секрет скрыт]").replace(/(?:api[-_ ]?key|token|password|secret|authorization)\s*[:=]\s*[^\s,;]+/gi,"[секрет скрыт]").replace(/\b\d{6,12}:[A-Za-z0-9_-]{20,}\b/g,"[секрет скрыт]").slice(0,16000);
 }
-function lastDeveloperMessage(items:any[]){
+function lastDeveloperMessage(items:any[],full=true){
  const candidates=items.filter(e=>e?.kind==="MessageEvent"&&["agent","assistant"].includes(e.source??e.role??e.message?.role));
  const texts=candidates.map(e=>{
    const value=e.message?.content??e.content??e.message;
    const content=typeof value==="string"?value:Array.isArray(value)?value.filter(x=>x?.type==="text"&&typeof x.text==="string").map(x=>x.text).join("\n"):"";
-   return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
+   if(!full)return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
+   const clean=redact(content);
+   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions};
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
@@ -1264,12 +1267,22 @@ async function v7BindingEvidence(p:any,report:any){
   let qa:any=null;
   if(out.plan){
    try{
-    const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at",order:"reviewed_at.desc",limit:"200"});
-    const stageCriteria=planCriteria.filter((c:any)=>c?.stage===report?.stage).map((c:any)=>c.id);
+    const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
+    // Never declare completeness at the server cap; no silent truncation.
+    if(!Array.isArray(rows)||rows.length>=1000)throw Error("История QA превышает лимит");
+    const required=validateV7Plan(planCriteria.filter((c:any)=>c?.required!==false));
+    const stageCriteria=required.filter((c:any)=>c.stage===report?.stage).map((c:any)=>c.id);
+    const knownCriteria=new Set(planCriteria.map((c:any)=>c?.id));
+    const stageIds=new Set(stageCriteria), cache=new Map<string,Promise<any>>();
     const reviews:any[]=[];
-    for(const row of rows.slice(0,50)){
+    for(const row of rows){
+     // Other known stages have their own acceptance. Unknown criteria remain fail-closed.
+     if(knownCriteria.has(row.criterion_id)&&!stageIds.has(row.criterion_id))continue;
      let digestVerified=false;
-     try{const artifact=await v7Artifact(p,row.evidence_path,tested);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;}catch{digestVerified=false;}
+     try{
+      if(!cache.has(row.evidence_path))cache.set(row.evidence_path,v7Artifact(p,row.evidence_path,tested));
+      const artifact=await cache.get(row.evidence_path);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;
+     }catch{digestVerified=false;}
      reviews.push({id:row.criterion_id,status:row.status,path:row.evidence_path,digest:row.evidence_hash,digestVerified});
     }
     qa={repository:p.repository,commit:tested,planHash:out.plan.hash,stageCriteria,reviews};
@@ -1289,10 +1302,11 @@ function v7StopIO(){
    return {items:Array.isArray(data)?data:data?.items,next:cursorValue(data?.next_page_id)||""};
   },
   normalizeEvent(id:string,e:any){
-   const text=lastDeveloperMessage([e])?.text??null;
+   const text=lastDeveloperMessage([e],false)?.text??null;
    const error=classifyAgentError([e],0)?.reason??null;
    return {taskId:id,id:e.id,at:new Date(e.timestamp).toISOString(),kind:redactDeveloperText(safeText(e.kind,60)??""),source:redactDeveloperText(safeText(e.source,30)??""),text,error,exitCode:Number.isInteger(e.observation?.exit_code)?e.observation.exit_code:null};
   },
+  reportAnswer(e:any){return lastDeveloperMessage([e]);},
   async persistPage(id:string,events:any[],old:string|null,next:string){await db("rpc/ohcc_v7_persist_page",{},"POST",{p_task:id,p_events:events,p_old:old,p_next:next});},
   async findReport(key:any){const rows=await db("ohcc_v7_stop_reports",{...lookup(key),select:"report,delivery"});return rows[0]??null;},
   async buildReport(n:any,events:any[]){
@@ -1310,7 +1324,7 @@ function v7StopIO(){
     }
    }catch{/* No source available: report observed facts only. */}
    const evidence=await v7BindingEvidence(p,current);
-   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null},plan:evidence.plan??undefined,build:evidence.build??undefined});
+   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined});
    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
@@ -1323,7 +1337,10 @@ function v7StopIO(){
    for(let i=0;i<chunks.length;i++){const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:"Отчёт "+(i+1)+"/"+chunks.length+"\n"+chunks[i]});if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");}
    return {ok:chunks.length>0};
   },
-  async mark(key:any,state:string){const r=await db("rpc/ohcc_v7_finish_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_state:state});if(r!==true)throw Error("Результат доставки не сохранён");}
+  async mark(key:any,state:string,attempt?:string|null,detail?:string|null){
+   const r=await db("rpc/ohcc_v7_finish_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_state:state,p_attempt:attempt??null,p_error:detail??null});
+   if(r!==true)throw Error("Результат доставки не сохранён: резервирование устарело");
+  }
  };
 }
 async function structuredReport(id:string){
@@ -1389,8 +1406,8 @@ async function v7Progress(body:any){
   await db("ohcc_v7_evidence_reviews",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_hash:planHash,criterion_id:claim.id,evidence_path:artifact.path,evidence_hash:artifact.hash,status:body.status,owner_id:OWNER_ID,independently_attested:true});
  }
  // Read all reviews, bounded and stable; fail closed if the history is too large.
- const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1001"});
- if(reviewRows.length>1000)throw Error("История приёмки превышает лимит; готовность не подтверждена");
+ const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
+ if(!Array.isArray(reviewRows)||reviewRows.length>=1000)throw Error("История приёмки превышает лимит; готовность не подтверждена");
  const latest=new Map<string,any>();
  for(const r of reviewRows)if(!latest.has(r.criterion_id))latest.set(r.criterion_id,r);
  const evidence=Array.from(claims.values()).map((c:any)=>{
@@ -1399,7 +1416,7 @@ async function v7Progress(body:any){
   const hash=r&&c.proof?.path===r.evidence_path&&(!c.proof.expected||c.proof.expected===r.evidence_hash)?r.evidence_hash:null;
   return {id:c.id,commit:build,status:c.status,path:c.proof?.path??null,digest:hash};
  });
- const reviews=Array.from(latest.values()).map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
+ const reviews=reviewRows.map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
  const history=await db("ohcc_v7_progress",{...scope,select:"build_sha,recorded_at,snapshot",order:"recorded_at.desc",limit:"50"});
  const snapshot=v7Readiness(plan,evidence,build,history[0]?.snapshot??null,{planApproved,planHash,owner:OWNER_ID,reviews});
  const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,stage:plan.find((c:any)=>c.id===r.id)?.stage}));
@@ -1636,12 +1653,19 @@ Deno.serve(async (req: Request) => {
       const id=normalizeId(String(body.id||""));
       await rawProject(id);
       if(body.decision===undefined){
-       const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,delivery:"eq.SENDING",select:"stop_event_id,delivery,claimed_at,created_at",order:"claimed_at.asc",limit:"50"});
+       const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,delivery:"eq.SENDING",select:"task_id,stop_event_id,delivery,claimed_at,created_at,attempt_id,claim_count",order:"claimed_at.asc",limit:"50"});
        return json({ok:true,...reconcileView(rows)});
       }
-      const decision=validateReconcile(String(body.decision||""),body.ownerAttested,body.absentFromChat);
-      const result=await db("rpc/ohcc_v7_reconcile_sending",{},"POST",{p_task:id,p_stop:String(body.stopEventId||""),p_decision:decision,p_absent:body.absentFromChat===true});
-      return json({ok:true,decision,result:Array.isArray(result)?result[0]:result});
+      const stop=String(body.stopEventId||"");
+      if(!stop)return fail("Не указан отчёт для сверки");
+      const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,stop_event_id:"eq."+stop,select:"claimed_at,attempt_id",limit:"1"});
+      const decision=validateReconcile({decision:String(body.decision||""),ownerAttested:body.ownerAttested,absentFromChat:body.absentFromChat,workerDead:body.workerDead,attempt:String(body.attemptId||""),claimedAt:rows[0]?.claimed_at??null});
+      const result=await db("rpc/ohcc_v7_reconcile_sending",{},"POST",{p_task:id,p_stop:stop,p_decision:decision,p_absent:body.absentFromChat===true,p_attempt:String(body.attemptId||""),p_worker_dead:body.workerDead===true});
+      const outcome=Array.isArray(result)?result[0]:result;
+      const applied=outcome?.ok===true;
+      const notes:Record<string,string>={SENT:"Отправка подтверждена владельцем.",PENDING:"Повтор разрешён: сообщение отсутствует, worker признан мёртвым.",UNCERTAIN:"Доставка закрыта как неопределённая; повтор не выполняется."};
+      const message=applied?(notes[String(outcome.state)]??"Решение применено."):("Решение не применено: состояние "+String(outcome?.state??"не подтверждено")+".");
+      return json({ok:applied,decision,result:outcome,message});
     }
     if(["v7_readiness","v7_approve_plan","v7_evidence_preview","v7_review_evidence","v7_record_progress"].includes(body.action)){
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);

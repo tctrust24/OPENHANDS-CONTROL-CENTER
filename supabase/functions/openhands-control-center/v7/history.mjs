@@ -19,6 +19,10 @@ export async function recoverHistory(taskId,io,maxPages=50){
 export async function deliverReport(key,io){
  const row=await io.claimPending(key);
  if(!row)return "SKIPPED";
- try{const receipt=await io.send(row.report);if(!receipt||receipt.ok!==true)throw Error("Нет подтверждения доставки");await io.mark(key,"SENT");return "SENT";}
- catch{try{await io.mark(key,"UNCERTAIN");}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
+ // The attempt id fences this worker: completion is a compare-and-set, so a stale
+ // worker can never close a newer reservation. A partial chunk send ends in
+ // UNCERTAIN, never in a resend.
+ const attempt=row.attempt_id??null;
+ try{const receipt=await io.send(row.report);if(!receipt||receipt.ok!==true)throw Error("Нет подтверждения доставки");await io.mark(key,"SENT",attempt);return "SENT";}
+ catch(e){try{await io.mark(key,"UNCERTAIN",attempt,String(e?.message??"Неопределённая доставка").slice(0,200));}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
 }

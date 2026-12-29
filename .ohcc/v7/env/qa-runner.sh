@@ -60,7 +60,7 @@ count_assertions() { # normalises PASS lines, "N PASS" summaries, {"ok":true} ar
 import re, sys
 text = open(sys.argv[1], errors="replace").read()
 counts = [
-    len(re.findall(r"(?m)^PASS ", text)),
+    len(re.findall(r"(?m)^(?:CONTROLLER |FENCE )?PASS ", text)),
     max([int(n) for n in re.findall(r"(?m)^(\d+) PASS$", text)], default=0),
     len(re.findall(r'"ok":\s*true', text)),
     len(re.findall(r"(?m)^\s*\[ '[^']*', true \],?$", text)),
@@ -95,8 +95,8 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 9511eabcbc69097ce47b9ccc39ccd5b81681ff6a
-echo "PASS candidate handler blob 9511eabcbc69097ce47b9ccc39ccd5b81681ff6a"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 09214def454d8ead7a9b77fcf84831b5b5aecbaa
+echo "PASS candidate handler blob 09214def454d8ead7a9b77fcf84831b5b5aecbaa"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -108,7 +108,7 @@ SH
 cat >"$TMP_ROOT/db.sh" <<'SH'
 set -e
 # Roles are cluster-global: clear previous QA databases and roles so the fixture starts pristine.
-for db in ohcc_int ohcc_rollback ohcc_restore_test; do dropdb --if-exists "$db"; done
+for db in ohcc_int ohcc_ctrl ohcc_rollback ohcc_restore_test; do dropdb --if-exists --force "$db"; done
 psql -q -d postgres -c 'DROP ROLE IF EXISTS anon; DROP ROLE IF EXISTS authenticated; DROP ROLE IF EXISTS service_role;'
 createdb ohcc_int
 out=$(psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/isolated-sql.sql 2>&1)
@@ -176,11 +176,12 @@ step ENV "pinned versions and source blob hashes" bash "$TMP_ROOT/env.sh"
 step N01 "RC18 extracted unit regression (11 cases)" node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts
 step N02 "isolated handler checks RC18/candidate/catalog/restore (45)" node .ohcc/v7/tests/handler-isolated.test.mjs
 step N03 "P02 catalog projection (22)" node .ohcc/v7/tests/catalog.test.mjs
-step N04 "P03/P04 monitor, readiness and verified QA API (22)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
+step N04 "P03/P04 monitor, readiness and verified QA API (34)" node .ohcc/v7/tests/monitor-readiness-api.test.mjs
 step N05 "P04 readiness fixtures and F05/F10 gates (20)" node .ohcc/v7/tests/readiness.test.mjs
 step N06 "P03 full-source redaction and verified binding (41)" bash -c 'node .ohcc/v7/tests/redaction.test.mjs && node .ohcc/v7/tests/report-binding.test.mjs'
 step N07 "P03/P04 panel parity and real provider mapping units (22)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
-step N08 "P03 queue SENDING owner reconciliation units (10)" node .ohcc/v7/tests/queue.test.mjs
+step N08 "P03 queue SENDING fencing units (22)" node .ohcc/v7/tests/queue.test.mjs
+step N09 "OHCC version manifest format (12)" node .ohcc/v7/tests/version-manifest.test.mjs
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
@@ -194,10 +195,11 @@ step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
   "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
 
 step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
-step DB2 "real PostgreSQL 17 queue SENDING reconciliation and outage recovery" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
+step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
 
 # ---------------------------------------------------------------- 9. browser catalog
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
+step B02 "Chromium owner reconciliation dialog with intercepted REST" node .ohcc/v7/tests/queue-ui-browser.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"
@@ -207,6 +209,17 @@ LEGACY_OUT="$TMP_ROOT/legacy-only.sql"
 DUMP="$TMP_ROOT/pre-v7.dump"
 export LEGACY_SRC LEGACY_OUT DUMP
 step R01 "legacy monitoring backup and restore on real PostgreSQL" bash "$TMP_ROOT/rollback.sh"
+
+cat >"$TMP_ROOT/ctrl-db.sh" <<'SH'
+set -e
+# Roles are cluster-global and owned by earlier fixtures; clear the QA databases first.
+for db in ohcc_int ohcc_ctrl ohcc_rollback ohcc_restore_test; do dropdb --if-exists --force "$db"; done
+psql -q -d postgres -c 'DROP ROLE IF EXISTS anon; DROP ROLE IF EXISTS authenticated; DROP ROLE IF EXISTS service_role;'
+createdb ohcc_ctrl
+psql -v ON_ERROR_STOP=1 -q -d ohcc_ctrl -f .ohcc/v7/tests/isolated-sql.sql
+psql -v ON_ERROR_STOP=1 -q -d ohcc_ctrl -f .ohcc/v7/tests/integration-db.sql
+echo "PASS isolated controller database ready"
+SH
 
 OHCC_DEPLOY_DIR="$ROLLBACK_ROOT/deploy"
 FRONTEND_COMMIT=7eec8ce70895d99fbf519d5498b98343bab7ae77
@@ -227,6 +240,13 @@ else
 fi
 
 # ---------------------------------------------------------------- summary
+# ---------------------------------------------------------------- 12. independent controller acceptance
+if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; REST_PID=""; fi
+step CN0 "isolated controller database for independent acceptance" bash "$TMP_ROOT/ctrl-db.sh"
+if start_rest ohcc_ctrl; then echo "[qa] postgrest ready on ohcc_ctrl"; else echo "[qa] postgrest failed to start on ohcc_ctrl"; fi
+step CN1 "independent controller native REST (7) and Chromium (5) acceptance" \
+  "${DENO_ENV[@]}" deno run --allow-all .ohcc/v7/controller/controller-native.mjs
+
 python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" "$START_STATE" <<'PY'
 import json, subprocess, sys
 results, out, stamp, repo, logdir, start_state_path = sys.argv[1:7]
@@ -260,6 +280,7 @@ open(out, "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
 print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} assertions={total_pass}")
 print(f"[qa] evidence {out}")
 PY
+
 
 if grep -q '"result": "PASS"' "$JSON"; then FINAL_RC=0; fi
 exit "$FINAL_RC"

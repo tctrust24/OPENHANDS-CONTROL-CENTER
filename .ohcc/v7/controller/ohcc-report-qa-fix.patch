@@ -1,0 +1,258 @@
+--- a/supabase/functions/openhands-control-center/index.ts
++++ b/supabase/functions/openhands-control-center/index.ts
+@@ -2,6 +2,7 @@
+ import { processStopNotice } from "./v7/stop-delivery.mjs";
+ import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+ import { boundStopReport } from "./v7/report-pipeline.mjs";
++import { redact } from "./v7/redact.mjs";
+ import { legacyVerification } from "./v7/binding.mjs";
+ import { mapConversationItem } from "./v7/provider-map.mjs";
+ import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
+@@ -1222,12 +1223,14 @@
+ function redactDeveloperText(value:string){
+  return value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g," ").replace(/(?:Bearer\s+|ghp_|github_pat_|sk-[A-Za-z0-9_-]*|xox[baprs]-)[A-Za-z0-9_.-]+/gi,"[секрет скрыт]").replace(/(?:api[-_ ]?key|token|password|secret|authorization)\s*[:=]\s*[^\s,;]+/gi,"[секрет скрыт]").replace(/\b\d{6,12}:[A-Za-z0-9_-]{20,}\b/g,"[секрет скрыт]").slice(0,16000);
+ }
+-function lastDeveloperMessage(items:any[]){
++function lastDeveloperMessage(items:any[],full=true){
+  const candidates=items.filter(e=>e?.kind==="MessageEvent"&&["agent","assistant"].includes(e.source??e.role??e.message?.role));
+  const texts=candidates.map(e=>{
+    const value=e.message?.content??e.content??e.message;
+    const content=typeof value==="string"?value:Array.isArray(value)?value.filter(x=>x?.type==="text"&&typeof x.text==="string").map(x=>x.text).join("\n"):"";
+-   return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
++   if(!full)return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
++   const clean=redact(content);
++   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions};
+  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
+  return texts[0]??null;
+ }
+@@ -1263,12 +1266,22 @@
+   let qa:any=null;
+   if(out.plan){
+    try{
+-    const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at",order:"reviewed_at.desc",limit:"200"});
+-    const stageCriteria=planCriteria.filter((c:any)=>c?.stage===report?.stage).map((c:any)=>c.id);
++    const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
++    // Never declare completeness at the server cap; no silent truncation.
++    if(!Array.isArray(rows)||rows.length>=1000)throw Error("История QA превышает лимит");
++    const required=validateV7Plan(planCriteria.filter((c:any)=>c?.required!==false));
++    const stageCriteria=required.filter((c:any)=>c.stage===report?.stage).map((c:any)=>c.id);
++    const knownCriteria=new Set(planCriteria.map((c:any)=>c?.id));
++    const stageIds=new Set(stageCriteria), cache=new Map<string,Promise<any>>();
+     const reviews:any[]=[];
+-    for(const row of rows.slice(0,50)){
++    for(const row of rows){
++     // Other known stages have their own acceptance. Unknown criteria remain fail-closed.
++     if(knownCriteria.has(row.criterion_id)&&!stageIds.has(row.criterion_id))continue;
+      let digestVerified=false;
+-     try{const artifact=await v7Artifact(p,row.evidence_path,tested);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;}catch{digestVerified=false;}
++     try{
++      if(!cache.has(row.evidence_path))cache.set(row.evidence_path,v7Artifact(p,row.evidence_path,tested));
++      const artifact=await cache.get(row.evidence_path);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;
++     }catch{digestVerified=false;}
+      reviews.push({id:row.criterion_id,status:row.status,path:row.evidence_path,digest:row.evidence_hash,digestVerified});
+     }
+     qa={repository:p.repository,commit:tested,planHash:out.plan.hash,stageCriteria,reviews};
+@@ -1288,10 +1301,11 @@
+    return {items:Array.isArray(data)?data:data?.items,next:cursorValue(data?.next_page_id)||""};
+   },
+   normalizeEvent(id:string,e:any){
+-   const text=lastDeveloperMessage([e])?.text??null;
++   const text=lastDeveloperMessage([e],false)?.text??null;
+    const error=classifyAgentError([e],0)?.reason??null;
+    return {taskId:id,id:e.id,at:new Date(e.timestamp).toISOString(),kind:redactDeveloperText(safeText(e.kind,60)??""),source:redactDeveloperText(safeText(e.source,30)??""),text,error,exitCode:Number.isInteger(e.observation?.exit_code)?e.observation.exit_code:null};
+   },
++  reportAnswer(e:any){return lastDeveloperMessage([e]);},
+   async persistPage(id:string,events:any[],old:string|null,next:string){await db("rpc/ohcc_v7_persist_page",{},"POST",{p_task:id,p_events:events,p_old:old,p_next:next});},
+   async findReport(key:any){const rows=await db("ohcc_v7_stop_reports",{...lookup(key),select:"report,delivery"});return rows[0]??null;},
+   async buildReport(n:any,events:any[]){
+@@ -1309,7 +1323,7 @@
+     }
+    }catch{/* No source available: report observed facts only. */}
+    const evidence=await v7BindingEvidence(p,current);
+-   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null},plan:evidence.plan??undefined,build:evidence.build??undefined});
++   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined});
+    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
+   },
+   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
+@@ -1388,8 +1402,8 @@
+   await db("ohcc_v7_evidence_reviews",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_hash:planHash,criterion_id:claim.id,evidence_path:artifact.path,evidence_hash:artifact.hash,status:body.status,owner_id:OWNER_ID,independently_attested:true});
+  }
+  // Read all reviews, bounded and stable; fail closed if the history is too large.
+- const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1001"});
+- if(reviewRows.length>1000)throw Error("История приёмки превышает лимит; готовность не подтверждена");
++ const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
++ if(!Array.isArray(reviewRows)||reviewRows.length>=1000)throw Error("История приёмки превышает лимит; готовность не подтверждена");
+  const latest=new Map<string,any>();
+  for(const r of reviewRows)if(!latest.has(r.criterion_id))latest.set(r.criterion_id,r);
+  const evidence=Array.from(claims.values()).map((c:any)=>{
+@@ -1398,7 +1412,7 @@
+   const hash=r&&c.proof?.path===r.evidence_path&&(!c.proof.expected||c.proof.expected===r.evidence_hash)?r.evidence_hash:null;
+   return {id:c.id,commit:build,status:c.status,path:c.proof?.path??null,digest:hash};
+  });
+- const reviews=Array.from(latest.values()).map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
++ const reviews=reviewRows.map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
+  const history=await db("ohcc_v7_progress",{...scope,select:"build_sha,recorded_at,snapshot",order:"recorded_at.desc",limit:"50"});
+  const snapshot=v7Readiness(plan,evidence,build,history[0]?.snapshot??null,{planApproved,planHash,owner:OWNER_ID,reviews});
+  const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,stage:plan.find((c:any)=>c.id===r.id)?.stage}));
+--- a/supabase/functions/openhands-control-center/v7/reports.mjs
++++ b/supabase/functions/openhands-control-center/v7/reports.mjs
+@@ -22,6 +22,12 @@
+   const issues = Array.isArray(r.issues) ? r.issues.map(x => clean(typeof x === "string" ? x : JSON.stringify(x))) : [];
+   const next = !terminal ? "Проверить фактическое состояние; не повторять запуск" : p.execution === "ERROR" ? "Диагностика ошибки" : progress === null ? "Получить доказательства текущей версии" : issues.length ? "Проверить открытые замечания" : "Независимая приёмка";
+   const answer = preserve(r.lastDeveloperMessage?.text);
++  // The input metadata is generated by the server before persistence, not by developer JSON.
++  const sourceMeta = r.lastDeveloperMessage;
++  if (sourceMeta?.sourceTruncated === true) answer.truncated = true;
++  if (Array.isArray(sourceMeta?.redactions) && sourceMeta.redactions.length) {
++    answer.redactions = sourceMeta.redactions;
++  }
+   return {
+     taskId: p.id ?? null,
+     planHash: /^[a-f0-9]{64}$/i.test(String(r.planHash ?? r.plan_hash ?? "")) ? String(r.planHash ?? r.plan_hash).toLowerCase() : null,
+--- a/supabase/functions/openhands-control-center/v7/redact.mjs
++++ b/supabase/functions/openhands-control-center/v7/redact.mjs
+@@ -37,9 +37,12 @@
+   }
+   let truncated = false;
+   if (text.length > maxChars) {
+-    text = text.slice(0, maxChars);
++    const sanitizedLength = text.length;
++    const marker = ` …[обрезано: лимит ${maxChars} симв., исходный очищенный текст ${sanitizedLength} симв.]`;
++    let end = Math.max(0, maxChars - marker.length);
++    if (end > 0 && /[\uD800-\uDBFF]/.test(text[end-1])) end--;
++    text = (text.slice(0,end) + marker).slice(0,maxChars);
+     truncated = true;
+-    text += ` …[обрезано ${originalChars - maxChars} симв.]`;
+   }
+   return {text, redactions, truncated, originalChars};
+ }
+--- a/supabase/functions/openhands-control-center/v7/readiness.mjs
++++ b/supabase/functions/openhands-control-center/v7/readiness.mjs
+@@ -20,7 +20,7 @@
+   const review=reviews.length===1?reviews[0]:null;
+   const bound=!!e&&!!review&&digest(e.digest)&&e.digest===review.digest&&typeof e.path==="string"&&e.path===review.path&&review.reviewer===authority?.owner&&review.independent===true;
+   const pass=bound&&e.status==="PASS"&&review.status==="PASS";
+-  const state=pass?"PASS":e?.status==="FAIL"||review?.status==="FAIL"?"FAIL":"OPEN";
++  const state=pass?"PASS":e?.status==="FAIL"||reviews.some(r=>r.status==="FAIL")?"FAIL":"OPEN";
+   rows.push({id:item.id,state,claimed:e?.status??null});
+   for(const [map,key] of [[groups,item.kind],[stages,item.stage]]){const g=map[key]??={total:0,pass:0,fail:0};g.total++;if(pass)g.pass++;if(state==="FAIL")g.fail++;}
+  }
+--- a/supabase/functions/openhands-control-center/v7/stop-delivery.mjs
++++ b/supabase/functions/openhands-control-center/v7/stop-delivery.mjs
+@@ -20,7 +20,13 @@
+    });
+    const next=p.next??"";
+    if(typeof next!=="string"||(next&&providerSeen.has(next)))throw Error("Некорректный курсор");
+-   providerCursor=next;events.push(...normalized);
++   providerCursor=next;
++   // Keep the durable event payload byte-compatible with prior scans. Full
++   // redacted answers are transient here and become durable in the stop report.
++   // Changing previously stored event JSON would trigger the SQL conflict guard.
++   events.push(...normalized.map((e,i)=>({
++    ...e,...(typeof io.reportAnswer==="function"?{reportAnswer:io.reportAnswer(p.items[i])}:{})
++   })));
+    return {events:normalized,checkpoint:scan+":"+(++pageNumber),more:!!next};
+   },
+   persistPage:(...args)=>io.persistPage(...args)
+--- a/.ohcc/v7/tests/monitor-readiness-api.test.mjs
++++ b/.ohcc/v7/tests/monitor-readiness-api.test.mjs
+@@ -8,6 +8,7 @@
+ const notice={id:stopId,task_id:taskId,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',detected_at:now,is_test:false,delivery:'CLAIMED'};
+ const plan={schema:'ohcc.plan.v1',criteria:[{id:'F1',stage:'one',kind:'function'},{id:'Q1',stage:'qa',kind:'independent'},{id:'R1',stage:'release',kind:'release'}]};
+ const proof='proof from isolated QA';
++let developerAnswer='Результат тестирования; token: synthetic-secret',answerId='e1';
+ let report={schema:'ohcc.report.v1',tested_commit:head,stage:'one',summary:'Отчёт разработчика',results:plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}))};
+ const artifact=(s)=>({type:'file',encoding:'base64',size:Buffer.byteLength(s),content:Buffer.from(s).toString('base64')});
+ const hash=s=>createHash('sha256').update(s).digest('hex');
+@@ -23,7 +24,7 @@
+   if(u.pathname.endsWith('/events/search')){
+    if(cloudDown)return Response.json({}, {status:503});
+    if(u.searchParams.has('page_id'))return response({items:[{id:'e2',kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:'Ответ разработчика'}}]});
+-   return response({items:[{id:'e1',kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:'Результат тестирования; token: synthetic-secret'}}],next_page_id:'second'});
++   return response({items:[{id:answerId,kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:developerAnswer}}],next_page_id:'second'});
+   }
+  }
+  if(u.hostname==='api.github.com'&&method==='GET'){
+@@ -53,7 +54,7 @@
+    case 'ohcc_v7_event_cursors':return response(checkpoint?[{checkpoint}]:[]);
+    case 'rpc/ohcc_v7_persist_page':
+     assert.equal(body.p_old,checkpoint);
+-    for(const e of body.p_events){assert.equal(e.taskId,taskId);stored.set(e.id,e);}
++    for(const e of body.p_events){assert.equal(e.taskId,taskId);if(stored.has(e.id))assert.deepEqual(e,stored.get(e.id),'durable event conflict on replay');stored.set(e.id,e);}
+     checkpoint=body.p_next;return response(null);
+    case 'ohcc_v7_stop_reports':
+     if(method==='POST'&&!reports.some(r=>r.stop_event_id===body.stop_event_id))reports.push({...body,delivery:'PENDING',created_at:now});
+@@ -97,7 +98,7 @@
+ await check('report and event API return durable history',async()=>{const h=await request('v7_report_history'),e=await request('v7_event_history');assert.equal(h.reports.length,2);assert.equal(e.events.length,2);assert.equal((await request('v7_report_history',{offset:-1})).status,400);});
+ env.OHCC_V7_READINESS_ENABLED='true';
+ await check('P04 developer PASS cannot authorize publication',async()=>{const x=await request('v7_readiness');assert.equal(x.ok,true);assert.equal(x.percent,null);assert.equal(x.passed,0);assert.equal(x.publicationReady,false);});
+-const planHash=hash(JSON.stringify(plan));
++let planHash=hash(JSON.stringify(plan));
+ report.plan_hash=planHash;report.version='7.0.0';
+ await check('P04 rejects mismatched plan approval',async()=>{assert.equal((await request('v7_approve_plan',{approved:true,head,planHash:'0'.repeat(64)})).status,400);assert.equal(approvals.length,0);});
+ await check('P04 exact plan approved but no criteria accepted',async()=>{const x=await request('v7_approve_plan',{approved:true,head,planHash});assert.equal(x.percent,0);assert.equal(x.planApproved,true);assert.equal(x.passed,0);});
+@@ -113,7 +114,63 @@
+ await check('P03 reviewed FAIL blocks verification',async()=>{reviews[0].status='FAIL';const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'FAILED');assert.equal(x.report.verification.state,'UNVERIFIED');reviews[0].status='PASS';});
+ await check('P03 contradictory reviews are rejected',async()=>{reviews.unshift({...reviews[0],review_id:'dup',status:'FAIL'});const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'CONTRADICTORY');reviews.shift();});
+ await check('P03 digest that does not match the file is rejected',async()=>{const saved=reviews[0].evidence_hash;reviews[0].evidence_hash='9'.repeat(64);const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_DIGEST_UNVERIFIED'),JSON.stringify(x.report.verification));reviews[0].evidence_hash=saved;});
+-await check('P03 review outside the stage is rejected',async()=>{reviews.unshift({...reviews[0],review_id:'out',criterion_id:'R1'});const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_CRITERION_MISMATCH'));reviews.shift();});
++await check('P03 unknown criterion review is rejected',async()=>{reviews.unshift({...reviews[0],review_id:'out',criterion_id:'UNKNOWN'});const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_CRITERION_MISMATCH'));reviews.shift();});
+ await check('P03 version must come from the tested commit bytes',async()=>{report.version='9.9.9';const x=await request('v7_stop_report');assert.ok(x.report.verification.identity.reasons.some(r=>r.code==='VERSION_UNVERIFIED'),JSON.stringify(x.report.verification));report.version='7.0.0';});
+ await check('P03 monitor report carries the QA state',async()=>{assert.ok(reports[0].report.verification.qa&&['PASSED','FAILED','MISSING','CONTRADICTORY','UNVERIFIED'].includes(reports[0].report.verification.qa.state));});
+ console.log(JSON.stringify({passed:count,scope:'actual handler; all upstreams and persistence simulated; no production writes'}));
++
++// Independent controller cases on the actual candidate handler, not a copied implementation.
++let controllerFailures=0,controllerPasses=0;
++async function controllerCase(name,fn){try{await fn();controllerPasses++;console.log('CONTROLLER PASS',name);}catch(e){controllerFailures++;console.log('CONTROLLER FAIL',name,String(e.message));}}
++await controllerCase('E07 long answer preserves tail and redacts credentials',async()=>{
++ answerId='e3';developerAnswer='Начало '+ 'Ж'.repeat(22000)+' token: synthetic-tail-secret '+ 'КОНЕЦ_ОТВЕТА';
++ const x=await request('v7_stop_report');
++ assert.equal(x.status,200);assert.ok(x.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(x.report.raw.length>22000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
++ assert.equal(x.report.sourceTruncated,false);assert.equal(x.report.rawSha256,hash(x.report.raw));
++ assert.ok(x.report.redactions.some(r=>r.name==='assignment'));
++});
++await controllerCase('E07 monitor stores and sends full redacted answer with panel parity',async()=>{
++ const third={...notice,id:'11111111-2222-4333-8444-555555555557'};queued.push({notice:third});
++ const previous=structuredClone(stored.get('e1'));const start=sent.length;await request('monitor_scan',{approved:true});assert.deepEqual(stored.get('e1'),previous);
++ const latest=reports.find(r=>r.stop_event_id===third.id);
++ assert.ok(latest?.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.equal(latest.report.rawSha256,hash(latest.report.raw));
++ assert.ok(latest.report.redactions.some(r=>r.name==='assignment'));
++ const text=sent.slice(start).map(x=>x.text.replace(/^Отчёт \d+\/\d+\n/, '')).join('');
++ assert.ok(text.includes('КОНЕЦ_ОТВЕТА'));assert.doesNotMatch(text,/synthetic-tail-secret/);
++ const history=await request('v7_report_history');assert.ok(history.reports.some(r=>r.report.raw===latest.report.raw));
++});
++await controllerCase('E07 explicit cap and safe tail marker',async()=>{
++ answerId='e4';developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
++ const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);
++ assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
++});
++await controllerCase('F08 conflicting PASS/FAIL cannot be counted as accepted',async()=>{
++ reviews.push({...reviews[0],review_id:'old-fail',status:'FAIL'});
++ try{const x=await request('v7_readiness');assert.equal(x.passed,0);assert.notEqual(x.rows[0].state,'PASS');}
++ finally{reviews.pop();}
++});
++await controllerCase('D08 independently reviewed other valid stage does not invalidate current stage',async()=>{
++ reviews.push({...reviews[0],review_id:'other-stage',criterion_id:'Q1'});
++ try{const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'PASSED');}
++ finally{reviews.pop();}
++});
++await controllerCase('D08 complete 109-criterion stage verifies without hidden 50-row cutoff',async()=>{
++ const oldCriteria=plan.criteria,oldResults=report.results,oldHash=planHash,oldReviews=[...reviews],oldApprovals=[...approvals];
++ try{
++ plan.criteria=Array.from({length:109},(_,i)=>({id:'F'+(i+1),stage:'one',kind:'function'}));
++ planHash=hash(JSON.stringify(plan));report.plan_hash=planHash;report.results=plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}));
++ approvals.splice(0,approvals.length,{plan_hash:planHash});
++ reviews.splice(0,reviews.length,...plan.criteria.map((c,i)=>({...oldReviews[0],criterion_id:c.id,review_id:'r'+i,status:'PASS'})));
++ const x=await request('v7_stop_report');
++ assert.equal(x.report.verification.qa.reviewed,109);assert.equal(x.report.verification.state,'VERIFIED');
++ }finally{plan.criteria=oldCriteria;report.results=oldResults;planHash=oldHash;report.plan_hash=oldHash;reviews.splice(0,reviews.length,...oldReviews);approvals.splice(0,approvals.length,...oldApprovals);}
++});
++await controllerCase('F08 server row ceiling never gives a false PASS',async()=>{
++ const original=[...reviews];
++ try{
++ reviews.splice(0,reviews.length,...Array.from({length:1000},(_,i)=>({...original[0],review_id:'cap'+i,status:'PASS'})));
++ const x=await request('v7_readiness');assert.ok(x.status===400||x.passed===0);
++ const y=await request('v7_stop_report');assert.notEqual(y.report.verification.state,'VERIFIED');
++ }finally{reviews.splice(0,reviews.length,...original);}
++});
++console.log(JSON.stringify({controllerPasses,controllerFailures,scope:'actual handler via Node shim, upstreams simulated'}));if(controllerFailures)process.exitCode=1;

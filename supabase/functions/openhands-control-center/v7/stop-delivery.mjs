@@ -20,7 +20,13 @@ export async function recoverCloudHistory(taskId, io, maxPages=50){
    });
    const next=p.next??"";
    if(typeof next!=="string"||(next&&providerSeen.has(next)))throw Error("Некорректный курсор");
-   providerCursor=next;events.push(...normalized);
+   providerCursor=next;
+   // Keep the durable event payload byte-compatible with prior scans. Full
+   // redacted answers are transient here and become durable in the stop report.
+   // Changing previously stored event JSON would trigger the SQL conflict guard.
+   events.push(...normalized.map((e,i)=>({
+    ...e,...(typeof io.reportAnswer==="function"?{reportAnswer:io.reportAnswer(p.items[i])}:{})
+   })));
    return {events:normalized,checkpoint:scan+":"+(++pageNumber),more:!!next};
   },
   persistPage:(...args)=>io.persistPage(...args)
