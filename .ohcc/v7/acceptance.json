@@ -1,0 +1,661 @@
+{
+  "version": "7.0",
+  "approved": "2026-12-29",
+  "total": 109,
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "status": "OPEN",
+      "evidence": []
+    }
+  ]
+}
