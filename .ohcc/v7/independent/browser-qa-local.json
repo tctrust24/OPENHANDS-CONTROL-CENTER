@@ -2,7 +2,7 @@
   "baseline": "60da1b97ed15c6f70d8f0eb8869b347271b91eb3",
   "browser": "Chromium 144.0.7559.96",
   "runner": "Playwright local set_content",
-  "source_sha256": "b557c84be1e422fadab26b6f99c9a7a63256e911f3fe0e1f72494b3aad01b",
+  "source_sha256": "b557c84be1e422fadab26b6f99c9a7a63256e911f3fe0e1de1f72494b3aad01b",
   "assertions": 36,
   "failures": 0,
   "screenshots": 16,
@@ -36,5 +36,6 @@
     "file URL blocked by browser policy; used set_content",
     "owner design approval pending",
     "production integration pending"
-  ]
+  ],
+  "correction": "Verified against actual local HTML and browser-evidence.json; previous digest contained transcription error."
 }
