@@ -101,7 +101,7 @@ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and 
 
 | id | what it proves |
 | --- | --- |
-| ENV | pinned versions present, pinned source blobs unchanged (`95a2509e`, `bc420c3e`, `7cf6148e`) |
+| ENV | pinned versions present, pinned source blobs unchanged (`a4e59e79` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
 | N01 | RC18 extracted unit regression, 11 cases |
 | N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
 | N03 | P02 catalog projection, 22 cases |
@@ -190,7 +190,7 @@ Telegram Supabase function: `version` and `commands` must equal the repository `
 `COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
 
 Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
-(`95a2509e…`, `bc420c3e…`, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
+(`a4e59e79…` candidate handler, `bc420c3e…` RC18 baseline, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
 `9bacc2cc…`, and the live provider contract — `items` + `next_page_id` on
 `/app-conversations/search` and `/conversation/{id}/events/search`, pagination advancing
 without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
@@ -222,3 +222,12 @@ Candidate modules added for P03/P04:
 `adapter-check.mjs` now feeds the **raw** provider items through `provider-map.mjs` and then
 through the real adapters, so the live check exercises the same mapping the candidate uses.
 The fixtures under `.ohcc/v7/tests/fixtures/` are synthetic and labelled as such.
+
+## 11. Handler pins and the deployed baseline
+
+The candidate handler `supabase/functions/openhands-control-center/index.ts` is pinned at
+`a4e59e792f4949943524751ad23dd00d05b63f12` (the version that imports and calls
+`boundStopReport`, `panelProjection`, `legacyVerification` and `mapConversationItem`). The
+deployed function still runs the RC18 baseline `bc420c3ef84e94e7057ead99f6aae77c127f5082`
+and reports `6.0-RC18` / 25 commands through `/health`; the two pins are intentionally
+different and the difference is recorded in `STATUS.md` after every candidate change.

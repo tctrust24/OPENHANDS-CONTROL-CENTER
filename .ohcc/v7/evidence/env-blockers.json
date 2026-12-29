@@ -1,6 +1,6 @@
 {
   "schema": "ohcc.blockers.v1",
-  "generated": "2026-12-29T16:35Z",
+  "generated": "2026-12-29T16:37Z",
   "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
   "blockers": [
     {
@@ -48,5 +48,22 @@
     "Verified binding now requires an approved plan hash from the plan bytes at the reported head, an owner approval row, the exact repository commit checked through GitHub, and an independently verified archive sha256 when declared; 18 targeted cases.",
     "Legacy stored reports stay visible and are explicitly UNVERIFIED (real REST check); a stop notice is never dropped when the report cannot be built (degraded UNVERIFIED row).",
     "Panel/text parity and REST->DOM parity are now proven through real Deno+PostgREST REST (13 checks) and Chromium (10 checks) in I01, not only by unit tests."
+  ],
+  "controller_findings": [
+    {
+      "source": "ohcc-v7-controller-audit cb7f4df / independent-audit-03.json",
+      "finding": "index.ts did not reference boundStopReport or provider-map.mjs",
+      "status": "addressed: handler imports and calls both; call graph asserted by 11 checks"
+    },
+    {
+      "source": "ohcc-v7-controller-audit cb7f4df / independent-audit-03.json",
+      "finding": "bindReport allowed absent plan and build; SHA syntax alone is not identity",
+      "status": "addressed: VERIFIED requires approved plan hash, owner approval row, GitHub-verified commit and independently verified archive digest"
+    },
+    {
+      "source": "ohcc-v7-controller-audit cb7f4df / qa-controller-results.json",
+      "finding": "criteria evidence package fails the controller report-trust contract with errors=['shape']",
+      "status": "open by design: that contract expects repository/sessionId/stageId/testedCommit/planHash plus independent reviews for every PASS; the OHCC criteria package is a developer evidence table, not an independent report, and the controller owns the contract. Binding uses the same five identity fields, so alignment is possible when the owner issues a plan."
+    }
   ]
 }
