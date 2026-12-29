@@ -1,0 +1,84 @@
+{
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "method": "Actual extracted checkWrite and checkSibling functions executed with synthetic dependencies; no network. Not full dispatch or auth tests.",
+  "tests": [
+    {
+      "id": "terminal-running-sandbox",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    {
+      "id": "running-execution",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "no-approval",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "ambiguous-approval",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "wrong-model",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "missing-runtime-key",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "resume-paused",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    {
+      "id": "resume-running",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "resume-invalid-id",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "sibling-running",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "sibling-paused",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    {
+      "id": "sibling-starting",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "pagination-loop",
+      "expected": "DENY",
+      "actual": "DENY",
+      "pass": true
+    }
+  ]
+}
