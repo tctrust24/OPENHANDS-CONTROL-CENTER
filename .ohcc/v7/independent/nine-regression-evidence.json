@@ -1,0 +1,68 @@
+{
+  "testedCommit": "51298026cb1133962d1e0e03332069043b8f901b",
+  "blobs": {
+    "binding": "8a4cafbc1ec2657955efa01c1919c133d8653fae",
+    "teams": "0cd3fb6a326314eb98460c3c7436f6f1fc4566a7",
+    "diagnostics": "bfd5fd617a53d749fcee975d9587e4d320ef2200",
+    "defects": "d56258c456841b23c1abc449bb52d187a2a0c8e6",
+    "builds": "521440f279a7a0561152c95164b05c69ea6c5fee"
+  },
+  "runner": "V8 eval, imports removed; tested functions only; not Node or Deno integration",
+  "results": [
+    {
+      "id": "QA-001",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "QA-002",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "QA-003",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "QA-007",
+      "pass": true,
+      "actual": "NOT_OBSERVABLE",
+      "expected": "NOT_OBSERVABLE"
+    },
+    {
+      "id": "QA-008",
+      "pass": true,
+      "actual": "NOT_OBSERVABLE",
+      "expected": "NOT_OBSERVABLE"
+    },
+    {
+      "id": "QA-009",
+      "pass": true,
+      "actual": "UNOBSERVED",
+      "expected": "UNOBSERVED"
+    },
+    {
+      "id": "QA-004",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "QA-005",
+      "pass": true,
+      "actual": "BLOCKED",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "QA-006",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "testCommit": "c0e623963f906877bf42495344edec05eb5ddc16"
+}
