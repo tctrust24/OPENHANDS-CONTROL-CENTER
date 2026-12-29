@@ -1,0 +1,60 @@
+{
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "method": "Extracted actual authorize/equal functions, executed with mocked HMAC, URLSearchParams and clock. Tests authorization decisions only; real cryptography and HTTP route not tested.",
+  "tests": [
+    {
+      "id": "valid",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "wrong-owner",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "expired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "future",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "wrong-hash",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "malformed-hash",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "empty",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "oversize",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ]
+}
