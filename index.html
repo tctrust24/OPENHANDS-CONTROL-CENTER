@@ -162,11 +162,11 @@ async function v7CatalogDialog(){
   for(const p of data.projects){
    const select=el("select");select.setAttribute("aria-label","Основной разработчик");
    const empty=el("option","","Выберите среду");empty.value="";select.append(empty);
-   for(const s of p.sessions){const option=el("option","",s.branch+" · "+ru(s.execution)+" · "+s.id);option.value=s.id;select.append(option);}
+   for(const s of p.sessions){const option=el("option","",s.branch+" · "+ru(s.execution)+(s.archived?" · Архив":"")+" · "+s.id);option.value=s.id;option.disabled=!!s.archived;select.append(option);}
    select.value=p.primaryId||"";
    const priority=el("select");priority.setAttribute("aria-label","Приоритет");
-   for(let i=0;i<=10;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
-   priority.value=String(p.priority??0);
+   for(let i=1;i<=100;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
+   priority.value=String(p.priority??1);
    content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
   }
   for(const u of data.unresolved)content.push(card(title("Не подтверждено"),caption(u.id||"Нет ID"),caption(u.reason==="conflicting-session"?"Противоречивые данные":"Нет подтверждённой идентичности")));

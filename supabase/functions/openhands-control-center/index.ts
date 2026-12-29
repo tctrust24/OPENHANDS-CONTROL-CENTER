@@ -316,7 +316,18 @@ async function openhands(
   return await response.json();
 }
 
-async function listProjects(cursor = "", register=true) {
+// v7 projection is deliberately separate from RC18 launch and discovery semantics.
+function v7Session(raw:any) {
+  const p=summarize(raw);
+  const repos=[raw.selected_repository,raw.repository].filter(x=>x!=null&&x!=="");
+  const branches=[raw.selected_branch,raw.branch].filter(x=>x!=null&&x!=="");
+  const conflicting=repos.some(x=>!safeRepo(x)||String(x).toLowerCase()!==p.repository?.toLowerCase()) ||
+    branches.some(x=>!safeBranch(x)||x!==p.branch);
+  return {...p,repository:conflicting?null:p.repository,branch:conflicting?null:p.branch,
+    archived:raw.archived===true||p.execution==="ARCHIVED"||p.sandbox==="ARCHIVED",
+    identityConflict:conflicting};
+}
+async function listProjects(cursor = "", register=true, v7=false) {
   const params: Record<string, string> = { limit: "50" };
 
   if (cursor) {
@@ -339,9 +350,9 @@ async function listProjects(cursor = "", register=true) {
 
   const unique=new Map<string,any>();
   for(const item of await recoverBindings(items)){
-    const p=summarize(item);
+    const p=v7?v7Session(item):summarize(item);
     const previous=unique.get(p.id);
-    if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox))throw Error("Противоречивые данные среды; список неполный");
+    if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox||previous.archived!==p.archived||previous.identityConflict!==p.identityConflict))throw Error("Противоречивые данные среды; список неполный");
     unique.set(p.id,p);
   }
   const projects=[...unique.values()];
@@ -1388,16 +1399,16 @@ Deno.serve(async (req: Request) => {
     }
     if(body.action==="v7_catalog"||body.action==="v7_catalog_select"){
       if(ENV("OHCC_V7_CATALOG_ENABLED")!=="true")return fail("Каталог v7 отключён",403);
-      const prefs=await db("ohcc_v7_project_preferences",{select:"project_key,task_id,priority,verified_head"});
-      const primary=Object.fromEntries(prefs.map((p:any)=>[p.project_key,p.task_id]));
-      const catalog=await discoverCatalog((cursor:string)=>listProjects(cursor,false),primary);
+      const prefs=await db("ohcc_v7_project_preferences",{select:"project_key,task_id,priority,verified_head,verified_branch"});
+      const primary=Object.fromEntries(prefs.map((p:any)=>[p.project_key,{id:p.task_id,branch:p.verified_branch}]));
+      const catalog=await discoverCatalog((cursor:string)=>listProjects(cursor,false,true),primary);
       if(body.action==="v7_catalog_select"){
         if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
         const choice=validateSelection(catalog,body.projectKey,body.taskId,body.priority);
-        const raw=await rawProject(choice.taskId),p=summarize(raw);
-        if(raw.archived===true||p.repository?.toLowerCase()!==choice.projectKey||p.branch!==catalog.projects.find((x:any)=>x.key===choice.projectKey)?.sessions.find((x:any)=>x.id===choice.taskId)?.branch)return fail("Идентичность среды изменилась",409);
+        const raw=await rawProject(choice.taskId),p=v7Session(raw);
+        if(p.archived||p.identityConflict||p.repository?.toLowerCase()!==choice.projectKey||p.branch!==catalog.projects.find((x:any)=>x.key===choice.projectKey)?.sessions.find((x:any)=>x.id===choice.taskId)?.branch)return fail("Идентичность среды изменилась",409);
         const head=await githubHead(p);
-        await db("ohcc_v7_project_preferences",{on_conflict:"project_key"},"POST",{project_key:choice.projectKey,task_id:choice.taskId,priority:choice.priority,verified_head:head,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
+        await db("ohcc_v7_project_preferences",{on_conflict:"project_key"},"POST",{project_key:choice.projectKey,task_id:choice.taskId,priority:choice.priority,verified_head:head,verified_branch:p.branch,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
         return json({ok:true,message:"Выбор сохранён. Поручение не отправлено."});
       }
       for(const p of catalog.projects){
