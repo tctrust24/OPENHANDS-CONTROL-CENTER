@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "869cb0929f406959e53b9b454fe80b63b71e4d11",
+  "testCommit": "fb03ffedf6702f8cced9a79530487c550616b4e0",
+  "upstreamBlob": "123c0538d5ee69a0ba7ca276e8120e08ca30be2b",
+  "runner": "V8 adapted ESM strict equality shim",
+  "assertions": 6,
+  "failures": 0,
+  "criteria": [
+    "F06",
+    "F10",
+    "I06",
+    "J14"
+  ],
+  "scope": "native pure readiness function fixtures; no deployment or full server execution",
+  "acceptanceChanged": false
+}
