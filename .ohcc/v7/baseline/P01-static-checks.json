@@ -1,0 +1,47 @@
+{
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "method": "Static source assertions executed against fetched source; not runtime or E2E tests",
+  "checks": [
+    {
+      "name": "version",
+      "pass": true
+    },
+    {
+      "name": "owner approval",
+      "pass": true
+    },
+    {
+      "name": "sibling guard",
+      "pass": true
+    },
+    {
+      "name": "reservation",
+      "pass": true
+    },
+    {
+      "name": "ambiguous delivery",
+      "pass": true
+    },
+    {
+      "name": "selected profile",
+      "pass": true
+    },
+    {
+      "name": "webhook secret",
+      "pass": true
+    },
+    {
+      "name": "owner private chat",
+      "pass": true
+    },
+    {
+      "name": "mini app authorization",
+      "pass": true
+    },
+    {
+      "name": "resume paused",
+      "pass": true
+    }
+  ],
+  "next": "Isolated runtime tests with mocked upstream, database and Telegram; rollback rehearsal; no live launches"
+}
