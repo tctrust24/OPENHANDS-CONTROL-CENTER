@@ -143,6 +143,18 @@ const LIB=[
 function commandsPage(){append(screen,heading("Библиотека команд"),caption("Готовые поручения для ChatGPT. Команды OpenHands доступны в карточке конкретного проекта."),btn("Очередь утверждённых поручений",()=>void queueDialog(),"full secondary"));for(const [name,body] of LIB){const c=card(title(name),caption(body),btn("Скопировать команду",async()=>{const t=body+"\nСохрани исходные утверждённые требования, все LOCKS и ограничения. Не создавай новые среды и не расходуй средства без разрешения. Подтверди результат доказательствами.";try{await navigator.clipboard.writeText(t);msg("Команда скопирована");}catch{modalShow(heading(name),el("pre","",t),btn("Закрыть",closeModal));}},"full secondary"));screen.append(c);}}
 async function webhookDialog(){await working(async()=>{const x=await api("webhook_status");if(x.webhookRegistered){msg("Webhook зарегистрирован. Повторное подключение не требуется.");return;}modalShow(heading("Подключение Telegram"),caption(x.otherWebhook?"Обнаружен другой webhook. Изменять его можно только после проверки, что это прежний OHCC.":"Использовать существующего бота и подключить webhook к этому серверу."),x.otherWebhook&&!x.previousWebhook?caption("Чужой webhook не изменяется."):btn("Подтвердить подключение",()=>{closeModal();void working(async()=>{const r=await api("webhook_setup",{approved:true,migratePrevious:!!x.previousWebhook,previousWebhook:x.previousWebhook||null});msg(r.message);});},"primary full"),btn("Отмена",closeModal,"full secondary"));msg("");});}
 async function loadSettings(){try{settings=await api("self_test",{},true);}catch(e){msg(e.message,true);}if(page==="settings")render();}
+async function v7HistoryDialog(id){
+ await working(async()=>{
+  const data=await api("v7_report_history",{id});
+  const content=[heading("История отчётов"),caption("Последние 50 записей")];
+  for(const entry of data.reports||[]) {
+   const r=entry.report||{};
+   content.push(card(title(String(entry.created_at||"Дата неизвестна")),caption("Доставка: "+({PENDING:"Ожидает",SENDING:"Зарезервирована",SENT:"Подтверждена",UNCERTAIN:"Не подтверждена"}[entry.delivery]||"Неизвестно")),el("pre","",JSON.stringify(r,null,2))));
+  }
+  if(!data.reports?.length)content.push(caption("Сохранённых отчётов нет"));
+  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+ });
+}
 async function v7CatalogDialog(){
  await working(async()=>{
   const data=await api("v7_catalog");
@@ -155,7 +167,7 @@ async function v7CatalogDialog(){
    const priority=el("select");priority.setAttribute("aria-label","Приоритет");
    for(let i=0;i<=10;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
    priority.value=String(p.priority??0);
-   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
+   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
   }
   for(const u of data.unresolved)content.push(card(title("Не подтверждено"),caption(u.id||"Нет ID"),caption(u.reason==="conflicting-session"?"Противоречивые данные":"Нет подтверждённой идентичности")));
   content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);msg("");
