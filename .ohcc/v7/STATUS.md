@@ -229,3 +229,11 @@ Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after th
 - Still blocked by design or by provider access: J03 (needs the owner-approved renders), J07/J08 (audio and video need real media devices), J09 (image assets), J10 (real integrations), J14 (independent acceptance).
 - Matrix: 31 steps / 463 assertions / 0 failed (`.ohcc/v7/evidence/env-qa-20261229T184327Z.json`).
 - Verification after this increment: 11 ACCEPTED_BY_OWNER, 75 VERIFIED_LOCALLY, 23 BLOCKED of 109.
+
+## Merge into cc7-independent-engineering and visual package (session 4)
+- Both branches fetched; tree clean; backups `refs/backup/ohcc-v7-dev-595f83a`, `refs/backup/cc7-indep-ccfe841`, branch `backup/pre-merge-dev`.
+- `git merge --no-ff ohcc-v7-development` into `cc7-independent-engineering`: merge `7ef674c`, both histories kept, no force push. One conflict in `v7/readiness.mjs`, resolved by keeping the stricter independent rule (any FAIL evidence row for the commit wins). The three independent strengthenings are intact: owner required, non-empty evidence path required, publication is a separate default-deny state with visual tracking. `acceptance.json` unchanged at 11 independent PASS.
+- Push safety checked before pushing: both workflows trigger only on `push` to `ohcc-v7-development` (plus narrow `paths` filters) and on manual dispatch. The GitHub API reports 0 runs on `cc7-independent-engineering` after the push.
+- New `.ohcc/v7/env/make-visuals.mjs` renders 32 PNG (every screen plus the defect dialog, 390 and 1280, light and dark) with `SHA256SUMS` and `manifest.json`; `.ohcc/v7/tests/visual-package.test.mjs` re-verifies presence, PNG signature, width and every byte. C06 and C07 verified locally.
+- Independent suites (`gates`, `engineering`, `integration`, native readiness) now run as matrix step N19, the visual package as N20.
+- Final: matrix 33 steps / 466 assertions / 0 failed on `43486b6` (`.ohcc/v7/evidence/env-qa-20261229T190747Z.json`, `worktree_dirty=false`); verification 11 ACCEPTED_BY_OWNER / 77 VERIFIED_LOCALLY / 21 BLOCKED of 109.
