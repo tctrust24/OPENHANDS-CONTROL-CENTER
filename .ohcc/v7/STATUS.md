@@ -247,3 +247,12 @@ Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after th
 - Telegram report: `Ветка (заявлена OpenHands)` and `Ветка (доказана GitHub)` are separate lines plus `Сверка ветки`. The claim is never overwritten by the proof, and an unproven branch is rendered as not proven.
 - Matrix step J13 no longer depends on its own in-flight record: it now requires a recorded green run with at least 450 assertions, while the runner exit code reports the current run.
 - Final on clean `1a49957`: 34 steps, 0 failed, 483 assertions, `worktree_dirty=false`, evidence `.ohcc/v7/evidence/env-qa-20261229T192650Z.json`; criteria 11 accepted / 77 verified locally / 21 blocked of 109; Deno 2.9.10 typecheck 0.
+
+## Session 6: chat surface closed, verification bound to the tested tree
+- Cause of the interrupted step: the agent issued a shell call without a command payload, so the tool rejected it before anything ran. No repository change was lost: `HEAD` was `4cfeba0` = `origin/cc7-independent-engineering` and the tree was clean on resume.
+- `v7/chat.mjs` implements the chat surface as a pure module with injected effects: button menu, project picker from the real catalog, two-step launch (preview, then an explicit confirmation token with a 10 minute expiry, refusals for STOP-GATE, an already running project and an unbound plan), attachment intake with a 5 MB limit, `getFile` download and SHA256, draft confirmation and editing, report in chat and `sendDocument`.
+- `index.ts` delegates `/webhook` to the module for both `message` and `callback_query`, answers every callback, adds `sendDocument`/`getFile`, and keeps a text write command out of the executor.
+- Tests: `chat-criteria` (11 checks over H01, H02, H03, H05, H07, H08) plus three handler-level webhook checks through the real handler with synthetic Telegram upstreams. Runner step N22.
+- `make-verification.py` v2 records `testedCommit`, `testedTree`, source dirtiness, the newest stamped matrix run, tool versions, a SHA256 per test log and the log path per criterion. Nothing in `acceptance.json` was touched.
+- Final on `fff088d`: matrix 35 steps / 497 assertions / 0 failed / `worktree_dirty=false`, evidence `env-qa-20261229T200013Z.json`; criteria 11 accepted by owner, 83 verified locally, 15 blocked of 109; Deno 2.9.10 typecheck 0.
+- Blocked remainders are not software in this sandbox: A02/A03 production, C05/J03/J07/J08/J09 owner design and media decisions, F04/F05/F06/J14 owner and independent acceptance, H04/H06 free STT quota, I05 free AI quota, J10 live transport.
