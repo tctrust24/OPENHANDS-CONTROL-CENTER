@@ -182,7 +182,7 @@ step N06 "P03 full-source redaction and verified binding (41)" bash -c 'node .oh
 step N07 "P03/P04 panel parity and real provider mapping units (22)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
 step N08 "P03 queue SENDING fencing units (22)" node .ohcc/v7/tests/queue.test.mjs
 step N09 "OHCC version manifest format (12)" node .ohcc/v7/tests/version-manifest.test.mjs
-step N10 "P01-P04 criterion logic: catalog, binding, reports, history, readiness (25)" node .ohcc/v7/tests/criteria-logic.test.mjs
+step N10 "P01-P04 criterion logic: catalog, binding, reports, history, readiness (26)" node .ohcc/v7/tests/criteria-logic.test.mjs
 step N11 "P01 criterion handler parity: launch, authorisation, backward compatibility (3)" node .ohcc/v7/tests/criteria-handler.test.mjs
 step N12 "P07 controller transitions, teams, LOCKS, repeats and contradictions (9)" node .ohcc/v7/tests/controller-criteria.test.mjs
 step N13 "P07 diagnostics journal, quota, cost and paid-fallback gates (8)" node .ohcc/v7/tests/diagnostics-criteria.test.mjs

@@ -21,6 +21,7 @@ PASS F02 completed and remaining tasks are separated per stage
 PASS F03 function readiness is grouped by kind and stage
 PASS F08 unverified claims never count as readiness
 PASS F10 publication readiness is a separate state and fails closed
+PASS E01 a stop produces the report and the delivery attempt without a manual step
 PASS B02 the developer of every session is read from the provider and conflicts are flagged
 PASS A06 the model of every session is preserved read-only and never defaulted
-{"criteria":25,"ids":["B01","B02","B03","B04","D01","D02","D03","D04","D05","D06","D07","D08","E02","E03","E05","E06","E07","E08","F01","F02","F03","F08","F10","A06"]}
+{"criteria":26,"ids":["B01","B02","B03","B04","D01","D02","D03","D04","D05","D06","D07","D08","E02","E03","E05","E06","E07","E08","F01","F02","F03","F08","F10","E01","A06"]}

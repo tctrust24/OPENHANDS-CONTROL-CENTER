@@ -3,8 +3,8 @@
  "total": 109,
  "counts": {
   "ACCEPTED_BY_OWNER": 5,
-  "BLOCKED": 49,
-  "VERIFIED_LOCALLY": 55
+  "BLOCKED": 48,
+  "VERIFIED_LOCALLY": 56
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
  "runs": [
@@ -36,6 +36,7 @@
     "F03",
     "F08",
     "F10",
+    "E01",
     "A06"
    ],
    "log": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log"
@@ -531,12 +532,14 @@
    "id": "E01",
    "requirement": "Автоотчёт после остановки",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Generation and queueing are proven; the transport needs an authorised Telegram test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "E02",

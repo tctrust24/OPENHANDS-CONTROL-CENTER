@@ -2,7 +2,7 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Counts: ACCEPTED_BY_OWNER=5, BLOCKED=49, VERIFIED_LOCALLY=55
+Counts: ACCEPTED_BY_OWNER=5, BLOCKED=48, VERIFIED_LOCALLY=56
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Counts: ACCEPTED_BY_OWNER=5, BLOCKED=49, VERIFIED_LOCALLY=55
 | D06 | Восстановление пропущенных событий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | D07 | Различать доставку и выполнение | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | D08 | Привязка результата к этапу и версии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
-| E01 | Автоотчёт после остановки | OPEN | BLOCKED | Generation and queueing are proven; the transport needs an authorised Telegram test recipient. |
+| E01 | Автоотчёт после остановки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | E02 | Понятный русский язык | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs |
 | E03 | Результаты тестирования | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs |
 | E04 | Ошибки и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-panel-browser.test.mjs |

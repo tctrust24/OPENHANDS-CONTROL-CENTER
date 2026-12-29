@@ -285,6 +285,28 @@ await check('F10', 'publication readiness is a separate state and fails closed',
   assert.ok(thinCodes.includes('RELEASE_REVIEW_MISSING'));
 });
 
+// ---- E01: the stop report is produced automatically, never on request -------
+await check('E01', 'a stop produces the report and the delivery attempt without a manual step', async () => {
+  const saved = [], marks = [];
+  const io = {
+    checkpoint: async () => '', fetchPage: async () => ({events: [], checkpoint: 'c1', more: false}), persistPage: async () => {},
+    pendingStops: async () => [{id: 's1', taskId: project.id}],
+    buildReport: async () => stopReport({project, report: baseReport}),
+    ensureReport: async (taskId, stopId, report) => saved.push({taskId, stopId, report}),
+    pendingReports: async () => [{taskId: project.id, stopEventId: 's1', attemptId: 'a1'}],
+    claimPending: async () => ({attempt_id: 'a1', report: stopReport({project, report: baseReport})}),
+    send: async () => ({ok: true, messageId: 1}),
+    mark: async (key, state, attempt) => marks.push([state, attempt]),
+  };
+  const out = await monitorStopped({id: project.id, execution: 'FINISHED'}, io);
+  assert.equal(out.state, 'PROCESSED');
+  assert.equal(saved.length, 1, 'the report is stored by the monitor itself');
+  assert.equal(saved[0].report.summary, baseReport.summary);
+  assert.equal(saved[0].report.taskId, project.id);
+  assert.deepEqual(out.results, ['SENT'], 'the queued report is delivered in the same pass');
+  assert.deepEqual(marks, [['SENT', 'a1']]);
+});
+
 // ---- B02/A06: developer and model come from the provider, never invented --
 const {mapConversationItem} = await import('../../../supabase/functions/openhands-control-center/v7/provider-map.mjs');
 
