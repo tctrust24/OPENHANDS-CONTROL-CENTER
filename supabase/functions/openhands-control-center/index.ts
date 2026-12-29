@@ -1,6 +1,6 @@
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
-import {verifyAncestry} from "./v7/verify.mjs";
+import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
@@ -10,7 +10,7 @@ import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
-import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
+import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, includeVerifiedBuild as v7IncludeVerifiedBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -941,7 +941,7 @@ function russianReport(data:any):string{
   const lines:string[]=[];
   if(data.commands)return Object.entries(data.commands).map(([k,v])=>"/"+k+" — "+v).join("\n");
   if(data.projects){lines.push("Проекты: "+data.projects.length,...data.projects.map((p:any)=>p.name+" — "+russianState(p.execution)+" / "+russianState(p.sandbox)+"\n"+p.id));if(data.next)lines.push("Есть следующая страница в Mini App.");if(data.catalogError)lines.push(data.catalogError);}
-  if(data.project){const p=data.project;lines.push(p.name,"Разработка: "+russianState(p.execution),"Среда: "+russianState(p.sandbox),"Ветка среды: "+(p.branch??"Не подтверждена"),"Подтверждённая ветка разработки: не подтверждена");if(p.lastKnownAt)lines.push("Последний подтверждённый статус: "+russianState(p.lastKnownExecution)+" ("+p.lastKnownAt+")");if(p.lastKnownSandboxAt)lines.push("Последнее подтверждённое состояние среды: "+russianState(p.lastKnownSandbox)+" ("+p.lastKnownSandboxAt+")");}
+  if(data.project){const p=data.project;lines.push(p.name,"Разработка: "+russianState(p.execution),"Среда: "+russianState(p.sandbox),"Ветка: "+(p.branch??"Не подтверждена"));if(p.lastKnownAt)lines.push("Последний подтверждённый статус: "+russianState(p.lastKnownExecution)+" ("+p.lastKnownAt+")");if(p.lastKnownSandboxAt)lines.push("Последнее подтверждённое состояние среды: "+russianState(p.lastKnownSandbox)+" ("+p.lastKnownSandboxAt+")");}
   if(data.readiness){const r=data.readiness;lines.push("Запуск: "+(r.allowed?"разрешён после подтверждения":"запрещён"),"Действующих утверждений: "+(r.currentApprovals===null?"не проверено":r.currentApprovals),"STOP-GATE: "+(r.stopGate===null?"не подтверждён":r.stopGate?"включён":"выключен"));if(r.reason)lines.push(r.reason);}
   if(Array.isArray(data.events))lines.push("События (последняя выборка): "+data.events.length,...data.events.slice(-8).map((e:any)=>(e.timestamp||"")+" — "+(e.kind||"Событие")+(e.exit_code===null?"":"; код "+e.exit_code)));
   if(data.eventsError)lines.push("События: "+data.eventsError);
@@ -1147,6 +1147,11 @@ if(active.name==="Default"&&active.model==="openhands/deepseek-v4.1-flash"&&body
 
 /** OHCC 6: read-only repository metadata and evidence-bound reports. */
 const DOC_NAMES = /(^|\/)(AGENTS\.md|README\.md|(?:PROJECT[_-])?SPEC[^/]*\.md|TECHNICAL[^/]*\.md|ARCHITECTURE\.md|ROADMAP[^/]*\.(md|json)|REQUIREMENTS[^/]*\.(md|json)|QA[^/]*\.(md|json)|LOCKS[^/]*\.(md|json)|COMMANDS\.json|RECOVERY\.json|PROJECT_STATE\.json|FINAL_REPORT\.md|OWNER-PROGRESS\.md|USER-RESULTS\.md|RELEASE\.json|(?:[^/]*STOP[-_]GATE[^/]*)\.(md|json))$/i;
+/** The branch GitHub proves for a commit; an unavailable provider yields no proof, never a guess. */
+async function v7ProvenBranches(repository:unknown,sha:unknown){
+ if(typeof repository!=="string"||!/^[-\w.]+\/[-\w.]+$/.test(repository))return [];
+ return await provenBranches(repository,String(sha??""),(repo:string,path:string)=>githubJson({repository:repo},path,true));
+}
 async function githubJson(p:any,path:string,optional=false){
  if(!p.repository||!safeRepo(p.repository)||!path.startsWith("/"))throw Error("Репозиторий не подтверждён");
  const token=ENV("OHCC_GITHUB_READ_TOKEN");
@@ -1330,7 +1335,7 @@ function v7StopIO(){
     }
    }catch{/* No source available: report observed facts only. */}
    const evidence=await v7BindingEvidence(p,current);
-   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined});
+   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(p.repository,current?.testedCommit)});
    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
@@ -1631,7 +1636,7 @@ Deno.serve(async (req: Request) => {
       const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
         :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
-        :op==="build"?await includeVerifiedBuild(current,projectKey,String(body.buildSha||""),String(body.version||""),at)
+        :op==="build"?await includeBuildWithAncestry(current,projectKey,String(body.buildSha||""),String(body.version||""),at)
         :op==="close"?closeDefect(current,{at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
         :null;
@@ -1748,7 +1753,7 @@ Deno.serve(async (req: Request) => {
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const data=await structuredReport(String(body.id||""));
       const evidence=await v7BindingEvidence(data.project,data.report);
-      const report=boundStopReport({project:data.project,report:data.report,plan:evidence.plan??undefined,build:evidence.build??undefined});
+      const report=boundStopReport({project:data.project,report:data.report,plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(data.project?.repository,(data.report as any)?.testedCommit)});
       return json({ok:true,report,panel:panelProjection(report),text:renderStopReport(report)});
     }
     if(body.action==="structured_report")return json(await structuredReport(String(body.id||"")));
@@ -1789,7 +1794,6 @@ Deno.serve(async (req: Request) => {
 
 
 
-async function includeVerifiedBuild(current:any,repository:string,buildSha:string,version:string,at:string){
- if(current.repository!==repository || !await verifyAncestry(repository,current.fixCommit,buildSha,async (repo:string,path:string)=>githubJson({repository:repo},path)))throw Error("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
- return includeInBuild(current,{buildSha,version,at,ancestryVerified:true});
+async function includeBuildWithAncestry(current:any,repository:string,buildSha:string,version:string,at:string){
+ return await v7IncludeVerifiedBuild(current,{repository,buildSha,version,at,verify:(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,async (r:string,p:string)=>githubJson({repository:r},p,true))});
 }
