@@ -66,12 +66,24 @@ export function verifyDefect(defect, {result, evidence, at} = {}) {
   return move(defect, "VERIFIED", {qaEvidence: evidence}, at);
 }
 
+/**
+ * G09 with server ancestry: the build may differ from the fix commit only when the caller's
+ * reader proves the fix commit is an ancestor. The reader is injected so the decision is testable
+ * and the client can never supply the comparison.
+ */
+export async function includeVerifiedBuild(defect, {repository, buildSha, version, at, verify} = {}) {
+  if (!defect || typeof defect !== "object") fail("DEFECT_UNKNOWN");
+  if (defect.repository !== repository || typeof verify !== "function") fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
+  if (buildSha !== defect.fixCommit && (await verify(repository, defect.fixCommit, buildSha)) !== true) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
+  return includeInBuild(defect, {buildSha, version, at, ancestryVerified: true});
+}
+
 /** G09: inclusion in a build needs a verified fix and a named build. */
 export function includeInBuild(defect, {buildSha, version, at, ancestryVerified = false} = {}) {
   if (defect.state !== "VERIFIED") fail("DEFECT_STATE_INVALID:" + defect.state);
   if (!/^[a-f0-9]{40}$/.test(String(buildSha ?? ""))) fail("DEFECT_BUILD_SHA_UNVERIFIED");
-  if (buildSha !== defect.fixCommit && ancestryVerified !== true) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
   if (!/^\d+\.\d+\.\d+/.test(String(version ?? ""))) fail("DEFECT_VERSION_UNVERIFIED");
+  if (buildSha !== defect.fixCommit && ancestryVerified !== true) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
   return move(defect, "IN_BUILD", {build: {buildSha, version}}, at);
 }
 

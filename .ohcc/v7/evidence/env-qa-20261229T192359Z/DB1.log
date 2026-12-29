@@ -1,0 +1,6 @@
+NOTICE:  database "ohcc_int" does not exist, skipping
+NOTICE:  database "ohcc_rollback" does not exist, skipping
+NOTICE:  database "ohcc_restore_test" does not exist, skipping
+PASS isolated staging SQL self-assertions (transactional, rolled back)
+PASS integration schema persisted in ohcc_int
+PASS PostgreSQL 17.12 (Debian 17.12-0+deb13u1)

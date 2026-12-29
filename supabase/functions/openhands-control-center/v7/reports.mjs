@@ -3,6 +3,18 @@
 // Telegram text are two renderings of one field table, so they cannot drift apart.
 import {redact, redactText, sourceDigest} from "./redact.mjs";
 
+/**
+ * The branch OpenHands claims and the branch GitHub proves are two different facts.
+ * They are compared, never substituted for one another.
+ */
+export function branchIdentity({claimed = null, proven = []} = {}) {
+  const cl = typeof claimed === "string" && claimed.trim() ? claimed.trim() : null;
+  const list = Array.isArray(proven) ? [...new Set(proven.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()))].sort() : [];
+  if (!list.length) return {claimed: cl, proven: [], state: "NO_DATA"};
+  if (!cl) return {claimed: null, proven: list, state: "NO_CLAIM"};
+  return list.includes(cl) ? {claimed: cl, proven: list, state: "OK"} : {claimed: cl, proven: list, state: "NOT_EQUAL"};
+}
+
 export function stopReport(input, redactFn){
   const p = input.project ?? {}, r = input.report ?? {};
   const preserve = value => {
@@ -32,6 +44,8 @@ export function stopReport(input, redactFn){
     taskId: p.id ?? null,
     planHash: /^[a-f0-9]{64}$/i.test(String(r.planHash ?? r.plan_hash ?? "")) ? String(r.planHash ?? r.plan_hash).toLowerCase() : null,
     repository: clean(p.repository), branch: clean(p.branch), execution: clean(p.execution), sandbox: clean(p.sandbox),
+    // branch stays exactly what OpenHands claimed; the proven list comes from the provider.
+    ...(() => { const identity = branchIdentity({claimed: p.branch, proven: input.branchProven}); return {branchProven: identity.proven, branchState: identity.state}; })(),
     terminal, reason: clean(input.reason), stage: clean(r.stage), head: clean(r.head), testedCommit: clean(r.testedCommit),
     summary: clean(r.summary),
     raw: answer.text, rawChars: answer.text === "Не подтверждено" ? 0 : answer.text.length,
@@ -44,6 +58,10 @@ export function stopReport(input, redactFn){
   };
 }
 
+const branchStateText = v => v === "OK" ? "заявленная ветка подтверждена провайдером"
+  : v === "NOT_EQUAL" ? "заявленная ветка не совпадает с доказанной"
+  : v === "NO_CLAIM" ? "OpenHands ветку не заявил; доказанная ветка указана отдельно"
+  : "ветка не доказана: GitHub не подтвердил её для указанной версии";
 const percentText = v => (v === null || v === undefined ? "Не подтверждён" : v + "% (отчёт разработчика)");
 const deltaText = v => (v === null || v === undefined ? "Не подтверждено" : v + " п.п.");
 const verificationText = v => {
@@ -63,7 +81,9 @@ const verificationText = v => {
 export function reportLines(report){
   const lines = [
     {key: "repository", label: "Репозиторий", value: report.repository},
-    {key: "branch", label: "Ветка", value: report.branch},
+    {key: "branch", label: "Ветка (заявлена OpenHands)", value: report.branch},
+    {key: "branchProven", label: "Ветка (доказана GitHub)", value: report.branchProven?.length ? report.branchProven.join(", ") : "не доказана"},
+    {key: "branchState", label: "Сверка ветки", value: branchStateText(report.branchState)},
   ];
   if (report.observedAt) {
     lines.push({key: "observedAt", label: "Остановка", value: report.observedAt});
