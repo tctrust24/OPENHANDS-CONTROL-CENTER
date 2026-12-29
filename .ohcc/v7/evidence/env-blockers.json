@@ -1,0 +1,38 @@
+{
+  "schema": "ohcc.blockers.v1",
+  "generated": "2026-12-29T16:15Z",
+  "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
+  "blockers": [
+    {
+      "id": "BLK-TELEGRAM",
+      "criterion": "E01, K08 (Telegram reports and delivery)",
+      "state": "BLOCKED",
+      "reason": "No authorized isolated Telegram test destination and no TELEGRAM_BOT_TOKEN / TELEGRAM_OWNER_ID / TELEGRAM_WEBHOOK_SECRET in this environment (checked by presence only, values never read).",
+      "not_faked": "Real Telegram transport was NOT tested. Only the synthetic in-process Telegram double inside integration-real-rest.mjs ran (one simulated sendMessage captured locally).",
+      "unblock": "Owner supplies a dedicated test bot token and a test chat id that is allowed to receive test messages."
+    },
+    {
+      "id": "BLK-SUPABASE-SERVICE",
+      "criterion": "A02, A03 (deployed server/config identity and production rollback)",
+      "state": "BLOCKED",
+      "reason": "No SUPABASE_SERVICE_ROLE_KEY / SUPABASE_URL in this environment and production writes are forbidden by the STOP-GATE.",
+      "not_faked": "The deployed Supabase schema/frontend identity was not read; production rollback was not rehearsed and must not be.",
+      "unblock": "Owner provides a read-only metadata endpoint or performs the read; production rollback needs a separately authorized plan."
+    },
+    {
+      "id": "BLK-CI",
+      "criterion": "J01, J13 (CI execution)",
+      "state": "BLOCKED",
+      "reason": "GitHub Actions jobs on this account were not started because the account is locked by a billing issue (recorded in .ohcc/v7/evidence/P01-P04-ci-run-52533203818.json).",
+      "not_faked": "No CI result is claimed. Local regression was used instead.",
+      "note": "No payment, billing setting or plan was changed."
+    },
+    {
+      "id": "BLK-INDEPENDENT-ACCEPTANCE",
+      "criterion": "F06, J14 and every criterion status",
+      "state": "OPEN - NOT DEVELOPER DECIDABLE",
+      "reason": "Developer runs cannot certify acceptance. All 109 criteria keep their recorded status (5 PASS, 104 OPEN); acceptance.json was not modified in this session.",
+      "unblock": "Controller/owner performs independent review against the evidence paths."
+    }
+  ]
+}

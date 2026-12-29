@@ -1,0 +1,154 @@
+{
+  "schema": "ohcc.readonly.verify.v1",
+  "generated": "2026-12-29T16:14:10Z",
+  "local_commit": "4b972b334ed5585625964fcd6394307734660306",
+  "mode": "read-only GET requests only; no writes, no deployment, no secret printed or stored",
+  "github": {
+    "api": "https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER",
+    "branches": {
+      "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
+      "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
+      "ohcc-v7-development": "28ef2f8f7ec3a9054f22b27a10ee1def5a993c61"
+    },
+    "blobs": {
+      "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
+        "expected": "95a2509e28b074ff6453e990906bd374aadad340",
+        "observed": "95a2509e28b074ff6453e990906bd374aadad340",
+        "match": true,
+        "status": 200
+      },
+      "ohcc-v7-development:.ohcc/v7/baseline/RC18/index.ts": {
+        "expected": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+        "observed": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+        "match": true,
+        "status": 200
+      },
+      "ohcc-v7-development:supabase/ohcc-stop-notifications.sql": {
+        "expected": "7cf6148e373a74fe445296c5db0058a184abf66b",
+        "observed": "7cf6148e373a74fe445296c5db0058a184abf66b",
+        "match": true,
+        "status": 200
+      },
+      "ohcc-v7-development:.ohcc/v7/acceptance.json": {
+        "expected": "0df9fc612c2570089179bcb97b575d9d8114b548",
+        "observed": "0df9fc612c2570089179bcb97b575d9d8114b548",
+        "match": true,
+        "status": 200
+      },
+      "7eec8ce70895d99fbf519d5498b98343bab7ae77:index.html": {
+        "expected": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a",
+        "observed": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a",
+        "match": true,
+        "status": 200
+      }
+    },
+    "main_untouched": true
+  },
+  "openhands_provider": {
+    "api": "https://app.all-hands.dev/api/v1",
+    "conversations": {
+      "status": 200,
+      "items": 2,
+      "has_next_page_id": true,
+      "identity_fields": true,
+      "page2": {
+        "status": 200,
+        "items": 2,
+        "overlap_with_page1": 0
+      }
+    },
+    "events": {
+      "status": 200,
+      "keys": [
+        "items",
+        "next_page_id"
+      ],
+      "items": 2,
+      "event_field_names": [
+        "action_id",
+        "extended_content",
+        "id",
+        "kind",
+        "observation",
+        "parent_id",
+        "source",
+        "timestamp",
+        "tool_call_id",
+        "tool_name"
+      ],
+      "kinds": [
+        "ObservationEvent",
+        "SecurityAnalysisEvent"
+      ],
+      "has_next_page_id": true,
+      "page2": {
+        "status": 200,
+        "items": 2
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "github branches",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "blob supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "blob .ohcc/v7/baseline/RC18/index.ts@ohcc-v7-deve",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "blob supabase/ohcc-stop-notifications.sql@ohcc-v7-deve",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "blob .ohcc/v7/acceptance.json@ohcc-v7-deve",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "blob index.html@7eec8ce70895",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "main unchanged at 9bacc2cc",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "provider conversations search shape",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "provider conversation identity fields",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "provider conversation pagination advances without overlap",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "provider events search shape",
+      "ok": true,
+      "http_status": 200
+    },
+    {
+      "check": "provider events pagination",
+      "ok": true,
+      "http_status": 200
+    }
+  ],
+  "failed": 0,
+  "result": "PASS"
+}

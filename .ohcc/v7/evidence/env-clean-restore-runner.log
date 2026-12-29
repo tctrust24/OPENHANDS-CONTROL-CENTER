@@ -1,0 +1,18 @@
+[qa] repo=/tmp/ohcc-clean/repo prefix=/tmp/ohcc-clean/env stamp=clean-restore
+[qa] postgres 127.0.0.1:55433 chromium=/usr/lib/chromium/chromium
+[qa] PASS ENV pinned versions and source blob hashes (12 assertions, 1s)
+[qa] PASS N01 RC18 extracted unit regression (11 cases) (11 assertions, 0s)
+[qa] PASS N02 isolated handler checks RC18/candidate/catalog/restore (45) (45 assertions, 0s)
+[qa] PASS N03 P02 catalog projection (22) (22 assertions, 0s)
+[qa] PASS N04 P03/P04 monitor and readiness API (14) (14 assertions, 0s)
+[qa] PASS N05 P04 readiness fixtures (15) (15 assertions, 0s)
+[qa] PASS DB1 real PostgreSQL 17 schema fixtures for P02-P04 (3 assertions, 1s)
+[qa] PASS D01 Deno 2.9.10 typecheck of candidate function (0 assertions, 0s)
+[qa] postgrest ready on ohcc_int
+[qa] PASS I01 native Deno + real PostgREST P03/P04 REST and Chromium UI (16 assertions, 32s)
+[qa] PASS B01 Chromium UI catalog with intercepted REST (8 assertions, 2s)
+[qa] PASS R01 legacy monitoring backup and restore on real PostgreSQL (5 assertions, 0s)
+[qa] postgrest ready on ohcc_rollback
+[qa] PASS R02 native Deno candidate lifecycle then exact RC18/RC8 restore (7 assertions, 0s)
+[qa] PASS steps=12 failed=0 assertions=158
+[qa] evidence /tmp/ohcc-clean/repo/.ohcc/v7/evidence/env-qa-clean-restore.json

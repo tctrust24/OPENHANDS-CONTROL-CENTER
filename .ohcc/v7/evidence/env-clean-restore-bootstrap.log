@@ -1,0 +1,24 @@
+[bootstrap] prefix=/tmp/ohcc-clean/env
+[bootstrap] os=Debian GNU/Linux 13 (trixie)
+[bootstrap] disk_available_kb=50625380
+[bootstrap] PASS apt pins already satisfied (5 packages)
+[bootstrap] PASS apt sources pinned to snapshot.debian.org
+[bootstrap] PASS chromium Chromium 156.0.8078.129 
+[bootstrap] download https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip
+[bootstrap] PASS deno.zip sha256=8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63
+[bootstrap] PASS deno installed deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)
+[bootstrap] download https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz
+[bootstrap] PASS postgrest.tar.xz sha256=9f71269e61ac3a940281e93ff415760f5957e430e475ba4c3889f3ede7d5527c
+[bootstrap] PASS postgrest installed PostgREST 12.2.3
+[bootstrap] PASS node v24.22.3 npm 12.2.2
+[bootstrap] PASS playwright 1.66.1 installed from lockfile
+[bootstrap] PASS playwright chromium build 1260 downloaded (checksum-verified by playwright)
+[bootstrap] PASS playwright MCP bridge present (/opt/google/chrome/chrome)
+[bootstrap] PASS postgres postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+[bootstrap] PASS initdb created disposable cluster at /tmp/ohcc-clean/env/pgdata
+[bootstrap] PASS postgres started on 127.0.0.1:55433
+[bootstrap] PASS wrote /tmp/ohcc-clean/env/versions.txt
+{"url":"http://127.0.0.1:44377/","text":"clicked","ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","browserVersion":"156.0.8078.129"}
+[bootstrap] PASS chromium + playwright rendered, clicked and captured /tmp/ohcc-clean/env/logs/chromium-smoke.png
+[bootstrap] PASS smoke screenshot bytes=4111 sha256=3f07aadb1781303ec5669f53994498ee8b5b88e90a4b172b9ffdca52212ed172
+[bootstrap] environment ready: /tmp/ohcc-clean/env/bootstrap-stamp.json

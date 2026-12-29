@@ -138,3 +138,42 @@ summaries, `{"ok":true}` arrays, `[name, true]` arrays).
   creates that directory instead of relaxing the test.
 * These runs prove local technical behaviour only. They do not prove live provider identity,
   real Telegram delivery, deployed rollback or owner acceptance.
+
+## 8. Clean-directory restoration test
+
+Restoration was rehearsed from a clean local clone of the committed branch, with a fresh
+prefix and a second PostgreSQL port, so nothing from the working sandbox could be reused:
+
+```bash
+git clone --branch ohcc-v7-development <repo> /tmp/ohcc-clean/repo
+cd /tmp/ohcc-clean/repo                       # commit 4b972b334ed5585625964fcd6394307734660306
+OHCC_ENV_PREFIX=/tmp/ohcc-clean/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/bootstrap.sh
+OHCC_ENV_PREFIX=/tmp/ohcc-clean/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/qa-runner.sh clean-restore
+```
+
+Results: bootstrap exit `0` (15 PASS, 0 FAIL: Deno and PostgREST re-downloaded and
+sha256-verified, `npm ci` from the lockfile, Playwright Chromium build 1260 downloaded,
+new cluster initialised on `55433`, Chromium smoke rendered and captured). QA runner exit
+`0`: 12 steps, 0 failed, 158 assertions. The bootstrap smoke screenshot reproduced the same
+sha256 (`3f07aadb…d172`) as the first run, so the render is deterministic.
+
+Evidence: `.ohcc/v7/evidence/env-clean-restore-bootstrap.log`,
+`.ohcc/v7/evidence/env-clean-restore-runner.log`,
+`.ohcc/v7/evidence/env-qa-clean-restore.json` (+ per-step logs).
+
+Bootstrap is idempotent: a second run on the same prefix exits `0` with 15 PASS and does not
+re-download or re-initialise anything.
+
+## 9. Read-only GitHub and provider verification
+
+```bash
+GITHUB_TOKEN=… OPENHANDS_API_KEY=… python3 .ohcc/v7/env/readonly-verify.py \
+  .ohcc/v7/evidence/env-readonly-verify.json
+```
+
+Read-only GETs only. 12 checks pass: branch heads, five pinned git blob hashes on GitHub
+(`95a2509e…`, `bc420c3e…`, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
+`9bacc2cc…`, and the live provider contract — `items` + `next_page_id` on
+`/app-conversations/search` and `/conversation/{id}/events/search`, pagination advancing
+without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
+`execution_status`, `sandbox_status`) present. No token, title or event payload is stored.
