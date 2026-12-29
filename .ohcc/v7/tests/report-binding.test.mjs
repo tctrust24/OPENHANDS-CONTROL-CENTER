@@ -1,42 +1,44 @@
-// P03/P04: stage, build and session binding must be fail-closed, and the report keeps the
-// full redacted source with a verifiable digest.
-import {bindReport, checkBinding} from "../../../supabase/functions/openhands-control-center/v7/binding.mjs";
-import {stopReport, renderStopReport} from "../../../supabase/functions/openhands-control-center/v7/reports.mjs";
+// P03/P04: verified binding needs an approved plan hash and exact build evidence; everything
+// else stays visible as UNVERIFIED. The full source answer survives redaction regardless.
+import {bindReport, checkBinding, evaluateBinding, legacyVerification} from "../../../supabase/functions/openhands-control-center/v7/binding.mjs";
 import {boundStopReport} from "../../../supabase/functions/openhands-control-center/v7/report-pipeline.mjs";
+import {renderStopReport} from "../../../supabase/functions/openhands-control-center/v7/reports.mjs";
 
-const commit = "c".repeat(40), archive = "d".repeat(64);
-const plan = [{id: "t1", stage: "engineering", kind: "functional"}, {id: "t2", stage: "admission", kind: "release"}];
+const commit = "c".repeat(40), archive = "d".repeat(64), planHash = "e".repeat(64);
+const plan = {hash: planHash, approved: true, stages: ["engineering"]};
+const build = {version: "commit:cccccccccccc", commit, commitVerified: true};
 const project = {id: "aa-bb", repository: "owner/repo", branch: "dev", execution: "FINISHED", sandbox: "READY"};
-const report = {state: "REPORTED", stage: "engineering", testedCommit: commit, percent: 60, pass: 6, total: 10,
-  lastDeveloperMessage: {text: "Полный ответ разработчика.\n" + "Строка результата номер ".repeat(400) + "token: abcdef123456"}};
+const longAnswer = "Полный ответ разработчика. " + "Строка результата номер 42. ".repeat(700) + "token: abcdef123456";
+const report = {state: "REPORTED", stage: "engineering", testedCommit: commit, planHash, percent: 60, pass: 6, total: 10,
+  lastDeveloperMessage: {text: longAnswer}};
+const base = {project, report, notice: {id: "st-1", task_id: "aa-bb"}, plan, build};
 
-const good = bindReport({project, report, notice: {id: "st-1", task_id: "aa-bb"}, plan, build: {version: "v7", commit, archiveSha256: archive}});
-const bad = {
-  "другая среда": checkBinding({project, report, notice: {task_id: "zz-99"}, plan}),
-  "чужой этап": checkBinding({project, report: {...report, stage: "visual"}, notice: {task_id: "aa-bb"}, plan}),
-  "нет версии": checkBinding({project, report: {...report, testedCommit: ""}, notice: {task_id: "aa-bb"}, plan}),
-  "другая сборка": checkBinding({project, report, notice: {task_id: "aa-bb"}, plan, build: {version: "v7", commit: "e".repeat(40)}}),
-  "плохая сумма": checkBinding({project, report, notice: {task_id: "aa-bb"}, plan, build: {version: "v7", archiveSha256: "xyz"}}),
-  "нет плана": checkBinding({project, report, notice: {task_id: "aa-bb"}, plan: []}),
-};
-const built = stopReport({project, report, reason: "OpenHands подтвердил завершение", observedAt: "2026-12-29T10:00:00Z",
-  retrievedAt: "2026-12-29T10:01:00Z", reportScope: "Только история", answerScope: "Последний ответ", delivery: "SENT"});
+const verified = evaluateBinding(base);
+const codes = input => evaluateBinding(input).reasons.map(r => r.code);
+const built = boundStopReport({project, report, notice: {id: "st-1", task_id: "aa-bb"}});
 const text = renderStopReport(built);
-const piped = boundStopReport({project, report, notice: {id: "st-1", task_id: "aa-bb"}, plan, build: {version: "v7", commit, archiveSha256: archive}});
-const pipeRejected = (() => { try { boundStopReport({project, report: {...report, testedCommit: ""}, plan}); return false; } catch { return true; } })();
+const legacy = legacyVerification();
+
 const checks = [
-  ["binding ok", good.bound === true && good.sessionId === "aabb" && good.stage === "engineering"],
-  ["build pinned", good.buildVersion === "v7" && good.archiveSha256 === archive],
-  ["all rejections are explicit", Object.values(bad).every(x => x.ok === false && x.errors.length === 1 && /[А-Яа-я]/.test(x.errors[0]))],
-  ["full source kept", built.rawChars > 8000 && built.sourceTruncated === false],
-  ["secret removed", !built.raw.includes("abcdef123456") && built.raw.includes("Полный ответ разработчика")],
-  ["digest present", /^[a-f0-9]{64}$/.test(built.rawSha256)],
-  ["redactions recorded", Array.isArray(built.redactions) && built.redactions.length >= 1],
-  ["render carries the whole answer", text.includes("Полный ответ разработчика") && text.length > built.rawChars],
-  ["no acceptance claim", text.includes("Независимая приёмка: не подтверждена")],
-  ["pipeline returns a bound report", piped.binding.bound === true && piped.binding.sessionId === "aabb" && piped.rawChars > 8000],
-  ["pipeline is fail-closed", pipeRejected === true],
+  ["verified binding", verified.state === "VERIFIED" && verified.verified === true && verified.sessionId === "aabb"],
+  ["strict bindReport accepts verified input", bindReport(base).bound === true],
+  ["missing plan is unverified", codes({...base, plan: undefined}).includes("PLAN_MISSING")],
+  ["missing build is unverified", codes({...base, build: undefined}).includes("BUILD_MISSING")],
+  ["unapproved plan is unverified", codes({...base, plan: {...plan, approved: false}}).includes("PLAN_NOT_APPROVED")],
+  ["foreign session is rejected", codes({...base, notice: {task_id: "zz-99"}}).includes("FOREIGN_SESSION")],
+  ["fabricated plan hash is rejected", codes({...base, report: {...report, planHash: "f".repeat(64)}}).includes("PLAN_HASH_MISMATCH")],
+  ["fabricated sha is rejected", codes({...base, report: {...report, planHash: "not-a-sha"}}).includes("PLAN_HASH_MISMATCH")],
+  ["stale build is rejected", codes({...base, build: {...build, commit: "a".repeat(40)}}).includes("COMMIT_MISMATCH")],
+  ["unverified commit is rejected", codes({...base, build: {...build, commitVerified: false}}).includes("COMMIT_UNVERIFIED")],
+  ["unverified archive is rejected", codes({...base, build: {...build, archiveSha256: archive, archiveVerified: false}}).includes("ARCHIVE_UNVERIFIED")],
+  ["verified archive is accepted", evaluateBinding({...base, build: {...build, archiveSha256: archive, archiveVerified: true}}).verified === true],
+  ["strict bindReport refuses unverified input", (() => { try { bindReport({...base, plan: undefined}); return false; } catch { return true; } })()],
+  ["pipeline keeps an unverified report visible", built.verification.state === "UNVERIFIED" && built.rawChars > 8000],
+  ["long redacted source is preserved whole", built.raw.includes("Полный ответ разработчика") && !built.raw.includes("abcdef123456") && built.sourceTruncated === false],
+  ["render says the binding is unverified", text.includes("Проверка привязки: не подтверждена")],
+  ["legacy reports carry an explicit state", legacy.state === "UNVERIFIED" && legacy.reasons[0].code === "LEGACY_REPORT"],
+  ["verified render names plan and build", renderStopReport(boundStopReport(base)).includes("Проверка привязки: подтверждена")],
 ];
 const failed = checks.filter(c => !c[1]);
-if (failed.length) throw Error(JSON.stringify({failed, bad}));
-console.log(JSON.stringify({cases: checks.length, rawChars: built.rawChars, redactions: built.redactions}));
+if (failed.length) throw Error(JSON.stringify({failed, codes: codes({...base, plan: undefined})}));
+console.log(JSON.stringify({cases: checks.length, rawChars: built.rawChars, state: built.verification.state}));

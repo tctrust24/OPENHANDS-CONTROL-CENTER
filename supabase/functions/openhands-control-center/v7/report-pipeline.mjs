@@ -1,16 +1,18 @@
-// P03: the candidate entry point that both preserves the source report and refuses to
-// accept a report that is not bound to one session, one approved stage and one build.
+// P03: candidate entry point that preserves the source report and evaluates its binding.
+// It never throws on missing evidence: the report is returned visible but UNVERIFIED,
+// because a stop notification must not be dropped when proofs are unavailable.
 import {stopReport} from "./reports.mjs";
-import {bindReport} from "./binding.mjs";
+import {evaluateBinding} from "./binding.mjs";
 
 export function boundStopReport(input) {
   const report = stopReport(input);
-  const binding = bindReport({
+  const verification = evaluateBinding({
+    session: input?.session,
     project: input?.project,
-    report: input?.report,
     notice: input?.notice ?? (input?.project?.id ? {task_id: input.project.id} : undefined),
+    report: {taskId: report.taskId, stage: input?.report?.stage, testedCommit: input?.report?.testedCommit, planHash: input?.planHash ?? input?.report?.planHash},
     plan: input?.plan,
     build: input?.build,
   });
-  return {...report, binding};
+  return {...report, verification};
 }

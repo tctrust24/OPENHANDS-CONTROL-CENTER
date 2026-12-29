@@ -1,6 +1,9 @@
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
-import { stopReport, renderStopReport } from "./v7/reports.mjs";
+import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+import { boundStopReport } from "./v7/report-pipeline.mjs";
+import { legacyVerification } from "./v7/binding.mjs";
+import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
@@ -239,9 +242,11 @@ function displayTitle(value:unknown,id:string){
 const RECOVERED_IDENTITY = Symbol("ohcc_verified_identity");
 const RECOVERY_SOURCE = "OPENHANDS_RESULT_GITHUB";
 function summarize(raw: any) {
-  const id = normalizeId(raw.app_conversation_id || raw.id || raw.conversation_id);
-  const directRepository = safeRepo(raw.selected_repository || raw.repository);
-  const directBranch = safeBranch(raw.selected_branch || raw.branch);
+  // The candidate mapping extracts identity; the handler still re-applies its own safety rules.
+  const mapped = mapConversationItem(raw.conversation_id && !raw.id && !raw.app_conversation_id ? {...raw, id: raw.conversation_id} : raw);
+  const id = mapped.id && /^[a-f0-9]{32}$/.test(mapped.id) ? mapped.id : normalizeId(raw.app_conversation_id || raw.id || raw.conversation_id);
+  const directRepository = safeRepo(mapped.repository ?? raw.selected_repository ?? raw.repository);
+  const directBranch = safeBranch(mapped.branch ?? raw.selected_branch ?? raw.branch);
   const binding=raw[RECOVERED_IDENTITY];
   const repository=directRepository??binding?.repository??null;
   const branch=directBranch??binding?.branch??null;
@@ -1224,6 +1229,28 @@ function lastDeveloperMessage(items:any[]){
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
+// Independent binding evidence: plan bytes at the reported head + owner approval + real commit.
+async function v7BindingEvidence(p:any,report:any){
+ const out:{plan:any,build:any}={plan:null,build:null};
+ const head=report?.head,tested=report?.testedCommit;
+ if(typeof head==="string"&&/^[a-f0-9]{40}$/.test(head)){
+  try{
+   const planFile=await v7Artifact(p,".ohcc/plan.json",head);
+   if(planFile){
+    const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
+    const stages=[...new Set((Array.isArray(data.criteria)?data.criteria:[]).map((c:any)=>c?.stage).filter((x:any)=>typeof x==="string"&&x.trim()))];
+    const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+planFile.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+    out.plan={hash:planFile.hash,approved:approvals.length===1,stages};
+   }
+  }catch{/* Evidence unavailable: the binding stays unverified, the report is still kept. */}
+ }
+ if(typeof tested==="string"&&/^[a-f0-9]{40}$/.test(tested)){
+  let commitVerified=false;
+  try{commitVerified=!!(await githubJson(p,"/commits/"+tested,true));}catch{commitVerified=false;}
+  out.build={version:"commit:"+tested.slice(0,12),commit:tested,commitVerified};
+ }
+ return out;
+}
 // v7 durable reports use only cloud reads, server-side redaction and the dedicated report RPCs.
 function v7StopIO(){
  const lookup=(key:any)=>({task_id:"eq."+normalizeId(key.taskId),stop_event_id:"eq."+key.stopId});
@@ -1254,7 +1281,8 @@ function v7StopIO(){
      if(x.project.repository?.toLowerCase()===String(n.repository).toLowerCase()&&x.project.branch===n.branch&&x.project.execution===n.execution&&x.project.sandbox===n.sandbox)current=x.report;
     }
    }catch{/* No source available: report observed facts only. */}
-   const result=stopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null}},redactDeveloperText);
+   const evidence=await v7BindingEvidence(p,current);
+   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null},planHash:evidence.plan?.hash,plan:evidence.plan??undefined,build:evidence.build??undefined});
    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
@@ -1570,7 +1598,8 @@ Deno.serve(async (req: Request) => {
        const events=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:"51",offset:String(offset)});
        return json({ok:true,events:events.slice(0,50),next:events.length>50?offset+50:null});
       }
-      const reports=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc,stop_event_id.desc",limit:"51",offset:String(offset)});
+      const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc,stop_event_id.desc",limit:"51",offset:String(offset)});
+      const reports=rows.map((row:any)=>({...row,report:{...(row.report??{}),verification:row.report?.verification??legacyVerification()}}));
       const queued=await db("ohcc_v7_stop_queue",{task_id:"eq."+id,select:"stop_event_id,created_at",order:"created_at.desc",limit:"50"});
       return json({ok:true,reports:reports.slice(0,50),queued,next:reports.length>50?offset+50:null});
     }
@@ -1581,8 +1610,9 @@ Deno.serve(async (req: Request) => {
     if(body.action==="v7_stop_report"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const data=await structuredReport(String(body.id||""));
-      const report=stopReport(data,redactDeveloperText);
-      return json({ok:true,report,text:renderStopReport(report)});
+      const evidence=await v7BindingEvidence(data.project,data.report);
+      const report=boundStopReport({project:data.project,report:data.report,planHash:evidence.plan?.hash,plan:evidence.plan??undefined,build:evidence.build??undefined});
+      return json({ok:true,report,panel:panelProjection(report),text:renderStopReport(report)});
     }
     if(body.action==="structured_report")return json(await structuredReport(String(body.id||"")));
     if(body.action==="project_followup")return json(await projectFollowup(String(body.id||"")));

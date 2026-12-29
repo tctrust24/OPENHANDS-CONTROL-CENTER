@@ -38,7 +38,14 @@ try{
  check('Chromium P02 saved developer and priority from real REST',await dialog.getByLabel('Основной разработчик').inputValue()==='a'.repeat(32)&&await dialog.getByLabel('Приоритет').inputValue()==='100');
  await dialog.getByRole('button',{name:'История выбранной среды'}).click();
  await dialog.getByText('История отчётов',{exact:true}).waitFor();
- check('Chromium P03 persisted delivery status',await dialog.getByText('Доставка: Подтверждена',{exact:true}).count()===1);
+ check('Chromium P03 persisted delivery status',await dialog.getByText('Доставка: Подтверждена',{exact:true}).count()>=1);
+ const history=await (await fetch(process.env.OHCC_LOCAL_API+'/functions/v1/openhands-control-center',{method:'POST',body:JSON.stringify({initData:p.toString(),action:'v7_report_history',id:'a'.repeat(32)})})).json();
+ const stored=history.reports.find(r=>!String(r.stop_event_id).startsWith('99999999')).report;
+ const panelText=await dialog.innerText();
+ check('Chromium REST->DOM parity: summary',panelText.includes(stored.summary));
+ check('Chromium REST->DOM parity: stage and version',panelText.includes('Этап: '+stored.stage)&&panelText.includes('Версия: '+stored.testedCommit));
+ check('Chromium REST->DOM parity: redacted source',panelText.includes(stored.raw.slice(0,40))&&!panelText.includes('synthetic-secret'));
+ check('Chromium legacy report visible and unverified',panelText.includes('Старый отчёт'));
  await dialog.getByRole('button',{name:'Журнал событий'}).click();
  await dialog.getByText('История событий',{exact:true}).waitFor();
  check('Chromium P03 restored event history',(await dialog.innerText()).includes('Ответ разработчика'));

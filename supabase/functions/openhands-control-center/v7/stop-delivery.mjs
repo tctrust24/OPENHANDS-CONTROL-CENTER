@@ -34,7 +34,13 @@ export async function processStopNotice(notice,io){
  if(!row){
   const {events}=await recoverCloudHistory(key.taskId,io);
   const observed=events.filter(e=>Date.parse(e.at)<=Date.parse(notice.detected_at));
-  const report=await io.buildReport(notice,observed);
+  // A stop notification must never be dropped because a report could not be built.
+  let report;
+  try {
+   report=await io.buildReport(notice,observed);
+  } catch (e) {
+   report={taskId:key.taskId,degraded:true,reason:"Отчёт не построен; уведомление сохранено",error:String(e?.message??e).slice(0,200),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
+  }
   await io.ensureReport(key,report);
   row=await io.findReport(key);
   if(!row)throw Error("Отчёт не сохранён");

@@ -1,0 +1,74 @@
+{
+  "schema": "ohcc.targeted.v1",
+  "stamp": "p03p04-auditfix",
+  "generated": "2026-12-29T16:35:47Z",
+  "scope": "targeted P03/P04 changes only; no bootstrap, no PostgreSQL/Chromium matrix",
+  "steps": [
+    {
+      "id": "T01",
+      "exit": 0,
+      "signals": 1,
+      "seconds": 0,
+      "description": "P03 full-source redaction (10 cases)",
+      "command": "node .ohcc/v7/tests/redaction.test.mjs"
+    },
+    {
+      "id": "T02",
+      "exit": 0,
+      "signals": 1,
+      "seconds": 0,
+      "description": "P03 verified stage/build/session binding, legacy state, long redacted source (18 cases)",
+      "command": "node .ohcc/v7/tests/report-binding.test.mjs"
+    },
+    {
+      "id": "T03",
+      "exit": 0,
+      "signals": 1,
+      "seconds": 0,
+      "description": "P04 panel parity and Russian report fixtures (10 cases)",
+      "command": "node .ohcc/v7/tests/panel-parity.test.mjs"
+    },
+    {
+      "id": "T04",
+      "exit": 0,
+      "signals": 1,
+      "seconds": 0,
+      "description": "P02/P03 real provider mapping units (12 cases)",
+      "command": "node .ohcc/v7/tests/provider-mapping.test.mjs"
+    },
+    {
+      "id": "T05",
+      "exit": 0,
+      "signals": 0,
+      "seconds": 0,
+      "description": "P03 report projection regression (9 cases)",
+      "command": "node .ohcc/v7/tests/reports.test.mjs"
+    },
+    {
+      "id": "T06",
+      "exit": 0,
+      "signals": 46,
+      "seconds": 1,
+      "description": "RC18 handler regression over the changed tree (45 checks)",
+      "command": "node .ohcc/v7/tests/handler-isolated.test.mjs"
+    },
+    {
+      "id": "T08",
+      "exit": 0,
+      "signals": 1,
+      "seconds": 0,
+      "description": "Handler call graph reaches the candidate modules (11 checks)",
+      "command": "node .ohcc/v7/tests/call-graph.test.mjs"
+    },
+    {
+      "id": "T07",
+      "exit": 0,
+      "signals": 0,
+      "seconds": 0,
+      "description": "Deno 2.9.10 typecheck of the changed candidate function",
+      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG /home/openhands/.ohcc-env/bin/deno check supabase/functions/openhands-control-center/index.ts"
+    }
+  ],
+  "failed": 0,
+  "result": "PASS"
+}

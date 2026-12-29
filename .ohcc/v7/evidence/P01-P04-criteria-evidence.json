@@ -69,7 +69,7 @@
       "status": "OPEN",
       "phase": "P01",
       "in_scope": true,
-      "evidence": "RUNNING de-duplication: restored RC18 does not repeat the terminal report, next lifecycle processed additively (R02); handler checks cover the guard.",
+      "evidence": "RUNNING de-duplication: restored RC18 does not repeat the terminal report, next lifecycle processed additively (R02); a stop notice whose report cannot be built is now still persisted (degraded UNVERIFIED) instead of being lost (call-graph and delivery checks).",
       "gap": "Not exercised against the deployed RUNNING environment (no production writes)."
     },
     {
@@ -303,8 +303,8 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "binding.mjs now binds a report to exactly one session, one stage of the approved plan and one build (commit + optional archive sha256), fail-closed with Russian errors; the pipeline entry boundStopReport() is covered by 11 targeted cases.",
-      "gap": "Not verified against the deployed stage/build data, and the deployed handler still uses the older report path (candidate only)."
+      "evidence": "binding.mjs requires an independently verified plan hash (bytes of .ohcc/plan.json at the reported head plus an owner approval row), the exact repository commit (checked through the GitHub commit API) and an optional independently verified archive sha256; the candidate handler builds every stop report through boundStopReport(), so the state is persisted, rendered and returned by REST (18 targeted cases, 13 real-REST checks).",
+      "gap": "Not verified against the deployed stage/build data, and the deployed version 44 still runs the older report path; verification is therefore candidate-only until an authorised deploy."
     },
     {
       "id": "E01",
@@ -348,7 +348,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "Readiness changes are computed by the readiness adapter (15 fixtures).",
+      "evidence": "Readiness changes are computed by the readiness adapter (15 fixtures); a stored stop report now carries its binding state (VERIFIED/UNVERIFIED with reasons) instead of silently looking authoritative.",
       "gap": "Recording readiness changes in production is forbidden."
     },
     {
@@ -366,7 +366,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "The full source answer is no longer truncated: redact.mjs keeps the whole text (9648 chars in the fixture test) and only replaces 10 secret categories, with rawSha256 and redaction counts stored; the message renderer emits the whole preserved text.",
+      "evidence": "The full source answer is preserved whole (19648 chars in the long-source test) and only 10 secret categories are replaced; rawSha256 and counts are stored, the message renderer emits the whole preserved text, and a browser check confirms the redacted source rendered from real REST contains no secret.",
       "gap": "Real Telegram message body not delivered; chunking of long reports is only unit-covered."
     },
     {

@@ -33,11 +33,20 @@ export function stopReport(input, redactFn){
     issues, tests: current ? {pass: r.pass ?? null, fail: r.fail ?? null, total: r.total ?? null} : null,
     next, independentlyVerified: false, delivery: clean(input.delivery),
     observedAt: input.observedAt ?? null, retrievedAt: input.retrievedAt ?? null, reportScope: input.reportScope ?? null, answerScope: input.answerScope ?? null,
+    verification: input.verification ?? null,
   };
 }
 
 const percentText = v => (v === null || v === undefined ? "Не подтверждён" : v + "% (отчёт разработчика)");
 const deltaText = v => (v === null || v === undefined ? "Не подтверждено" : v + " п.п.");
+const verificationText = v => {
+  if (!v || v.state !== "VERIFIED") {
+    const reasons = (v?.reasons ?? []).map(r => r.message).filter(Boolean);
+    return reasons.length ? "не подтверждена: " + reasons.join("; ") : "не подтверждена";
+  }
+  const build = [v.planHash ? "план " + String(v.planHash).slice(0, 12) : null, v.testedCommit ? "сборка " + String(v.testedCommit).slice(0, 12) : null].filter(Boolean);
+  return "подтверждена" + (build.length ? " (" + build.join(", ") + ")" : "");
+};
 
 // Single field table: panel JSON and message text come from here.
 export function reportLines(report){
@@ -64,6 +73,7 @@ export function reportLines(report){
     {key: "issues", label: "Замечания", value: report.issues.join("; ") || "Нет подтверждённых сведений"},
     {key: "delivery", label: "Доставка", value: report.delivery},
     {key: "next", label: "Следующее действие", value: report.next},
+    {key: "verification", label: "Проверка привязки", value: verificationText(report.verification)},
     {key: "independentlyVerified", label: "Независимая приёмка", value: report.independentlyVerified === true ? "подтверждена" : "не подтверждена"},
   );
   if (report.answerScope) lines.push({key: "answerScope", label: "Охват ответа", value: report.answerScope});

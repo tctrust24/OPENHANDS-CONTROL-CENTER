@@ -1,6 +1,6 @@
 {
   "schema": "ohcc.blockers.v1",
-  "generated": "2026-12-29T16:26Z",
+  "generated": "2026-12-29T16:35Z",
   "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
   "blockers": [
     {
@@ -43,6 +43,10 @@
     "P03 full source report preservation: redact.mjs keeps the whole answer (no 16000-char cut) and replaces 10 credential categories; 10 targeted cases, digest and counts stored.",
     "P03/P04 stage, build and session binding implemented fail-closed (binding.mjs) and exposed through boundStopReport(); 11 targeted cases, Russian rejection messages.",
     "P04 panel parity: panel JSON and Telegram text render from one 21-field Russian table; fixture test asserts exact equality and Russian wording.",
-    "P02/P03 real provider mapping: provider-map.mjs is the single mapping and is what the live read-only adapter check exercises (25/25 checks on real data)."
+    "P02/P03 real provider mapping: provider-map.mjs is the single mapping and is what the live read-only adapter check exercises (25/25 checks on real data).",
+    "Controller audit follow-up: index.ts now imports and calls boundStopReport, panelProjection, legacyVerification and mapConversationItem; the call graph is asserted by 11 checks and the stop pipeline persists the binding state.",
+    "Verified binding now requires an approved plan hash from the plan bytes at the reported head, an owner approval row, the exact repository commit checked through GitHub, and an independently verified archive sha256 when declared; 18 targeted cases.",
+    "Legacy stored reports stay visible and are explicitly UNVERIFIED (real REST check); a stop notice is never dropped when the report cannot be built (degraded UNVERIFIED row).",
+    "Panel/text parity and REST->DOM parity are now proven through real Deno+PostgREST REST (13 checks) and Chromium (10 checks) in I01, not only by unit tests."
   ]
 }

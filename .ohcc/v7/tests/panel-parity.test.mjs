@@ -2,7 +2,7 @@
 // that can disagree. Fixtures are isolated Russian cases, not live provider data.
 import {readFile} from "node:fs/promises";
 import {stopReport, renderStopReport, panelProjection, reportLines} from "../../../supabase/functions/openhands-control-center/v7/reports.mjs";
-import {bindReport} from "../../../supabase/functions/openhands-control-center/v7/binding.mjs";
+import {evaluateBinding} from "../../../supabase/functions/openhands-control-center/v7/binding.mjs";
 
 const fixture = JSON.parse(await readFile(new URL("./fixtures/report-ru.json", import.meta.url), "utf8"));
 const report = stopReport(fixture);
@@ -28,7 +28,8 @@ const checks = [
   ["unknown stays unknown in Russian", report.delivery === "Отправлено" && panel.find(p => p.key === "independentlyVerified").value === "не подтверждена"],
   ["progress and delta are shown", text.includes("72% (отчёт разработчика)") && text.includes("12 п.п.")],
   ["full source is rendered", text.includes("Полный исходный ответ разработчика сохранён целиком.")],
-  ["binding agrees with the report", bindReport({project: fixture.project, report: fixture.report, notice: {task_id: fixture.project.id}, plan: ["engineering"]}).stage === "engineering"],
+  ["binding agrees with the report", evaluateBinding({project: fixture.project, report: {...fixture.report, planHash: fixture.verification.planHash}, plan: {hash: fixture.verification.planHash, approved: true, stages: ["engineering"]}, build: {version: "commit:f17c0d2b3a4c", commit: fixture.report.testedCommit, commitVerified: true}}).state === "VERIFIED"],
+  ["verification is rendered from the same table", panel.find(p => p.key === "verification").value.startsWith("подтверждена")],
 ];
 const failed = checks.filter(c => !c[1]);
 if (failed.length) throw Error(JSON.stringify({failed, missing}));
