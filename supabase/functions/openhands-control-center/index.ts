@@ -1,3 +1,4 @@
+import { discoverCatalog } from "./v7/catalog.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -1383,6 +1384,10 @@ Deno.serve(async (req: Request) => {
       const config=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
+    }
+    if(body.action==="v7_catalog"){
+      if(ENV("OHCC_V7_CATALOG_ENABLED")!=="true")return fail("Каталог v7 отключён",403);
+      return json({ok:true,...await discoverCatalog((cursor:string)=>listProjects(cursor,false))});
     }
     if (body.action === "list") {
       return json({
