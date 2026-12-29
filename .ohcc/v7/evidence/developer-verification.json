@@ -7,13 +7,13 @@
   "VERIFIED_LOCALLY": 96
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "c204679b685662b31cdd94142fed18d1df26e911",
+ "testedCommit": "94d53aa0a188319f5d9cd6f7655d12bb7aca66f4",
  "testedBranch": "cc7-independent-engineering",
- "testedTree": "41d586635986d304cf99afc868cf621c032fa821",
+ "testedTree": "5873e525dae994af2b146355b788be3b0a9ec59d",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-29T21:54:59Z",
+ "generatedAt": "2026-12-29T21:56:17Z",
  "matrix": {
   "evidence": ".ohcc/v7/evidence/env-qa-20261229T213811Z.json",
   "stamp": "20261229T213811Z",
