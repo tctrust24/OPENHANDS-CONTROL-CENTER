@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:56:07Z",
-  "base_commit": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "generated": "2026-12-29T16:56:44Z",
+  "base_commit": "211db17ce772db2583cde27bac063cf4dcbb12e1",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -14,11 +14,11 @@
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
       "ohcc-v7-controller-audit": "7eb398f79172f638b94d5296444fbf07901194fb",
-      "ohcc-v7-development": "8422ba1e394dd866ef5afeab298d56f25d9449e0"
+      "ohcc-v7-development": "211db17ce772db2583cde27bac063cf4dcbb12e1"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
-        "match": false,
+        "match": true,
         "status": 200
       },
       "ohcc-v7-development:.ohcc/v7/baseline/RC18/index.ts": {
@@ -54,7 +54,7 @@
   },
   "event_pagination": {
     "pages": 13,
-    "items": 1253,
+    "items": 1283,
     "empty_ids": 0,
     "duplicate_ids": 0,
     "cursors": 12,
@@ -100,12 +100,12 @@
       }
     ],
     "eventsMapped": {
-      "input": 1253,
-      "valid": 1253
+      "input": 1283,
+      "valid": 1283
     },
     "events": {
-      "input": 1253,
-      "accepted": 1253,
+      "input": 1283,
+      "accepted": 1283,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -137,7 +137,7 @@
     {
       "id": "GH-BLOB",
       "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
-      "ok": false,
+      "ok": true,
       "detail": {
         "status": 200
       }
@@ -242,7 +242,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 1253,
+        "items": 1283,
         "empty": 0
       }
     },
@@ -340,8 +340,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 1253,
-          "accepted": 1253,
+          "input": 1283,
+          "accepted": 1283,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
@@ -373,9 +373,7 @@
       "detail": {}
     }
   ],
-  "failed": 1,
-  "failed_ids": [
-    "GH-BLOB"
-  ],
-  "result": "FAIL"
+  "failed": 0,
+  "failed_ids": [],
+  "result": "PASS"
 }
