@@ -1,0 +1,994 @@
+{
+  "schema": "ohcc.criteria.evidence.v1",
+  "source": ".ohcc/v7/acceptance.json (unmodified)",
+  "note": "Developer evidence only. Status values are copied from acceptance.json and are not changed here; acceptance stays with the controller/owner.",
+  "counts": {
+    "total": 109,
+    "pass": 5,
+    "open": 104,
+    "in_scope": 41
+  },
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "status": "PASS",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Existing evidence: .ohcc/v7/baseline/VERIFICATION.json; commit 4e26b237c982a1da5b542358028efd5d72dce7bf",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Read-only correspondence: deployed /health returns version 6.0-RC18 and commands 25, equal to the repository VERSION and COMMANDS registry; five pinned blobs match on ohcc-v7-development.",
+      "gap": "Deployed source bytes, schema and frontend artefact were not read (no service credential, production writes forbidden); full synchronisation stays unproven."
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Local rollback rehearsal on real PostgreSQL 17: R01 5 checks, R02 7 checks, exact RC18 backend and pinned RC8 frontend restored; baseline blobs pinned in the repository.",
+      "gap": "Rollback of the deployed environment was not rehearsed and is forbidden under the STOP-GATE."
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Deployed command registry count 25 equals the repository registry; start/help paths covered by the 45 handler checks.",
+      "gap": "Live launch behaviour was not exercised: launch writes are prohibited."
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Credentials present but never read or copied; no token, model or profile was changed in this session; provider calls are GET only.",
+      "gap": "Continuity of the deployed authorisation and token values cannot be attested by the developer."
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Active runtime model observed as openhands/deepseek-v4.1-flash with is_subscription false (free proxy); no model switch occurred.",
+      "gap": "Product-level model preservation criterion needs owner confirmation of the intended model."
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "RUNNING de-duplication: restored RC18 does not repeat the terminal report, next lifecycle processed additively (R02); handler checks cover the guard.",
+      "gap": "Not exercised against the deployed RUNNING environment (no production writes)."
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "status": "OPEN",
+      "phase": "P01",
+      "in_scope": true,
+      "evidence": "Restored RC18 monitor behaviour and Chromium catalog match the baseline; deployed health still reports RC18.",
+      "gap": "Full deployed backward compatibility is not proven."
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "status": "OPEN",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "projectCatalog over 28 real sessions produced 12 projects with 13 identity-unresolved entries and 0 conflicting-active false positives; archived sessions excluded.",
+      "gap": "UI-level separation and historical/active presentation belong to later phases."
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "status": "OPEN",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "Identity projection uses provider fields selected_repository/selected_branch/execution_status/sandbox_status; missing identity is kept unresolved instead of guessed (13/28).",
+      "gap": "Developer identity (who owns the session) is not asserted by the adapter and needs product-level evidence."
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "status": "OPEN",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "Binding acceptance requires a 40-hex evidence SHA and matching task id in the candidate handler (covered by 45 handler checks); selection validation rejects foreign environments.",
+      "gap": "Real binding decisions in production were not performed."
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "status": "OPEN",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "discoverCatalog walked the real provider cursors (3 pages) to exactly the same 12 projects as the single-page projection.",
+      "gap": "AUTO discovery stays disabled by policy; enabling it is out of scope."
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "status": "PASS",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "Existing evidence: .ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved select -> actual PostgREST/PostgreSQL -> GET catalog -> Chromium displays saved developer. This criterion tests selection/persistence, not live provider identity (B02/B03 remain OPEN).",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "status": "PASS",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "Existing evidence: .ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved priority 100 persisted and displayed by Chromium; prior PostgreSQL invalid 0 and API 0/101 denied.",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "status": "OPEN",
+      "phase": "P02",
+      "in_scope": true,
+      "evidence": "Existing evidence: ",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "reconcileEvents accepted 502 real events from this session with zero duplicates and stable ordering.",
+      "gap": "Delivery to Telegram was not tested; content quality is a product criterion."
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Event ordering and selection helpers are exercised by the 45 handler checks and the 14 monitor/readiness checks.",
+      "gap": "The last session result rendering in the panel was not verified end to end."
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "classifyAgentError maps real provider error kinds/codes into Russian reasons (unit-covered).",
+      "gap": "Requires a real stopped session of the deployed environment to confirm."
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Error and blocker reporting exists in the panel code path; this run itself records blockers honestly in env-blockers.json.",
+      "gap": "Not verified in the deployed UI."
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "History recovery adapter enforces per-page task id, non-empty id, advancing checkpoint and bounded pages; own-session history paging verified read-only (6 pages, 502 events, distinct ids).",
+      "gap": "Full cross-session history recovery in production is not proven."
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Replay de-duplication proven on real data: re-running reconcileEvents with the same ids accepted 0 new events; a conflicting duplicate is flagged.",
+      "gap": "Missed-event recovery against a live outage was not simulated."
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Delivery state machine distinguishes SENT/UNCERTAIN and never retries ambiguous delivery (unit-covered); real transport blocked.",
+      "gap": "Telegram delivery cannot be distinguished from execution without an authorised test destination."
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Result binding to stage and version is enforced by the handler guards covered in the 45 checks.",
+      "gap": "Not verified against the deployed stage data."
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Auto-report composition is covered by unit and handler checks.",
+      "gap": "Sending a report requires the Telegram transport, which is blocked here."
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Russian wording is used throughout the audited messages and error classifier.",
+      "gap": "Full linguistic review by the owner was not performed."
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Local test evidence is complete: 12 steps, 158 assertions, plus 24 read-only contract checks.",
+      "gap": "Test results shown to the owner in the panel were not verified live."
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Remaining tasks and blockers are reported in STATUS.md and env-blockers.json.",
+      "gap": "Panel rendering not verified."
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Readiness changes are computed by the readiness adapter (15 fixtures).",
+      "gap": "Recording readiness changes in production is forbidden."
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Next step is stated in STATUS.md for every phase.",
+      "gap": "Panel rendering not verified."
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "The full source answer is preserved by the delivery adapter contract (unit-covered).",
+      "gap": "Real Telegram message body not delivered."
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "status": "OPEN",
+      "phase": "P03",
+      "in_scope": true,
+      "evidence": "Panel parity is a UI criterion covered by later phases.",
+      "gap": "Requires the deployed panel and an authorised session."
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Phase and stage model is exercised by monitor/readiness checks (14+15).",
+      "gap": "Deployed stage data not read."
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Completed and remaining tasks are summarised by the readiness adapter fixtures.",
+      "gap": "Live project state not read."
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Feature readiness projection covered by 15 readiness fixtures.",
+      "gap": "Independent judgement of readiness remains with the owner."
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Functional QA of P01-P04 is exactly this package plus env-qa-run3 / env-qa-clean-restore.",
+      "gap": "Independent functional QA is not performed by the developer."
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Chromium rendered the catalog and the smoke page; screenshots stored as evidence.",
+      "gap": "Visual QA against approved renders belongs to P05 and is not done."
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Not developer-decidable.",
+      "gap": "Independent acceptance by controller/owner is required; no self-certification."
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "status": "PASS",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Existing evidence: .ohcc/v7/evidence/P01-P04-colab-integration.json: Actual PostgREST/PostgreSQL saved progress snapshot, retrieved history used to calculate -33 point delta; Chromium receives persisted readiness snapshot.",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Unconfirmed items are explicitly marked unresolved or blocked in this package.",
+      "gap": "Rule compliance is confirmed only by owner review."
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "status": "PASS",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Existing evidence: .ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno/PostgREST: reviewed PASS became FAIL after controlled report regression, passed=0 and delta=-33; Chromium displays 0/3.",
+      "gap": "Not re-verified in this session."
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "status": "OPEN",
+      "phase": "P04",
+      "in_scope": true,
+      "evidence": "Publication readiness is separate from technical readiness by design (release guard checks).",
+      "gap": "Not evaluated; K-block belongs to P08."
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "status": "OPEN",
+      "phase": "P06",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P06 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "status": "OPEN",
+      "phase": "P05",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P05 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "status": "OPEN",
+      "phase": "P08",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P08 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "status": "OPEN",
+      "phase": "P07",
+      "in_scope": false,
+      "evidence": null,
+      "gap": "Outside P01-P04; P07 is frozen until the gate is cleared."
+    }
+  ]
+}

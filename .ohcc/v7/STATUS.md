@@ -39,3 +39,21 @@ P01–P04 remainder: the live provider contract was verified read-only with auth
 Acceptance unchanged and not self-certified: 5 PASS / 104 OPEN, `acceptance.json` untouched. P05–P09 remain frozen. Production untouched, no deployment, no token or model change, no other project accessed beyond the GitHub repository itself. Observable cost of this run: 0 (local processes and free downloads only).
 
 NEXT: owner-supplied isolated Telegram test destination; authorized read-only deployed-configuration identity check; independent owner review of the ENV evidence and the four narrow technical PASS; then P05–P09 only after the P01–P04 gate is cleared.
+
+## P01–P04 continuation from 85e5c06 — read-only contract v2 (2026-12-29, second session)
+
+Starting point confirmed: HEAD `85e5c06821f771a929a9123589c93cb756315c55`, `git merge-base --is-ancestor 85e5c06 HEAD` exit 0, `main` still `9bacc2ce…`. Controller already reviewed the committed environment and evidence; nothing from that review was re-run except the four checks listed below.
+
+Runtime and cost: active profile `Default` = `openhands/deepseek-v4.1-flash` through the free LLM proxy, `is_subscription: false`; no profile, model or token change, no paid fallback, no new task. Quota is **not observable** — no credit/quota route returned data (unknown routes fall back to the SPA), so work continued only inside the single already-authorised free task. Observable cost: 0 EUR.
+
+`readonly-verify.py` was rewritten to close the gaps in the previous version (v2, 24 checks, fail-closed): identical `limit`/`sort_order` on every page, bounded walk that only reports COMPLETE when the provider stops returning `next_page_id`, rejection of a repeated or non-advancing cursor, rejection of duplicate conversation ids across pages, non-empty distinct event ids with non-increasing timestamps, and event history read **only** from this session's own conversation (exactly one local conversation id, others never touched). Evidence stores counts, field names, status codes and hashes only — no repository names, titles, event bodies, cursors or keys.
+
+Results against real authorised data: conversation list walked to exhaustion, 3 pages, 28 sessions, 0 duplicate ids, 2 cursor advances; own event history 6 pages, 502 events, 0 empty ids, 0 duplicates, 0 sort violations. Candidate adapters validated on that real data: `projectCatalog` 28 sessions → 12 projects (13 identity-unresolved preserved, 0 false conflicting-active), `discoverCatalog` replayed the real cursors to the identical catalog, `reconcileEvents` accepted 502 real events, accepted 0 on replay and flagged 1 conflicting duplicate; the three synthetic fail-closed cases (repeated cursor, page limit, malformed page) throw as required. Two defects in the developer tool itself were found and fixed during this run: the event page bound was too small for a 502-event session, and the adapter replay compared the wrong cursor.
+
+Deployed configuration, read-only: single unauthenticated `GET /health` of the Telegram Supabase function returns `{"ok":true,"version":"6.0-RC18","commands":25,"policy":"APPROVED_ONLY"}`, equal to the repository `VERSION` and its 25-entry `COMMANDS` registry. Deployed source bytes, database schema/RLS and frontend artefact remain unread — no service credential and production writes are forbidden — so A02 stays OPEN.
+
+Telegram: re-checked, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_ID`, `TELEGRAM_WEBHOOK_SECRET` all absent and no authorised isolated test destination exists. Real delivery remains BLOCKED and is not claimed.
+
+Review package: `.ohcc/v7/evidence/P01-P04-criteria-evidence.md` and `.json` list all 109 criteria with the owning phase, the evidence that actually exists and the remaining gap; the 41 P01–P04 criteria are annotated individually, the rest are marked frozen. `acceptance.json` was not modified: still 5 PASS / 104 OPEN, no self-certification. RC18 baseline, STOP-GATE, RUNNING de-duplication and the P05–P09 freeze are unchanged.
+
+Remaining blockers for independent review: Telegram delivery (needs an authorised isolated destination); deployed schema/source/frontend identity (needs read-only metadata access); production rollback (needs a separately authorised plan); CI execution (pre-existing account billing lock); independent acceptance by the controller/owner.

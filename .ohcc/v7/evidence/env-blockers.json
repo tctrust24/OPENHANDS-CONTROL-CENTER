@@ -1,23 +1,23 @@
 {
   "schema": "ohcc.blockers.v1",
-  "generated": "2026-12-29T16:15Z",
+  "generated": "2026-12-29T16:20Z",
   "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
   "blockers": [
     {
       "id": "BLK-TELEGRAM",
       "criterion": "E01, K08 (Telegram reports and delivery)",
       "state": "BLOCKED",
-      "reason": "No authorized isolated Telegram test destination and no TELEGRAM_BOT_TOKEN / TELEGRAM_OWNER_ID / TELEGRAM_WEBHOOK_SECRET in this environment (checked by presence only, values never read).",
-      "not_faked": "Real Telegram transport was NOT tested. Only the synthetic in-process Telegram double inside integration-real-rest.mjs ran (one simulated sendMessage captured locally).",
+      "reason": "No authorized isolated Telegram test destination. Re-checked this session: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, TELEGRAM_WEBHOOK_SECRET all absent (presence checked, values never read).",
+      "not_faked": "Real Telegram transport was NOT tested. Only the synthetic in-process double inside integration-real-rest.mjs ran.",
       "unblock": "Owner supplies a dedicated test bot token and a test chat id that is allowed to receive test messages."
     },
     {
       "id": "BLK-SUPABASE-SERVICE",
       "criterion": "A02, A03 (deployed server/config identity and production rollback)",
       "state": "BLOCKED",
-      "reason": "No SUPABASE_SERVICE_ROLE_KEY / SUPABASE_URL in this environment and production writes are forbidden by the STOP-GATE.",
-      "not_faked": "The deployed Supabase schema/frontend identity was not read; production rollback was not rehearsed and must not be.",
-      "unblock": "Owner provides a read-only metadata endpoint or performs the read; production rollback needs a separately authorized plan."
+      "reason": "SUPABASE_SERVICE_ROLE_KEY and SUPABASE_ACCESS_TOKEN are absent and production writes are forbidden by the STOP-GATE. Only the unauthenticated GET /health endpoint of the deployed function is readable.",
+      "not_faked": "Deployed source bytes, database schema, RLS policies and frontend artefact were NOT read. Only version/commands/policy of /health were compared with the repository.",
+      "unblock": "Owner provides read-only metadata access (schema dump or API token) or performs the read; production rollback needs a separately authorized plan."
     },
     {
       "id": "BLK-CI",
@@ -34,5 +34,11 @@
       "reason": "Developer runs cannot certify acceptance. All 109 criteria keep their recorded status (5 PASS, 104 OPEN); acceptance.json was not modified in this session.",
       "unblock": "Controller/owner performs independent review against the evidence paths."
     }
+  ],
+  "resolved_this_session": [
+    "Deployed /health read-only: version 6.0-RC18, commands 25, policy APPROVED_ONLY - equal to the repository VERSION and COMMANDS registry.",
+    "Full pagination of the provider conversation list (3 pages, 28 sessions) and of this session's own event history (6 pages, 502 events): no duplicate ids, no stuck cursor, TIMESTAMP_DESC order held.",
+    "Candidate adapters validated against real provider data: projectCatalog 28 sessions -> 12 projects; discoverCatalog replayed the real cursors to the same catalog; reconcileEvents accepted 502 events, deduped a full replay and flagged a conflicting duplicate.",
+    "Two defects in the developer verification tool itself were found and fixed (event page bound too small; adapter replay compared the wrong cursor)."
   ]
 }

@@ -1,154 +1,349 @@
 {
-  "schema": "ohcc.readonly.verify.v1",
-  "generated": "2026-12-29T16:14:50Z",
-  "local_commit": "6fc4159597d09eb53f13e8b32caa53a0d9f43480",
-  "mode": "read-only GET requests only; no writes, no deployment, no secret printed or stored",
+  "schema": "ohcc.readonly.verify.v2",
+  "generated": "2026-12-29T16:19:31Z",
+  "base_commit": "85e5c06821f771a929a9123589c93cb756315c55",
+  "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
+  "runtime": {
+    "model": "openhands/deepseek-v4.1-flash",
+    "profile": "Default",
+    "quota_observable": false,
+    "note": "no credit/quota route answered with data (unknown routes fall back to the SPA); continuing inside the single already-authorized free task, no paid fallback"
+  },
   "github": {
-    "api": "https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER",
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-development": "6fc4159597d09eb53f13e8b32caa53a0d9f43480"
+      "ohcc-v7-development": "85e5c06821f771a929a9123589c93cb756315c55"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
-        "expected": "95a2509e28b074ff6453e990906bd374aadad340",
-        "observed": "95a2509e28b074ff6453e990906bd374aadad340",
         "match": true,
         "status": 200
       },
       "ohcc-v7-development:.ohcc/v7/baseline/RC18/index.ts": {
-        "expected": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
-        "observed": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
         "match": true,
         "status": 200
       },
       "ohcc-v7-development:supabase/ohcc-stop-notifications.sql": {
-        "expected": "7cf6148e373a74fe445296c5db0058a184abf66b",
-        "observed": "7cf6148e373a74fe445296c5db0058a184abf66b",
         "match": true,
         "status": 200
       },
       "ohcc-v7-development:.ohcc/v7/acceptance.json": {
-        "expected": "0df9fc612c2570089179bcb97b575d9d8114b548",
-        "observed": "0df9fc612c2570089179bcb97b575d9d8114b548",
         "match": true,
         "status": 200
       },
       "7eec8ce70895d99fbf519d5498b98343bab7ae77:index.html": {
-        "expected": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a",
-        "observed": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a",
         "match": true,
         "status": 200
       }
-    },
-    "main_untouched": true
-  },
-  "openhands_provider": {
-    "api": "https://app.all-hands.dev/api/v1",
-    "conversations": {
-      "status": 200,
-      "items": 2,
-      "has_next_page_id": true,
-      "identity_fields": true,
-      "page2": {
-        "status": 200,
-        "items": 2,
-        "overlap_with_page1": 0
-      }
-    },
-    "events": {
-      "status": 200,
-      "keys": [
-        "items",
-        "next_page_id"
-      ],
-      "items": 2,
-      "event_field_names": [
-        "action_id",
-        "extended_content",
-        "id",
-        "kind",
-        "observation",
-        "parent_id",
-        "source",
-        "timestamp",
-        "tool_call_id",
-        "tool_name"
-      ],
-      "kinds": [
-        "ConversationStateUpdateEvent",
-        "ObservationEvent"
-      ],
-      "has_next_page_id": true,
-      "page2": {
-        "status": 200,
-        "items": 2
-      }
     }
+  },
+  "own_session": {
+    "count": 1,
+    "id_sha256_12": "d7bddfbc16a8"
+  },
+  "conversation_pagination": {
+    "pages": 3,
+    "items": 28,
+    "duplicates": 0,
+    "cursors": 2,
+    "stuck": false,
+    "complete": true,
+    "status": 200
+  },
+  "event_pagination": {
+    "pages": 6,
+    "items": 502,
+    "empty_ids": 0,
+    "duplicate_ids": 0,
+    "cursors": 5,
+    "stuck": false,
+    "sort_broken": 0,
+    "complete": true,
+    "status": 200
+  },
+  "adapters": {
+    "direct": {
+      "sessionCount": 28,
+      "projectCount": 12,
+      "unresolved": 13,
+      "conflictingActive": 0
+    },
+    "discover": {
+      "ok": true,
+      "sessionCount": 28,
+      "projectCount": 12,
+      "pagesWalked": 3
+    },
+    "failClosed": [
+      {
+        "name": "repeated cursor rejected",
+        "threw": true,
+        "message": "Повтор курсора: каталог неполный"
+      },
+      {
+        "name": "page limit rejected",
+        "threw": true,
+        "message": "Лимит страниц: каталог неполный"
+      },
+      {
+        "name": "malformed page rejected",
+        "threw": true,
+        "message": "Некорректная страница каталога"
+      }
+    ],
+    "events": {
+      "input": 502,
+      "accepted": 502,
+      "conflicts": 0,
+      "sortedAscending": true,
+      "replayAccepted": 0,
+      "poisonedConflicts": 1,
+      "ok": true
+    }
+  },
+  "deployed": {
+    "health_host": "ebhvdcncwxymbonwonzh.supabase.co",
+    "mode": "single GET /health",
+    "status": 200,
+    "body_present": true,
+    "version": "6.0-RC18",
+    "commands": 25,
+    "policy": "APPROVED_ONLY",
+    "ok": true,
+    "source_version": "6.0-RC18",
+    "source_commands": 25
   },
   "checks": [
     {
-      "check": "github branches",
+      "id": "GH-BRANCH",
+      "check": "branch list readable",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "blob supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
+      "id": "GH-BLOB",
+      "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "blob .ohcc/v7/baseline/RC18/index.ts@ohcc-v7-deve",
+      "id": "GH-BLOB",
+      "check": "pinned blob matches .ohcc/v7/baseline/RC18/index.ts@ohcc-v7-deve",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "blob supabase/ohcc-stop-notifications.sql@ohcc-v7-deve",
+      "id": "GH-BLOB",
+      "check": "pinned blob matches supabase/ohcc-stop-notifications.sql@ohcc-v7-deve",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "blob .ohcc/v7/acceptance.json@ohcc-v7-deve",
+      "id": "GH-BLOB",
+      "check": "pinned blob matches .ohcc/v7/acceptance.json@ohcc-v7-deve",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "blob index.html@7eec8ce70895",
+      "id": "GH-BLOB",
+      "check": "pinned blob matches index.html@7eec8ce70895",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "main unchanged at 9bacc2cc",
+      "id": "GH-MAIN",
+      "check": "main unchanged at pre-work head",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "observed": "9bacc2cec7bdb3354be53b25580dfefccf34952c"
+      }
     },
     {
-      "check": "provider conversations search shape",
+      "id": "OWN-SESSION",
+      "check": "exactly one local conversation identifies this session",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "count": 1
+      }
     },
     {
-      "check": "provider conversation identity fields",
+      "id": "PG-1",
+      "check": "conversation pages readable with items[] and next_page_id",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "status": 200
+      }
     },
     {
-      "check": "provider conversation pagination advances without overlap",
+      "id": "PG-2",
+      "check": "walk terminated by the provider (no next_page_id)",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "pages": 3,
+        "items": 28
+      }
     },
     {
-      "check": "provider events search shape",
+      "id": "PG-3",
+      "check": "no repeated conversation id across pages",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "duplicates": 0
+      }
     },
     {
-      "check": "provider events pagination",
+      "id": "PG-4",
+      "check": "cursor advanced on every paged step",
       "ok": true,
-      "http_status": 200
+      "detail": {
+        "cursors": 2
+      }
+    },
+    {
+      "id": "EV-1",
+      "check": "own session event history readable",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "EV-2",
+      "check": "every event has a non-empty id",
+      "ok": true,
+      "detail": {
+        "items": 502,
+        "empty": 0
+      }
+    },
+    {
+      "id": "EV-3",
+      "check": "event ids are distinct across pages",
+      "ok": true,
+      "detail": {
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "EV-4",
+      "check": "TIMESTAMP_DESC sort held across pages",
+      "ok": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "EV-5",
+      "check": "event cursors advanced and were bounded",
+      "ok": true,
+      "detail": {
+        "cursors": 5,
+        "pages": 6
+      }
+    },
+    {
+      "id": "AD-CAT",
+      "check": "projectCatalog projects real sessions without duplicate emission",
+      "ok": true,
+      "detail": {
+        "direct": {
+          "sessionCount": 28,
+          "projectCount": 12,
+          "unresolved": 13,
+          "conflictingActive": 0
+        }
+      }
+    },
+    {
+      "id": "AD-DISCOVER",
+      "check": "discoverCatalog walks the real cursors to the same catalog",
+      "ok": true,
+      "detail": {
+        "discover": {
+          "ok": true,
+          "sessionCount": 28,
+          "projectCount": 12,
+          "pagesWalked": 3
+        }
+      }
+    },
+    {
+      "id": "AD-CURSOR",
+      "check": "repeated cursor, page limit and malformed page are rejected",
+      "ok": true,
+      "detail": {
+        "fail_closed": [
+          {
+            "name": "repeated cursor rejected",
+            "threw": true,
+            "message": "Повтор курсора: каталог неполный"
+          },
+          {
+            "name": "page limit rejected",
+            "threw": true,
+            "message": "Лимит страниц: каталог неполный"
+          },
+          {
+            "name": "malformed page rejected",
+            "threw": true,
+            "message": "Некорректная страница каталога"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AD-EVENTS",
+      "check": "reconcileEvents accepts real events, dedups replay and flags a conflicting duplicate",
+      "ok": true,
+      "detail": {
+        "events": {
+          "input": 502,
+          "accepted": 502,
+          "conflicts": 0,
+          "sortedAscending": true,
+          "replayAccepted": 0,
+          "poisonedConflicts": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "DEP-VERSION",
+      "check": "deployed health reports the repository RC18 version",
+      "ok": true,
+      "detail": {
+        "observed": "6.0-RC18"
+      }
+    },
+    {
+      "id": "DEP-COMMANDS",
+      "check": "deployed command count equals the repository command registry",
+      "ok": true,
+      "detail": {
+        "observed": 25
+      }
+    },
+    {
+      "id": "DEP-POLICY",
+      "check": "deployed policy is APPROVED_ONLY",
+      "ok": true,
+      "detail": {}
     }
   ],
   "failed": 0,
+  "failed_ids": [],
   "result": "PASS"
 }

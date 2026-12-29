@@ -171,7 +171,25 @@ GITHUB_TOKEN=… OPENHANDS_API_KEY=… python3 .ohcc/v7/env/readonly-verify.py \
   .ohcc/v7/evidence/env-readonly-verify.json
 ```
 
-Read-only GETs only. 12 checks pass: branch heads, five pinned git blob hashes on GitHub
+Contract v2 (fail-closed, 24 checks): every request is GET; the conversation walk keeps the same
+`limit` on every page and stops only when the provider returns no `next_page_id` inside the
+10-page bound; a repeated or non-advancing cursor and any duplicate conversation id fail the run;
+event history is read **only** from this session's own conversation (`/var/openhands/conversations`
+must contain exactly one id), with `sort_order=TIMESTAMP_DESC` kept identical on every page,
+non-empty distinct event ids, non-increasing timestamps, and a 40-page / 100-per-page bound.
+Nothing but counts, field names, status codes and hashes is written: no repository names, no
+titles, no event bodies, no cursors, no keys.
+
+Adapter validation (`adapter-check.mjs`) feeds the real pages and the real event ids through the
+candidate modules: `projectCatalog` receives the identity projection and must emit each session
+once, `discoverCatalog` must replay the real cursors to the same catalog, and
+`reconcileEvents` must accept the real events, accept nothing on replay and flag a conflicting
+duplicate. Three synthetic fail-closed cases (repeated cursor, page limit, malformed page) must
+throw. Deployed configuration is compared through the single public `GET /health` of the
+Telegram Supabase function: `version` and `commands` must equal the repository `VERSION` and
+`COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
+
+Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
 (`95a2509e…`, `bc420c3e…`, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
 `9bacc2cc…`, and the live provider contract — `items` + `next_page_id` on
 `/app-conversations/search` and `/conversation/{id}/events/search`, pagination advancing
