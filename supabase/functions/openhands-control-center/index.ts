@@ -1,3 +1,4 @@
+import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
@@ -1704,6 +1705,24 @@ Deno.serve(async (req: Request) => {
     if(["v7_readiness","v7_approve_plan","v7_evidence_preview","v7_review_evidence","v7_record_progress"].includes(body.action)){
       if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
       return json(await v7Progress(body));
+    }
+    if(body.action==="v7_engineering_preview"){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
+      const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
+      if(p.identityConflict||p.archived||!p.repository||!p.branch)return fail("Идентичность не подтверждена",409);
+      const head=await githubHead(p);
+      const result=await engineeringDispatch({project:p.repository,repository:p.repository,taskId:p.id,team:body.team,stage:body.stage},{
+        loadApprovedPackage:async()=>{
+          const artifact=await v7Artifact(p,".ohcc/engineering-package.json",head);
+          if(!artifact)return null;
+          const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+p.repository.toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+artifact.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+          if(approvals.length!==1)return null;
+          const pkg=JSON.parse(new TextDecoder().decode(artifact.bytes));
+          return {...pkg,approved:true};
+        },
+        getTaskState:async()=>{const current=v7Session(await rawProject(p.id));return current.identityConflict||current.repository!==p.repository||current.branch!==p.branch?"UNKNOWN":current.execution;}
+      });
+      return json({...result,head,previewOnly:true});
     }
     if(body.action==="v7_confirmed_branch"){
       const p=v7Session(await rawProject(normalizeId(String(body.id||""))));
