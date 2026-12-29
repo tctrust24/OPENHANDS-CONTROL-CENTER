@@ -1,0 +1,12 @@
+Listening on http://127.0.0.1:8000/
+PASS candidate wraps actual RC18 observation function; v7 queue drained
+OHCC_ROLLBACK_CANDIDATE_PASS
+PASS restored exact RC18 backend blob
+PASS restored exact pinned RC8 frontend blob
+Listening on http://127.0.0.1:8000/
+PASS restored RC18 does not duplicate pre-rollback terminal report
+PASS restored RC18 processes next lifecycle with additive v7 tables retained
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS restored native RC18 health and v7 routes absent
+PASS restored pinned RC8 frontend loads native RC18 catalog in Chromium
+OHCC_ROLLBACK_RESTORED_PASS

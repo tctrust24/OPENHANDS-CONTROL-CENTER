@@ -95,8 +95,8 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 09214def454d8ead7a9b77fcf84831b5b5aecbaa
-echo "PASS candidate handler blob 09214def454d8ead7a9b77fcf84831b5b5aecbaa"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 22f96eac4a9d22f3f23a54f04e6b184cbd29b51f
+echo "PASS candidate handler blob 22f96eac4a9d22f3f23a54f04e6b184cbd29b51f"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -182,6 +182,11 @@ step N06 "P03 full-source redaction and verified binding (41)" bash -c 'node .oh
 step N07 "P03/P04 panel parity and real provider mapping units (22)" bash -c 'node .ohcc/v7/tests/panel-parity.test.mjs && node .ohcc/v7/tests/provider-mapping.test.mjs'
 step N08 "P03 queue SENDING fencing units (22)" node .ohcc/v7/tests/queue.test.mjs
 step N09 "OHCC version manifest format (12)" node .ohcc/v7/tests/version-manifest.test.mjs
+step N10 "P01-P04 criterion logic: catalog, binding, reports, history, readiness (25)" node .ohcc/v7/tests/criteria-logic.test.mjs
+step N11 "P01 criterion handler parity: launch, authorisation, backward compatibility (3)" node .ohcc/v7/tests/criteria-handler.test.mjs
+step N12 "P07 controller transitions, teams, LOCKS, repeats and contradictions (9)" node .ohcc/v7/tests/controller-criteria.test.mjs
+step N13 "P07 diagnostics journal, quota, cost and paid-fallback gates (8)" node .ohcc/v7/tests/diagnostics-criteria.test.mjs
+step N14 "P08 build manifest, SHA256/CRC32, real unzip and version history (8)" node .ohcc/v7/tests/builds-criteria.test.mjs
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
@@ -200,6 +205,7 @@ step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" ba
 # ---------------------------------------------------------------- 9. browser catalog
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
 step B02 "Chromium owner reconciliation dialog with intercepted REST" node .ohcc/v7/tests/queue-ui-browser.test.mjs
+step PANEL1 "Chromium report panel shows the message field table (12)" node .ohcc/v7/tests/criteria-panel-browser.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

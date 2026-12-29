@@ -1,0 +1,38 @@
+{
+ "criterion": "A07",
+ "result": "PASS",
+ "scope": "isolated exact candidate runtime, native Deno loopback HTTP, synthetic read-only upstreams; zero external writes even with OHCC_WRITE_DISABLED=false; not a deployment or upstream availability approval",
+ "reproducedBy": "OpenHands agent, this session, sandbox",
+ "testedCommit": "9a0988230fe576e712271f0297d759fc0ef21d36",
+ "handlerBlob": "22f96eac4a9d22f3f23a54f04e6b184cbd29b51f",
+ "testBlob": "aee8feb76ddc7cef4a84f8337f9f414ab9cc3ff0",
+ "testSha256": "b69f11639adce405f537de530896207eebb0a9d653ebe8655cb1a82cf2193474",
+ "testSourceCommit": "4e2d623a371f4c06f60d6d9496df0ac12e88a3be",
+ "testSourcePath": ".ohcc/v7/controller/controller-active-guard.test.mjs",
+ "priorEvidence": "42e518dc460b0a96bf290bc20bcfb346fbd0c585",
+ "denoCheck": "PASS (deno check exit 0)",
+ "native": "11/11",
+ "cases": [
+  "RUNNING quick preview never starts",
+  "RUNNING approved quick launch never sends",
+  "STARTING quick preview never starts",
+  "STARTING approved quick launch never sends",
+  "WAITING_FOR_CONFIRMATION quick preview never starts",
+  "WAITING_FOR_CONFIRMATION approved quick launch never sends",
+  "AWAITING_CONFIRMATION quick preview never starts",
+  "AWAITING_CONFIRMATION approved quick launch never sends",
+  "double click with pending journal returns duplicate, not new operation",
+  "foreign signed owner cannot preview/launch",
+  "absence of explicit owner confirmation never sends"
+ ],
+ "command": "deno run --allow-net=127.0.0.1:8000,app.all-hands.dev,ebhvdcncwxymbonwonzh.supabase.co --allow-env --allow-read .ohcc/v7/controller/controller-active-guard.test.mjs",
+ "exitCode": 0,
+ "log": ".ohcc/v7/evidence/A07-active-guard.log",
+ "generated": "2026-12-29T18:09:20Z",
+ "limitations": [
+  "The prior audit evidence 42e518dc was taken against handler blob 9511eabc; this run re-executes the same test file byte-for-byte against the current handler blob, which is why A07 may move to PASS.",
+  "Pending-journal duplicate case is not a proof of all concurrent races; delivery-claim fencing is covered separately by DB2/N08.",
+  "Not an independent acceptance: the controller/owner still decides A07."
+ ],
+ "rerunNote": "re-run 2026-12-29 in this session against the current handler on the dedicated environment"
+}

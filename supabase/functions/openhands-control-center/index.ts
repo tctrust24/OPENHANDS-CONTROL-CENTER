@@ -332,7 +332,9 @@ function v7Session(raw:any) {
   const branches=[raw.selected_branch,raw.branch].filter(x=>x!=null&&x!=="");
   const conflicting=repos.some(x=>!safeRepo(x)||String(x).toLowerCase()!==p.repository?.toLowerCase()) ||
     branches.some(x=>!safeBranch(x)||x!==p.branch);
+  const identity=mapConversationItem(raw);
   return {...p,repository:conflicting?null:p.repository,branch:conflicting?null:p.branch,
+    developer:identity.developer,model:identity.model,
     archived:raw.archived===true||p.execution==="ARCHIVED"||p.sandbox==="ARCHIVED",
     identityConflict:conflicting};
 }

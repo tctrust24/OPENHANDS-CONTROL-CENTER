@@ -36,7 +36,7 @@ EVENT_LIMIT = 100
 EVENT_MAX_PAGES = 40
 
 PINNED = {
-    f"{BRANCH}:supabase/functions/openhands-control-center/index.ts": "09214def454d8ead7a9b77fcf84831b5b5aecbaa",
+    f"{BRANCH}:supabase/functions/openhands-control-center/index.ts": "22f96eac4a9d22f3f23a54f04e6b184cbd29b51f",
     f"{BRANCH}:.ohcc/v7/baseline/RC18/index.ts": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
     f"{BRANCH}:supabase/ohcc-stop-notifications.sql": "7cf6148e373a74fe445296c5db0058a184abf66b",
     f"{BRANCH}:.ohcc/v7/acceptance.json": "6096d1d6881f60336ba1838a93536e2a1c109e57",

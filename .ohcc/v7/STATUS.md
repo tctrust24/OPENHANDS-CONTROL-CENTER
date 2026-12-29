@@ -189,3 +189,21 @@ the two transition conditions; F05/F10 remain OPEN and only serve as P04 prerequ
 
 Latest authoritative run: see `.ohcc/v7/evidence/env-qa-*.json` written after this commit; 21 steps,
 346 assertions, 0 failed, `worktree_dirty: false`.
+
+## Сессия 2026-12-29 (продолжение): критериальные доказательства P01–P08
+
+Один разрешённый бесплатный Cloud-таск, без смены профиля/токенов и без платного fallback. Репозиторий `tctrust24/OPENHANDS-CONTROL-CENTER`, ветка `ohcc-v7-development`; `3221b16367af4492dfadd079e73496c4e0bc5647` — предок HEAD (`git merge-base --is-ancestor` exit 0), `main` остался `9bacc2cec7bdb3354be53b25580dfefccf34952`.
+
+Полный прогон матрицы после изменений: `bash .ohcc/v7/env/qa-runner.sh` — exit 0, 27 шагов, 427 утверждений, 0 FAIL (evidence `.ohcc/v7/evidence/env-qa-20261229T180351Z.json`). Промежуточные прогоны 17:54Z и 18:00Z падали на шаге PANEL1 из-за проверки русского ярлыка состояния в headless-браузере; проверка заменена на фактические поля «Исполнитель» и «Модель», продукт не менялся.
+
+Новые модули (кандидат, только чтение провайдера, без записи): `v7/controller.mjs` (детерминированные переходы этапов, команда по блоку критерия, адресные поручения, MANUAL/AUTO, LOCKS/STOP-GATE, защита от повторов, поиск противоречий, работа без внешнего ИИ), `v7/diagnostics.mjs` (единый журнал ошибок с редакцией, классы ошибок модели/квот/сети, квота и расходы не подменяются нулём, запрет платного fallback и анализатора без подтверждённой квоты), `v7/builds.mjs` (манифест сборок, SHA256/CRC32, разбор ZIP без внешнего unzip, каналы TEST/STORE, история версий, блокировка отправки в Telegram без авторизованного получателя).
+
+Правки продукта: `provider-map.mjs` и `catalog.mjs` теперь переносят `created_by_user_id` и `llm_model` (исполнитель и модель сессии), конфликт исполнителей в проекте помечается `developerConflict`, модели перечисляются без перезаписи; `index.html` показывает «Исполнение / Исполнитель / Модель» (ранее строка с ярлыком «Разработчик» содержала статус исполнения — исправлено).
+
+Новые тесты: `criteria-logic.test.mjs` (25 критериев), `criteria-handler.test.mjs` (A04/A05/A08, паритет RC18 по 13 запросам), `criteria-panel-browser.test.mjs` (12 критериев в реальном Chromium), `controller-criteria.test.mjs` (9), `diagnostics-criteria.test.mjs` (8), `builds-criteria.test.mjs` (8, реальный ZIP). Шаги матрицы: N10–N14, PANEL1. A07 перепроверен нативным Deno на текущем обработчике: 11 проверок PASS, evidence `.ohcc/v7/evidence/A07-active-guard.json`.
+
+Таблица по всем 109 критериям: `python3 .ohcc/v7/env/make-verification.py` → `.ohcc/v7/evidence/developer-verification.{json,md}`. Итог: 55 `VERIFIED_LOCALLY`, 5 `ACCEPTED_BY_OWNER` (A01, B05, B06, F07, F09), 49 `BLOCKED`, 0 без причины. `acceptance.json` не изменён: статусы и независимая приёмка остаются у контролёра/владельца, PASS разработчика приёмкой не является.
+
+Блокеры (полный список с причинами — в `developer-verification.md`): Telegram-транспорт и меню/кнопки/вложения (нет авторизованного изолированного получателя), голос и STT (нет подтверждённой бесплатной квоты), анализ ответов ИИ (квота не подтверждена, платный fallback запрещён), реестр дефектов и продуктовые J-критерии (нужны развёрнутые таблицы и UI), дизайн C01–C10 и ассеты (решение владельца), приёмка F04–F06/J14 (действие владельца), развёрнутая идентичность A02/A03/B05–B08 (production запрещён STOP-GATE).
+
+Не выполнено намеренно: production-записи, деплой, изменения `main`, новые таски, платные ресурсы, копирование секретов, доступ к другим проектам. Наблюдаемая стоимость: 0.

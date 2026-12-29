@@ -19,6 +19,9 @@ export function mapConversationItem(raw) {
     ? String(raw?.selected_branch ?? raw?.branch) : null;
   const execution = text(raw?.execution_status, 40) ?? "UNKNOWN";
   const sandbox = text(raw?.sandbox_status, 40) ?? "UNKNOWN";
+  // Who ran the session and which model it ran: read-only provider facts, never defaults.
+  const developer = text(raw?.created_by_user_id, 80);
+  const model = text(raw?.llm_model, 120);
   return {
     id,
     name: repository ? repository.split("/")[1] : null,
@@ -26,6 +29,8 @@ export function mapConversationItem(raw) {
     branch,
     execution,
     sandbox,
+    developer,
+    model,
     archived: raw?.archived === true || execution === "ARCHIVED",
     identitySource: repository && branch ? "OPENHANDS_LIVE" : "UNRESOLVED",
   };
