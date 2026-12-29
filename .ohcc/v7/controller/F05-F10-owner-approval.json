@@ -1,0 +1,16 @@
+{
+  "proposalCommit": "a508ceac4ec560c33361903f35c247ff062fb32e",
+  "proposalBlob": "2de6038f22575b2fb1305cefef1f15314e502017",
+  "approved": true,
+  "approvalSource": "Explicit owner instruction in ChatGPT",
+  "conditions": {
+    "F05": "P04 prerequisite: separate visual evidence tracking and fail-closed missing evidence. Full PASS only after P05 approved-render QA.",
+    "F10": "P04 prerequisite: distinct publication state, default deny and missing release review blocks. Full PASS only after P08 artifact QA.",
+    "transition": "Owner may authorize P05 after all other P01–P04 criteria pass and these two prerequisites independently pass; F05/F10 remain OPEN until full evidence. No denominator change; production STOP-GATE unchanged.",
+    "approved": false
+  },
+  "total": 109,
+  "fullPassRequiresActualEvidence": true,
+  "productionStopGate": true,
+  "immediateP05Authorization": false
+}
