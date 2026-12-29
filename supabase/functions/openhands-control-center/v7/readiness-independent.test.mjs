@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {readiness} from "./readiness.mjs";
+const head="a".repeat(40),d="b".repeat(64),plan=[{id:"F06",stage:"P04",kind:"independent"},{id:"F10",stage:"P04",kind:"release"}];
+const evidence=plan.map(p=>({id:p.id,commit:head,digest:d,path:"qa.txt",status:"PASS"}));
+const authority={planApproved:true,planHash:d,owner:"owner",reviews:evidence.map(e=>({...e,planHash:d,reviewer:"owner",independent:true}))};
+assert.equal(readiness(plan,evidence,head,null,authority).publicationReady,true);
+assert.equal(readiness(plan,evidence,head,null,{...authority,owner:undefined,reviews:authority.reviews.map(r=>({...r,reviewer:undefined}))}).publicationReady,false);
+assert.equal(readiness(plan,[...evidence,{...evidence[0],status:"FAIL"}],head,null,authority).rows[0].state,"FAIL");
+assert.equal(readiness(plan,evidence,head,null,{...authority,reviews:[...authority.reviews,{...authority.reviews[0],status:"FAIL"}]}).rows[0].state,"FAIL");
+assert.equal(readiness(plan,evidence.map(e=>({...e,path:""})),head,null,{...authority,reviews:authority.reviews.map(r=>({...r,path:""}))}).publicationReady,false);
+assert.equal(readiness(plan,evidence,head,null,null).publicationReady,false);
