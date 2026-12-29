@@ -1,0 +1,24 @@
+{
+  "method": "Read-only production catalog inspection; no concurrent writes tested",
+  "checks": [
+    {
+      "id": "unique-request",
+      "pass": true,
+      "index": "ohcc_operations_pkey",
+      "definition": "UNIQUE (request_id)"
+    },
+    {
+      "id": "unique-pending-repo",
+      "pass": true,
+      "index": "ohcc_one_pending_repo",
+      "definition": "UNIQUE (lower(repository)) WHERE phase IN (RESERVED, ACCEPTED, UNCERTAIN)"
+    },
+    {
+      "id": "no-current-pending-duplicates",
+      "pass": true,
+      "count": 0
+    }
+  ],
+  "concurrentRuntimeTest": "OPEN",
+  "productionChanged": false
+}
