@@ -1,0 +1,36 @@
+{
+  "candidate": "192e376c7bddb823a4b141a802ef263b6c99491d",
+  "blob": "7a27e6ffda8cbc51cdc48bbe80f1b086271e66fc",
+  "tests": [
+    [
+      "F05 missing visual",
+      true
+    ],
+    [
+      "F05 unreviewed visual",
+      true
+    ],
+    [
+      "F10 default deny",
+      true
+    ],
+    [
+      "F10 missing release review",
+      true
+    ],
+    [
+      "F10 all evidence",
+      true
+    ],
+    [
+      "F10 wrong build",
+      true
+    ]
+  ],
+  "scope": "actual readiness module with synthetic evidence and owner reviews; prerequisite logic only; no release authorization",
+  "prerequisites": {
+    "F05": "PASS",
+    "F10": "PASS"
+  },
+  "fullCriteria": "OPEN"
+}
