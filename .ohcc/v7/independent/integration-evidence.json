@@ -1,0 +1,9 @@
+{
+  "source": "facd64649ede6bb4fa5903c944b5778cab71415a",
+  "tests": "c53792f442304c98dd78df47fe68fa26e6e6cb35",
+  "assertions": 17,
+  "failures": 0,
+  "runner": "V8 adapted ESM; strict equality shim",
+  "scope": "fixture trust callbacks only; no authenticated service or product acceptance",
+  "baseline": "a94c8c389ea38725a4b276146f6b473520ef6975"
+}
