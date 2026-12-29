@@ -96,8 +96,8 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = c951a97f4efe94f9bec32e360dfb0cd114798f72
-echo "PASS candidate handler blob c951a97f4efe94f9bec32e360dfb0cd114798f72"
+test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = 91e0114bc7934e76096ac2ea804f1d3935c48d1b
+echo "PASS candidate handler blob 91e0114bc7934e76096ac2ea804f1d3935c48d1b"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
@@ -214,6 +214,7 @@ step N18 "product QA matrix in real Chromium: functional, visual, navigation, bu
 step N19 "independent engineering suites: gates, engineering, integration, native readiness" bash -c 'set -e; for t in .ohcc/v7/independent/gates.test.mjs .ohcc/v7/independent/engineering.test.mjs .ohcc/v7/independent/integration.test.mjs supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs; do echo "RUN $t"; node "$t"; done'
 step N20 "visual package: completeness, presence and byte hashes (C06/C07)" node .ohcc/v7/tests/visual-package.test.mjs
 step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestry, branch identity (17)" node .ohcc/v7/tests/cc7-nine-fixes.test.mjs
+step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

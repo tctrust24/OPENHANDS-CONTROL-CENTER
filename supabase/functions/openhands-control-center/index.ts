@@ -9,6 +9,7 @@ import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
 import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, includeVerifiedBuild as v7IncludeVerifiedBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
+import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -909,13 +910,13 @@ async function telegram(
   return result.result;
 }
 
-async function sendMessage(chatId: string, text: string) {
+async function sendMessage(chatId: string, text: string, buttons?: Record<string, unknown>) {
   // Telegram text limit, do not silently truncate the command report.
   if(text.length>3900){let offset=0;while(offset<text.length){let end=Math.min(offset+3900,text.length);if(end<text.length){const nl=text.lastIndexOf("\n",end);if(nl>offset)end=nl+1;}await sendMessage(chatId,text.slice(offset,end));offset=end;}return;}
   return telegram("sendMessage", {
     chat_id: chatId,
     text: text.slice(0, 4000),
-    reply_markup: {
+    reply_markup: buttons ?? {
       inline_keyboard: [[{
         text: "OpenHands Control Center",
         web_app: { url: APP_URL }
@@ -923,6 +924,65 @@ async function sendMessage(chatId: string, text: string) {
     }
   });
 }
+
+async function sendDocument(chatId: string, name: string, content: string|Uint8Array, caption="") {
+  const form = new FormData();
+  form.append("chat_id", chatId);
+  if (caption) form.append("caption", caption.slice(0, 1000));
+  const type = typeof content === "string" ? "text/markdown" : "application/octet-stream";
+  form.append("document", new Blob([content as BlobPart], {type}), name);
+  const response = await requestWithDeadline("https://api.telegram.org/bot" + BOT_TOKEN + "/sendDocument",
+    {method: "POST", body: form}, "Telegram: sendDocument", false, 20000);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw Error("Telegram API HTTP " + response.status);
+  return result.result;
+}
+
+async function downloadTelegramFile(fileId: string) {
+  const info = await telegram("getFile", {file_id: fileId});
+  const path = String(info?.file_path || "");
+  if (!/^[A-Za-z0-9_./-]{1,200}$/.test(path) || path.includes("..")) throw Error("Некорректный путь файла Telegram");
+  const response = await requestWithDeadline("https://api.telegram.org/file/bot" + BOT_TOKEN + "/" + path, {}, "Telegram: getFile", true, 20000);
+  if (!response.ok) throw Error("Telegram file HTTP " + response.status);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length > 5 * 1024 * 1024) throw Error("Файл больше 5 МБ");
+  return {name: path.split("/").pop() || "file", bytes};
+}
+
+const CHAT_STATE = newChatState();
+const chatError = (error: unknown) => error instanceof TypeError ? "Сетевая ошибка"
+  : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g, "[адрес скрыт]") : "Ошибка";
+const chatIo = {
+  ownerId: OWNER_ID,
+  writeCommands: WRITE_COMMANDS,
+  send: (chatId: string, text: string, buttons?: Record<string, unknown>) => sendMessage(chatId, text, buttons),
+  answer: (id: string, text?: string) => telegram("answerCallbackQuery", text ? {callback_query_id: id, text} : {callback_query_id: id}),
+  projects: async () => {
+    try { const catalog = await execute("projects"); return {ok: true, projects: catalog.projects, catalogError: catalog.catalogError ?? null}; }
+    catch (error) { return {ok: false, projects: [], catalogError: chatError(error)}; }
+  },
+  run: (command: string, id: string) => execute(command, id),
+  reportText: russianReport,
+  report: async (id: string) => {
+    try { return {ok: true, text: russianReport(await structuredReport(id))}; }
+    catch (error) { return {ok: false, error: chatError(error)}; }
+  },
+  preview: async (id: string, command: string) => {
+    try { const preview = await previewQuick(id, command); return {ok: true, alreadyRunning: preview.alreadyRunning ?? false, binding: preview.binding ?? null}; }
+    catch (error) { return {ok: false, error: chatError(error)}; }
+  },
+  launch: async (id: string, payload: {binding: unknown, requestId: string}) => {
+    const result = await quickLaunch({id, command: "continue", approved: true, requestId: payload.requestId, binding: payload.binding});
+    return {ok: true, text: russianReport(result)};
+  },
+  download: (fileId: string) => downloadTelegramFile(fileId),
+  sendFile: (chatId: string, file: {name: string, content: string, caption?: string}) => sendDocument(chatId, file.name, file.content, file.caption ?? ""),
+  sha256: async (bytes: Uint8Array) => {
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as BufferSource));
+    return [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  },
+  uuid: () => crypto.randomUUID()
+};
 
 const GLOBAL_COMMANDS=new Set(["start","help","projects","sync","settings"]);
 async function readiness(p:any,command="continue",approvalId="",knownRaw?:any){
@@ -1512,58 +1572,12 @@ Deno.serve(async (req: Request) => {
         return fail("Unauthorized webhook", 401);
       }
 
-      const message = body.message;
-
-      if (
-        !message ||
-        String(message.from?.id) !== OWNER_ID ||
-        message.chat?.type !== "private" || String(message.chat?.id) !== OWNER_ID
-      ) {
-        return json({ ok: true });
-      }
-
-      const chatId = String(message.chat.id);
-      const text = String(message.text || "").trim();
-      const parts = text.split(/\s+/);
-      const command = parts[0]
-        .replace(/^\//, "")
-        .split("@")[0];
-
-      if (command === "start" || command === "help") {
-        await sendMessage(
-          chatId,
-          "OpenHands Control Center\n\n" +
-          "Откройте приложение для управления проектами.\n\n" +
-          Object.entries(COMMANDS)
-            .map(([key, value]) => "/" + key + " — " + value)
-            .join("\n")
-        );
-
-        return json({ ok: true });
-      }
-
-      // Изменяющие операции доступны только из Mini App.
-      if (WRITE_COMMANDS.has(command)) {
-        await sendMessage(
-          chatId,
-          "Для отправки утверждённого поручения откройте Mini App, выберите разработчика и подтвердите команду. STOP-GATE и APPROVED_ONLY обязательны."
-        );
-
-        return json({ ok: true });
-      }
-
       try {
-        const data = await execute(command, parts[1] || "");
-
-        await sendMessage(
-          chatId,
-          russianReport(data)
-        );
+        await v7ChatUpdate(body, chatIo, CHAT_STATE);
       } catch (error) {
-        await sendMessage(
-          chatId,
-          error instanceof TypeError ? "Сетевая ошибка" : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]") : "Ошибка"
-        );
+        // Reply with the redacted reason only to the owner chat; never echo provider URLs.
+        const chatId = String(body?.message?.chat?.id ?? body?.callback_query?.message?.chat?.id ?? "");
+        if (chatId === OWNER_ID) await sendMessage(chatId, chatError(error)).catch(() => {});
       }
 
       return json({ ok: true });

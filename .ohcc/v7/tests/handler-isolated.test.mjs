@@ -12,18 +12,19 @@ const candidate = new URL('../../../supabase/functions/openhands-control-center/
 const target = 'https://ebhvdcncwxymbonwonzh.supabase.co';
 const token = 'synthetic-bot-token';
 const env = {SUPABASE_URL:target, TELEGRAM_BOT_TOKEN:token, TELEGRAM_OWNER_ID:'123', TELEGRAM_WEBHOOK_SECRET:'synthetic-webhook', OPENHANDS_API_KEY:'synthetic-openhands', SUPABASE_SERVICE_ROLE_KEY:'synthetic-db', OHCC_WRITE_DISABLED:'true'};
-let handler, calls = [], prefs = [], githubOK = true;
+let handler, calls = [], prefs = [], githubOK = true, telegramCalls = [];
 const id = 'a'.repeat(32), second = 'b'.repeat(32);
 const task = {id,selected_repository:'tctrust24/Test',selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED'};
 const task2 = {...task,id:second,status:'RUNNING',sandbox_status:'RUNNING'};
 globalThis.Deno = {env:{get:k=>env[k]},serve:fn=>{handler=fn;}};
 globalThis.fetch = async (input, options={})=>{
  const u=new URL(input), method=options.method??'GET';
- calls.push([method,u.hostname,u.pathname]);
+ if(u.hostname!=='api.telegram.org')calls.push([method,u.hostname,u.pathname]);
  if(u.hostname==='app.all-hands.dev'&&method==='GET'){
   if(u.pathname.endsWith('/search'))return Response.json(u.searchParams.has('page_id')?{items:[task2]}:{items:[task],next_page_id:'next'});
   if(u.pathname.endsWith('/app-conversations'))return Response.json([u.searchParams.get('ids')===id?task:task2]);
  }
+ if(u.hostname==='api.telegram.org'){telegramCalls.push({method:u.pathname.split('/').pop(),payload:options.body?JSON.parse(options.body):null});return Response.json({ok:true,result:{message_id:1}});}
  if(u.hostname==='api.github.com'&&method==='GET')return Response.json(githubOK?{commit:{sha:'c'.repeat(40)}}:{message:'unavailable'},{status:githubOK?200:404});
  if(u.origin===target&&u.pathname.endsWith('/ohcc_v7_project_preferences')){
   if(method==='GET')return Response.json(prefs);
@@ -57,6 +58,27 @@ async function core(prefix){
 }
 await import(baseline.href);await core('RC18');
 await import(candidate.href);await core('v7');
+const webhook=(update,secret='synthetic-webhook')=>handler(new Request(target+'/functions/v1/openhands-control-center/webhook',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':secret},body:JSON.stringify(update)}));
+const ownerMessage=(text)=>({update_id:1,message:{message_id:1,from:{id:123},chat:{id:123,type:'private'},date:1,text}});
+await check('v7 webhook sends the button menu to the owner',async()=>{
+ telegramCalls.length=0;
+ const r=await webhook(ownerMessage('/start'));
+ assert.equal(r.status,200);
+ assert.equal(telegramCalls.length,1);
+ assert.equal(telegramCalls[0].method,'sendMessage');
+ assert.deepEqual(telegramCalls[0].payload.reply_markup.inline_keyboard.flat().map(b=>b.callback_data),['m:projects','m:reports','m:status','m:help']);
+});
+await check('v7 webhook ignores a foreign chat without any call',async()=>{
+ telegramCalls.length=0;
+ const r=await webhook({update_id:2,message:{message_id:2,from:{id:999},chat:{id:999,type:'private'},date:1,text:'/start'}});
+ assert.equal(r.status,200);
+ assert.equal(telegramCalls.length,0);
+});
+await check('v7 webhook rejects a wrong secret',async()=>{
+ telegramCalls.length=0;
+ assert.equal((await webhook(ownerMessage('/start'),'wrong')).status,401);
+ assert.equal(telegramCalls.length,0);
+});
 await check('v7 feature flags default off',async()=>{for(const action of ['v7_catalog','v7_catalog_select','v7_stop_report','v7_report_history'])assert.equal((await api(action)).status,403);assert.equal(calls.length,0);});
 env.OHCC_V7_CATALOG_ENABLED='true';
 await check('v7 paginated catalog reads both sessions',async()=>{const r=await api('v7_catalog');assert.equal(r.status,200);const body=await r.json();assert.equal(body.projectCount,1);assert.equal(body.sessionCount,2);assert.equal(body.projects[0].primaryId,null);assert.deepEqual(body.projects[0].activeIds,[second]);});
