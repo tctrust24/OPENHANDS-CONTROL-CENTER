@@ -1,0 +1,40 @@
+{
+  "head": "7b8317f92e8b45f645fe7335d0fb55b34f040688",
+  "claim": {
+    "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+    "commit": "7b8317f92e8b45f645fe7335d0fb55b34f040688",
+    "path": ".ohcc/v7/evidence/P01-P04-criteria-evidence.json",
+    "blob": "a114ea96e5e1d0f312a140294faa931066477868"
+  },
+  "actual": {
+    "matrixOK": true,
+    "evidenceOK": true,
+    "backup": {
+      "ready": false,
+      "missing": [
+        "frontend",
+        "schema",
+        "configuration",
+        "secretContinuity"
+      ],
+      "invalid": []
+    },
+    "report": {
+      "verified": false,
+      "errors": [
+        "shape"
+      ]
+    },
+    "ready": false,
+    "productionAuthorized": false
+  },
+  "cases": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "Executed module bodies in JS isolate; real GitHub file and commit identity; no independent report review provided; no production authorization"
+}
