@@ -1,0 +1,107 @@
+{
+  "base": "30cf7f366cc3691ddfd0b730bfbb4d29f9ff531e",
+  "mode": "controller independent connector reads; no production writes",
+  "criteria": {
+    "total": 109,
+    "unique": 109,
+    "pass": [
+      "A01",
+      "B05",
+      "B06",
+      "F07",
+      "F09"
+    ],
+    "open": 104
+  },
+  "deployed": {
+    "version": 44,
+    "status": "ACTIVE",
+    "verify_jwt": false,
+    "exactSourceMatch": true,
+    "baselineBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+  },
+  "database": {
+    "tables": [
+      {
+        "name": "ohcc_approvals",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_catalog",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_direct_policy",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_identity_bindings",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_monitor_config",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_monitor_state",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_notifications",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_operations",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      },
+      {
+        "name": "ohcc_preferences",
+        "rls": true,
+        "anonRead": false,
+        "authenticatedRead": false,
+        "anonWrite": false,
+        "authenticatedWrite": false
+      }
+    ]
+  },
+  "limitations": [
+    "Table privileges checked, not RPC privileges or full schema equivalence",
+    "Frontend deployment bytes not verified",
+    "Telegram isolated destination unavailable",
+    "Developer live pagination evidence not independently executed",
+    "Actual billing not observable"
+  ],
+  "decision": "Keep 5 PASS; no promotion or deployment. P05-P09 frozen."
+}
