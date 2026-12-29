@@ -1,0 +1,262 @@
+{
+  "schema": "ohcc.controller.rollback-queue-verification.v1",
+  "commit": "24d83afdf22a5a26e61d51c63d2856ae919b66af",
+  "manifest": ".ohcc/v7/evidence/rollback-manifest.json",
+  "manifest_sha": "17954668e87d6afb58b5b8b5ef4dec4cf6ec1ad4",
+  "checks": [
+    {
+      "path": "index.html",
+      "ok": true,
+      "sha256": "f573b3252d3cc969997c89b4821f25462b6b58fe5e1792bc6369d97cd34143d1",
+      "bytes": 53731,
+      "blob": "ae361a1e3c71d0453cd8262db29cd77c5dea83b1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/index.ts",
+      "ok": true,
+      "sha256": "eca7cd8ef801b5aeb15da5d168ea3a624f8b309f1216737d479aee2f0486f9de",
+      "bytes": 137547,
+      "blob": "9511eabcbc69097ce47b9ccc39ccd5b81681ff6a"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
+      "ok": true,
+      "sha256": "cf7353ecb2fe390962e88bac0150de026eead002c67ba01d220850a15b1f8fc3",
+      "bytes": 10444,
+      "blob": "75e635b61e2224b7b7c22af0e46e6f0e20814131"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
+      "ok": true,
+      "sha256": "d7ae6bb85bcf970ba77e88fb37593365b3d9022a5a95abfbea6243ab5c381b61",
+      "bytes": 3370,
+      "blob": "d3b40369634d53fa1fb3118ab1e215afb21c0213"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/events.mjs",
+      "ok": true,
+      "sha256": "1d7dbaf092825ed58cb928c14bf26d2d928bb66b6004b191767e63bc82999f33",
+      "bytes": 879,
+      "blob": "f9623eab471a1083ae15309e8647f2b92d97b415"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/history.mjs",
+      "ok": true,
+      "sha256": "478cbcd802c3219eb0987456fb039ff83d1f6ae7b1f0e660a323988567e0da14",
+      "bytes": 1531,
+      "blob": "8f041c570b900453a7e34aa7e2de616e5c59f35d"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
+      "ok": true,
+      "sha256": "2f72ad494ef4dfd172ff8c2e04bd9783d90d6930cd7095f4fd300ca54c7080a1",
+      "bytes": 1305,
+      "blob": "1878f005b1cf14ae4bd0bed440247389895dc145"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/preparation.mjs",
+      "ok": true,
+      "sha256": "4155cb7cd7156ce8e4fde2f6c41bdc30e3901b87566b9d3e1f736c70efb2fa91",
+      "bytes": 811,
+      "blob": "63775727453215d5603324893937d16c2cc186fb"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/provider-map.mjs",
+      "ok": true,
+      "sha256": "4a9735ab1d4340cb5733eed9f1d78b518c7b7cc6204e9e67ca4299feaa3f915e",
+      "bytes": 1765,
+      "blob": "2a0467bb85b9c96568b892d29a5ca2f126650bd1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/queue.mjs",
+      "ok": true,
+      "sha256": "f14d686dea6f06104ed73a01e49d73fc999dec26139d4f94dab4cb5b97c66dc8",
+      "bytes": 1452,
+      "blob": "9e9200c33907372f362f7af067cd3008477b90a9"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
+      "ok": true,
+      "sha256": "4f150879f25e6e632928a8e720cbaf364c6cff4c17f81d2f9cec47dbe0166aa3",
+      "bytes": 4223,
+      "blob": "7a27e6ffda8cbc51cdc48bbe80f1b086271e66fc"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
+      "ok": true,
+      "sha256": "d89f37794cd515d981513ba1a1883e45514aa416a9260a37dfa9e2b702dd0a4a",
+      "bytes": 2444,
+      "blob": "bf8ec6977f5c67e18389a187435c4563456ebb5b"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/report-pipeline.mjs",
+      "ok": true,
+      "sha256": "737f8c39c47d44bf84c745fa30b231197a0330653f35c76879fefcd790fc84c4",
+      "bytes": 970,
+      "blob": "0f846d2b7895921faeb93030c3dc3e086ec55527"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
+      "ok": true,
+      "sha256": "198f3054440e823651ad6dabf38b1fe9f37c815d846b178a7374090cf581f2e5",
+      "bytes": 7032,
+      "blob": "e443b5f7ae6b8e2bc1cd948d56a8fb251c4dd982"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
+      "ok": true,
+      "sha256": "5978971c44325d6befb745a30d9decbfae44e88f65f98b98db18282ca5a1b79c",
+      "bytes": 3118,
+      "blob": "f3e2b862f610b741af1b8e4bd4238b5cb0368542"
+    },
+    {
+      "path": "supabase/ohcc-owner-intents-3.7.sql",
+      "ok": true,
+      "sha256": "589c2b411a5999938101afe3ad5e47b0714a789b601870ea51a4398dcf88ef17",
+      "bytes": 9290,
+      "blob": "8aeebc1a6972c50e08997d98ecd70e8b7daf86f1"
+    },
+    {
+      "path": "supabase/ohcc-stop-notifications.sql",
+      "ok": true,
+      "sha256": "758824ef3475d4b172f385c67df007cdddf1af358d981fe67aee782c3268ae34",
+      "bytes": 3982,
+      "blob": "7cf6148e373a74fe445296c5db0058a184abf66b"
+    },
+    {
+      "path": ".ohcc/v7/staging/P02-preferences.sql",
+      "ok": true,
+      "sha256": "6731c0a51d9d444f98bd2780f3619d8818f8815f4543f084051d750a7d9caaee",
+      "bytes": 778,
+      "blob": "6abbf0cd04864d8afcaade8bea1e815ef6f93dd9"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history-rpc.sql",
+      "ok": true,
+      "sha256": "413b87592405399e32acbb2129ce0773b261f4bf8fba46b2153ccab64e28752f",
+      "bytes": 8465,
+      "blob": "21d847770d942ff25bd8ded09ba6d1575c41937c"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history.sql",
+      "ok": true,
+      "sha256": "25a29d2edd977c62041b35423b92db2c065721469176e385f8879989aafa0b9b",
+      "bytes": 1147,
+      "blob": "73f7f35b9d6b51b5c79be01afb252ded31f6959d"
+    },
+    {
+      "path": ".ohcc/v7/staging/P04-progress.sql",
+      "ok": true,
+      "sha256": "3748706d9dd114b6869fef0f3d05226b39099f20b375b1aa5136ebb7ad2d53b1",
+      "bytes": 2202,
+      "blob": "17178fee069435803f4b0843ddb1ba571c006e8d"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-auth-logic-results.json",
+      "ok": true,
+      "sha256": "2ef213bf9305af0abbda08509f5e738ea49f9a933b09970cc0f8c3f18be207a2",
+      "bytes": 1210,
+      "blob": "387713027f7a160865265571e495bfbeacc6b1ea"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-db-results.json",
+      "ok": true,
+      "sha256": "e9df342f36809655f35d8a6b92b282662e91bf4a2866a6921a725625592d45fc",
+      "bytes": 612,
+      "blob": "603a3085021bdd8ee109bbb1729cc7fa57a3efec"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-dispatch-results.json",
+      "ok": true,
+      "sha256": "6e749490b3b2e731e7699c182e89285846ac779d457fc521ec57176ee51aa59d",
+      "bytes": 1486,
+      "blob": "a7df8aa4da4098e71558be51abf62aafd4b441b5"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-guard-results.json",
+      "ok": true,
+      "sha256": "d99e8b9c4d60a25ffcb3a6b09837253b1ff0e26d190050b149d5c7cc05cead07",
+      "bytes": 1716,
+      "blob": "8a3c0649f70000fa446e78f69bd020030a1166b1"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-hmac-results.json",
+      "ok": true,
+      "sha256": "227644aa42a10e16b838cf0d6f346c60b6ec8118e9df3c9da7d807036d41d302",
+      "bytes": 401,
+      "blob": "7b66c85e5c33c86fcd7d93d3f3bcfcfc48822f2a"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-static-checks.json",
+      "ok": true,
+      "sha256": "71ef43e25028462e40f946165e2661bfd95f14da6145a5757376a13a037857a6",
+      "bytes": 942,
+      "blob": "ef54fdab7edd663d46270279452458c8632eeda7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-unit-results.json",
+      "ok": true,
+      "sha256": "3a344405f47cb652ae82ac9e3dcdbff07d1af802ed534edbd424ce9d5396d55c",
+      "bytes": 1628,
+      "blob": "ce6a67599ea857931a22bfeeb31cf7204afc1788"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-catalog-results.json",
+      "ok": true,
+      "sha256": "169786a67c3ffe4290ec789d415f28970952a6b92fd4e62704c98d39e5bce274",
+      "bytes": 421,
+      "blob": "4bbc8b381bc0625d1670cbaaa2627f0b5f6330b7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-regression.json",
+      "ok": true,
+      "sha256": "84f6575a319f531395e385a9d351f90a2ec6a03566f2936081f6c5e7a079cead",
+      "bytes": 1064,
+      "blob": "037aac7c6442a1ae9b367be1a2b4f73f3a5d08bf"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P03-events-results.json",
+      "ok": true,
+      "sha256": "970d4086459aa2b31d2170227dcdca646fbc67e2411da8ff4be12884f521113d",
+      "bytes": 324,
+      "blob": "05623557f5787a635ec4f7c9fc2c825536948129"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18/index.ts",
+      "ok": true,
+      "sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+      "bytes": 114258,
+      "blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+    },
+    {
+      "path": ".ohcc/v7/baseline/ROLLBACK.md",
+      "ok": true,
+      "sha256": "01aa9c7638e31d3acb1dd70fe4f7c8d9e158a009eb8ef87f3d65f97ff461baf0",
+      "bytes": 1093,
+      "blob": "709cdba257063660e364d926646d88e7f8a73552"
+    },
+    {
+      "path": ".ohcc/v7/baseline/VERIFICATION.json",
+      "ok": true,
+      "sha256": "d19c07eaf8aba164f30371ab3f41c92c4b7ea3537a3a5192ffb488c50069d448",
+      "bytes": 382,
+      "blob": "b771e47128095610aa2d6759359dfd718dc0bc86"
+    }
+  ],
+  "summary": {
+    "matched": 34,
+    "total": 34,
+    "full_deployed_rollback": "OPEN"
+  },
+  "queue": {
+    "code_blob": "9e9200c33907372f362f7af067cd3008477b90a9",
+    "test_blob": "dd7da22c4c71880433a4101cbb18e3f05d0d140f",
+    "exact_local_node_tests": {
+      "pass": 10,
+      "fail": 0
+    },
+    "reproduced": "fresh SENDING is stale=false, yet validateReconcile accepts RETRY; developer DB2 case 4 repeats freshly claimed row without age, SQL does not guard ownership/age. This is a risk of duplicate delivery, not a proven live Telegram duplicate.",
+    "required": "fenced claim id, no unsafe fresh/stale resend, atomic finish CAS, UI/API and real concurrent PostgreSQL STAGING tests; eighth assignment underway"
+  },
+  "status": "No change official 109 matrix; production STOP-GATE."
+}
