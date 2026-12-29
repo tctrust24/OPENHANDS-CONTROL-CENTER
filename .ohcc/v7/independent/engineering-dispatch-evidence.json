@@ -1,0 +1,39 @@
+{
+  "testedCommit": "398e8228eb19f2029652c1ab90c503fa0378d165",
+  "testCommit": "aaac348715652ad17830841f8fe0e79b6313fa54",
+  "runner": "V8 fixture adapters; no dispatch",
+  "results": [
+    {
+      "name": "valid",
+      "pass": true
+    },
+    {
+      "name": "running",
+      "pass": true
+    },
+    {
+      "name": "wrong repo",
+      "pass": true
+    },
+    {
+      "name": "unapproved",
+      "pass": true
+    },
+    {
+      "name": "wrong team",
+      "pass": true
+    },
+    {
+      "name": "wrong direction",
+      "pass": true
+    },
+    {
+      "name": "wrong criterion",
+      "pass": true
+    },
+    {
+      "name": "missing locks",
+      "pass": true
+    }
+  ]
+}
