@@ -25,3 +25,25 @@ export function projectCatalog(sessions, primaryByProject = {}) {
   }).sort((a,b)=>(b.priority??0)-(a.priority??0)||a.key.localeCompare(b.key));
   return {projects,unresolved,sessionCount:emitted.size,projectCount:projects.length};
 }
+
+export async function discoverCatalog(fetchPage, primaryByProject = {}, maxPages = 50) {
+  const sessions=[], cursors=new Set();
+  let cursor="";
+  for(let i=0;i<maxPages;i++){
+    if(cursors.has(cursor)) throw Error("Повтор курсора: каталог неполный");
+    cursors.add(cursor);
+    const page=await fetchPage(cursor);
+    if(!page || !Array.isArray(page.projects)) throw Error("Некорректная страница каталога");
+    sessions.push(...page.projects);
+    if(!page.next) return projectCatalog(sessions,primaryByProject);
+    if(typeof page.next!=="string") throw Error("Некорректный курсор");
+    cursor=page.next;
+  }
+  throw Error("Лимит страниц: каталог неполный");
+}
+export function validateSelection(catalog,key,id,priority){
+  const project=catalog.projects.find(p=>p.key===key);
+  if(!project || !project.sessions.some(s=>s.id===id)) throw Error("Среда не принадлежит проекту");
+  if(!Number.isInteger(priority)||priority<0||priority>10) throw Error("Приоритет вне диапазона 0–10");
+  return {projectKey:key,taskId:id,priority};
+}
