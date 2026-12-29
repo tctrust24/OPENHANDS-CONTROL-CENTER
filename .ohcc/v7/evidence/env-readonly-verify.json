@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:26:22Z",
-  "base_commit": "30cf7f366cc3691ddfd0b730bfbb4d29f9ff531e",
+  "generated": "2026-12-29T16:27:41Z",
+  "base_commit": "12de6697f6cf97316854745d96306ca56dc7050b",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -14,7 +14,7 @@
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
       "ohcc-v7-controller-audit": "ab25735033cce45b472d4b5c4148b3bf4f990fd6",
-      "ohcc-v7-development": "30cf7f366cc3691ddfd0b730bfbb4d29f9ff531e"
+      "ohcc-v7-development": "12de6697f6cf97316854745d96306ca56dc7050b"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
@@ -54,7 +54,7 @@
   },
   "event_pagination": {
     "pages": 7,
-    "items": 670,
+    "items": 693,
     "empty_ids": 0,
     "duplicate_ids": 0,
     "cursors": 6,
@@ -100,12 +100,12 @@
       }
     ],
     "eventsMapped": {
-      "input": 670,
-      "valid": 670
+      "input": 693,
+      "valid": 693
     },
     "events": {
-      "input": 670,
-      "accepted": 670,
+      "input": 693,
+      "accepted": 693,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -242,7 +242,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 670,
+        "items": 693,
         "empty": 0
       }
     },
@@ -340,8 +340,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 670,
-          "accepted": 670,
+          "input": 693,
+          "accepted": 693,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
