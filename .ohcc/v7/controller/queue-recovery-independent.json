@@ -1,0 +1,26 @@
+{
+  "candidate": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "handlerBlob": "8dd00a2ece9931cce3128db9b0147f688172afe2",
+  "first": {
+    "delivered": 0,
+    "v7ReportFailures": 1
+  },
+  "second": {
+    "delivered": 1,
+    "v7ReportFailures": 0
+  },
+  "third": {
+    "delivered": 0,
+    "v7ReportFailures": 0
+  },
+  "tests": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "exact extracted handler loop executed with synthetic DB and delivery adapter; not live SQL or Telegram",
+  "remaining": "Verify deployed candidate queue RPC persistence and retry timing in isolated integration; no production deployment",
+  "accepted": 5,
+  "total": 109
+}
