@@ -1,0 +1,30 @@
+{
+  "runtime": "V8 isolate",
+  "cases": [
+    [
+      "dedup",
+      true
+    ],
+    [
+      "cross task",
+      true
+    ],
+    [
+      "previous",
+      true
+    ],
+    [
+      "conflict",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "order",
+      true
+    ]
+  ],
+  "scope": "pure module only"
+}
