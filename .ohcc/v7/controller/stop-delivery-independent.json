@@ -1,0 +1,12 @@
+{
+  "candidate": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+  "cases": [
+    true,
+    true,
+    true
+  ],
+  "historyFailurePersisted": false,
+  "scope": "actual candidate functions with synthetic IO; history failure propagates before report persistence; durable outer queue recovery not tested",
+  "accepted": 5,
+  "total": 109
+}
