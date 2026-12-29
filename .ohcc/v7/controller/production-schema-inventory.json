@@ -1,0 +1,519 @@
+{
+  "scope": "public ohcc tables; column metadata only; not full backup",
+  "query": "select c.relname as table_name, jsonb_agg(jsonb_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),'not_null',a.attnotnull,'has_default',a.atthasdef) order by a.attnum) as columns from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid and a.attnum>0 and not a.attisdropped where n.nspname='public' and c.relkind='r' and c.relname like 'ohcc_%' group by c.relname order by c.relname",
+  "tables": [
+    {
+      "table_name": "ohcc_approvals",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "project_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "generation",
+          "type": "bigint",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "head_sha",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "model_name",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "command",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "owner_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "valid_until",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "depends_on",
+          "type": "uuid",
+          "not_null": false,
+          "has_default": false
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "execution",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "sandbox",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "last_seen",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "snapshot_execution",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "snapshot_sandbox",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "snapshot_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "has_default": false
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "checked_sha",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "restriction",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "stop_gate",
+          "type": "boolean",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "exclusive_control",
+          "type": "boolean",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "generation",
+          "type": "bigint",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "external_restriction",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "evidence_sha",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "verified_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "secret",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "last_scan",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "scanned",
+          "type": "integer",
+          "not_null": true,
+          "has_default": true
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "execution",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "sandbox",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "active_seen",
+          "type": "boolean",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "checked_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "execution",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "sandbox",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "detected_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "delivery",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "telegram_message_id",
+          "type": "bigint",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "is_test",
+          "type": "boolean",
+          "not_null": true,
+          "has_default": true
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_operations",
+      "columns": [
+        {
+          "name": "request_id",
+          "type": "uuid",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "repository",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "command",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "phase",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "http_status",
+          "type": "integer",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "detail",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "journal_version",
+          "type": "integer",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "dispatch_started_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "has_default": false
+        },
+        {
+          "name": "sandbox_id",
+          "type": "text",
+          "not_null": false,
+          "has_default": false
+        }
+      ]
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "text",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "not_null": true,
+          "has_default": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "mode",
+          "type": "text",
+          "not_null": true,
+          "has_default": true
+        },
+        {
+          "name": "auto_generation",
+          "type": "bigint",
+          "not_null": false,
+          "has_default": false
+        }
+      ]
+    }
+  ]
+}
