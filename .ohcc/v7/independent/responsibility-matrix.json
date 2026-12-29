@@ -1,0 +1,769 @@
+{
+  "baseline": "60151c2a6d31ea7053b13f6a83faea81788c7c5f",
+  "scope": "candidate evidence index; does not modify acceptance",
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; live deployed SHA still required"
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; live identity required"
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; trusted binding evidence required"
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "ENGINEERING-CONTRACT.md; command execution integration required"
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "ENGINEERING-CONTRACT.md; detailed deliverables pending"
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "ENGINEERING-CONTRACT.md; repository enforcement pending"
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "prototype.html; owner approval pending"
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "prototype.html; browser-qa-local.json; owner approval pending"
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "visual-package.sha256; PNG upload pending"
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "html-transfer-evidence.json; PNG upload pending"
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; stage integration pending"
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; specialized test mapping pending"
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; gate integration pending"
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "ENGINEERING-CONTRACT.md; engineering.mjs; live reports pending"
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gate-evidence.json; engineering-evidence.json; product QA pending"
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "browser-qa-local.json; production captures pending"
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gates.mjs; trusted evidence verification pending"
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "baselineStatus": "PASS",
+      "owner": "regression",
+      "candidateEvidence": null
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gates.mjs; release acceptance pending"
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gates.mjs; actual defect/build evidence pending"
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; live event adapter pending"
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; live event adapter pending"
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "visual-package.sha256; approved baseline pending"
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "browser-qa-local.json; production navigation pending"
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gates.mjs; integrated independent acceptance pending"
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "gates.mjs; actual archive evidence pending"
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; actual provider receipt pending"
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "baselineStatus": "OPEN",
+      "owner": "OpenHands",
+      "candidateEvidence": null
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "baselineStatus": "OPEN",
+      "owner": "ChatGPT",
+      "candidateEvidence": "engineering.mjs; live UI integration pending"
+    }
+  ]
+}
