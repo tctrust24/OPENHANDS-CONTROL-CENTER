@@ -1,8 +1,8 @@
 {
-  "commit": "dc5b111691b2693a9367e2d9df28edcdf45150f2",
+  "commit": "6b656ec1a0ae3d1db3eadd274012139df1e1d1a2",
   "branch": "ohcc-v7-development",
-  "worktree_dirty": true,
-  "worktree_fingerprint": "c9427ed34716524d68a547b7f091c391d8c2ed26fb618a8d74685219c04c619b",
+  "worktree_dirty": false,
+  "worktree_fingerprint": "b2aa228a3793a6772f68c71959a46645d498748c877ec6635cb62d0484325b70",
   "tested_blobs": {
     ".ohcc/v7/env/ENGINEERING-ENVIRONMENT.md": "10cedacd2038fe0c2c76af50a4bcb6154bb48738",
     ".ohcc/v7/env/adapter-check.mjs": "7cace3689adc40f0acba7fc11dd5696c332eff35",
@@ -47,6 +47,7 @@
     ".ohcc/v7/tests/monitor.test.mjs": "59ce0bea3aa983c233517cf0fb812c2b73bfe22d",
     ".ohcc/v7/tests/panel-parity.test.mjs": "09f2fcff5609d52cf4c580d65db1778c9d33f95e",
     ".ohcc/v7/tests/preparation.test.mjs": "50c380585bbad048fcba521535fe03e1f2e85caa",
+    ".ohcc/v7/tests/product-qa-browser.test.mjs": "e4b0fb5bd3551200ee56d83dcd80b16fd1ae7b79",
     ".ohcc/v7/tests/provider-mapping.test.mjs": "8bcaa1ad22d5c877edc3ca7318dc59882a25b920",
     ".ohcc/v7/tests/queue-reconcile.sql": "ac9100d4e9fb8b945c69a7dbc9c456ae38cc1ad0",
     ".ohcc/v7/tests/queue-ui-browser.test.mjs": "8212a979eb00e9641dd24d987d4f93ff8029fed2",
