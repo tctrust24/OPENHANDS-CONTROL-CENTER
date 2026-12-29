@@ -1,0 +1,75 @@
+{
+  "base_commit": "192e376c7bddb823a4b141a802ef263b6c99491d",
+  "scope": "Independent execution of pinned candidate TS handler in local Node 24; Deno and all HTTP/DB/Telegram providers simulated; no real PostgreSQL, Chromium, Telegram, production, or acceptance claim. Patch preserves old event JSON and retains full redacted source in report.",
+  "patch": "ohcc-report-qa-fix.patch",
+  "patch_sha256": "d4b49d8c0bca4088880fa9cc00e83c68f766494a8ddd4a8c6b20026748afe814",
+  "file_blobs": {
+    "supabase/functions/openhands-control-center/index.ts": {
+      "before": "14428d152e62829b20d4c54fb6b090edd890cd38",
+      "patched": "71a15dcd8beebda88a9c8f820ebed98bd22634d7"
+    },
+    "supabase/functions/openhands-control-center/v7/reports.mjs": {
+      "before": "e443b5f7ae6b8e2bc1cd948d56a8fb251c4dd982",
+      "patched": "784821f04ed68ad7486e611f8ab7f514d4d78e4f"
+    },
+    "supabase/functions/openhands-control-center/v7/redact.mjs": {
+      "before": "bf8ec6977f5c67e18389a187435c4563456ebb5b",
+      "patched": "0d8b4c51f12f930131a8b1688d9b278b54dd1f04"
+    },
+    "supabase/functions/openhands-control-center/v7/readiness.mjs": {
+      "before": "7a27e6ffda8cbc51cdc48bbe80f1b086271e66fc",
+      "patched": "123c0538d5ee69a0ba7ca276e8120e08ca30be2b"
+    },
+    "supabase/functions/openhands-control-center/v7/stop-delivery.mjs": {
+      "before": "f3e2b862f610b741af1b8e4bd4238b5cb0368542",
+      "patched": "12a7ff3f80babdbba8f89d5c5f4efc3d70149b12"
+    },
+    ".ohcc/v7/tests/monitor-readiness-api.test.mjs": {
+      "before": "33c5b12e66e5b324a0544ce16e3421473832653c",
+      "patched": "c8f7f72bdac9c7929d980f2f0883bf0837713520"
+    }
+  },
+  "new_cases": {
+    "before_pass": 0,
+    "before_fail": 7,
+    "after_pass": 7,
+    "after_fail": 0,
+    "names": [
+      "E07 long answer preserves tail and redacts credentials",
+      "E07 monitor stores and sends full redacted answer with panel parity",
+      "E07 explicit cap and safe tail marker",
+      "F08 conflicting PASS/FAIL cannot be counted as accepted",
+      "D08 independently reviewed other valid stage does not invalidate current stage",
+      "D08 complete 109-criterion stage verifies without hidden 50-row cutoff",
+      "F08 server row ceiling never gives a false PASS"
+    ]
+  },
+  "regressions": {
+    "handler_and_RC18": 45,
+    "monitor_readiness": 21,
+    "readiness": 20,
+    "callgraph": 13
+  },
+  "criteria_affected": [
+    "D08",
+    "E07",
+    "E08",
+    "F04",
+    "F06",
+    "F08",
+    "F10"
+  ],
+  "official_matrix": {
+    "source": ".ohcc/v7/acceptance.json",
+    "total": 109,
+    "by_status": {
+      "PASS": 5,
+      "OPEN": 104
+    },
+    "new_full_pass": 0
+  },
+  "integration_gate": "Rebase and apply patch after existing developer FINISHED; run real Deno/PostgREST/PG and Chromium, including replay against old persisted events and isolated Telegram only with authorized test destination. History event payload deliberately unchanged; previously truncated reports not reconstructed.",
+  "stop_gate": true,
+  "rc18_production_untouched": true,
+  "new_paid_resources": false
+}
