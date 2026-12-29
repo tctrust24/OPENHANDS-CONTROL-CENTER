@@ -70,6 +70,7 @@ export function verifyDefect(defect, {result, evidence, at} = {}) {
 export function includeInBuild(defect, {buildSha, version, at} = {}) {
   if (defect.state !== "VERIFIED") fail("DEFECT_STATE_INVALID:" + defect.state);
   if (!/^[a-f0-9]{40}$/.test(String(buildSha ?? ""))) fail("DEFECT_BUILD_SHA_UNVERIFIED");
+  if (buildSha !== defect.fixCommit) fail("DEFECT_BUILD_ANCESTRY_UNVERIFIED");
   if (!/^\d+\.\d+\.\d+/.test(String(version ?? ""))) fail("DEFECT_VERSION_UNVERIFIED");
   return move(defect, "IN_BUILD", {build: {buildSha, version}}, at);
 }
