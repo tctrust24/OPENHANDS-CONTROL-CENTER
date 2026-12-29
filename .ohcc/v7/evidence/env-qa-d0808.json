@@ -134,5 +134,11 @@
   ],
   "failed_steps": 0,
   "total_assertions": 189,
-  "result": "PASS"
+  "result": "PASS",
+  "attribution": {
+    "status": "SUPERSEDED",
+    "base_commit": "8422ba1e394dd866ef5afeab298d56f25d9449e0",
+    "reason": "The run was executed on an uncommitted working tree on top of 8422ba1e394dd866ef5afeab298d56f25d9449e0, so the recorded commit does not identify the tested content and no tree fingerprint was captured. Replaced by d0811, which records the exact commit, dirty flag, worktree fingerprint and per-file blobs.",
+    "superseded_by": ".ohcc/v7/evidence/env-qa-d0811.json"
+  }
 }

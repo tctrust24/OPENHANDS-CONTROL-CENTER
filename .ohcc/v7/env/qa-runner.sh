@@ -61,6 +61,7 @@ counts = [
     max([int(n) for n in re.findall(r"(?m)^(\d+) PASS$", text)], default=0),
     len(re.findall(r'"ok":\s*true', text)),
     len(re.findall(r"(?m)^\s*\[ '[^']*', true \],?$", text)),
+    sum(int(n) for n in re.findall(r'"cases":\s*(\d+)', text)),
 ]
 print(max(counts))
 PY
