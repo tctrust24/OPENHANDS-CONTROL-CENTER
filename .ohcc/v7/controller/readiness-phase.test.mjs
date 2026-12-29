@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {readiness,validatePlan} from "../../../supabase/functions/openhands-control-center/v7/readiness.mjs";
+const head="a".repeat(40), hash="b".repeat(64), digest="c".repeat(64);
+const plan=Array.from({length:109},(_,i)=>({id:"T"+(i+1),stage:i<90?"Сборка":"QA",kind:i<90?"function":"functional",...(i<50?{phase:"P01"}:i<108?{phase:"P02"}:{})}));
+const evidence=[{id:"T1",commit:head,status:"PASS",path:"proof",digest},{id:"T51",commit:head,status:"FAIL",path:"proof",digest},{id:"T109",commit:head,status:"PASS",path:"proof",digest}];
+const authority={planApproved:true,planHash:hash,owner:"owner",reviews:[{...evidence[0],reviewer:"owner",planHash:hash,independent:true}]};
+const x=readiness(plan,evidence,head,null,authority);
+let count=0;const check=(name,fn)=>{fn();console.log("PASS",name);count++};
+check("109 denominator and exact status counts",()=>{assert.equal(x.total,109);assert.deepEqual(x.counts,{pass:1,fail:1,open:107})});
+check("identical stage labels split by explicit phases",()=>{assert.deepEqual(x.phaseGroups.map(g=>[g.phase,g.total,g.pass,g.fail,g.open]),[["P01",50,1,0,49],["P02",58,0,1,57],[null,1,0,0,1]]);assert.equal(x.phaseGroups[1].stages[0].total,40)});
+check("legacy criteria remain unclassified, not inferred",()=>{assert.equal(x.rows[108].phase,null);assert.equal(x.rows[108].state,"OPEN")});
+check("old plan signature is unchanged",()=>{const p=plan.map(({phase,...it})=>it);assert.equal(readiness(p,[],head).signature,JSON.stringify(p.map(y=>[y.id,y.stage,y.kind]).sort((a,b)=>a[0].localeCompare(b[0]))))});
+check("phase changes invalidate historical comparison",()=>{const p=plan.map(y=>({...y,phase:"other"}));assert.equal(readiness(p,evidence,head,x,authority).delta,null)});
+check("bad phase types rejected",()=>{for(const phase of [null,"",3,"x".repeat(161),{}])assert.throws(()=>validatePlan([{...plan[0],phase}]))});
+check("prototype-like phase and stage safe",()=>{const t=readiness([{...plan[0],phase:"__proto__",stage:"constructor"}],[],head);assert.equal(t.phaseGroups[0].stages[0].stage,"constructor")});
+check("unapproved claims never become accepted",()=>{const t=readiness(plan,evidence,head);assert.equal(t.counts.pass,0);assert.equal(t.percent,null);assert.equal(t.publicationReady,false)});
+console.log(JSON.stringify({passed:count}));
