@@ -1,0 +1,13 @@
+PASS B07 the overview counts repositories, environments and states
+PASS D02 the developer and the preserved model are shown for the session
+PASS D01 the developer answer is shown in the panel
+PASS D03 the stop reason is shown
+PASS D04 errors and blockers are shown
+PASS D07 delivery state is shown separately
+PASS D08 stage and tested version are shown
+PASS E03 test results are shown
+PASS E04 open issues and the remaining work are shown together
+PASS E05 readiness change is shown
+PASS E06 the next action is shown
+PASS E08 the panel shows the same fields as the message
+{"checks":12}

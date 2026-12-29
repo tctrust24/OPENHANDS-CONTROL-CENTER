@@ -20,7 +20,13 @@ export async function recoverCloudHistory(taskId, io, maxPages=50){
    });
    const next=p.next??"";
    if(typeof next!=="string"||(next&&providerSeen.has(next)))throw Error("Некорректный курсор");
-   providerCursor=next;events.push(...normalized);
+   providerCursor=next;
+   // Keep the durable event payload byte-compatible with prior scans. Full
+   // redacted answers are transient here and become durable in the stop report.
+   // Changing previously stored event JSON would trigger the SQL conflict guard.
+   events.push(...normalized.map((e,i)=>({
+    ...e,...(typeof io.reportAnswer==="function"?{reportAnswer:io.reportAnswer(p.items[i])}:{})
+   })));
    return {events:normalized,checkpoint:scan+":"+(++pageNumber),more:!!next};
   },
   persistPage:(...args)=>io.persistPage(...args)
@@ -34,7 +40,13 @@ export async function processStopNotice(notice,io){
  if(!row){
   const {events}=await recoverCloudHistory(key.taskId,io);
   const observed=events.filter(e=>Date.parse(e.at)<=Date.parse(notice.detected_at));
-  const report=await io.buildReport(notice,observed);
+  // A stop notification must never be dropped because a report could not be built.
+  let report;
+  try {
+   report=await io.buildReport(notice,observed);
+  } catch (e) {
+   report={taskId:key.taskId,degraded:true,reason:"Отчёт не построен; уведомление сохранено",error:String(e?.message??e).slice(0,200),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
+  }
   await io.ensureReport(key,report);
   row=await io.findReport(key);
   if(!row)throw Error("Отчёт не сохранён");

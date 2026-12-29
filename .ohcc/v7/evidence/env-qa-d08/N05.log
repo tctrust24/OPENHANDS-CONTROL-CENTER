@@ -1,0 +1,17 @@
+[
+  [ 'full verified owner approval', true ],
+  [ 'stale', true ],
+  [ 'unapproved denominator', true ],
+  [ 'self acceptance', true ],
+  [ 'no proof', true ],
+  [ 'unattested review', true ],
+  [ 'foreign reviewer', true ],
+  [ 'modified artifact', true ],
+  [ 'regression', true ],
+  [ 'duplicate evidence', true ],
+  [ 'stage counts', true ],
+  [ 'changed denominator', true ],
+  [ 'changed plan hash', true ],
+  [ 'failed review overrides claim', true ],
+  [ 'prototype-like stage safe', true ]
+]

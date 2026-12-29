@@ -26,7 +26,7 @@ end $$;
 \ir ../staging/P04-progress.sql
 
 do $$
-declare n public.ohcc_notifications%rowtype; a integer; t text:='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; h text:=repeat('b',40); p text:=repeat('c',64);
+declare n public.ohcc_notifications%rowtype; a integer; at uuid; t text:='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; h text:=repeat('b',40); p text:=repeat('c',64);
 begin
  insert into ohcc_v7_project_preferences(project_key,task_id,priority,verified_branch,verified_head) values('tctrust24/test',t,100,'main',h);
  begin
@@ -46,10 +46,11 @@ begin
  select * into n from ohcc_v7_observe_states(jsonb_build_array(jsonb_build_object('id',t,'repository','tctrust24/test','branch','main','execution','FINISHED','sandbox','PAUSED')),now());
  if not exists(select 1 from ohcc_v7_stop_queue where stop_event_id=n.id::text) then raise exception 'missing transactional queue'; end if;
  insert into ohcc_v7_stop_reports(task_id,stop_event_id,report) values(t,n.id::text,'{}');
- select count(*) into a from ohcc_v7_claim_report(t,n.id::text); if a<>1 then raise exception 'claim failed'; end if;
+ select attempt_id into at from ohcc_v7_claim_report(t,n.id::text); if at is null then raise exception 'claim failed'; end if;
  select count(*) into a from ohcc_v7_claim_report(t,n.id::text); if a<>0 then raise exception 'duplicate claim'; end if;
  select count(*) into a from ohcc_v7_pending_stops(4); if a<>0 then raise exception 'reserved report queued again'; end if;
- if not ohcc_v7_finish_report(t,n.id::text,'UNCERTAIN') then raise exception 'mark failed'; end if;
+ if ohcc_v7_finish_report(t,n.id::text,'UNCERTAIN','00000000-0000-4000-8000-000000000000') then raise exception 'stale attempt accepted'; end if;
+ if not ohcc_v7_finish_report(t,n.id::text,'UNCERTAIN',at) then raise exception 'mark failed'; end if;
  if (select delivery from ohcc_notifications where id=n.id)<>'UNCERTAIN' then raise exception 'legacy delivery not synchronized'; end if;
  if exists(select 1 from ohcc_v7_stop_queue where stop_event_id=n.id::text) then raise exception 'queue not removed'; end if;
  insert into ohcc_v7_approved_plans(project_key,branch,plan_hash,owner_id) values('tctrust24/test','main',p,'owner');

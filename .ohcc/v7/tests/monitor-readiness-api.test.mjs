@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createHmac,createHash} from 'node:crypto';
+import {createHmac,createHash,randomUUID} from 'node:crypto';
 const target='https://ebhvdcncwxymbonwonzh.supabase.co',token='synthetic-bot';
 const taskId='a'.repeat(32),head='b'.repeat(40),stopId='11111111-2222-4333-8444-555555555555';
 const now=new Date().toISOString(),earlier=new Date(Date.now()-10000).toISOString();
@@ -8,6 +8,7 @@ const task={id:taskId,selected_repository:repo,selected_branch:'main',status:'FI
 const notice={id:stopId,task_id:taskId,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',detected_at:now,is_test:false,delivery:'CLAIMED'};
 const plan={schema:'ohcc.plan.v1',criteria:[{id:'F1',stage:'one',kind:'function'},{id:'Q1',stage:'qa',kind:'independent'},{id:'R1',stage:'release',kind:'release'}]};
 const proof='proof from isolated QA';
+let developerAnswer='Результат тестирования; token: synthetic-secret',answerId='e1';
 let report={schema:'ohcc.report.v1',tested_commit:head,stage:'one',summary:'Отчёт разработчика',results:plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}))};
 const artifact=(s)=>({type:'file',encoding:'base64',size:Buffer.byteLength(s),content:Buffer.from(s).toString('base64')});
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -23,7 +24,7 @@ globalThis.fetch=async (input,opts={})=>{
   if(u.pathname.endsWith('/events/search')){
    if(cloudDown)return Response.json({}, {status:503});
    if(u.searchParams.has('page_id'))return response({items:[{id:'e2',kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:'Ответ разработчика'}}]});
-   return response({items:[{id:'e1',kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:'Результат тестирования; token: synthetic-secret'}}],next_page_id:'second'});
+   return response({items:[{id:answerId,kind:'MessageEvent',source:'agent',timestamp:earlier,message:{content:developerAnswer}}],next_page_id:'second'});
   }
  }
  if(u.hostname==='api.github.com'&&method==='GET'){
@@ -31,6 +32,9 @@ globalThis.fetch=async (input,opts={})=>{
   if(u.pathname.endsWith('/contents/.ohcc/plan.json'))return response(artifact(JSON.stringify(plan)));
   if(u.pathname.endsWith('/contents/.ohcc/report.json'))return response(artifact(JSON.stringify(report)));
   if(u.pathname.endsWith('/contents/qa.txt'))return response(artifact(proof));
+  if(u.pathname.endsWith('/contents/package.json'))return response(artifact(JSON.stringify({version:'7.0.0'})));
+  if(/\/commits\/[0-9a-f]{40}$/.test(u.pathname))return response({sha:u.pathname.split('/').pop()});
+  if(u.pathname.includes('/compare/'))return response({status:'ahead',total_commits:1,files:[{filename:'.ohcc/report.json'}]});
   return Response.json({}, {status:404});
  }
  if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendMessage')){
@@ -50,15 +54,29 @@ globalThis.fetch=async (input,opts={})=>{
    case 'ohcc_v7_event_cursors':return response(checkpoint?[{checkpoint}]:[]);
    case 'rpc/ohcc_v7_persist_page':
     assert.equal(body.p_old,checkpoint);
-    for(const e of body.p_events){assert.equal(e.taskId,taskId);stored.set(e.id,e);}
+    for(const e of body.p_events){assert.equal(e.taskId,taskId);if(stored.has(e.id))assert.deepEqual(e,stored.get(e.id),'durable event conflict on replay');stored.set(e.id,e);}
     checkpoint=body.p_next;return response(null);
    case 'ohcc_v7_stop_reports':
     if(method==='POST'&&!reports.some(r=>r.stop_event_id===body.stop_event_id))reports.push({...body,delivery:'PENDING',created_at:now});
     return response(u.searchParams.has("stop_event_id")?reports.filter(r=>"eq."+r.stop_event_id===u.searchParams.get("stop_event_id")):reports);
    case 'rpc/ohcc_v7_claim_report':{
-    claimCalls++;const r=reports.find(r=>r.stop_event_id===body.p_stop&&r.delivery==='PENDING');if(!r)return response([]);r.delivery='SENDING';return response([r]);}
+    claimCalls++;const r=reports.find(r=>r.stop_event_id===body.p_stop&&r.delivery==='PENDING');if(!r)return response([]);
+    r.delivery='SENDING';r.attempt_id=randomUUID();r.claimed_at=now;r.claim_count=(r.claim_count??0)+1;return response([r]);}
    case 'rpc/ohcc_v7_finish_report':{
-    const r=reports.find(r=>r.stop_event_id===body.p_stop&&r.delivery==='SENDING');if(!r)return response(false);r.delivery=body.p_state;queued=queued.filter(q=>q.notice.id!==body.p_stop);return response(true);}
+    // Compare-and-set on the attempt id: a stale worker cannot close the reservation.
+    const r=reports.find(r=>r.stop_event_id===body.p_stop&&r.delivery==='SENDING'&&r.attempt_id===body.p_attempt);
+    if(!r)return response(false);r.delivery=body.p_state;r.attempt_id=null;r.claimed_at=null;r.delivery_error=body.p_error??null;
+    queued=queued.filter(q=>q.notice.id!==body.p_stop);return response(true);}
+   case 'rpc/ohcc_v7_reconcile_sending':{
+    const r=reports.find(r=>r.stop_event_id===body.p_stop);
+    if(!r)return response({ok:false,state:'MISSING'});
+    if(r.delivery!=='SENDING')return response({ok:false,state:r.delivery});
+    if(body.p_attempt!==r.attempt_id)return Response.json({message:'stale attempt'},{status:400});
+    if(body.p_decision==='RETRY'&&body.p_absent!==true)return Response.json({message:'absence required'},{status:400});
+    if(body.p_decision==='RETRY'&&Date.parse(r.claimed_at??'')>Date.now()-900000)return Response.json({message:'lease active'},{status:400});
+    r.delivery=body.p_decision==='CONFIRM_SENT'?'SENT':body.p_decision==='ABANDON'?'UNCERTAIN':'PENDING';r.attempt_id=null;r.claimed_at=null;
+    if(r.delivery!=='PENDING')queued=queued.filter(q=>q.notice.id!==body.p_stop);
+    return response({ok:true,state:r.delivery});}
    case 'ohcc_v7_stop_queue':return response(queued.map(q=>({stop_event_id:q.notice.id,created_at:now})));
    case 'ohcc_v7_events':return response([...stored.values()].map(e=>({event_id:e.id,occurred_at:e.at,payload:e})));
    case 'ohcc_v7_approved_plans':
@@ -94,7 +112,8 @@ await check('ambiguous Telegram send does not retry',async()=>{const second={...
 await check('report and event API return durable history',async()=>{const h=await request('v7_report_history'),e=await request('v7_event_history');assert.equal(h.reports.length,2);assert.equal(e.events.length,2);assert.equal((await request('v7_report_history',{offset:-1})).status,400);});
 env.OHCC_V7_READINESS_ENABLED='true';
 await check('P04 developer PASS cannot authorize publication',async()=>{const x=await request('v7_readiness');assert.equal(x.ok,true);assert.equal(x.percent,null);assert.equal(x.passed,0);assert.equal(x.publicationReady,false);});
-const planHash=hash(JSON.stringify(plan));
+let planHash=hash(JSON.stringify(plan));
+report.plan_hash=planHash;report.version='7.0.0';
 await check('P04 rejects mismatched plan approval',async()=>{assert.equal((await request('v7_approve_plan',{approved:true,head,planHash:'0'.repeat(64)})).status,400);assert.equal(approvals.length,0);});
 await check('P04 exact plan approved but no criteria accepted',async()=>{const x=await request('v7_approve_plan',{approved:true,head,planHash});assert.equal(x.percent,0);assert.equal(x.planApproved,true);assert.equal(x.passed,0);});
 let preview;
@@ -104,4 +123,113 @@ await check('P04 rejects fake digest and unconfirmed independent review',async()
 await check('P04 one review accepted but publication locked',async()=>{const x=await request('v7_review_evidence',decision);assert.equal(x.passed,1);assert.equal(x.percent,33);assert.equal(x.releaseAuthorized,false);assert.equal(x.publicationReady,false);});
 await check('P04 progress persists and regression reopens criterion',async()=>{await request('v7_record_progress',{approved:true,head,planHash});assert.equal(progress[0].snapshot.percent,33);report.results[0].status='FAIL';const x=await request('v7_readiness');assert.equal(x.passed,0);assert.equal(x.rows[0].state,'FAIL');assert.equal(x.delta,-33);});
 await check('P04 review cannot accept developer FAIL',async()=>assert.equal((await request('v7_review_evidence',decision)).status,400));
+report.results[0].status='PASS';
+await check('P03 stop report verified through owner-attested QA',async()=>{const x=await request('v7_stop_report');assert.equal(x.report.verification.state,'VERIFIED',JSON.stringify(x.report.verification));assert.equal(x.report.verification.qa.state,'PASSED');});
+await check('P03 reviewed FAIL blocks verification',async()=>{reviews[0].status='FAIL';const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'FAILED');assert.equal(x.report.verification.state,'UNVERIFIED');reviews[0].status='PASS';});
+await check('P03 contradictory reviews are rejected',async()=>{reviews.unshift({...reviews[0],review_id:'dup',status:'FAIL'});const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'CONTRADICTORY');reviews.shift();});
+await check('P03 digest that does not match the file is rejected',async()=>{const saved=reviews[0].evidence_hash;reviews[0].evidence_hash='9'.repeat(64);const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_DIGEST_UNVERIFIED'),JSON.stringify(x.report.verification));reviews[0].evidence_hash=saved;});
+await check('P03 unknown criterion review is rejected',async()=>{reviews.unshift({...reviews[0],review_id:'out',criterion_id:'UNKNOWN'});const x=await request('v7_stop_report');assert.ok(x.report.verification.qa.reasons.some(r=>r.code==='QA_CRITERION_MISMATCH'));reviews.shift();});
+await check('P03 version must come from the tested commit bytes',async()=>{report.version='9.9.9';const x=await request('v7_stop_report');assert.ok(x.report.verification.identity.reasons.some(r=>r.code==='VERSION_UNVERIFIED'),JSON.stringify(x.report.verification));report.version='7.0.0';});
+await check('P03 monitor report carries the QA state',async()=>{assert.ok(reports[0].report.verification.qa&&['PASSED','FAILED','MISSING','CONTRADICTORY','UNVERIFIED'].includes(reports[0].report.verification.qa.state));});
 console.log(JSON.stringify({passed:count,scope:'actual handler; all upstreams and persistence simulated; no production writes'}));
+
+// Independent controller cases on the actual candidate handler, not a copied implementation.
+let controllerFailures=0,controllerPasses=0;
+async function controllerCase(name,fn){try{await fn();controllerPasses++;console.log('CONTROLLER PASS',name);}catch(e){controllerFailures++;console.log('CONTROLLER FAIL',name,String(e.message));}}
+await controllerCase('E07 long answer preserves tail and redacts credentials',async()=>{
+ answerId='e3';developerAnswer='Начало '+ 'Ж'.repeat(22000)+' token: synthetic-tail-secret '+ 'КОНЕЦ_ОТВЕТА';
+ const x=await request('v7_stop_report');
+ assert.equal(x.status,200);assert.ok(x.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(x.report.raw.length>22000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+ assert.equal(x.report.sourceTruncated,false);assert.equal(x.report.rawSha256,hash(x.report.raw));
+ assert.ok(x.report.redactions.some(r=>r.name==='assignment'));
+});
+await controllerCase('E07 monitor stores and sends full redacted answer with panel parity',async()=>{
+ const third={...notice,id:'11111111-2222-4333-8444-555555555557'};queued.push({notice:third});
+ const previous=structuredClone(stored.get('e1'));const start=sent.length;await request('monitor_scan',{approved:true});assert.deepEqual(stored.get('e1'),previous);
+ const latest=reports.find(r=>r.stop_event_id===third.id);
+ assert.ok(latest?.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.equal(latest.report.rawSha256,hash(latest.report.raw));
+ assert.ok(latest.report.redactions.some(r=>r.name==='assignment'));
+ const text=sent.slice(start).map(x=>x.text.replace(/^Отчёт \d+\/\d+\n/, '')).join('');
+ assert.ok(text.includes('КОНЕЦ_ОТВЕТА'));assert.doesNotMatch(text,/synthetic-tail-secret/);
+ const history=await request('v7_report_history');assert.ok(history.reports.some(r=>r.report.raw===latest.report.raw));
+});
+await controllerCase('E07 explicit cap and safe tail marker',async()=>{
+ answerId='e4';developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
+ const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);
+ assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+});
+await controllerCase('F08 conflicting PASS/FAIL cannot be counted as accepted',async()=>{
+ reviews.push({...reviews[0],review_id:'old-fail',status:'FAIL'});
+ try{const x=await request('v7_readiness');assert.equal(x.passed,0);assert.notEqual(x.rows[0].state,'PASS');}
+ finally{reviews.pop();}
+});
+await controllerCase('D08 independently reviewed other valid stage does not invalidate current stage',async()=>{
+ reviews.push({...reviews[0],review_id:'other-stage',criterion_id:'Q1'});
+ try{const x=await request('v7_stop_report');assert.equal(x.report.verification.qa.state,'PASSED');}
+ finally{reviews.pop();}
+});
+await controllerCase('D08 complete 109-criterion stage verifies without hidden 50-row cutoff',async()=>{
+ const oldCriteria=plan.criteria,oldResults=report.results,oldHash=planHash,oldReviews=[...reviews],oldApprovals=[...approvals];
+ try{
+ plan.criteria=Array.from({length:109},(_,i)=>({id:'F'+(i+1),stage:'one',kind:'function'}));
+ planHash=hash(JSON.stringify(plan));report.plan_hash=planHash;report.results=plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}));
+ approvals.splice(0,approvals.length,{plan_hash:planHash});
+ reviews.splice(0,reviews.length,...plan.criteria.map((c,i)=>({...oldReviews[0],criterion_id:c.id,review_id:'r'+i,status:'PASS'})));
+ const x=await request('v7_stop_report');
+ assert.equal(x.report.verification.qa.reviewed,109);assert.equal(x.report.verification.state,'VERIFIED');
+ }finally{plan.criteria=oldCriteria;report.results=oldResults;planHash=oldHash;report.plan_hash=oldHash;reviews.splice(0,reviews.length,...oldReviews);approvals.splice(0,approvals.length,...oldApprovals);}
+});
+await controllerCase('F08 server row ceiling never gives a false PASS',async()=>{
+ const original=[...reviews];
+ try{
+ reviews.splice(0,reviews.length,...Array.from({length:1000},(_,i)=>({...original[0],review_id:'cap'+i,status:'PASS'})));
+ const x=await request('v7_readiness');assert.ok(x.status===400||x.passed===0);
+ const y=await request('v7_stop_report');assert.notEqual(y.report.verification.state,'VERIFIED');
+ }finally{reviews.splice(0,reviews.length,...original);}
+});
+console.log(JSON.stringify({controllerPasses,controllerFailures,scope:'actual handler via Node shim, upstreams simulated'}));
+if(controllerFailures)process.exitCode=1;
+
+// Owner reconciliation over the actual handler API.
+let fencePasses=0,fenceFailures=0;
+async function fence(name,fn){try{await fn();fencePasses++;console.log('FENCE PASS',name);}catch(e){fenceFailures++;console.log('FENCE FAIL',name,String(e.message));}}
+await fence('queue list exposes taskId attemptId and lease state',async()=>{
+ const x=await request('v7_reconcile_queue');
+ assert.equal(x.ok,true);assert.equal(x.requiresOwnerDecision,false);assert.deepEqual(x.sending,[]);
+});
+// A crashed worker leaves a reserved row behind; it is seeded directly.
+const liveReservation={task_id:taskId,stop_event_id:'11111111-2222-4333-8444-555555555558',report:{schema:'ohcc.report.v1'},delivery:'SENDING',attempt_id:randomUUID(),claimed_at:now,claim_count:1};
+reports.push(liveReservation);
+await fence('fresh SENDING cannot be retried from the API',async()=>{
+ const second={id:liveReservation.stop_event_id};
+ const live=reports.find(r=>r.stop_event_id===second.id&&r.delivery==='SENDING');
+ assert.ok(live?.attempt_id,'no live reservation');
+ const list=await request('v7_reconcile_queue');
+ const row=list.sending.find(x=>x.stopEventId===second.id);
+ assert.equal(row.taskId,taskId);assert.equal(row.attemptId,live.attempt_id);assert.equal(row.leaseActive,true);
+ const blind=await request('v7_reconcile_queue',{stopEventId:second.id,decision:'RETRY',attemptId:live.attempt_id,absentFromChat:true,workerDead:true,ownerAttested:true});
+ assert.equal(blind.status,400);
+ assert.equal(reports.find(r=>r.stop_event_id===second.id).delivery,'SENDING');
+});
+await fence('stale attempt id is refused by the API',async()=>{
+ const row=reports.find(r=>r.delivery==='SENDING');
+ const x=await request('v7_reconcile_queue',{stopEventId:row.stop_event_id,decision:'CONFIRM_SENT',attemptId:randomUUID(),ownerAttested:true});
+ assert.equal(x.status,400);
+});
+await fence('owner confirm closes the reservation and reports ok',async()=>{
+ const row=reports.find(r=>r.delivery==='SENDING');
+ const x=await request('v7_reconcile_queue',{stopEventId:row.stop_event_id,decision:'CONFIRM_SENT',attemptId:row.attempt_id,ownerAttested:true});
+ assert.equal(x.ok,true);assert.equal(x.result.state,'SENT');assert.match(x.message,/подтверждена/);
+ assert.equal(reports.find(r=>r.stop_event_id===row.stop_event_id).delivery,'SENT');
+});
+await fence('decision on a closed report returns ok false',async()=>{
+ const row=reports.find(r=>r.delivery==='SENT');
+ const x=await request('v7_reconcile_queue',{stopEventId:row.stop_event_id,decision:'CONFIRM_SENT',attemptId:randomUUID(),ownerAttested:true});
+ assert.equal(x.ok,false);assert.equal(x.result.state,'SENT');assert.match(x.message,/не применено/);
+});
+await fence('missing stop id and missing attestation are refused',async()=>{
+ assert.equal((await request('v7_reconcile_queue',{decision:'CONFIRM_SENT'})).status,400);
+ const row=reports.find(r=>r.delivery==='SENT');
+ assert.equal((await request('v7_reconcile_queue',{stopEventId:row.stop_event_id,decision:'CONFIRM_SENT',attemptId:randomUUID()})).status,400);
+});
+console.log(JSON.stringify({fencePasses,fenceFailures}));if(fenceFailures)process.exitCode=1;

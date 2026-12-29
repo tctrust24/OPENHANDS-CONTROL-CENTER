@@ -101,7 +101,7 @@ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and 
 
 | id | what it proves |
 | --- | --- |
-| ENV | pinned versions present, pinned source blobs unchanged (`95a2509e`, `bc420c3e`, `7cf6148e`) |
+| ENV | pinned versions present, pinned source blobs unchanged (`09214def` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
 | N01 | RC18 extracted unit regression, 11 cases |
 | N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
 | N03 | P02 catalog projection, 22 cases |
@@ -113,9 +113,21 @@ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and 
 | B01 | Chromium UI catalog, 8 checks, intercepted REST |
 | R01 | legacy monitoring DDL (cron call stripped), real backup and restore, staging SQL applied |
 | R02 | native Deno candidate lifecycle, then exact RC18 backend + pinned RC8 frontend restore, RC18 health, no duplicate report |
+| N08 | queue SENDING fencing units, 22 cases |
+| N09 | OHCC version manifest format, 12 cases |
+| B02 | Chromium owner reconciliation dialog, 9 checks, intercepted REST |
+| CN0 | dedicated disposable `ohcc_ctrl` database for the controller run |
+| CN1 | independent controller acceptance: 7 real PostgREST cases + 5 Chromium cases |
 
-Assertion counts in the JSON are normalised from the test output (`PASS` lines, `N PASS`
-summaries, `{"ok":true}` arrays, `[name, true]` arrays).
+Assertion counts in the JSON are normalised from the test output (`PASS`, `CONTROLLER PASS`
+and `FENCE PASS` lines, `N PASS` summaries, `{"ok":true}` arrays, `[name, true]` arrays).
+
+`CN1` runs the controller artifacts in `.ohcc/v7/controller/` natively: `controller-native.mjs`
+serves the real handler on `127.0.0.1:8000`, proxies `ohcc_v7_*` to PostgREST on `127.0.0.1:3000`
+against `ohcc_ctrl`, and drives `controller-browser.mjs` in Chromium. It is the last step because
+`CN0` clears every QA database before dropping the cluster-global roles.
+
+The full matrix currently reports 21 steps, 346 assertions, 0 failed.
 
 ## 6. Isolation and safety rules encoded in the scripts
 
@@ -190,8 +202,44 @@ Telegram Supabase function: `version` and `commands` must equal the repository `
 `COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
 
 Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
-(`95a2509e…`, `bc420c3e…`, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
+(`a4e59e79…` candidate handler, `bc420c3e…` RC18 baseline, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
 `9bacc2cc…`, and the live provider contract — `items` + `next_page_id` on
 `/app-conversations/search` and `/conversation/{id}/events/search`, pagination advancing
 without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
 `execution_status`, `sandbox_status`) present. No token, title or event payload is stored.
+
+## 10. Targeted P03/P04 checks (no bootstrap, no full matrix)
+
+```bash
+bash .ohcc/v7/env/targeted-checks.sh <stamp>     # 7 steps, exit 0
+```
+
+Runs only the code paths changed in the current step and writes
+`.ohcc/v7/evidence/p03-p04-targeted-<stamp>.json` plus per-step logs. Current coverage:
+full-source redaction (10 cases), stage/build/session binding and the bound report pipeline
+(11), panel parity with Russian fixtures (9), real provider mapping units (12), the legacy
+report projection regression (9), the RC18 handler regression (45 checks) and the Deno
+typecheck of the changed tree.
+
+Candidate modules added for P03/P04:
+
+| module | purpose |
+| --- | --- |
+| `v7/redact.mjs` | keeps the whole developer answer, replaces 10 credential categories, returns per-category counts and a sha256 digest |
+| `v7/reports.mjs` | one Russian field table feeds both the panel projection and the Telegram text, so they cannot drift |
+| `v7/binding.mjs` | fail-closed binding of a report to one session, one approved stage and one build |
+| `v7/report-pipeline.mjs` | `boundStopReport()` = preserved report + binding in one call |
+| `v7/provider-map.mjs` | the single mapping from raw provider payloads to the candidate domain; used by the live read-only check, not a script-side copy |
+
+`adapter-check.mjs` now feeds the **raw** provider items through `provider-map.mjs` and then
+through the real adapters, so the live check exercises the same mapping the candidate uses.
+The fixtures under `.ohcc/v7/tests/fixtures/` are synthetic and labelled as such.
+
+## 11. Handler pins and the deployed baseline
+
+The candidate handler `supabase/functions/openhands-control-center/index.ts` is pinned at
+`a4e59e792f4949943524751ad23dd00d05b63f12` (the version that imports and calls
+`boundStopReport`, `panelProjection`, `legacyVerification` and `mapConversationItem`). The
+deployed function still runs the RC18 baseline `bc420c3ef84e94e7057ead99f6aae77c127f5082`
+and reports `6.0-RC18` / 25 commands through `/health`; the two pins are intentionally
+different and the difference is recorded in `STATUS.md` after every candidate change.

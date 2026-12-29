@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:20:35Z",
-  "base_commit": "78f7ccf9da6c2facfd010e537f6df23d39bf34e7",
+  "generated": "2026-12-29T17:37:10Z",
+  "base_commit": "fd42981d84e5f7ceb83c325829dbb9caf42754ae",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -13,7 +13,8 @@
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-development": "78f7ccf9da6c2facfd010e537f6df23d39bf34e7"
+      "ohcc-v7-controller-audit": "9db26b390d3483305d7aad0a479b32935186c04c",
+      "ohcc-v7-development": "fd42981d84e5f7ceb83c325829dbb9caf42754ae"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
@@ -52,17 +53,23 @@
     "status": 200
   },
   "event_pagination": {
-    "pages": 6,
-    "items": 539,
+    "pages": 22,
+    "items": 2170,
     "empty_ids": 0,
     "duplicate_ids": 0,
-    "cursors": 5,
+    "cursors": 21,
     "stuck": false,
     "sort_broken": 0,
     "complete": true,
     "status": 200
   },
   "adapters": {
+    "mapped": {
+      "sessions": 28,
+      "withIdentity": 15,
+      "unresolved": 13,
+      "withoutId": 0
+    },
     "direct": {
       "sessionCount": 28,
       "projectCount": 12,
@@ -92,9 +99,13 @@
         "message": "Некорректная страница каталога"
       }
     ],
+    "eventsMapped": {
+      "input": 2170,
+      "valid": 2170
+    },
     "events": {
-      "input": 539,
-      "accepted": 539,
+      "input": 2170,
+      "accepted": 2170,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -213,6 +224,12 @@
       }
     },
     {
+      "id": "PG-5",
+      "check": "provider items carry the identity fields the real mapping needs",
+      "ok": true,
+      "detail": {}
+    },
+    {
       "id": "EV-1",
       "check": "own session event history readable",
       "ok": true,
@@ -225,7 +242,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 539,
+        "items": 2170,
         "empty": 0
       }
     },
@@ -250,13 +267,26 @@
       "check": "event cursors advanced and were bounded",
       "ok": true,
       "detail": {
-        "cursors": 5,
-        "pages": 6
+        "cursors": 21,
+        "pages": 22
+      }
+    },
+    {
+      "id": "AD-MAP",
+      "check": "real mapping keeps every provider session with an id and no invented identity",
+      "ok": true,
+      "detail": {
+        "mapped": {
+          "sessions": 28,
+          "withIdentity": 15,
+          "unresolved": 13,
+          "withoutId": 0
+        }
       }
     },
     {
       "id": "AD-CAT",
-      "check": "projectCatalog projects real sessions without duplicate emission",
+      "check": "projectCatalog projects the mapped real sessions without duplicate emission",
       "ok": true,
       "detail": {
         "direct": {
@@ -310,8 +340,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 539,
-          "accepted": 539,
+          "input": 2170,
+          "accepted": 2170,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,

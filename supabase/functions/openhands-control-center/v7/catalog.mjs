@@ -16,13 +16,15 @@ export function projectCatalog(sessions, primaryByProject = {}) {
     }
     const key=s.repository.toLowerCase();
     if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null});
+    groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null,developer:typeof s.developer==="string"&&s.developer.trim()?s.developer.trim():null,model:typeof s.model==="string"&&s.model.trim()?s.model.trim():null});
   }
   const projects=[...groups].map(([key,items])=>{
     const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING"].includes(s.execution)||s.sandbox==="STARTING"));
     const binding=Object.hasOwn(primaryByProject,key)?primaryByProject[key]:null;
     const primary=items.find(s=>!s.archived&&binding&&s.id===binding.id&&s.branch===binding.branch)??null;
-    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1};
+    const developers=[...new Set(items.map(s=>s.developer).filter(Boolean))].sort();
+    const models=[...new Set(items.map(s=>s.model).filter(Boolean))].sort();
+    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1,developers,developerConflict:developers.length>1,models};
   }).sort((a,b)=>(b.priority??0)-(a.priority??0)||a.key.localeCompare(b.key));
   return {projects,unresolved,sessionCount:emitted.size,projectCount:projects.length};
 }

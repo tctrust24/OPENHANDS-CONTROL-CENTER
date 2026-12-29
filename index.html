@@ -8,7 +8,7 @@
 </style></head>
 <body><header><div class="brand"><div class="mark">OH</div><div><h1>Control Center</h1><small id="head-sub">Управление разработкой</small></div></div><button id="refresh" class="icon-btn" aria-label="Обновить">↻</button></header>
 <main class="wrap"><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section></main>
-<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
+<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
 <dialog id="modal"><div id="modal-content"></div></dialog>
 <script>
 "use strict";
@@ -68,18 +68,63 @@ function projects(){append(screen,heading("Проекты"),caption("Групп�
  const s=el("input","search");s.placeholder="Найти проект или ветку";s.value=filter;s.setAttribute("aria-label","Поиск проектов");s.oninput=()=>{filter=s.value;renderList(list);};const select=el("select");select.setAttribute("aria-label","Фильтр состояния");for(const [v,t] of [["all","Все состояния"],["RUNNING","В работе"],["PAUSED","Приостановлены"],["ERROR","Ошибки"],["UNKNOWN","Не подтверждены"]]){const o=el("option","",t);o.value=v;select.append(o);}select.value=statusFilter;select.onchange=()=>{statusFilter=select.value;renderList(list)};const list=el("div","footer");append(screen,s,select,list);renderList(list);
 }
 function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
+
+let defects=null,defectsError="",defectRepo="",defectLoading=false;
+async function loadDefects(repo){defectRepo=repo;defects=null;defectsError="";render();try{const d=await api("v7_defects",{projectKey:repo});if(defectRepo!==repo)return;defects=Array.isArray(d.defects)?d.defects:[];}catch(e){if(defectRepo!==repo)return;defectsError=e.message;defects=[];}render();}
+const SEV={BLOCKER:"Блокирующий",CRITICAL:"Критический",MAJOR:"Значимый",MINOR:"Незначительный",TRIVIAL:"Мелочь"};
+const ST={OPEN:"Открыт",ASSIGNED:"Передан",FIXED:"Исправлен",VERIFIED:"QA пройдено",IN_BUILD:"В сборке",CLOSED:"Закрыт",REOPENED:"Открыт снова"};
+function defectRow(d){const b=btn("",()=>defectDialog(d),"project");append(b,row(el("strong","",d.number+" · "+d.title),el("span","pill "+tone(d.severity),SEV[d.severity]||d.severity)),caption((ST[d.state]||d.state)+" · "+d.kind+(d.developer?" · "+d.developer:"")+(d.attachments?.length?" · файлов: "+d.attachments.length:"")));return b}
+function defectsPage(){
+ const repos=[...new Set(groups().map(g=>g[0].repository).filter(Boolean))];
+ append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр и своя нумерация."));
+ if(!repos.length){screen.append(el("div","empty","Нет проектов с подтверждённым репозиторием"));return}
+ const sel=el("select");sel.setAttribute("aria-label","Проект реестра дефектов");for(const r of repos){const o=el("option","",r);o.value=r;sel.append(o)}
+ if(!repos.includes(defectRepo))defectRepo=repos[0];
+ sel.value=defectRepo;sel.onchange=()=>void loadDefects(sel.value);screen.append(sel);
+ if(defects===null){screen.append(el("div","empty","Загружаем реестр…"));if(!defectLoading){defectLoading=true;void loadDefects(defectRepo).finally(()=>{defectLoading=false})}return}
+ if(defectsError){screen.append(el("div","empty",defectsError));return}
+ const open=defects.filter(d=>d.state!=="CLOSED").length;
+ append(screen,group(metric(String(defects.length),"Всего дефектов"),metric(String(open),"Открытых")));
+ if(!defects.length)screen.append(el("div","empty","В этом проекте дефектов нет"));
+ for(const d of defects)screen.append(defectRow(d));
+ screen.append(btn("Новый дефект",()=>newDefect(),"primary full"));
+}
+function newDefect(){
+ const t=el("input"),s2=el("select"),k=el("select"),dsc=el("textarea");
+ t.placeholder="Короткое название";t.setAttribute("aria-label","Название дефекта");
+ for(const [v,n] of [["BLOCKER","Блокирующий"],["CRITICAL","Критический"],["MAJOR","Значимый"],["MINOR","Незначительный"],["TRIVIAL","Мелочь"]]){const o=el("option","",n);o.value=v;s2.append(o)}
+ s2.setAttribute("aria-label","Важность");s2.value="MAJOR";
+ for(const [v,n] of [["VISUAL","Визуальный"],["VOICE","Голосовой"],["TEXT","Текстовый"],["DATA","Данные"],["PERFORMANCE","Скорость"]]){const o=el("option","",n);o.value=v;k.append(o)}
+ k.setAttribute("aria-label","Тип дефекта");dsc.placeholder="Что произошло";dsc.setAttribute("aria-label","Описание дефекта");
+ modalShow(heading("Новый дефект"),caption("Номер присвоит реестр проекта "+defectRepo+"."),t,s2,k,dsc,btn("Сохранить",async()=>{try{await api("v7_defects",{projectKey:defectRepo,op:"create",title:t.value,severity:s2.value,kind:k.value,description:dsc.value});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}},"primary full"),btn("Отмена",closeModal,"secondary full"));
+}
+function defectDialog(d){
+ const box=el("div","stack");
+ append(box,title(d.number+" · "+d.title),caption((ST[d.state]||d.state)+" · "+(SEV[d.severity]||d.severity)+" · "+d.kind),caption(d.description||"Без описания"),caption("Разработчик: "+(d.developer||"не назначен")),caption("Исправление: "+(d.fixCommit?d.fixCommit.slice(0,12):"нет")),caption("Сборка: "+(d.build?d.build.version+" · "+String(d.build.buildSha).slice(0,12):"нет")),title("История"));
+ for(const h of d.history||[])box.append(caption((ST[h.state]||h.state)+" · "+date(h.at)));
+ const run=async payload=>{try{await api("v7_defects",{projectKey:defectRepo,number:d.number,...payload});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}};
+ const actions=el("div","actions");
+ if(["OPEN","REOPENED"].includes(d.state)){const inp=el("input");inp.placeholder="Исполнитель";inp.setAttribute("aria-label","Исполнитель");box.append(inp);actions.append(btn("Передать разработчику",()=>void run({op:"assign",developer:inp.value}),"primary"))}
+ if(d.state==="ASSIGNED"){const c=el("input");c.placeholder="Коммит исправления";c.setAttribute("aria-label","Коммит исправления");box.append(c);actions.append(btn("Отметить исправленным",()=>void run({op:"fix",commit:c.value}),"primary"))}
+ if(d.state==="FIXED"){const ev=el("input");ev.placeholder="Ссылка на доказательство QA";ev.setAttribute("aria-label","Доказательство QA");box.append(ev);actions.append(btn("QA пройдено",()=>void run({op:"verify",result:"PASS",evidence:ev.value}),"primary"));actions.append(btn("QA не пройдено",()=>void run({op:"verify",result:"FAIL",evidence:ev.value}),"secondary"))}
+ if(d.state==="VERIFIED"){const v=el("input");v.placeholder="Версия сборки";v.setAttribute("aria-label","Версия сборки");box.append(v);actions.append(btn("Включить в сборку",()=>void run({op:"build",buildSha:String(d.fixCommit||""),version:v.value}),"primary"))}
+ if(d.state==="IN_BUILD")actions.append(btn("Закрыть дефект",()=>void run({op:"close"}),"primary"));
+ if(["CLOSED","IN_BUILD","VERIFIED"].includes(d.state)){const r=el("input");r.placeholder="Причина повторного открытия";r.setAttribute("aria-label","Причина повторного открытия");box.append(r);actions.append(btn("Открыть снова",()=>void run({op:"reopen",reason:r.value}),"secondary"))}
+ append(box,actions);
+ modalShow(heading("Дефект "+d.number),box,btn("Закрыть",closeModal,"full secondary"));
+}
 function detail(){
  const p=current();if(!p){screen.append(btn("Назад",()=>nav("projects")));return}
  append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"),p.identitySource==="OPENHANDS_RESULT_GITHUB"?caption("Привязка восстановлена по отчёту OpenHands и GitHub."):null);
  const siblings=groups().find(g=>g.some(x=>x.id===p.id))||[p];
  if(siblings.length>1){const sel=el("select");sel.setAttribute("aria-label","Среда проекта");siblings.forEach(x=>{const o=el("option","",x.branch+" · "+x.id.slice(0,8)+" · "+ru(status(x)));o.value=x.id;sel.append(o)});sel.value=p.id;sel.onchange=()=>pick(siblings.find(x=>x.id===sel.value));screen.append(sel)}
  const ts=el("div","tabs");for(const [k,v] of [["overview","Обзор"],["control","Управление"],["report","QA и отчёт"],["history","История"],["docs","Документы"]]){ts.append(btn(v,()=>{tab=k;render();if(k==="report")void loadReport();if(k==="history")void loadHistory();},tab===k?"active":""));}screen.append(ts);
- if(tab==="overview"){append(screen,card(row(title("Разработчик"),pill(p.execution)),row(caption("Среда"),pill(p.sandbox)),p.lastKnownExecution?caption("Последнее подтверждение: "+ru(p.lastKnownExecution)+" · "+date(p.lastKnownAt)):null,caption("Статус исполнения не равен готовности проекта.")),card(title("Управление"),overview?caption(overview.writeEnabled?"Запись разрешена сервером":"Запись отключена серверной настройкой"):caption(overviewError||"Проверяем допуск…"),btn("Запустить / продолжить",()=>void launch("continue"),"primary full"),btn("Отчёт проекта",()=>{tab="report";void loadReport();},"secondary full")));
+ if(tab==="overview"){append(screen,card(row(title("Исполнение"),pill(p.execution)),row(caption("Разработчик"),caption(p.developer||"Не подтверждён")),row(caption("Модель"),caption(p.model||"Не подтверждена")),row(caption("Среда"),pill(p.sandbox)),p.lastKnownExecution?caption("Последнее подтверждение: "+ru(p.lastKnownExecution)+" · "+date(p.lastKnownAt)):null,caption("Статус исполнения не равен готовности проекта.")),card(title("Управление"),overview?caption(overview.writeEnabled?"Запись разрешена сервером":"Запись отключена серверной настройкой"):caption(overviewError||"Проверяем допуск…"),btn("Запустить / продолжить",()=>void launch("continue"),"primary full"),btn("Отчёт проекта",()=>{tab="report";void loadReport();},"secondary full")));
  if(overview)screen.append(card(title("Допуск"),caption(overview.policy.exclusive&&!overview.policy.stopGate&&overview.head===overview.policy.checkedSha?"Подтверждён для текущего HEAD":"Требуется проверка правил проекта"),btn("Правила и допуск",()=>void policyDialog(),"secondary full")));
  }else if(tab==="control"){append(screen,card(title("Разработка"),overview?caption(!overview.writeEnabled?"Запуск отключён на сервере":overview.policy.exclusive&&!overview.policy.stopGate&&overview.head===overview.policy.checkedSha?"Допуск подтверждён. Команда проверит текущую среду.":"При первом запуске откроются правила проекта."):caption(overviewError||"Проверяем состояние…"),btn("Запустить / продолжить",()=>void launch("continue"),"primary full"),el("div","actions")));const a=screen.querySelector(".actions");for(const [k,v] of Object.entries(COMMANDS))if(k!=="continue")a.append(btn(v,()=>void launch(k)));
  append(screen,card(title("Допуск и приоритет"),btn("Проверить правила проекта",()=>void policyDialog(),"full secondary"),btn("Диагностика",()=>void diagnose(),"full secondary"),btn("Настроить приоритет",()=>void preference(),"full secondary"),btn("Режим работы",()=>void modeDialog(),"full secondary"),caption("Запуск не дублирует работающую среду. Остановка и создание сред не предусмотрены.")));
  }else if(tab==="report"){if(reportError)append(screen,card(title("Отчёт недоступен"),caption(reportError),btn("Повторить чтение",()=>void loadReport())));else if(!report)screen.append(caption("Получаем фактический отчёт…"));else showReport(report);
- }else if(tab==="history"){if(historyError)screen.append(caption(historyError));else if(!history)screen.append(caption("Загрузка истории…"));else if(!history.length)screen.append(card(caption("Операции ещё не зарегистрированы")));else {screen.append(card(title("Текущее состояние OpenHands"),row(caption("Разработчик"),pill(p.execution)),row(caption("Среда"),pill(p.sandbox)),p.execution==="ERROR"?caption("OpenHands сообщил ошибку выполнения. Принятая команда не равна выполненной."):null));history.forEach(o=>screen.append(card(row(title(COMMANDS[o.command]||o.command),pill(o.phase)),caption(date(o.created_at)),caption(o.detail||""),caption(o.request_id))));}
+ }else if(tab==="history"){if(historyError)screen.append(caption(historyError));else if(!history)screen.append(caption("Загрузка истории…"));else if(!history.length)screen.append(card(caption("Операции ещё не зарегистрированы")));else {screen.append(card(title("Текущее состояние OpenHands"),row(caption("Исполнение"),pill(p.execution)),row(caption("Разработчик"),caption(p.developer||"Не подтверждён")),row(caption("Среда"),pill(p.sandbox)),p.execution==="ERROR"?caption("OpenHands сообщил ошибку выполнения. Принятая команда не равна выполненной."):null));history.forEach(o=>screen.append(card(row(title(COMMANDS[o.command]||o.command),pill(o.phase)),caption(date(o.created_at)),caption(o.detail||""),caption(o.request_id))));}
  }else if(tab==="docs"){if(p.repository)screen.append(card(title("Репозиторий"),link(p.repository,"https://github.com/"+p.repository),caption(overview?.head?"HEAD "+overview.head:"HEAD не подтверждён")));if(overview){const c=card(title("Инженерные документы"));for(const path of overview.documents||[])c.append(append(el("p",""),docLink(p,overview.head,path)));if(!overview.documents?.length)c.append(caption(overview.documentError||"Документы не обнаружены."));screen.append(c);}else screen.append(caption(overviewError||"Получаем документы…"));}
 }
 function showReport(r){const c=card(title(r.legacy?"Подтверждённая готовность сборки":"Подтверждение готовности"),el("div","metric",r.percent===null?"—":r.percent+"%"),caption(r.detail));if(r.percent!==null)c.append(bar(r.percent));if(r.total!==null)c.append(group(metric(r.pass,"PASS по отчёту"),metric(r.fail,"FAIL"),metric(r.open,"Осталось"),metric(r.total,"Обязательно")));if(r.testedCommit)c.append(caption("Проверенный SHA: "+r.testedCommit));if(r.head)c.append(caption("Текущий HEAD: "+r.head));if(r.stage)c.append(caption("Этап: "+r.stage));if(r.summary)c.append(el("p","",r.summary));screen.append(c);
@@ -160,8 +205,36 @@ async function v7HistoryDialog(id,offset=0){
   if(data.queued?.length)content.push(caption("Ожидают обработки или разрешения доставки: "+data.queued.length));
   if(offset)content.push(btn("Предыдущая страница",()=>void v7HistoryDialog(id,Math.max(0,offset-50))));
   if(data.next!=null)content.push(btn("Следующая страница",()=>void v7HistoryDialog(id,data.next)));
-  content.push(btn("Журнал событий",()=>void v7EventDialog(id)),btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+  content.push(btn("Журнал событий",()=>void v7EventDialog(id)),btn("Сверка очереди отправки",()=>void v7ReconcileDialog(id)),btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
  });
+}
+async function v7ReconcileDialog(id){
+ await working(async()=>{
+  const data=await api("v7_reconcile_queue",{id});
+  const content=[heading("Сверка очереди отправки"),caption(data.requiresOwnerDecision?"Зарезервированные отчёты требуют решения владельца.":"Зарезервированных отчётов нет.")];
+  for(const row of data.sending||[])content.push(card(title("Отчёт "+String(row.stopEventId||"не подтверждён").slice(0,8)),
+   caption("Попытка: "+String(row.attemptId||"не подтверждена").slice(0,8)+" · резервирований: "+(row.claimCount??"не подтверждено")),
+   caption("Возраст резервирования: "+(row.ageSeconds==null?"не подтверждён":row.ageSeconds+" с")),
+   caption(row.leaseActive?"Резервирование активно: повтор запрещён, доступны подтверждение или отказ.":"Резервирование устарело: повтор только после двух подтверждений."),
+   btn("Подтвердить отправку",()=>void v7ReconcileSend(id,row,"CONFIRM_SENT"),"primary full"),
+   btn("Закрыть как неопределённую, без повтора",()=>void v7ReconcileSend(id,row,"ABANDON"),"full secondary"),
+   row.leaseActive?caption("Повтор недоступен, пока резервирование активно."):btn("Разрешить повтор после подтверждений",()=>void v7ReconcileRetry(id,row),"full secondary")));
+  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+ });
+}
+async function v7ReconcileSend(id,row,decision,extra={}){
+ await working(async()=>{
+  const x=await api("v7_reconcile_queue",{id,stopEventId:row.stopEventId,decision,attemptId:row.attemptId,ownerAttested:true,...extra});
+  msg(x.message||(x.ok?"Решение применено.":"Решение не применено."),x.ok!==true);
+  if(x.ok)void v7ReconcileDialog(id);
+ });
+}
+function v7ReconcileRetry(id,row){
+ const absent=el("input"),dead=el("input");absent.type="checkbox";dead.type="checkbox";
+ const label=(box,text)=>{const l=el("label","row");l.append(box,el("span","",text));return l};
+ modalShow(heading("Повтор отправки"),caption("Повтор разрешён только если сообщения нет в чате и worker не работает."),label(absent,"Сообщение отсутствует в чате"),label(dead,"Worker мёртв, резервирование не завершится"),
+  btn("Подтвердить и разрешить повтор",()=>{if(!absent.checked||!dead.checked){msg("Нужны оба подтверждения.",true);return;}closeModal();void v7ReconcileSend(id,row,"RETRY",{absentFromChat:true,workerDead:true});},"primary full"),
+  btn("Отмена",closeModal,"full secondary"));
 }
 async function v7EventDialog(id,offset=0){
  await working(async()=>{
@@ -215,7 +288,7 @@ async function v7CatalogDialog(){
    const priority=el("select");priority.setAttribute("aria-label","Приоритет");
    for(let i=1;i<=100;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
    priority.value=String(p.priority??1);
-   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Готовность выбранного проекта",()=>{if(select.value)void v7ReadinessDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
+   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Разработчик: "+(p.developers?.join(", ")||"не подтверждён")),p.developerConflict?caption("Разные разработчики в проекте: требуется сверка владельцем"):null,caption("Модель: "+(p.models?.join(", ")||"не подтверждена")),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Готовность выбранного проекта",()=>{if(select.value)void v7ReadinessDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
   }
   for(const u of data.unresolved)content.push(card(title("Не подтверждено"),caption(u.id||"Нет ID"),caption(u.reason==="conflicting-session"?"Противоречивые данные":"Нет подтверждённой идентичности")));
   content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);msg("");
@@ -225,7 +298,7 @@ function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="settings")settingsPage();}
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="defects")defectsPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
 

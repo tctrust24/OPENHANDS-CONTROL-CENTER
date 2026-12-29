@@ -1,0 +1,1556 @@
+{
+ "schema": "ohcc.developer-verification.v1",
+ "total": 109,
+ "counts": {
+  "ACCEPTED_BY_OWNER": 11,
+  "BLOCKED": 23,
+  "VERIFIED_LOCALLY": 75
+ },
+ "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
+ "runs": [
+  {
+   "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+   "title": "P01-P04 criterion logic",
+   "exitCode": 0,
+   "criteria": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "E02",
+    "E03",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "F01",
+    "F02",
+    "F03",
+    "F08",
+    "F10",
+    "E01",
+    "A06"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+   "title": "P01 handler parity and launch gate",
+   "exitCode": 0,
+   "criteria": [
+    "A08",
+    "A05",
+    "A04"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+   "title": "P03/P04 report panel",
+   "exitCode": 0,
+   "criteria": [
+    "B07",
+    "D02",
+    "D01",
+    "D03",
+    "D04",
+    "D07",
+    "D08",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+   "title": "P07 controller",
+   "exitCode": 0,
+   "criteria": [
+    "I01",
+    "I02",
+    "I03",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I04"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P07-controller.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+   "title": "P07 diagnostics",
+   "exitCode": 0,
+   "criteria": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P07-diagnostics.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+   "title": "P08 builds",
+   "exitCode": 0,
+   "criteria": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P08-builds.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+   "title": "P06 defect registry on PostgreSQL and git",
+   "exitCode": 0,
+   "criteria": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+   "title": "P06 defect registry in Chromium",
+   "exitCode": 0,
+   "criteria": [
+    "G01",
+    "G02",
+    "G10",
+    "G09",
+    "G07",
+    "G08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+   "title": "P05 teams, directions, standard and admission gate",
+   "exitCode": 0,
+   "criteria": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C08",
+    "C09",
+    "C10"
+   ],
+   "log": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log"
+  },
+  {
+   "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+   "title": "product QA matrix in Chromium",
+   "exitCode": 0,
+   "criteria": [
+    "J06",
+    "J01",
+    "J02",
+    "J04",
+    "J05",
+    "J11",
+    "J12",
+    "J13"
+   ],
+   "log": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "A01",
+   "requirement": "Зафиксировать RC18",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/baseline/VERIFICATION.json",
+    "commit 4e26b237c982a1da5b542358028efd5d72dce7bf"
+   ]
+  },
+  {
+   "id": "A02",
+   "requirement": "Синхронизировать действующий сервер с GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Deployed source bytes and schema need the Supabase service credential; production reads are outside the STOP-GATE.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "A03",
+   "requirement": "Резервирование и откат",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Rollback of the deployed environment is a production action; only the local rehearsal is allowed.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "A04",
+   "requirement": "Сохранить механизм запуска",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "A05",
+   "requirement": "Сохранить авторизацию и токены",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "A06",
+   "requirement": "Сохранить выбранную модель",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "A07",
+   "requirement": "Защита RUNNING",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/controller/controller-active-guard-results.json (42e518dc460b0a96bf290bc20bcfb346fbd0c585): independent 11/11 native Deno HTTP on 24d83afdf22a5a26e61d51c63d2856ae919b66af; active lifecycle states and duplicate/owner negative checks; no external writes. Revalidate upon handler changes; not deployment approval.",
+    ".ohcc/v7/baseline/P01-guard-results.json: baseline sibling and pagination safeguards.",
+    "Independent re-run 11/11 on 08b9554eb5b3ed7fea027750f4938b17b5ab7cda and after redaction change 452459d5c6d049e289a3cf2716b8190e141a8246: node Deno shim, synthetic read-only upstreams; native re-run requested from developer.",
+    ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Active guard 11/11."
+   ]
+  },
+  {
+   "id": "A08",
+   "requirement": "Обратная совместимость",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "B01",
+   "requirement": "Разделить проекты и активные/исторические среды",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "B02",
+   "requirement": "Проверять проект, репозиторий и разработчика",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "B03",
+   "requirement": "Разрешать привязки по доказательствам",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "B04",
+   "requirement": "Автообнаружение проектов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "B05",
+   "requirement": "Выбор основного разработчика",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved select -> actual PostgREST/PostgreSQL -> GET catalog -> Chromium displays saved developer. This criterion tests selection/persistence, not live provider identity (B02/B03 remain OPEN)."
+   ],
+   "deployedRemainder": "Live identity of deployed sessions is provider data; the mapping is proven, the deployed values are not read."
+  },
+  {
+   "id": "B06",
+   "requirement": "Приоритеты",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved priority 100 persisted and displayed by Chromium; prior PostgreSQL invalid 0 and API 0/101 denied."
+   ],
+   "deployedRemainder": "Deployed priority values are production data; the local persistence is proven."
+  },
+  {
+   "id": "B07",
+   "requirement": "Общий обзор",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C01",
+   "requirement": "Четыре комплексные команды ChatGPT",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C02",
+   "requirement": "38 инженерных направлений",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C03",
+   "requirement": "Стандарт GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C04",
+   "requirement": "Логика управления до дизайна",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C05",
+   "requirement": "Интерактивный прототип и утверждение",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Approval is an owner action by definition.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "C06",
+   "requirement": "Полный пакет рендеров",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Renders need the approved prototype.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "C07",
+   "requirement": "Сохранение визуальных материалов в GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Design system is a design deliverable pending approval.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "C08",
+   "requirement": "Индивидуальные этапы и задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C09",
+   "requirement": "Специализированные критерии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "C10",
+   "requirement": "Допуск инженерного пакета",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D01",
+   "requirement": "Содержательные ответы OpenHands",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D02",
+   "requirement": "Результат последней сессии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D03",
+   "requirement": "Причина остановки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D04",
+   "requirement": "Ошибки и блокеры",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D05",
+   "requirement": "История всех сессий",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "D06",
+   "requirement": "Восстановление пропущенных событий",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN.",
+    ".ohcc/v7/evidence/P01-rollback-colab.json: Official OpenHands cursor contract agrees with cloud history retrieval; actual multi-page recovery remains OPEN.",
+    ".ohcc/v7/controller/stop-scan-native-results.json (a9b7ad3249750b6768294d41a9b46f22fc392f8f): independent native restoration of 3000 events across 60 pages, 503 durable continuation, SQL transactional CAS and no duplicate delivery; 8 Node +7 PostgreSQL+4 native REST checks PASS. Actual OpenHands read-only pagination previously verified on 2170 records, test provider outage controlled. Isolated candidate only; activation after migration and integration; D05 and real Telegram transport remain OPEN."
+   ]
+  },
+  {
+   "id": "D07",
+   "requirement": "Различать доставку и выполнение",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN.",
+    "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+   ]
+  },
+  {
+   "id": "D08",
+   "requirement": "Привязка результата к этапу и версии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E01",
+   "requirement": "Автоотчёт после остановки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E02",
+   "requirement": "Понятный русский язык",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E03",
+   "requirement": "Результаты тестирования",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    "Independent executable re-run exact commit 2ae3ec1a3b1ee59ab7254c2befdb7514df3465ff: .ohcc/v7/controller/ninth-developer-acceptance.json (53 assertions PASS, 65/65 source pins). Developer's native logs PANEL1/CN1/I01/DB2 verified; D07 real PostgreSQL queue state/REST and Chromium display are separate from execution, E03 explicit test-results projection and unknown case; external actual Telegram delivery remains OPEN."
+   ]
+  },
+  {
+   "id": "E04",
+   "requirement": "Ошибки и оставшиеся задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E05",
+   "requirement": "Изменение готовности",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E06",
+   "requirement": "Следующее действие",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E07",
+   "requirement": "Полный исходный ответ",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "E08",
+   "requirement": "Та же информация в панели",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Chromium retrieved report and events through real Deno/PostgREST; complete live content parity remains OPEN.",
+    ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Actual Deno report response full text equality with rendered report, real Chromium 5/5 including complete raw text equality, tail/redaction and delivery status. Narrow panel parity criterion on tested candidate; actual Telegram transport remains E01/D07 open."
+   ]
+  },
+  {
+   "id": "F01",
+   "requirement": "Фазы и этапы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "F02",
+   "requirement": "Выполненные и оставшиеся задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "F03",
+   "requirement": "Готовность функций",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "F04",
+   "requirement": "Функциональное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Owner-attested review of the current build cannot be produced by the developer.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "F05",
+   "requirement": "Визуальное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Owner-attested review records are owner data.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "F06",
+   "requirement": "Независимая приёмка",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Independent acceptance is an owner action.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "F07",
+   "requirement": "История готовности",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual PostgREST/PostgreSQL saved progress snapshot, retrieved history used to calculate -33 point delta; Chromium receives persisted readiness snapshot."
+   ],
+   "deployedRemainder": "Deployed owner review is owner data."
+  },
+  {
+   "id": "F08",
+   "requirement": "Не засчитывать неподтверждённое",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN.",
+    ".ohcc/v7/evidence/P01-rollback-colab.json: Real GitHub connector verified exact file bytes/blob; candidate live evidence validation and independent acceptance remain OPEN.",
+    "Independent native Deno/PostgreSQL/PostgREST tests: .ohcc/v7/controller/controller-integration-results.json (d6a20d1b9921c706316ed9b408dd785f9865da04), real contradictory reviews and server ceiling both fail closed. Integrated code on bc1573d, actual native CN1 and I01 logs (08b9554eb5b3ed7fea027750f4938b17b5ab7cda); 65/65 pinned files verified independently; independent exact handler Node re-run 34/34 including F08, no false PASS. Narrow criterion acceptance for candidate; not full external evidence/owner acceptance or deployment sign-off, F06 remains OPEN.",
+    ".ohcc/v7/controller/controller-ninth-native-results.json (7446623cbf5ce1c312265ff8ea5489b26ac09e44), independently executed on 452459d5c6d049e289a3cf2716b8190e141a8246 plus three audit patches, handler blob 2d11fae3b4b362f7aa1da6104698dfc57e214778. Native Deno/PostgreSQL/PostgREST and real Chromium, synthetic upstreams. Contradictory reviews and row ceiling fail closed on actual REST."
+   ]
+  },
+  {
+   "id": "F09",
+   "requirement": "Возврат при регрессии",
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno/PostgREST: reviewed PASS became FAIL after controlled report regression, passed=0 and delta=-33; Chromium displays 0/3."
+   ],
+   "deployedRemainder": "Deployed regression state is owner data."
+  },
+  {
+   "id": "F10",
+   "requirement": "Готовность публикации отдельно",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G01",
+   "requirement": "Общий раздел дефектов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G02",
+   "requirement": "Реестр проекта",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G03",
+   "requirement": "Уникальные номера",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G04",
+   "requirement": "Сохранение в GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G05",
+   "requirement": "Скриншоты и файлы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G06",
+   "requirement": "Голосовые дефекты",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G07",
+   "requirement": "Передача выбранных дефектов существующему разработчику",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G08",
+   "requirement": "Исправление и повторное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G09",
+   "requirement": "Подтверждение включения в сборку",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "G10",
+   "requirement": "История закрытия и повторного открытия",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "H01",
+   "requirement": "Кнопочное меню",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Telegram chat menu needs an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H02",
+   "requirement": "Выбор проекта в чате",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Telegram buttons need an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H03",
+   "requirement": "Запуск без технических команд",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Telegram project selection needs an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H04",
+   "requirement": "Нативные голосовые сообщения",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Voice needs a confirmed free STT quota.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H05",
+   "requirement": "Изображения и документы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Attachments need an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H06",
+   "requirement": "Распознавание в бесплатной квоте",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "STT needs a confirmed free quota; none is confirmed.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H07",
+   "requirement": "Подтверждение и редактирование",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Text confirmation needs an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "H08",
+   "requirement": "Отчёты и сборки в чате",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Reports in chat need an authorised test recipient.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "I01",
+   "requirement": "Программные переходы этапов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I02",
+   "requirement": "Выбор команды по состоянию",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I03",
+   "requirement": "Адресные поручения по критериям",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I04",
+   "requirement": "Бесплатный ИИ после проверки квоты",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I05",
+   "requirement": "Анализ ответов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Answer analysis needs a free AI quota; none is confirmed, and paid fallback is forbidden.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "I06",
+   "requirement": "Противоречия и недостоверность",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I07",
+   "requirement": "Ручной и AUTO режимы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I08",
+   "requirement": "LOCKS и STOP-GATE",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I09",
+   "requirement": "Предотвращение бессмысленных повторов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "I10",
+   "requirement": "Работа без внешнего ИИ",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J01",
+   "requirement": "Функциональные проверки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J02",
+   "requirement": "Визуальные проверки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J03",
+   "requirement": "Сравнение с рендерами",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Same as J01.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "J04",
+   "requirement": "Логика управления и навигация",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J05",
+   "requirement": "Кнопки и сценарии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J06",
+   "requirement": "Реальный браузер",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J07",
+   "requirement": "Звук и голос",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Sound assets are product deliverables pending owner approval.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "J08",
+   "requirement": "Видео",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Video assets are product deliverables pending owner approval.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "J09",
+   "requirement": "Изображения",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Same as J01.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "J10",
+   "requirement": "Интеграции",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Same as J01.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "J11",
+   "requirement": "Безопасность и производительность",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J12",
+   "requirement": "Адаптивность, языки, темы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J13",
+   "requirement": "Регрессия",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "J14",
+   "requirement": "Независимая приёмка",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "The admission protocol needs the independent controller run.",
+   "commands": [],
+   "evidence": [
+    ".ohcc/v7/evidence/env-blockers.json"
+   ]
+  },
+  {
+   "id": "K01",
+   "requirement": "Раздел сборок",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K02",
+   "requirement": "Актуальные архивы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K03",
+   "requirement": "Связь с протестированной версией",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K04",
+   "requirement": "SHA256, CRC и распаковка",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K05",
+   "requirement": "TEST и STORE",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K06",
+   "requirement": "История версий",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K07",
+   "requirement": "Скачивание из панели",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "K08",
+   "requirement": "Файлы или защищённые ссылки в Telegram",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L01",
+   "requirement": "Журнал ошибок",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L02",
+   "requirement": "Ошибки авторизации моделей",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L03",
+   "requirement": "Квоты и ресурсы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L04",
+   "requirement": "Подключения OpenHands/GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L05",
+   "requirement": "Расходы по подтверждённому API",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L06",
+   "requirement": "Квота анализатора",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L07",
+   "requirement": "Запрет платного fallback",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  },
+  {
+   "id": "L08",
+   "requirement": "Рекомендуемые действия при ошибках",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "evidence": [
+    ".ohcc/v7/evidence/developer-verification.md"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+  }
+ ]
+}

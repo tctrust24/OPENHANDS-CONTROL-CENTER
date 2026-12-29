@@ -1,0 +1,278 @@
+{
+  "schema": "ohcc.rollback.manifest.v1",
+  "generated": "2026-12-29T18:49:04Z",
+  "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+  "branch": "ohcc-v7-development",
+  "commit": "6b656ec1a0ae3d1db3eadd274012139df1e1d1a2",
+  "production_writes": "none",
+  "secrets_included": false,
+  "pinned_baseline": {
+    "backend_rc18_blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+    "frontend_rc8_commit": "7eec8ce70895d99fbf519d5498b98343bab7ae77",
+    "legacy_monitor_ddl_blob": "7cf6148e373a74fe445296c5db0058a184abf66b"
+  },
+  "restore_steps": [
+    "R01: restore the legacy monitoring DDL dump into a disposable database and verify the legacy function set (real PostgreSQL, loopback only).",
+    "R02: serve the candidate function, then replace it with the exact RC18 backend blob and the exact RC8 frontend commit; verify health reports RC18 and the legacy command count.",
+    "Deployed rollback itself is NOT rehearsed here: it needs owner access to the hosted project and is out of scope of the STOP-GATE."
+  ],
+  "verification": {
+    "rehearsed_in": [
+      "DB1",
+      "R01",
+      "R02"
+    ],
+    "evidence": [
+      ".ohcc/v7/evidence/env-qa-*/R01.log",
+      ".ohcc/v7/evidence/env-qa-*/R02.log"
+    ]
+  },
+  "components": [
+    {
+      "path": "index.html",
+      "sha256": "b8da00b73251bb325a0aa5832bd3a7d2d8d8bf02288ff7029b6418e1cd3a67c8",
+      "bytes": 64122,
+      "git_blob": "95d70e11b8940f4462df111a5a7e10afaa87ad3a"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/index.ts",
+      "sha256": "09056c6a5026868df8992322052bc3efd28fc39c22b05e70b6cb655636ac9d88",
+      "bytes": 142335,
+      "git_blob": "fb6815ab9f015468a73d8913fa7972436c4ef0da"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
+      "sha256": "cf7353ecb2fe390962e88bac0150de026eead002c67ba01d220850a15b1f8fc3",
+      "bytes": 10444,
+      "git_blob": "75e635b61e2224b7b7c22af0e46e6f0e20814131"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
+      "sha256": "5308b4aa3587d6e72e3200b329dc67e6711337cc3ee209c105fcfc8034f3f6e5",
+      "bytes": 4903,
+      "git_blob": "8994197ca2fa6b6fd9095c071d43ed64b9c71d6d"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
+      "sha256": "24e59b64ec374cb04d51e539037cc7294d6c635497a38fc09110c58de964781b",
+      "bytes": 3740,
+      "git_blob": "d51f309d82b65b56ac96d0e2f8c099b8dd480e58"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/controller.mjs",
+      "sha256": "69ae3eb40610851465007779281f95597a73a04f8ea313863f27a3fb2d7e6318",
+      "bytes": 6145,
+      "git_blob": "d24d33d016873332ec382aefc690c07b2142c649"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
+      "sha256": "78fc9acdf12fad0abdd18d833359a2b1668b3a5e00f5ea552c4ab4230b586ae1",
+      "bytes": 6145,
+      "git_blob": "3520219b5190eaf88a1d048d3a33b6a866097e91"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
+      "sha256": "bbd0d1e69bfa57878ee5807f90515ea48c2f7889378ad3f593de8090ca2e6ca7",
+      "bytes": 6036,
+      "git_blob": "df36c1814eee06eb9e294a478b5ef7d9a0450cf1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/events.mjs",
+      "sha256": "1d7dbaf092825ed58cb928c14bf26d2d928bb66b6004b191767e63bc82999f33",
+      "bytes": 879,
+      "git_blob": "f9623eab471a1083ae15309e8647f2b92d97b415"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/history.mjs",
+      "sha256": "88e852338a1a86deb361fc737245b633c6530ff0aef5726b1fdf7acaaa642f9f",
+      "bytes": 1862,
+      "git_blob": "ffa647bc721071313d78f0ec18e1add9f9166a6c"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
+      "sha256": "2f72ad494ef4dfd172ff8c2e04bd9783d90d6930cd7095f4fd300ca54c7080a1",
+      "bytes": 1305,
+      "git_blob": "1878f005b1cf14ae4bd0bed440247389895dc145"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/preparation.mjs",
+      "sha256": "4155cb7cd7156ce8e4fde2f6c41bdc30e3901b87566b9d3e1f736c70efb2fa91",
+      "bytes": 811,
+      "git_blob": "63775727453215d5603324893937d16c2cc186fb"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/provider-map.mjs",
+      "sha256": "777d24b35b93a381a47033b5f1590887cdc8931c33d202729568309fbaa2ccd1",
+      "bytes": 1980,
+      "git_blob": "13d96da5fafcdf00a2e49386b443f752aa635efe"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/queue.mjs",
+      "sha256": "792a07b441d7d0c42b340a07d99d653b35e5edfebafb8a426b4e0e090a59c0aa",
+      "bytes": 2418,
+      "git_blob": "1dc6a084336e525945249bac43654dfc0b0e2c24"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
+      "sha256": "af9438ddc975e5936ce134b28e4521dfeb22e189890b1d85dd5a0be88b979dba",
+      "bytes": 4234,
+      "git_blob": "123c0538d5ee69a0ba7ca276e8120e08ca30be2b"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
+      "sha256": "798cb02f61d0d79932146a0631e50538762e0644baf7131a5984f773cf742221",
+      "bytes": 4041,
+      "git_blob": "02f64bc0d20ca233d63eef272306d97e6b72c9ad"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/report-pipeline.mjs",
+      "sha256": "737f8c39c47d44bf84c745fa30b231197a0330653f35c76879fefcd790fc84c4",
+      "bytes": 970,
+      "git_blob": "0f846d2b7895921faeb93030c3dc3e086ec55527"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
+      "sha256": "ec227bcb328002825ce9a21b72223c007f5d9084bb62494cfba75677c0503372",
+      "bytes": 7370,
+      "git_blob": "784821f04ed68ad7486e611f8ab7f514d4d78e4f"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
+      "sha256": "8d7ac36369fff41870f1c1902d595a921d86b9372d0195901fad1d4091d517c0",
+      "bytes": 3478,
+      "git_blob": "12a7ff3f80babdbba8f89d5c5f4efc3d70149b12"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/teams.mjs",
+      "sha256": "fb1b213dc8423e6b3b4ad69cb107d41bcdb0597da717cbf539783937b94c826d",
+      "bytes": 6012,
+      "git_blob": "6482cba60f0ce32cd83d41887ff207ba27175a18"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/version-manifest.mjs",
+      "sha256": "e0e8b653e15eff0c6148d76fc2c5029e882beb329c47f65e851130c26ab82df0",
+      "bytes": 2179,
+      "git_blob": "70925bdbeb49c8b1c49ed89d0149477cfbf84029"
+    },
+    {
+      "path": "supabase/ohcc-owner-intents-3.7.sql",
+      "sha256": "589c2b411a5999938101afe3ad5e47b0714a789b601870ea51a4398dcf88ef17",
+      "bytes": 9290,
+      "git_blob": "8aeebc1a6972c50e08997d98ecd70e8b7daf86f1"
+    },
+    {
+      "path": "supabase/ohcc-stop-notifications.sql",
+      "sha256": "758824ef3475d4b172f385c67df007cdddf1af358d981fe67aee782c3268ae34",
+      "bytes": 3982,
+      "git_blob": "7cf6148e373a74fe445296c5db0058a184abf66b"
+    },
+    {
+      "path": "supabase/ohcc-v7-defects.sql",
+      "sha256": "c4f10bd947eb6887c3a6dcbbbdf49b592366b1b9b6f3097fb32b7eb1e064bf4c",
+      "bytes": 1149,
+      "git_blob": "c811f217657d728bae8b6c8a5df5e819b41132df"
+    },
+    {
+      "path": ".ohcc/v7/staging/P02-preferences.sql",
+      "sha256": "6731c0a51d9d444f98bd2780f3619d8818f8815f4543f084051d750a7d9caaee",
+      "bytes": 778,
+      "git_blob": "6abbf0cd04864d8afcaade8bea1e815ef6f93dd9"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history-rpc.sql",
+      "sha256": "522445985292eb4edd59aee66c8e0c86206349e63e2b80fe89c03d5050022c80",
+      "bytes": 9801,
+      "git_blob": "ee26de7388dd3af176f4a714261a6fcbdd277ddd"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history.sql",
+      "sha256": "672b56a6d54cf70006a2a06ea5630c5904ecfcb4b5eecbb7eac0672592e6684a",
+      "bytes": 1225,
+      "git_blob": "84c32004d8987c0740be9c0d41f87ed2627ee6da"
+    },
+    {
+      "path": ".ohcc/v7/staging/P04-progress.sql",
+      "sha256": "3748706d9dd114b6869fef0f3d05226b39099f20b375b1aa5136ebb7ad2d53b1",
+      "bytes": 2202,
+      "git_blob": "17178fee069435803f4b0843ddb1ba571c006e8d"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-auth-logic-results.json",
+      "sha256": "2ef213bf9305af0abbda08509f5e738ea49f9a933b09970cc0f8c3f18be207a2",
+      "bytes": 1210,
+      "git_blob": "387713027f7a160865265571e495bfbeacc6b1ea"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-db-results.json",
+      "sha256": "e9df342f36809655f35d8a6b92b282662e91bf4a2866a6921a725625592d45fc",
+      "bytes": 612,
+      "git_blob": "603a3085021bdd8ee109bbb1729cc7fa57a3efec"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-dispatch-results.json",
+      "sha256": "6e749490b3b2e731e7699c182e89285846ac779d457fc521ec57176ee51aa59d",
+      "bytes": 1486,
+      "git_blob": "a7df8aa4da4098e71558be51abf62aafd4b441b5"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-guard-results.json",
+      "sha256": "d99e8b9c4d60a25ffcb3a6b09837253b1ff0e26d190050b149d5c7cc05cead07",
+      "bytes": 1716,
+      "git_blob": "8a3c0649f70000fa446e78f69bd020030a1166b1"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-hmac-results.json",
+      "sha256": "227644aa42a10e16b838cf0d6f346c60b6ec8118e9df3c9da7d807036d41d302",
+      "bytes": 401,
+      "git_blob": "7b66c85e5c33c86fcd7d93d3f3bcfcfc48822f2a"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-static-checks.json",
+      "sha256": "71ef43e25028462e40f946165e2661bfd95f14da6145a5757376a13a037857a6",
+      "bytes": 942,
+      "git_blob": "ef54fdab7edd663d46270279452458c8632eeda7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-unit-results.json",
+      "sha256": "3a344405f47cb652ae82ac9e3dcdbff07d1af802ed534edbd424ce9d5396d55c",
+      "bytes": 1628,
+      "git_blob": "ce6a67599ea857931a22bfeeb31cf7204afc1788"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-catalog-results.json",
+      "sha256": "169786a67c3ffe4290ec789d415f28970952a6b92fd4e62704c98d39e5bce274",
+      "bytes": 421,
+      "git_blob": "4bbc8b381bc0625d1670cbaaa2627f0b5f6330b7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-regression.json",
+      "sha256": "84f6575a319f531395e385a9d351f90a2ec6a03566f2936081f6c5e7a079cead",
+      "bytes": 1064,
+      "git_blob": "037aac7c6442a1ae9b367be1a2b4f73f3a5d08bf"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P03-events-results.json",
+      "sha256": "970d4086459aa2b31d2170227dcdca646fbc67e2411da8ff4be12884f521113d",
+      "bytes": 324,
+      "git_blob": "05623557f5787a635ec4f7c9fc2c825536948129"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18/index.ts",
+      "sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+      "bytes": 114258,
+      "git_blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+    },
+    {
+      "path": ".ohcc/v7/baseline/ROLLBACK.md",
+      "sha256": "01aa9c7638e31d3acb1dd70fe4f7c8d9e158a009eb8ef87f3d65f97ff461baf0",
+      "bytes": 1093,
+      "git_blob": "709cdba257063660e364d926646d88e7f8a73552"
+    },
+    {
+      "path": ".ohcc/v7/baseline/VERIFICATION.json",
+      "sha256": "d19c07eaf8aba164f30371ab3f41c92c4b7ea3537a3a5192ffb488c50069d448",
+      "bytes": 382,
+      "git_blob": "b771e47128095610aa2d6759359dfd718dc0bc86"
+    }
+  ]
+}

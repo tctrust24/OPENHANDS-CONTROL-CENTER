@@ -1,0 +1,17 @@
+{
+  "note": "Synthetic provider payload shapes for mapping tests. Not real account data.",
+  "items": [
+    {"id": "AA-bb-01", "selected_repository": "owner/alpha", "selected_branch": "dev", "execution_status": "RUNNING", "sandbox_status": "READY"},
+    {"id": "cc02", "selected_repository": "owner/alpha", "selected_branch": "dev", "execution_status": "FINISHED", "sandbox_status": "STOPPED"},
+    {"id": "dd03", "selected_repository": "", "selected_branch": "", "execution_status": "ERROR", "sandbox_status": "STOPPED"},
+    {"id": "ee04", "selected_repository": "owner/beta", "selected_branch": "main", "execution_status": "ARCHIVED", "sandbox_status": "STOPPED"},
+    {"id": "ff05", "selected_repository": "bad repo", "selected_branch": "main", "execution_status": "RUNNING", "sandbox_status": "STARTING"},
+    {"id": "gg06"}
+  ],
+  "events": [
+    {"id": "ev-1", "timestamp": "2026-12-29T10:00:00Z", "kind": "ActionEvent"},
+    {"id": "ev-2", "timestamp": "2026-12-29T10:00:05Z", "kind": "ConversationStateUpdateEvent"},
+    {"id": "", "timestamp": "2026-12-29T10:00:06Z", "kind": "ActionEvent"},
+    {"id": "ev-4", "timestamp": "не время", "kind": "ActionEvent"}
+  ]
+}

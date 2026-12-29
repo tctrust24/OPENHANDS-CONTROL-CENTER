@@ -1,0 +1,13 @@
+Listening on http://127.0.0.1:8000/
+PASS RUNNING quick preview never starts
+PASS RUNNING approved quick launch never sends
+PASS STARTING quick preview never starts
+PASS STARTING approved quick launch never sends
+PASS WAITING_FOR_CONFIRMATION quick preview never starts
+PASS WAITING_FOR_CONFIRMATION approved quick launch never sends
+PASS AWAITING_CONFIRMATION quick preview never starts
+PASS AWAITING_CONFIRMATION approved quick launch never sends
+PASS double click with pending journal returns duplicate, not new operation
+PASS foreign signed owner cannot preview/launch
+PASS absence of explicit owner confirmation never sends
+{"passed":11,"scope":"exact latest candidate handler, native Deno loopback HTTP, synthetic read-only upstreams, zero external writes even with write flag enabled"}

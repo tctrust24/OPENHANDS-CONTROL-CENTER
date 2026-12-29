@@ -1,0 +1,8 @@
+{
+  "schema": "ohcc.version.v1",
+  "project": "tctrust24/OPENHANDS-CONTROL-CENTER",
+  "version": "7.0.0",
+  "stage": "P01-P04",
+  "buildPolicy": "testedCommit",
+  "notes": "Version of the OHCC engineering package itself; the build identifier is the tested commit, never an embedded sha."
+}

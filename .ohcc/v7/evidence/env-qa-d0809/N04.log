@@ -1,0 +1,22 @@
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+PASS P03 stop report verified through owner-attested QA
+PASS P03 reviewed FAIL blocks verification
+PASS P03 contradictory reviews are rejected
+PASS P03 digest that does not match the file is rejected
+PASS P03 review outside the stage is rejected
+PASS P03 version must come from the tested commit bytes
+PASS P03 monitor report carries the QA state
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
