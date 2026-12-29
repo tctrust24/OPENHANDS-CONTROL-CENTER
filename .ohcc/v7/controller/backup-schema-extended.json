@@ -1,0 +1,634 @@
+{
+  "queries": [
+    "select c.relname as table_name, a.attname as column_name, pg_catalog.format_type(a.atttypid,a.atttypmod) as type, a.attnotnull as not_null, a.attidentity as identity_kind, a.attgenerated as generated_kind from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid where n.nspname='public' and c.relname like 'ohcc_%' and c.relkind='r' and a.attnum>0 and not a.attisdropped order by c.relname,a.attnum",
+    "select c.relname as table_name,t.tgname as trigger_name,t.tgenabled as enabled from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'ohcc_%' and not t.tgisinternal order by c.relname,t.tgname"
+  ],
+  "columns": [
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "id",
+      "type": "uuid",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "project_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "generation",
+      "type": "bigint",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "head_sha",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "model_name",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "command",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "body",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "owner_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "created_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "valid_until",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "enabled",
+      "type": "boolean",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_approvals",
+      "column_name": "depends_on",
+      "type": "uuid",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "title",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "execution",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "sandbox",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "last_seen",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "snapshot_execution",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "snapshot_sandbox",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_catalog",
+      "column_name": "snapshot_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "checked_sha",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "restriction",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "stop_gate",
+      "type": "boolean",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "exclusive_control",
+      "type": "boolean",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "generation",
+      "type": "bigint",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_direct_policy",
+      "column_name": "external_restriction",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "evidence_sha",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "source",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_identity_bindings",
+      "column_name": "verified_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "column_name": "id",
+      "type": "integer",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "column_name": "secret",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "column_name": "last_scan",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_config",
+      "column_name": "scanned",
+      "type": "integer",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "execution",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "sandbox",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "active_seen",
+      "type": "boolean",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_monitor_state",
+      "column_name": "checked_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "id",
+      "type": "uuid",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "branch",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "execution",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "sandbox",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "detected_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "delivery",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "telegram_message_id",
+      "type": "bigint",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_notifications",
+      "column_name": "is_test",
+      "type": "boolean",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "request_id",
+      "type": "uuid",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "repository",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "command",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "phase",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "created_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "updated_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "http_status",
+      "type": "integer",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "detail",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "journal_version",
+      "type": "integer",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "dispatch_started_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_operations",
+      "column_name": "sandbox_id",
+      "type": "text",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "column_name": "task_id",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "column_name": "priority",
+      "type": "integer",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "column_name": "updated_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "column_name": "mode",
+      "type": "text",
+      "not_null": true,
+      "identity_kind": "",
+      "generated_kind": ""
+    },
+    {
+      "table_name": "ohcc_preferences",
+      "column_name": "auto_generation",
+      "type": "bigint",
+      "not_null": false,
+      "identity_kind": "",
+      "generated_kind": ""
+    }
+  ],
+  "triggers": [],
+  "scope": "metadata only; no defaults, trigger bodies, row data or secrets; not restorable backup"
+}
