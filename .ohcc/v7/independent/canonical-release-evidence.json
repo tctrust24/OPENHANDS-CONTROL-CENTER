@@ -1,0 +1,49 @@
+{
+  "testedCommit": "a335a199de79692c3a61d1c425c2a22fdbae0857",
+  "testCommit": "d007e76995d67724c66d6543eb380a74343cc7a2",
+  "runner": "V8 isolated JavaScript; fixture trust adapter",
+  "results": [
+    {
+      "name": "canonical",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fake ids",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "duplicate",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "missing reviewer",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "self review",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "bad digest",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "untrusted",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    }
+  ]
+}
