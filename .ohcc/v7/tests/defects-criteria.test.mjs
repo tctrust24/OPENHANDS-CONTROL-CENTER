@@ -122,14 +122,16 @@ try {
     const verified = verifyDefect(fixed, {result: 'PASS', evidence: 'log'});
     assert.throws(() => includeInBuild(verified, {buildSha: 'nope', version: '7.0.0'}), /DEFECT_BUILD_SHA_UNVERIFIED/);
     assert.throws(() => includeInBuild(verified, {buildSha: 'b'.repeat(40), version: 'v7'}), /DEFECT_VERSION_UNVERIFIED/);
-    const built = includeInBuild(verified, {buildSha: 'b'.repeat(40), version: '7.0.0'});
+    assert.throws(() => includeInBuild(verified, {buildSha: 'b'.repeat(40), version: '7.0.0'}), /DEFECT_BUILD_ANCESTRY_UNVERIFIED/);
+    assert.equal(includeInBuild(verified, {buildSha: 'a'.repeat(40), version: '7.0.0'}).state, 'IN_BUILD');
+    const built = includeInBuild(verified, {buildSha: 'b'.repeat(40), version: '7.0.0', ancestryVerified: true});
     assert.equal(built.state, 'IN_BUILD');
     assert.equal(built.build.version, '7.0.0');
   });
 
   await check('G10', 'closing and reopening keep the whole history with reasons', () => {
     const {fixed} = lifecycle();
-    const built = includeInBuild(verifyDefect(fixed, {result: 'PASS', evidence: 'log'}), {buildSha: 'b'.repeat(40), version: '7.0.0'});
+    const built = includeInBuild(verifyDefect(fixed, {result: 'PASS', evidence: 'log'}), {buildSha: 'b'.repeat(40), version: '7.0.0', ancestryVerified: true});
     const closed = closeDefect(built);
     assert.equal(closed.state, 'CLOSED');
     assert.throws(() => reopenDefect(closed, {}), /DEFECT_REOPEN_REASON_REQUIRED/);
