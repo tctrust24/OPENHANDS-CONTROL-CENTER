@@ -24,6 +24,7 @@ export function stopReport(input, redactFn){
   const answer = preserve(r.lastDeveloperMessage?.text);
   return {
     taskId: p.id ?? null,
+    planHash: /^[a-f0-9]{64}$/i.test(String(r.planHash ?? r.plan_hash ?? "")) ? String(r.planHash ?? r.plan_hash).toLowerCase() : null,
     repository: clean(p.repository), branch: clean(p.branch), execution: clean(p.execution), sandbox: clean(p.sandbox),
     terminal, reason: clean(input.reason), stage: clean(r.stage), head: clean(r.head), testedCommit: clean(r.testedCommit),
     summary: clean(r.summary),
@@ -42,10 +43,14 @@ const deltaText = v => (v === null || v === undefined ? "Не подтвержд
 const verificationText = v => {
   if (!v || v.state !== "VERIFIED") {
     const reasons = (v?.reasons ?? []).map(r => r.message).filter(Boolean);
-    return reasons.length ? "не подтверждена: " + reasons.join("; ") : "не подтверждена";
+    const parts = [];
+    if (v?.identity) parts.push("привязка " + (v.identity.state === "VERIFIED" ? "подтверждена" : "не подтверждена"));
+    if (v?.qa) parts.push("QA " + (v.qa.state === "VERIFIED" ? "подтверждена" : "не подтверждена"));
+    const head = parts.length ? parts.join(", ") : "не подтверждена";
+    return reasons.length ? head + ": " + reasons.join("; ") : head;
   }
   const build = [v.planHash ? "план " + String(v.planHash).slice(0, 12) : null, v.testedCommit ? "сборка " + String(v.testedCommit).slice(0, 12) : null].filter(Boolean);
-  return "подтверждена" + (build.length ? " (" + build.join(", ") + ")" : "");
+  return "привязка подтверждена, QA подтверждена" + (build.length ? " (" + build.join(", ") + ")" : "");
 };
 
 // Single field table: panel JSON and message text come from here.

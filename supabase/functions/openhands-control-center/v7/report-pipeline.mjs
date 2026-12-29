@@ -10,7 +10,8 @@ export function boundStopReport(input) {
     session: input?.session,
     project: input?.project,
     notice: input?.notice ?? (input?.project?.id ? {task_id: input.project.id} : undefined),
-    report: {taskId: report.taskId, stage: input?.report?.stage, testedCommit: input?.report?.testedCommit, planHash: input?.planHash ?? input?.report?.planHash},
+    // The report's own hash is used as-is: the caller must never substitute a plan hash.
+    report: {taskId: report.taskId, stage: input?.report?.stage, testedCommit: input?.report?.testedCommit, planHash: input?.report?.planHash ?? input?.report?.plan_hash},
     plan: input?.plan,
     build: input?.build,
   });

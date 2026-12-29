@@ -1,0 +1,11 @@
+[
+  [ 'progress', true ],
+  [ 'regression', true ],
+  [ 'redaction', true ],
+  [ 'no acceptance', true ],
+  [ 'stale', true ],
+  [ 'different plan', true ],
+  [ 'running', true ],
+  [ 'unknown reason', true ],
+  [ 'render', true ]
+]

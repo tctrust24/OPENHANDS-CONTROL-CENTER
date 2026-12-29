@@ -21,7 +21,9 @@
     ],
     "lastDeveloperMessage": {
       "text": "Полный исходный ответ разработчика сохранён целиком."
-    }
+    },
+    "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "v7.1"
   },
   "previousPercent": 60,
   "samePlan": true,
@@ -33,11 +35,20 @@
   "verification": {
     "state": "VERIFIED",
     "verified": true,
+    "identity": {
+      "state": "VERIFIED",
+      "reasons": []
+    },
+    "qa": {
+      "state": "VERIFIED",
+      "reasons": []
+    },
     "sessionId": "cc77",
     "stage": "engineering",
     "testedCommit": "f17c0d2b3a4c5d6e7f8091a2b3c4d5e6f7081920",
     "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "buildVersion": "commit:f17c0d2b3a4c",
+    "repository": "owner/repo",
+    "buildVersion": "v7.1",
     "archiveSha256": null,
     "reasons": []
   }

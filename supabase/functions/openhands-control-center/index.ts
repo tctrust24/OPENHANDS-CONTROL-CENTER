@@ -1208,7 +1208,9 @@ function evidenceReport(plan:any,report:any,head:string,current:boolean){
    if(status!=="pass")issues.push({id:c.id,stage:c.stage.slice(0,90),kind:key,status,detail:safeText(r?.detail,500)||null});
  }
  const state=!valid?"NO_REPORT":!current?"STALE":"REPORTED";
- return {state,percent:state==="REPORTED"?Math.floor(counts.pass*100/required.length):null,total:required.length,...counts,groups:[...groups.values()],issues:issues.slice(0,250),testedCommit:valid?report.tested_commit:null,head,stage:safeText(report?.stage,90),summary:safeText(report?.summary,1600),independentlyVerified:false,detail:state==="REPORTED"?"Данные отчёта разработчика, привязанные к версии. Независимая приёмка отдельно.":state==="STALE"?"Отчёт другой версии. Процент текущей версии не подтверждён.":"Отчёт разработчика ещё не опубликован."};
+ const declaredPlanHash=/^[a-f0-9]{64}$/.test(String(report?.plan_hash??report?.planHash??""))?String(report?.plan_hash??report?.planHash).toLowerCase():null;
+ const declaredVersion=typeof report?.version==="string"&&report.version.trim()?report.version.trim().slice(0,80):null;
+ return {state,percent:state==="REPORTED"?Math.floor(counts.pass*100/required.length):null,total:required.length,...counts,groups:[...groups.values()],issues:issues.slice(0,250),testedCommit:valid?report.tested_commit:null,head,planHash:declaredPlanHash,version:declaredVersion,stage:safeText(report?.stage,90),summary:safeText(report?.summary,1600),independentlyVerified:false,detail:state==="REPORTED"?"Данные отчёта разработчика, привязанные к версии. Независимая приёмка отдельно.":state==="STALE"?"Отчёт другой версии. Процент текущей версии не подтверждён.":"Отчёт разработчика ещё не опубликован."};
 }
 async function reportCurrent(p:any,report:any,head:string){
  const tested=report?.tested_commit;
@@ -1246,8 +1248,19 @@ async function v7BindingEvidence(p:any,report:any){
  }
  if(typeof tested==="string"&&/^[a-f0-9]{40}$/.test(tested)){
   let commitVerified=false;
-  try{commitVerified=!!(await githubJson(p,"/commits/"+tested,true));}catch{commitVerified=false;}
-  out.build={version:"commit:"+tested.slice(0,12),commit:tested,commitVerified};
+  try{
+   const commit:any=await githubJson(p,"/commits/"+tested,true);
+   commitVerified=!!commit&&String(commit.sha??"").toLowerCase()===tested.toLowerCase();
+  }catch{commitVerified=false;}
+  let qa:any=null;
+  if(out.plan){
+   try{
+    const reviews=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_hash,status,reviewed_at",order:"reviewed_at.desc",limit:"200"});
+    const digest=reviews.map((r:any)=>String(r.evidence_hash??"")).find((h:string)=>/^[a-f0-9]{64}$/.test(h));
+    qa={repository:p.repository,commit:tested,digest:digest??null,verified:reviews.length>0&&!!digest,reviews:reviews.length};
+   }catch{qa=null;}
+  }
+  out.build={repository:p.repository??null,commit:tested,commitVerified,version:report?.version??null,versionVerified:!!report?.version,qa};
  }
  return out;
 }
@@ -1282,7 +1295,7 @@ function v7StopIO(){
     }
    }catch{/* No source available: report observed facts only. */}
    const evidence=await v7BindingEvidence(p,current);
-   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null},planHash:evidence.plan?.hash,plan:evidence.plan??undefined,build:evidence.build??undefined});
+   const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null},plan:evidence.plan??undefined,build:evidence.build??undefined});
    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
@@ -1611,7 +1624,7 @@ Deno.serve(async (req: Request) => {
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const data=await structuredReport(String(body.id||""));
       const evidence=await v7BindingEvidence(data.project,data.report);
-      const report=boundStopReport({project:data.project,report:data.report,planHash:evidence.plan?.hash,plan:evidence.plan??undefined,build:evidence.build??undefined});
+      const report=boundStopReport({project:data.project,report:data.report,plan:evidence.plan??undefined,build:evidence.build??undefined});
       return json({ok:true,report,panel:panelProjection(report),text:renderStopReport(report)});
     }
     if(body.action==="structured_report")return json(await structuredReport(String(body.id||"")));

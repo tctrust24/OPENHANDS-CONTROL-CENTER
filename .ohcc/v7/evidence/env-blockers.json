@@ -1,6 +1,6 @@
 {
   "schema": "ohcc.blockers.v1",
-  "generated": "2026-12-29T16:37Z",
+  "generated": "2026-12-29T16:43Z",
   "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
   "blockers": [
     {
@@ -64,6 +64,16 @@
       "source": "ohcc-v7-controller-audit cb7f4df / qa-controller-results.json",
       "finding": "criteria evidence package fails the controller report-trust contract with errors=['shape']",
       "status": "open by design: that contract expects repository/sessionId/stageId/testedCommit/planHash plus independent reviews for every PASS; the OHCC criteria package is a developer evidence table, not an independent report, and the controller owns the contract. Binding uses the same five identity fields, so alignment is possible when the owner issues a plan."
+    },
+    {
+      "source": "independent execution D08-01",
+      "finding": "evaluateBinding rejected a missing plan hash, but the pipeline and handler substituted the approved hash, so the report became VERIFIED",
+      "status": "fixed: boundStopReport uses only the report's own planHash/plan_hash, the handler no longer passes evidence.plan.hash, and both REST and monitor paths are tested for missing and wrong hashes"
+    },
+    {
+      "source": "independent execution D08-02",
+      "finding": "GitHub commit existence and a synthesized version do not prove the tested build",
+      "status": "fixed: version must be declared by the developer report (versionVerified), repository identity must match, and QA now requires independent owner-attested reviews bound to the exact commit and plan with a sha256 digest; identity and QA are reported separately"
     }
   ]
 }

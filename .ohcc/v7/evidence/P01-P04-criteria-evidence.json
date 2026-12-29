@@ -303,7 +303,7 @@
       "status": "OPEN",
       "phase": "P03",
       "in_scope": true,
-      "evidence": "binding.mjs requires an independently verified plan hash (bytes of .ohcc/plan.json at the reported head plus an owner approval row), the exact repository commit (checked through the GitHub commit API) and an optional independently verified archive sha256; the candidate handler builds every stop report through boundStopReport(), so the state is persisted, rendered and returned by REST (18 targeted cases, 13 real-REST checks).",
+      "evidence": "binding.mjs separates identity from QA. Identity requires the report's OWN plan hash (never substituted) to match the approved plan, the exact repository commit verified through GitHub, a repository match and a version declared by the report; QA requires independent owner-attested reviews for that commit and plan with a sha256 evidence digest. The candidate handler builds every stop report through boundStopReport() and never fills in a missing hash; 24 targeted cases plus 8 real-REST checks (missing hash, wrong hash, fabricated commit, stale build, restoration) and a monitor-path check that the stored report keeps its own hash.",
       "gap": "Not verified against the deployed stage/build data, and the deployed version 44 still runs the older report path; verification is therefore candidate-only until an authorised deploy."
     },
     {

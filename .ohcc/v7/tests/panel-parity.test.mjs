@@ -10,7 +10,7 @@ const panel = panelProjection(report);
 const lines = reportLines(report);
 const text = renderStopReport(report);
 
-const INTERNAL = new Set(["terminal", "head", "rawChars", "rawSha256", "redactions", "sourceTruncated"]);
+const INTERNAL = new Set(["terminal", "head", "rawChars", "rawSha256", "redactions", "sourceTruncated", "planHash"]);
 const covered = new Set(panel.map(p => p.key));
 const missing = Object.entries(report)
   .filter(([k, v]) => !INTERNAL.has(k) && v !== null && v !== undefined && v !== "")
@@ -28,8 +28,8 @@ const checks = [
   ["unknown stays unknown in Russian", report.delivery === "Отправлено" && panel.find(p => p.key === "independentlyVerified").value === "не подтверждена"],
   ["progress and delta are shown", text.includes("72% (отчёт разработчика)") && text.includes("12 п.п.")],
   ["full source is rendered", text.includes("Полный исходный ответ разработчика сохранён целиком.")],
-  ["binding agrees with the report", evaluateBinding({project: fixture.project, report: {...fixture.report, planHash: fixture.verification.planHash}, plan: {hash: fixture.verification.planHash, approved: true, stages: ["engineering"]}, build: {version: "commit:f17c0d2b3a4c", commit: fixture.report.testedCommit, commitVerified: true}}).state === "VERIFIED"],
-  ["verification is rendered from the same table", panel.find(p => p.key === "verification").value.startsWith("подтверждена")],
+  ["binding agrees with the report", evaluateBinding({project: fixture.project, report: fixture.report, plan: {hash: fixture.verification.planHash, approved: true, stages: ["engineering"]}, build: {repository: fixture.project.repository, version: "v7.1", versionVerified: true, commit: fixture.report.testedCommit, commitVerified: true, qa: {repository: fixture.project.repository, commit: fixture.report.testedCommit, digest: "b".repeat(64), verified: true}}}).state === "VERIFIED"],
+  ["verification is rendered from the same table", panel.find(p => p.key === "verification").value.includes("QA подтверждена")],
 ];
 const failed = checks.filter(c => !c[1]);
 if (failed.length) throw Error(JSON.stringify({failed, missing}));

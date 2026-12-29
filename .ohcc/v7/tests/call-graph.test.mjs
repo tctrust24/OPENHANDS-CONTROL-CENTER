@@ -20,6 +20,8 @@ const checks = [
   ["stop delivery keeps the notice on build failure", delivery.includes("must never be dropped") && /catch \(e\) \{\s*\n\s*report=\{taskId:key\.taskId,degraded:true/.test(delivery)],
   ["monitor keeps the stop on build failure", /catch \(e\) \{\s*\n\s*report=\{taskId:task\.id,degraded:true/.test(monitor)],
   ["pipeline is called from more than one place", count(handler, "boundStopReport(") >= 2],
+  ["handler never substitutes a plan hash", !handler.includes("planHash:evidence.plan")],
+  ["pipeline never substitutes a plan hash", !delivery.includes("input?.planHash ??") && (await read("../../../supabase/functions/openhands-control-center/v7/report-pipeline.mjs")).includes("never substitute")],
 ];
 const failed = checks.filter(c => !c[1]);
 if (failed.length) throw Error(JSON.stringify(failed));
