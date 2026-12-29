@@ -1,0 +1,78 @@
+{
+  "sourceBlob": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+  "method": "Executed extracted actual RC18 functions in isolated JS; TypeScript annotations removed only; no external calls. Node reproduction script saved, not separately executed.",
+  "tests": [
+    {
+      "id": "running-wins",
+      "expected": "RUNNING",
+      "actual": "RUNNING",
+      "pass": true
+    },
+    {
+      "id": "starting-wins",
+      "expected": "STARTING",
+      "actual": "STARTING",
+      "pass": true
+    },
+    {
+      "id": "paused-wins",
+      "expected": "PAUSED",
+      "actual": "PAUSED",
+      "pass": true
+    },
+    {
+      "id": "ready-unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "error",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "finished",
+      "expected": "FINISHED",
+      "actual": "FINISHED",
+      "pass": true
+    },
+    {
+      "id": "unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "active-profile",
+      "expected": {
+        "name": "chosen",
+        "model": "selected"
+      },
+      "actual": {
+        "name": "chosen",
+        "model": "selected"
+      },
+      "pass": true
+    },
+    {
+      "id": "missing-profile",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "duplicate-profile",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "empty-model",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "pass": true
+    }
+  ]
+}
