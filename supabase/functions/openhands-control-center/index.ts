@@ -1,3 +1,4 @@
+import { stopReport, renderStopReport } from "./v7/reports.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
@@ -1414,6 +1415,12 @@ Deno.serve(async (req: Request) => {
     }
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
+    if(body.action==="v7_stop_report"){
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
+      const data=await structuredReport(String(body.id||""));
+      const report=stopReport(data,redactDeveloperText);
+      return json({ok:true,report,text:renderStopReport(report)});
+    }
     if(body.action==="structured_report")return json(await structuredReport(String(body.id||"")));
     if(body.action==="project_followup")return json(await projectFollowup(String(body.id||"")));
     if(body.action==="quick_preview")return json(await previewQuick(String(body.id||""),String(body.command||"")));
