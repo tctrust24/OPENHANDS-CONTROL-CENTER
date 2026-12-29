@@ -2,16 +2,24 @@
  "verify": {
   "verify": "PASS",
   "testedCommit": "944f1a7f771bd30b4d44d66663dca3f751456b20",
-  "currentHead": "944f1a7f771bd30b4d44d66663dca3f751456b20",
+  "currentHead": "06941261e6131d52c48c6e3695f0b5ec53cb7c67",
   "sha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
   "crc32": 3614724500,
   "files": 45,
   "size": 176460
  },
- "proveTree": {
+ "proveTreeManifestCommit": {
   "proveTree": "PASS",
   "commit": "944f1a7f771bd30b4d44d66663dca3f751456b20",
   "tree": "734a6d9331bef28f07696d71d8d7c77d3ee95aa1",
+  "files": 45,
+  "archiveSha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
+  "generated": "QA-REPORT.md"
+ },
+ "proveTreeHead": {
+  "proveTree": "PASS",
+  "commit": "06941261e6131d52c48c6e3695f0b5ec53cb7c67",
+  "tree": "44beed438ddd9cb43c90e462158b162b7a0b223b",
   "files": 45,
   "archiveSha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
   "generated": "QA-REPORT.md"
