@@ -1,4 +1,2 @@
 # P01 — in progress
-2026-12-29
-A01 PASS: exact deployed RC18 source captured and verified. A02 OPEN: development source synchronized, main untouched. A03 OPEN: rollback not rehearsed. 10 static checks passed, no runtime claim. 1/109 PASS. Production untouched.
-NEXT: isolated runtime tests using mocked upstream/database/Telegram; verify launch guards, retries, model binding and rollback. No live developer launches or paid resources. Do not deploy until gates pass.
+A01 PASS; 1/109. RC18 source synchronized in development only. Static 10, state/profile 11, guard 13, mocked auth 9, mocked dispatch 8, DB read-only 3. HMAC results file exists but actual execution evidence unavailable in conversation; re-run before counting. Rollback procedure documented, not rehearsed. NEXT: actual HMAC execution and isolated concurrent database test, rollback rehearsal. No production changes, no live launches.
