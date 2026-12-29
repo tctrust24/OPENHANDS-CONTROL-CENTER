@@ -1,3 +1,5 @@
+import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
+import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { stopReport, renderStopReport } from "./v7/reports.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
@@ -1099,7 +1101,8 @@ if(active.name==="Default"&&active.model==="openhands/deepseek-v4.1-flash"&&body
   // A contradictory RUNNING/PAUSED observation is a confirmed pause, not a confirmed completed task.
   const observations=projects.filter(p=>p.execution!=="UNKNOWN"||p.sandbox==="PAUSED")
     .map(p=>p.sandbox==="PAUSED"&&["RUNNING","STARTING"].includes(p.execution)?{...p,execution:"UNKNOWN"}:p);
-  const notices=await db("rpc/ohcc_observe_states",{},"POST",{items:observations,sampled_at});
+  const v7Reports=ENV("OHCC_V7_REPORTS_ENABLED")==="true"&&body.test!==true;
+  const notices=await db(v7Reports?"rpc/ohcc_v7_observe_states":"rpc/ohcc_observe_states",{},"POST",{items:observations,sampled_at});
   await db("ohcc_monitor_config",{id:"eq.1"},"PATCH",{scanned:projects.length});
   if(!Array.isArray(notices))throw Error("Некорректный ответ журнала");
   // Diagnostic sends only an observed current status, explicitly not a newly detected event.
@@ -1110,13 +1113,21 @@ if(active.name==="Default"&&active.model==="openhands/deepseek-v4.1-flash"&&body
     notices.push(rows[0]);
   }
   let delivered=0;
-  for(const n of notices)if(await alertOwner(n,n.is_test===true))delivered++;
+  let v7ReportFailures=0;
+  if(v7Reports){
+    const queue=await db("rpc/ohcc_v7_pending_stops",{},"POST",{p_limit:4});
+    if(!Array.isArray(queue))throw Error("Очередь отчётов не подтверждена");
+    for(const entry of queue){
+      try{if(await processStopNotice(entry.notice,v7StopIO())==="SENT")delivered++;}
+      catch{v7ReportFailures++;try{await db("rpc/ohcc_v7_defer_stop",{},"POST",{p_task:entry.task_id,p_stop:entry.stop_event_id});}catch{/* Pending stays visible; never requeue SENDING. */}}
+    }
+  }else for(const n of notices)if(await alertOwner(n,n.is_test===true))delivered++;
   if(!ownerAuthorized&&body.test!==true)await runApprovedFollowup().catch(()=>{});
   let autoResult=null;
   if(!ownerAuthorized&&body.test!==true&&backgroundEnabled()){
     try{const x=await runNext(true);autoResult={ok:x.ok,phase:x.phase??null,requestId:x.requestId??null,message:x.message??x.error??null};}catch(e){autoResult={ok:false,message:e instanceof Error?e.message:"Не подтверждено"};}
   }
-  return json({ok:true,scanned:projects.length,detected:notices.length,delivered,test:body.test===true,autoResult});
+  return json({ok:true,scanned:projects.length,detected:notices.length,delivered,...(v7Reports?{v7ReportFailures}:{}),test:body.test===true,autoResult});
 }
 
 /** OHCC 6: read-only repository metadata and evidence-bound reports. */
@@ -1211,6 +1222,52 @@ function lastDeveloperMessage(items:any[]){
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
+// v7 durable reports use only cloud reads, server-side redaction and the dedicated report RPCs.
+function v7StopIO(){
+ const lookup=(key:any)=>({task_id:"eq."+normalizeId(key.taskId),stop_event_id:"eq."+key.stopId});
+ return {
+  async checkpoint(id:string){const rows=await db("ohcc_v7_event_cursors",{task_id:"eq."+id,select:"checkpoint"});return rows[0]?.checkpoint??null;},
+  async fetchCloudPage(id:string,cursor:string){
+   const data=await openhands("/api/v1/conversation/"+normalizeId(id)+"/events/search",{limit:"50",sort_order:"TIMESTAMP_DESC",...(cursor?{page_id:cursor}:{})});
+   return {items:Array.isArray(data)?data:data?.items,next:cursorValue(data?.next_page_id)||""};
+  },
+  normalizeEvent(id:string,e:any){
+   const text=lastDeveloperMessage([e])?.text??null;
+   const error=classifyAgentError([e],0)?.reason??null;
+   return {taskId:id,id:e.id,at:new Date(e.timestamp).toISOString(),kind:redactDeveloperText(safeText(e.kind,60)??""),source:redactDeveloperText(safeText(e.source,30)??""),text,error,exitCode:Number.isInteger(e.observation?.exit_code)?e.observation.exit_code:null};
+  },
+  async persistPage(id:string,events:any[],old:string|null,next:string){await db("rpc/ohcc_v7_persist_page",{},"POST",{p_task:id,p_events:events,p_old:old,p_next:next});},
+  async findReport(key:any){const rows=await db("ohcc_v7_stop_reports",{...lookup(key),select:"report,delivery"});return rows[0]??null;},
+  async buildReport(n:any,events:any[]){
+   const p={id:n.task_id,repository:n.repository,branch:n.branch,execution:n.execution,sandbox:n.sandbox};
+   const ordered=[...events].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+   const last=ordered.find(e=>e.text);
+   const failure=n.execution==="ERROR"?ordered.find(e=>e.error):null;
+   const reason=failure?.error?("Ошибка из истории до остановки (связь с поручением не подтверждена): "+failure.error):(n.execution==="FINISHED"?"OpenHands подтвердил завершение поручения; приёмка отдельно":n.sandbox==="PAUSED"?"Среда приостановлена; причина остановки не подтверждена":"Точная причина остановки не подтверждена");
+   let current:any=null;
+   try{
+    const live=v7Session(await rawProject(n.task_id));
+    if(!live.identityConflict&&live.repository?.toLowerCase()===String(n.repository).toLowerCase()&&live.branch===n.branch&&live.execution===n.execution&&live.sandbox===n.sandbox){
+     const x=await structuredReport(n.task_id);
+     if(x.project.repository?.toLowerCase()===String(n.repository).toLowerCase()&&x.project.branch===n.branch&&x.project.execution===n.execution&&x.project.sandbox===n.sandbox)current=x.report;
+    }
+   }catch{/* No source available: report observed facts only. */}
+   const result=stopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?{text:last.text}:null}},redactDeveloperText);
+   return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
+  },
+  async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
+  async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
+  async send(report:any){
+   const text=renderStopReport(report);
+   // Each chunk carries explicit sequence; never retry the entire report after a partial send.
+   const chunks:string[]=[];let offset=0;
+   while(offset<text.length){let end=Math.min(offset+3700,text.length);if(end<text.length&&/[\uD800-\uDBFF]/.test(text[end-1]))end--;chunks.push(text.slice(offset,end));offset=end;}
+   for(let i=0;i<chunks.length;i++){const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:"Отчёт "+(i+1)+"/"+chunks.length+"\n"+chunks[i]});if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");}
+   return {ok:chunks.length>0};
+  },
+  async mark(key:any,state:string){const r=await db("rpc/ohcc_v7_finish_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_state:state});if(r!==true)throw Error("Результат доставки не сохранён");}
+ };
+}
 async function structuredReport(id:string){
  const raw=await rawProject(id),p=summarize(raw),head=await githubHead(p);
  const [plan,report,last]=await Promise.all([repoFile(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),recentEvents(p.id).then(lastDeveloperMessage).catch(()=>null)]);
@@ -1218,6 +1275,81 @@ async function structuredReport(id:string){
  const evidence=evidenceReport(plan,report,head,current);
  const legacy=evidence.state!=="REPORTED"?await legacyReport(p,head):null;
  return {ok:true,project:p,report:{...evidence,legacy,lastDeveloperMessage:last}};
+}
+async function v7Artifact(p:any,path:string,head:string){
+ if(!safeDocPath(path)||! /^[a-f0-9]{40}$/.test(head))throw Error("Некорректная ссылка доказательства");
+ const x=await githubJson(p,"/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+head,true);
+ if(!x)return null;
+ if(x.type!=="file"||x.encoding!=="base64"||typeof x.content!=="string"||!Number.isSafeInteger(x.size)||x.size<1||x.size>250000)throw Error("Файл доказательства не подтверждён");
+ const bytes=Uint8Array.from(atob(x.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
+ if(bytes.length!==x.size)throw Error("Размер доказательства не совпадает");
+ const hash=hex(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)));
+ return {hash,bytes,path};
+}
+function v7Proof(value:any){
+ const path=typeof value==="string"?value:value?.path;
+ const expected=typeof value==="object"?value?.sha256:null;
+ if(!safeDocPath(path)||path===".ohcc/plan.json"||path===".ohcc/report.json"||(expected!=null&&!/^[a-f0-9]{64}$/.test(expected)))return null;
+ return {path,expected};
+}
+async function v7Progress(body:any){
+ const id=normalizeId(String(body.id||"")),p=v7Session(await rawProject(id));
+ if(p.identityConflict||!p.repository||!p.branch)throw Error("Идентичность проекта не подтверждена");
+ const head=await githubHead(p),projectKey=p.repository.toLowerCase();
+ const planFile=await v7Artifact(p,".ohcc/plan.json",head);
+ if(!planFile)return {ok:true,state:"NO_PLAN",head,percent:null,publicationReady:false,history:[]};
+ const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
+ if(data.schema!=="ohcc.plan.v1"||!Array.isArray(data.criteria)||data.criteria.some((c:any)=>!c||typeof c.id!=="string"||typeof c.stage!=="string"||typeof c.kind!=="string"||(c.required!==undefined&&typeof c.required!=="boolean"))||new Set(data.criteria.map((c:any)=>c.id)).size!==data.criteria.length)throw Error("План не подтверждён");
+ const plan=validateV7Plan(data.criteria.filter((c:any)=>c.required!==false));
+ const planHash=planFile.hash,scope={project_key:"eq."+projectKey,branch:"eq."+p.branch};
+ const planURL="https://github.com/"+p.repository+"/blob/"+head+"/.ohcc/plan.json";
+ let approvals=await db("ohcc_v7_approved_plans",{...scope,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+ if(body.action==="v7_approve_plan"){
+  if(body.approved!==true||body.head!==head||body.planHash!==planHash)throw Error("Подтвердите текущий план и его SHA-256");
+  await db("ohcc_v7_approved_plans",{on_conflict:"project_key,branch,plan_hash"},"POST",{project_key:projectKey,branch:p.branch,plan_hash:planHash,owner_id:OWNER_ID},"resolution=ignore-duplicates,return=representation");
+  approvals=await db("ohcc_v7_approved_plans",{...scope,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
+ }
+ const planApproved=approvals.length===1;
+ const report=await repoFile(p,".ohcc/report.json",head);
+ const current=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&await reportCurrent(p,report,head).catch(()=>false);
+ const build=current?report.tested_commit:head;
+ const claims=new Map<string,any>();
+ if(current){
+  for(const row of report.results){
+   if(!row||typeof row.id!=="string"||claims.has(row.id)||!data.criteria.some((c:any)=>c.id===row.id)||!["PASS","FAIL","OPEN","BLOCKED"].includes(row.status))throw Error("Неоднозначный отчёт разработчика");
+   claims.set(row.id,{id:row.id,status:row.status,commit:build,proof:v7Proof(row.evidence)});
+  }
+ }
+ const reviewFilter={...scope,build_sha:"eq."+build,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID};
+ if(body.action==="v7_evidence_preview"||body.action==="v7_review_evidence"){
+  const claim=claims.get(body.criterionId);
+  if(!plan.some((c:any)=>c.id===body.criterionId)||!claim?.proof)throw Error("Нет доказательства текущей сборки");
+  const artifact=await v7Artifact(p,claim.proof.path,build);
+  if(!artifact||claim.proof.expected&&claim.proof.expected!==artifact.hash)throw Error("Доказательство отсутствует или SHA-256 не совпадает");
+  if(body.action==="v7_evidence_preview")return {ok:true,head,build,planHash,criterionId:claim.id,claimed:claim.status,path:artifact.path,digest:artifact.hash,url:"https://github.com/"+p.repository+"/blob/"+build+"/"+artifact.path.split("/").map(encodeURIComponent).join("/")};
+  if(!planApproved||body.approved!==true||body.independentAttested!==true||body.head!==head||body.build!==build||body.planHash!==planHash||body.digest!==artifact.hash||body.path!==artifact.path||!["PASS","FAIL"].includes(body.status)||(body.status==="PASS"&&claim.status!=="PASS"))throw Error("Требуется независимая проверка и подтверждение точного доказательства владельцем");
+  await db("ohcc_v7_evidence_reviews",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_hash:planHash,criterion_id:claim.id,evidence_path:artifact.path,evidence_hash:artifact.hash,status:body.status,owner_id:OWNER_ID,independently_attested:true});
+ }
+ // Read all reviews, bounded and stable; fail closed if the history is too large.
+ const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1001"});
+ if(reviewRows.length>1000)throw Error("История приёмки превышает лимит; готовность не подтверждена");
+ const latest=new Map<string,any>();
+ for(const r of reviewRows)if(!latest.has(r.criterion_id))latest.set(r.criterion_id,r);
+ const evidence=Array.from(claims.values()).map((c:any)=>{
+  const r=latest.get(c.id);
+  // A prior independent review read and hashed this exact immutable build/path.
+  const hash=r&&c.proof?.path===r.evidence_path&&(!c.proof.expected||c.proof.expected===r.evidence_hash)?r.evidence_hash:null;
+  return {id:c.id,commit:build,status:c.status,path:c.proof?.path??null,digest:hash};
+ });
+ const reviews=Array.from(latest.values()).map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
+ const history=await db("ohcc_v7_progress",{...scope,select:"build_sha,recorded_at,snapshot",order:"recorded_at.desc",limit:"50"});
+ const snapshot=v7Readiness(plan,evidence,build,history[0]?.snapshot??null,{planApproved,planHash,owner:OWNER_ID,reviews});
+ const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,stage:plan.find((c:any)=>c.id===r.id)?.stage}));
+ if(body.action==="v7_record_progress"){
+  if(!planApproved||body.approved!==true||body.head!==head||body.planHash!==planHash)throw Error("Требуется подтверждение актуального плана");
+  await db("ohcc_v7_progress",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_signature:snapshot.signature,snapshot});
+ }
+ return {ok:true,state:current?"REPORTED":"NO_CURRENT_REPORT",...snapshot,rows,head,build,planHash,planURL,history,releaseAuthorized:false};
 }
 async function projectOverview(id:string){
  const info=await policyInfo(id);
@@ -1426,12 +1558,23 @@ Deno.serve(async (req: Request) => {
     }
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
-    if(body.action==="v7_report_history"){
+    if(body.action==="v7_report_history"||body.action==="v7_event_history"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const id=normalizeId(String(body.id||""));
       await rawProject(id);
-      const reports=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc",limit:"50"});
-      return json({ok:true,reports});
+      const offset=body.offset??0;
+      if(!Number.isSafeInteger(offset)||offset<0||offset>100000)return fail("Некорректная страница");
+      if(body.action==="v7_event_history"){
+       const events=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:"51",offset:String(offset)});
+       return json({ok:true,events:events.slice(0,50),next:events.length>50?offset+50:null});
+      }
+      const reports=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc,stop_event_id.desc",limit:"51",offset:String(offset)});
+      const queued=await db("ohcc_v7_stop_queue",{task_id:"eq."+id,select:"stop_event_id,created_at",order:"created_at.desc",limit:"50"});
+      return json({ok:true,reports:reports.slice(0,50),queued,next:reports.length>50?offset+50:null});
+    }
+    if(["v7_readiness","v7_approve_plan","v7_evidence_preview","v7_review_evidence","v7_record_progress"].includes(body.action)){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
+      return json(await v7Progress(body));
     }
     if(body.action==="v7_stop_report"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);

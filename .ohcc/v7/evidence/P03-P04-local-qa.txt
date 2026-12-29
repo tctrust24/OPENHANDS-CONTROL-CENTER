@@ -1,0 +1,114 @@
+v24.24.0
+bc420c3ef84e94e7057ead99f6aae77c127f5082
+8b64126e7c933b7d1e591da7bf36395537fd6473
+ae361a1e3c71d0453cd8262db29cd77c5dea83b1
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS RC18 health
+PASS RC18 owner HMAC
+PASS RC18 missing auth
+PASS RC18 foreign owner
+PASS RC18 stale auth
+PASS RC18 tampered auth
+PASS RC18 duplicate auth fields
+PASS RC18 foreign origin
+PASS RC18 rejected webhook
+PASS RC18 create/stop forbidden
+PASS RC18 no upstream calls
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS v7 health
+PASS v7 owner HMAC
+PASS v7 missing auth
+PASS v7 foreign owner
+PASS v7 stale auth
+PASS v7 tampered auth
+PASS v7 duplicate auth fields
+PASS v7 foreign origin
+PASS v7 rejected webhook
+PASS v7 create/stop forbidden
+PASS v7 no upstream calls
+PASS v7 feature flags default off
+PASS v7 paginated catalog reads both sessions
+PASS v7 selection needs owner confirmation
+PASS v7 selection fails without GitHub evidence
+PASS v7 selection persists and is returned by API
+PASS v7 archived session cannot remain primary or be selected
+PASS v7 changed branch invalidates saved primary
+PASS v7 conflicting repo identity is unresolved
+PASS v7 priority bounds reject zero and 101
+PASS only synthetic preference write allowed
+PASS restore exact RC18 source and re-import handler
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS restored RC18 health
+PASS restored RC18 owner HMAC
+PASS restored RC18 missing auth
+PASS restored RC18 foreign owner
+PASS restored RC18 stale auth
+PASS restored RC18 tampered auth
+PASS restored RC18 duplicate auth fields
+PASS restored RC18 foreign origin
+PASS restored RC18 rejected webhook
+PASS restored RC18 create/stop forbidden
+PASS restored RC18 no upstream calls
+PASS restored RC18 does not expose v7 routes
+{"passed":45,"scope":"exact handler with synthetic Deno and upstreams; not production, Deno or PostgreSQL acceptance"}
+11 PASS
+11 PASS
+[{"name":"group","ok":true},{"name":"unknown","ok":true},{"name":"numeric ID rejected","ok":true},{"name":"conflict","ok":true},{"name":"primary","ok":true},{"name":"no implicit primary","ok":true},{"name":"active conflict","ok":true},{"name":"dedup","ok":true},{"name":"pagination","ok":true},{"name":"selection","ok":true},{"name":"cursor loop","ok":true},{"name":"page limit","ok":true},{"name":"false cursor","ok":true},{"name":"foreign selection","ok":true},{"name":"invalid priority","ok":true},{"name":"fractional priority","ok":true},{"name":"archived primary rejected","ok":true},{"name":"changed branch clears primary","ok":true},{"name":"identity conflict unresolved","ok":true},{"name":"archived selection","ok":true},{"name":"zero priority","ok":true},{"name":"max RC18 priority","ok":true}]
+[
+  [ 'two pages', true ],
+  [ 'foreign event rejected', true ],
+  [ 'checkpoint preserved on failure', true ],
+  [ 'single send', true ],
+  [ 'ambiguous no retry', true ]
+]
+[
+  [ 'running skipped', true ],
+  [ 'stop delivered once', true ],
+  [ 'foreign stop rejected', true ]
+]
+[
+  [ 'progress', true ],
+  [ 'regression', true ],
+  [ 'redaction', true ],
+  [ 'no acceptance', true ],
+  [ 'stale', true ],
+  [ 'different plan', true ],
+  [ 'running', true ],
+  [ 'unknown reason', true ],
+  [ 'render', true ]
+]
+[
+  [ 'full verified owner approval', true ],
+  [ 'stale', true ],
+  [ 'unapproved denominator', true ],
+  [ 'self acceptance', true ],
+  [ 'no proof', true ],
+  [ 'unattested review', true ],
+  [ 'foreign reviewer', true ],
+  [ 'modified artifact', true ],
+  [ 'regression', true ],
+  [ 'duplicate evidence', true ],
+  [ 'stage counts', true ],
+  [ 'changed denominator', true ],
+  [ 'changed plan hash', true ],
+  [ 'failed review overrides claim', true ],
+  [ 'prototype-like stage safe', true ]
+]
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+{"passed":14,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+Workflow YAML syntax PASS
+UI JavaScript syntax PASS (not browser QA)
+Actual PostgreSQL, Deno, Chromium not available in local execution environment; CI pending

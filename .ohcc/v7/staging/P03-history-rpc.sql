@@ -20,3 +20,65 @@ returns setof public.ohcc_v7_stop_reports language sql security invoker set sear
 $$;
 revoke all on function public.ohcc_v7_persist_page(text,jsonb,text,text),public.ohcc_v7_claim_report(text,text) from public,anon,authenticated;
 grant execute on function public.ohcc_v7_persist_page(text,jsonb,text,text),public.ohcc_v7_claim_report(text,text) to service_role;
+
+-- Wrapper around the existing RC18 observation function, verified signature:
+-- public.ohcc_observe_states(jsonb,timestamptz) returns setof ohcc_notifications.
+-- The old observation and the new delivery queue commit together.
+create table public.ohcc_v7_stop_queue (
+ task_id text not null, stop_event_id text not null, notice jsonb not null,
+ created_at timestamptz not null default now(), retry_after timestamptz not null default now(), attempts integer not null default 0, primary key(task_id,stop_event_id)
+);
+alter table public.ohcc_v7_stop_queue enable row level security;
+revoke all on public.ohcc_v7_stop_queue from public,anon,authenticated;
+grant select,insert,delete on public.ohcc_v7_stop_queue to service_role;
+
+create or replace function public.ohcc_v7_observe_states(items jsonb,sampled_at timestamptz)
+returns setof public.ohcc_notifications language plpgsql security invoker set search_path=public,pg_temp as $$
+declare n public.ohcc_notifications%rowtype;
+begin
+ for n in select * from public.ohcc_observe_states(items,sampled_at) loop
+  if not n.is_test then
+   insert into public.ohcc_v7_stop_queue(task_id,stop_event_id,notice)
+   values(n.task_id,n.id::text,to_jsonb(n)) on conflict do nothing;
+  end if;
+  return next n;
+ end loop;
+end $$;
+
+-- Only the reserved v7 row may advance; update legacy delivery and remove the
+-- corresponding queue item in the same transaction. SENDING is never reclaimed.
+create or replace function public.ohcc_v7_finish_report(p_task text,p_stop text,p_state text)
+returns boolean language plpgsql security invoker set search_path=public,pg_temp as $$
+begin
+ if p_state not in ('SENT','UNCERTAIN') then raise exception 'invalid delivery outcome'; end if;
+ update public.ohcc_v7_stop_reports set delivery=p_state
+ where task_id=p_task and stop_event_id=p_stop and delivery='SENDING';
+ if not found then return false; end if;
+ update public.ohcc_notifications set delivery=p_state where id::text=p_stop and task_id=p_task and not is_test;
+ if not found then raise exception 'notice missing'; end if;
+ delete from public.ohcc_v7_stop_queue where task_id=p_task and stop_event_id=p_stop;
+ return true;
+end $$;
+revoke all on function public.ohcc_v7_observe_states(jsonb,timestamptz),public.ohcc_v7_finish_report(text,text,text) from public,anon,authenticated;
+grant execute on function public.ohcc_v7_observe_states(jsonb,timestamptz),public.ohcc_v7_finish_report(text,text,text) to service_role;
+create or replace function public.ohcc_v7_pending_stops(p_limit integer)
+returns setof public.ohcc_v7_stop_queue language sql security invoker set search_path=public,pg_temp as $$
+ select q.* from public.ohcc_v7_stop_queue q
+ left join public.ohcc_v7_stop_reports r using(task_id,stop_event_id)
+ where (r.delivery is null or r.delivery='PENDING') and q.retry_after<=now()
+ order by q.retry_after,q.created_at,q.stop_event_id limit least(greatest(p_limit,1),20)
+$$;
+revoke all on function public.ohcc_v7_pending_stops(integer) from public,anon,authenticated;
+grant execute on function public.ohcc_v7_pending_stops(integer) to service_role;
+
+-- A failed pre-delivery attempt must not starve newer reports.
+create or replace function public.ohcc_v7_defer_stop(p_task text,p_stop text)
+returns void language sql security invoker set search_path=public,pg_temp as $$
+ update public.ohcc_v7_stop_queue q set attempts=least(attempts+1,1000),retry_after=now()+make_interval(secs=>least(900,30*(attempts+1)))
+ where q.task_id=p_task and q.stop_event_id=p_stop and not exists(
+  select 1 from public.ohcc_v7_stop_reports r where r.task_id=p_task and r.stop_event_id=p_stop and r.delivery<>'PENDING'
+ )
+$$;
+revoke all on function public.ohcc_v7_defer_stop(text,text) from public,anon,authenticated;
+grant execute on function public.ohcc_v7_defer_stop(text,text) to service_role;
+grant update(attempts,retry_after) on public.ohcc_v7_stop_queue to service_role;

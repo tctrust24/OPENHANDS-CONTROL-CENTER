@@ -143,16 +143,64 @@ const LIB=[
 function commandsPage(){append(screen,heading("Библиотека команд"),caption("Готовые поручения для ChatGPT. Команды OpenHands доступны в карточке конкретного проекта."),btn("Очередь утверждённых поручений",()=>void queueDialog(),"full secondary"));for(const [name,body] of LIB){const c=card(title(name),caption(body),btn("Скопировать команду",async()=>{const t=body+"\nСохрани исходные утверждённые требования, все LOCKS и ограничения. Не создавай новые среды и не расходуй средства без разрешения. Подтверди результат доказательствами.";try{await navigator.clipboard.writeText(t);msg("Команда скопирована");}catch{modalShow(heading(name),el("pre","",t),btn("Закрыть",closeModal));}},"full secondary"));screen.append(c);}}
 async function webhookDialog(){await working(async()=>{const x=await api("webhook_status");if(x.webhookRegistered){msg("Webhook зарегистрирован. Повторное подключение не требуется.");return;}modalShow(heading("Подключение Telegram"),caption(x.otherWebhook?"Обнаружен другой webhook. Изменять его можно только после проверки, что это прежний OHCC.":"Использовать существующего бота и подключить webhook к этому серверу."),x.otherWebhook&&!x.previousWebhook?caption("Чужой webhook не изменяется."):btn("Подтвердить подключение",()=>{closeModal();void working(async()=>{const r=await api("webhook_setup",{approved:true,migratePrevious:!!x.previousWebhook,previousWebhook:x.previousWebhook||null});msg(r.message);});},"primary full"),btn("Отмена",closeModal,"full secondary"));msg("");});}
 async function loadSettings(){try{settings=await api("self_test",{},true);}catch(e){msg(e.message,true);}if(page==="settings")render();}
-async function v7HistoryDialog(id){
+async function v7HistoryDialog(id,offset=0){
  await working(async()=>{
-  const data=await api("v7_report_history",{id});
-  const content=[heading("История отчётов"),caption("Последние 50 записей")];
+  const data=await api("v7_report_history",{id,offset});
+  const content=[heading("История отчётов"),caption("Записи "+(offset+1)+"–"+(offset+(data.reports?.length||0)))];
   for(const entry of data.reports||[]) {
    const r=entry.report||{};
-   content.push(card(title(String(entry.created_at||"Дата неизвестна")),caption("Доставка: "+({PENDING:"Ожидает",SENDING:"Зарезервирована",SENT:"Подтверждена",UNCERTAIN:"Не подтверждена"}[entry.delivery]||"Неизвестно")),el("pre","",JSON.stringify(r,null,2))));
+   content.push(card(title(date(r.observedAt||entry.created_at)),caption("Доставка: "+({PENDING:"Ожидает",SENDING:"Зарезервирована, повтор запрещён",SENT:"Подтверждена",UNCERTAIN:"Не подтверждена"}[entry.delivery]||"Неизвестно")),
+    caption(r.repository+" / "+r.branch),caption(r.reportScope||"Версия не подтверждена"),el("p","","Состояние: "+ru(r.execution)+" / "+ru(r.sandbox)),el("p","","Причина: "+(r.reason||"Не подтверждена")),
+    caption("Этап: "+(r.stage||"Не подтверждён")+" · Версия: "+(r.testedCommit||"Не подтверждена")),
+    el("p","",r.summary||"Результат не подтверждён"),caption("Тесты: "+(r.tests?("PASS "+(r.tests.pass??"—")+" · FAIL "+(r.tests.fail??"—")+" · Всего "+(r.tests.total??"—")):"Не подтверждены")),
+    caption("Готовность по отчёту разработчика: "+(r.progress==null?"Не подтверждена":r.progress+"%")),caption("Изменение: "+(r.delta==null?"Не подтверждено":r.delta+" п.п.")),
+    ...(r.issues||[]).map(x=>caption(x)),el("p","","Следующее действие: "+(r.next||"Не подтверждено")),title("Ответ разработчика"),r.answerScope?caption(r.answerScope):null,el("pre","",r.raw||"Не подтверждён")));
   }
   if(!data.reports?.length)content.push(caption("Сохранённых отчётов нет"));
-  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+  if(data.queued?.length)content.push(caption("Ожидают обработки или разрешения доставки: "+data.queued.length));
+  if(offset)content.push(btn("Предыдущая страница",()=>void v7HistoryDialog(id,Math.max(0,offset-50))));
+  if(data.next!=null)content.push(btn("Следующая страница",()=>void v7HistoryDialog(id,data.next)));
+  content.push(btn("Журнал событий",()=>void v7EventDialog(id)),btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+ });
+}
+async function v7EventDialog(id,offset=0){
+ await working(async()=>{
+  const data=await api("v7_event_history",{id,offset});
+  const content=[heading("История событий")];
+  for(const entry of data.events||[]){const e=entry.payload||{};content.push(card(title(date(entry.occurred_at)),caption(e.kind||"Тип не подтверждён"),e.error?caption(e.error):null,e.exitCode==null?null:caption("Код завершения: "+e.exitCode),e.text?el("pre","",e.text):null));}
+  if(!data.events?.length)content.push(caption("Сохранённых событий нет"));
+  if(offset)content.push(btn("Предыдущая страница",()=>void v7EventDialog(id,Math.max(0,offset-50))));
+  if(data.next!=null)content.push(btn("Следующая страница",()=>void v7EventDialog(id,data.next)));
+  content.push(btn("К отчётам",()=>void v7HistoryDialog(id)),btn("Закрыть",closeModal));modalShow(...content);
+ });
+}
+async function v7EvidenceDialog(id,criterionId){
+ await working(async()=>{
+  const d=await api("v7_evidence_preview",{id,criterionId});
+  const content=[heading("Доказательство "+d.criterionId),caption("Версия: "+d.build),caption("SHA-256: "+d.digest),link(d.path,d.url),caption("Заявление разработчика: "+d.claimed)];
+  for(const status of ["PASS","FAIL"])if(status!=="PASS"||d.claimed==="PASS")content.push(btn("Независимая приёмка: "+status,()=>{
+   if(!window.confirm("Подтверждаете, что лично провели независимую проверку именно этого файла и сборки, не полагаясь на отчёт разработчика?"))return;
+   void working(async()=>{await api("v7_review_evidence",{id,criterionId,status,approved:true,independentAttested:true,head:d.head,build:d.build,planHash:d.planHash,path:d.path,digest:d.digest});closeModal();msg("Результат приёмки сохранён. Публикация не разрешена.");});
+  }));
+  content.push(btn("Назад",()=>void v7ReadinessDialog(id)));modalShow(...content);
+ });
+}
+async function v7ReadinessDialog(id){
+ await working(async()=>{
+  const d=await api("v7_readiness",{id});
+  const content=[heading("Готовность проекта"),caption("Версия: "+(d.build||d.head||"Не подтверждена"))];
+  if(d.state==="NO_PLAN"){content.push(caption("Нет утверждаемого машиночитаемого плана. Не применяется к старым проектам автоматически."));}
+  else{
+   content.push(card(title(d.percent==null?"Не подтверждена":d.percent+"%"),caption("Принято: "+d.passed+" из "+d.total),caption("Изменение: "+(d.delta==null?"Не подтверждено":d.delta+" п.п.")),caption(d.publicationReady?"Критерии готовы; публикация заблокирована":"Публикация не готова"),link("Открыть план GitHub",d.planURL),caption("SHA-256 плана: "+d.planHash)));
+   if(!d.planApproved)content.push(btn("Утвердить точный план",()=>{if(!window.confirm("Вы проверили полный список обязательных критериев в GitHub? Утвердить этот SHA-256 и знаменатель?"))return;void working(async()=>{await api("v7_approve_plan",{id,head:d.head,planHash:d.planHash,approved:true});closeModal();msg("План сохранён. Критерии не приняты автоматически.");});}));
+   else content.push(btn("Записать снимок готовности",()=>void working(async()=>{await api("v7_record_progress",{id,head:d.head,planHash:d.planHash,approved:true});closeModal();msg("Снимок готовности сохранён.");})));
+   for(const [kind,g] of Object.entries(d.groups||{}))content.push(caption(({function:"Функции",functional:"Функциональное QA",visual:"Визуальное QA",independent:"Независимая приёмка",release:"Публикация"}[kind]||kind)+": "+g.pass+"/"+g.total+" · FAIL "+g.fail));
+   for(const [stage,g] of Object.entries(d.stages||{}))content.push(caption(stage+": "+g.pass+"/"+g.total));
+   for(const r of d.rows||[])content.push(card(title(r.id+" · "+r.state),caption(r.stage||""),caption("Заявление: "+(r.claimed||"Нет")),r.path?btn("Проверить доказательство",()=>void v7EvidenceDialog(id,r.id)):null));
+   content.push(heading("История готовности"));
+   for(const h of d.history||[])content.push(caption(date(h.recorded_at)+" · "+(h.snapshot?.percent==null?"Не подтверждена":h.snapshot.percent+"%")+" · "+h.build_sha));
+  }
+  content.push(btn("Закрыть",closeModal));modalShow(...content);
  });
 }
 async function v7CatalogDialog(){
@@ -167,7 +215,7 @@ async function v7CatalogDialog(){
    const priority=el("select");priority.setAttribute("aria-label","Приоритет");
    for(let i=1;i<=100;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
    priority.value=String(p.priority??1);
-   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
+   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("История выбранной среды",()=>{if(select.value)void v7HistoryDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Готовность выбранного проекта",()=>{if(select.value)void v7ReadinessDialog(select.value);else msg("Выберите среду",true);},"full secondary"),btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
   }
   for(const u of data.unresolved)content.push(card(title("Не подтверждено"),caption(u.id||"Нет ID"),caption(u.reason==="conflicting-session"?"Противоречивые данные":"Нет подтверждённой идентичности")));
   content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);msg("");

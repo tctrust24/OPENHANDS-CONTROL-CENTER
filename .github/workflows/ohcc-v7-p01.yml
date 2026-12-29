@@ -44,6 +44,9 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: PostgreSQL concurrent reservation
         env:
           PGPASSWORD: synthetic_test_only
@@ -64,6 +67,13 @@ jobs:
           test "$(psql -Atc 'SELECT count(*) FROM operations')" = 1
           psql -v ON_ERROR_STOP=1 -c "UPDATE operations SET phase='VERIFIED'; INSERT INTO operations VALUES ('b','test/repo','RESERVED');"
           echo "PASS concurrent reservation and subsequent launch"
+      - name: P02-P04 real staging SQL checks
+        env:
+          PGPASSWORD: synthetic_test_only
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGDATABASE: postgres
+        run: psql -v ON_ERROR_STOP=1 -f .ohcc/v7/tests/isolated-sql.sql
   deno:
     if: github.event.repository.private == false && github.ref == 'refs/heads/ohcc-v7-development'
     runs-on: ubuntu-24.04
@@ -88,3 +98,5 @@ jobs:
           node .ohcc/v7/tests/rc18-unit.cjs supabase/functions/openhands-control-center/index.ts
           node .ohcc/v7/tests/handler-isolated.test.mjs
           node .ohcc/v7/tests/catalog.test.mjs
+          node .ohcc/v7/tests/monitor-readiness-api.test.mjs
+          node .ohcc/v7/tests/readiness.test.mjs

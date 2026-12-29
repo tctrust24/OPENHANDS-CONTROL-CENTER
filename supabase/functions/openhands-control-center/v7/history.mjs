@@ -20,5 +20,5 @@ export async function deliverReport(key,io){
  const row=await io.claimPending(key);
  if(!row)return "SKIPPED";
  try{const receipt=await io.send(row.report);if(!receipt||receipt.ok!==true)throw Error("Нет подтверждения доставки");await io.mark(key,"SENT");return "SENT";}
- catch{await io.mark(key,"UNCERTAIN");return "UNCERTAIN";}
+ catch{try{await io.mark(key,"UNCERTAIN");}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
 }
