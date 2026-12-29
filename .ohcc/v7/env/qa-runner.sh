@@ -92,7 +92,7 @@ echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
 test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = a4e59e792f4949943524751ad23dd00d05b63f12
-echo "PASS candidate handler blob 95a2509e28b074ff6453e990906bd374aadad340"
+echo "PASS candidate handler blob a4e59e792f4949943524751ad23dd00d05b63f12"
 test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
 echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
 test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b

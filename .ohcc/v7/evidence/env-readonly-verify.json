@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T16:27:41Z",
-  "base_commit": "12de6697f6cf97316854745d96306ca56dc7050b",
+  "generated": "2026-12-29T16:36:29Z",
+  "base_commit": "ce09afeaa4f61d70bf17328a360c24943d064cef",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -13,8 +13,8 @@
     "branches": {
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-controller-audit": "ab25735033cce45b472d4b5c4148b3bf4f990fd6",
-      "ohcc-v7-development": "12de6697f6cf97316854745d96306ca56dc7050b"
+      "ohcc-v7-controller-audit": "cb8ce620b9222fb2d7ada553081c5a6df908c9fe",
+      "ohcc-v7-development": "ce09afeaa4f61d70bf17328a360c24943d064cef"
     },
     "blobs": {
       "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
@@ -53,11 +53,11 @@
     "status": 200
   },
   "event_pagination": {
-    "pages": 7,
-    "items": 693,
+    "pages": 9,
+    "items": 847,
     "empty_ids": 0,
     "duplicate_ids": 0,
-    "cursors": 6,
+    "cursors": 8,
     "stuck": false,
     "sort_broken": 0,
     "complete": true,
@@ -100,12 +100,12 @@
       }
     ],
     "eventsMapped": {
-      "input": 693,
-      "valid": 693
+      "input": 847,
+      "valid": 847
     },
     "events": {
-      "input": 693,
-      "accepted": 693,
+      "input": 847,
+      "accepted": 847,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -242,7 +242,7 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 693,
+        "items": 847,
         "empty": 0
       }
     },
@@ -267,8 +267,8 @@
       "check": "event cursors advanced and were bounded",
       "ok": true,
       "detail": {
-        "cursors": 6,
-        "pages": 7
+        "cursors": 8,
+        "pages": 9
       }
     },
     {
@@ -340,8 +340,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 693,
-          "accepted": 693,
+          "input": 847,
+          "accepted": 847,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
