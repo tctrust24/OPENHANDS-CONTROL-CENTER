@@ -85,16 +85,17 @@ export function controlReady(controller) {
 /** C10: the package is admitted only when every part is real. */
 export function admission({teams = TEAMS, directions = DIRECTIONS, standard, design, control} = {}) {
   const problems = [];
-  if (teams.length !== TEAMS_REQUIRED) problems.push("TEAMS_COUNT");
+  if (!Array.isArray(teams) || !Array.isArray(directions) || teams.some(t=>!t) || directions.some(d=>!d)) return {ok:false,problems:["PACKAGE_INVALID"]};
+  if (teams.length !== TEAMS_REQUIRED || teams.some(t=>!TEAMS.some(x=>x.id===t.id))) problems.push("TEAMS_COUNT");
   if (new Set(teams.map(t => t.id)).size !== teams.length) problems.push("TEAMS_DUPLICATE");
-  if (directions.length !== 38) problems.push("DIRECTIONS_COUNT");
+  if (directions.length !== 38 || directions.some(d=>!DIRECTIONS.some(x=>x.id===d.id && x.team===d.team))) problems.push("DIRECTIONS_COUNT");
   if (new Set(directions.map(d => d.id)).size !== 38) problems.push("DIRECTIONS_DUPLICATE");
   const teamIds = new Set(teams.map(t => t.id));
   for (const direction of directions) if (!teamIds.has(direction.team)) problems.push("DIRECTION_OWNER:" + direction.id);
   const covered = new Set(directions.map(d => d.team));
   for (const team of teams) if (!covered.has(team.id)) problems.push("TEAM_WITHOUT_DIRECTION:" + team.id);
-  if (!standard?.ok) problems.push("GITHUB_STANDARD");
-  if (!design?.approved) problems.push("DESIGN_NOT_APPROVED");
-  if (!control?.ok) problems.push("CONTROL_NOT_READY");
+  if (standard?.ok !== true) problems.push("GITHUB_STANDARD");
+  if (design?.approved !== true) problems.push("DESIGN_NOT_APPROVED");
+  if (control?.ok !== true) problems.push("CONTROL_NOT_READY");
   return {ok: problems.length === 0, problems};
 }
