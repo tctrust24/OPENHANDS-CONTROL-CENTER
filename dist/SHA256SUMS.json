@@ -1,10 +1,10 @@
 {
   "file": "ohcc-test.zip",
-  "sha256": "41511381ba1acd554e919ce720346cd454df0a31ff71f92d9aa75996da34be5e",
-  "crc32": 2186266874,
-  "size": 174466,
+  "sha256": "f3d9265f1a5d2b07f77004e7ce404213888ef4feff392acfb5d6f40af7b1144d",
+  "crc32": 944687287,
+  "size": 176249,
   "files": 45,
-  "testedCommit": "504edd3950a8518b2bf2516909df1a990cac3642",
-  "sourceSha256": "6f66bff8fc5de95e8f54dfb600cb42d9b25f97cfea98337d9c0d35a98e3023ea",
+  "testedCommit": "7bcf904f6a6bd8a053280e1bd7f04707315c9c8f",
+  "sourceSha256": "1e885dff6f508e8c27db2b30a3a47e81d6efff2aa1eeca4d862acda6ff9eb5d2",
   "version": "7.0.0"
 }
