@@ -117,7 +117,7 @@ export function evaluateQa(qa, testedCommit, repository) {
   if (!qaRepository || (repository && qaRepository.toLowerCase() !== repository.toLowerCase())) deny("QA_REPOSITORY_MISMATCH");
   const qaCommit = text(qa.commit);
   if (!qaCommit || !SHA40.test(qaCommit) || !testedCommit || qaCommit.toLowerCase() !== testedCommit.toLowerCase()) deny("QA_COMMIT_MISMATCH");
-  if (!stageCriteria.length) deny("QA_CRITERION_MISMATCH");
+  if (!stageCriteria.length || new Set(stageCriteria).size !== stageCriteria.length || stageCriteria.length !== qa.stageCriteria.length) deny("QA_CRITERION_MISMATCH");
   if (!reviews.length) { deny("QA_MISSING"); return {state: "MISSING", reasons, reviewed: 0, failed: [], missing: stageCriteria}; }
   const byId = new Map();
   let contradictory = false;
@@ -126,7 +126,7 @@ export function evaluateQa(qa, testedCommit, repository) {
     if (!["PASS", "FAIL"].includes(r.status)) { deny("QA_STATUS_INVALID"); continue; }
     if (!SHA64.test(String(r.digest ?? "")) || r.digestVerified !== true) { deny("QA_DIGEST_UNVERIFIED"); continue; }
     const previous = byId.get(r.id);
-    if (previous && previous.status !== r.status) { contradictory = true; deny("QA_CONTRADICTORY"); continue; }
+    if (previous) { contradictory = true; deny("QA_CONTRADICTORY"); continue; }
     if (!previous) byId.set(r.id, r);
   }
   const failed = [...byId.values()].filter(r => r.status === "FAIL").map(r => r.id);
