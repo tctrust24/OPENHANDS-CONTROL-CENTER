@@ -143,7 +143,25 @@ const LIB=[
 function commandsPage(){append(screen,heading("Библиотека команд"),caption("Готовые поручения для ChatGPT. Команды OpenHands доступны в карточке конкретного проекта."),btn("Очередь утверждённых поручений",()=>void queueDialog(),"full secondary"));for(const [name,body] of LIB){const c=card(title(name),caption(body),btn("Скопировать команду",async()=>{const t=body+"\nСохрани исходные утверждённые требования, все LOCKS и ограничения. Не создавай новые среды и не расходуй средства без разрешения. Подтверди результат доказательствами.";try{await navigator.clipboard.writeText(t);msg("Команда скопирована");}catch{modalShow(heading(name),el("pre","",t),btn("Закрыть",closeModal));}},"full secondary"));screen.append(c);}}
 async function webhookDialog(){await working(async()=>{const x=await api("webhook_status");if(x.webhookRegistered){msg("Webhook зарегистрирован. Повторное подключение не требуется.");return;}modalShow(heading("Подключение Telegram"),caption(x.otherWebhook?"Обнаружен другой webhook. Изменять его можно только после проверки, что это прежний OHCC.":"Использовать существующего бота и подключить webhook к этому серверу."),x.otherWebhook&&!x.previousWebhook?caption("Чужой webhook не изменяется."):btn("Подтвердить подключение",()=>{closeModal();void working(async()=>{const r=await api("webhook_setup",{approved:true,migratePrevious:!!x.previousWebhook,previousWebhook:x.previousWebhook||null});msg(r.message);});},"primary full"),btn("Отмена",closeModal,"full secondary"));msg("");});}
 async function loadSettings(){try{settings=await api("self_test",{},true);}catch(e){msg(e.message,true);}if(page==="settings")render();}
-function settingsPage(){append(screen,heading("Настройки"),card(title("Версия"),el("p","","Интерфейс: "+VERSION),caption("Сервер: "+(settings?.version||"не проверен")),caption(settings?.writeEnabled?"Управление разрешено":"Управление не подтверждено или отключено"),caption(settings?.autoBackgroundEnabled?"Фоновый режим включён":"Фоновый режим не подтверждён или отключён"),btn("Проверить подключения",()=>void loadSettings(),"primary full")));
+async function v7CatalogDialog(){
+ await working(async()=>{
+  const data=await api("v7_catalog");
+  const content=[heading("Единый каталог v7"),caption("Проектов: "+data.projectCount+" · Сред: "+data.sessionCount)];
+  for(const p of data.projects){
+   const select=el("select");select.setAttribute("aria-label","Основной разработчик");
+   const empty=el("option","","Выберите среду");empty.value="";select.append(empty);
+   for(const s of p.sessions){const option=el("option","",s.branch+" · "+ru(s.execution)+" · "+s.id);option.value=s.id;select.append(option);}
+   select.value=p.primaryId||"";
+   const priority=el("select");priority.setAttribute("aria-label","Приоритет");
+   for(let i=0;i<=10;i++){const option=el("option","",i);option.value=String(i);priority.append(option);}
+   priority.value=String(p.priority??0);
+   content.push(card(title(p.key),caption(p.conflictingActive?"Несколько активных сред: требуется сверка":"Активных сред: "+p.activeIds.length),caption("Основной разработчик"),select,caption("Приоритет"),priority,btn("Сохранить выбор",()=>{if(!select.value){msg("Выберите среду",true);return;}if(!window.confirm("Сохранить основного разработчика и приоритет? Поручение не отправляется."))return;void working(async()=>{const result=await api("v7_catalog_select",{projectKey:p.key,taskId:select.value,priority:Number(priority.value),approved:true});closeModal();msg(result.message);});},"primary full")));
+  }
+  for(const u of data.unresolved)content.push(card(title("Не подтверждено"),caption(u.id||"Нет ID"),caption(u.reason==="conflicting-session"?"Противоречивые данные":"Нет подтверждённой идентичности")));
+  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);msg("");
+ });
+}
+function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")==="1")screen.append(card(btn("Единый каталог v7 (тест)",()=>void v7CatalogDialog(),"full secondary")));append(screen,heading("Настройки"),card(title("Версия"),el("p","","Интерфейс: "+VERSION),caption("Сервер: "+(settings?.version||"не проверен")),caption(settings?.writeEnabled?"Управление разрешено":"Управление не подтверждено или отключено"),caption(settings?.autoBackgroundEnabled?"Фоновый режим включён":"Фоновый режим не подтверждён или отключён"),btn("Проверить подключения",()=>void loadSettings(),"primary full")));
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
