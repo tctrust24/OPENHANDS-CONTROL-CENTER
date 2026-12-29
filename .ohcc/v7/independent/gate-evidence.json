@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "044816f6dc161aa1eae9760eda6f8af0f457277c",
+  "testCommit": "5ab62b3bc18b5170372f9c47f6f7f1e57cace697",
+  "runner": "V8; ESM import/export adapted; assert.equal strict shim",
+  "assertions": 23,
+  "failures": 0,
+  "scope": "fixture only; not production acceptance"
+}
