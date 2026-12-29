@@ -1,0 +1,11 @@
+import {recoverHistory,deliverReport} from "../../../supabase/functions/openhands-control-center/v7/history.mjs";
+const cases=[];const check=(n,v)=>{cases.push([n,!!v]);if(!v)throw Error(n)};
+let cursor=null,stored=[],state="PENDING",sends=0;
+const io={checkpoint:async()=>cursor,fetchPage:async(t,c)=>({events:[{taskId:t,id:c?"2":"1"}],checkpoint:c?"end":"next",more:!c}),persistPage:async(t,e,old,next)=>{if(cursor!==old)throw Error("CAS");stored.push(...e);cursor=next}};
+await recoverHistory("a",io);check("two pages",stored.length===2&&cursor==="end");
+let failed=false;try{await recoverHistory("a",{...io,fetchPage:async()=>({events:[{taskId:"b",id:"x"}],checkpoint:"bad"})})}catch{failed=true}check("foreign event rejected",failed&&cursor==="end");
+failed=false;try{await recoverHistory("a",{...io,persistPage:async()=>{throw Error("DB")}})}catch{failed=true}check("checkpoint preserved on failure",failed&&cursor==="end");
+const out={claimPending:async()=>{if(state!=="PENDING")return null;state="SENDING";return {report:{}}},send:async()=>{sends++;return {ok:true}},mark:async(k,s)=>{state=s}};
+await Promise.all([deliverReport("x",out),deliverReport("x",out)]);check("single send",sends===1&&state==="SENT");
+state="PENDING";await deliverReport("x",{...out,send:async()=>{sends++;throw Error("timeout")}});await deliverReport("x",out);check("ambiguous no retry",state==="UNCERTAIN"&&sends===2);
+console.log(cases);
