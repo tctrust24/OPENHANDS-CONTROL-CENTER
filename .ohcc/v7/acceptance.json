@@ -24,7 +24,9 @@
       "id": "A03",
       "requirement": "Резервирование и откат",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual disposable SQL rollback and earlier exact RC18 source restore; complete deployment rollback remains OPEN."
+      ]
     },
     {
       "id": "A04",
@@ -36,7 +38,9 @@
       "id": "A05",
       "requirement": "Сохранить авторизацию и токены",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno rejects unauthorized requests, prior synthetic HMAC checks; real credential continuity remains OPEN."
+      ]
     },
     {
       "id": "A06",
@@ -54,43 +58,57 @@
       "id": "A08",
       "requirement": "Обратная совместимость",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native health, default flags and earlier RC18 regression PASS; full deployed compatibility remains OPEN."
+      ]
     },
     {
       "id": "B01",
       "requirement": "Разделить проекты и активные/исторические среды",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Previous Chromium archived option and active selection tests; complete provider discovery remains OPEN."
+      ]
     },
     {
       "id": "B02",
       "requirement": "Проверять проект, репозиторий и разработчика",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Synthetic provider identity and real verified preference REST persistence; live identity remains OPEN."
+      ]
     },
     {
       "id": "B03",
       "requirement": "Разрешать привязки по доказательствам",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Missing owner confirmation denied; exact synthetic GitHub head persisted; actual provider evidence remains OPEN."
+      ]
     },
     {
       "id": "B04",
       "requirement": "Автообнаружение проектов",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Provider fixture catalog loaded through actual Deno; complete live pagination remains OPEN."
+      ]
     },
     {
       "id": "B05",
       "requirement": "Выбор основного разработчика",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved select -> actual PostgREST/PostgreSQL -> GET catalog -> Chromium displays saved developer. This criterion tests selection/persistence, not live provider identity (B02/B03 remain OPEN)."
+      ]
     },
     {
       "id": "B06",
       "requirement": "Приоритеты",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved priority 100 persisted and displayed by Chromium; prior PostgreSQL invalid 0 and API 0/101 denied."
+      ]
     },
     {
       "id": "B07",
@@ -186,19 +204,25 @@
       "id": "D05",
       "requirement": "История всех сессий",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual stored history retrieved in Chromium for synthetic provider, full live session history remains OPEN."
+      ]
     },
     {
       "id": "D06",
       "requirement": "Восстановление пропущенных событий",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Real database durable queue after provider fixture 503, recovered two pages; actual provider cursor contract remains OPEN."
+      ]
     },
     {
       "id": "D07",
       "requirement": "Различать доставку и выполнение",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: One simulated delivery plus repeat scan without duplicates; actual execution/delivery semantics remain OPEN."
+      ]
     },
     {
       "id": "D08",
@@ -210,13 +234,17 @@
       "id": "E01",
       "requirement": "Автоотчёт после остановки",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno queue/defer/recovery/one simulated Telegram delivery; real Telegram remains OPEN."
+      ]
     },
     {
       "id": "E02",
       "requirement": "Понятный русский язык",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Russian history rendered in actual Chromium; full report readability remains OPEN."
+      ]
     },
     {
       "id": "E03",
@@ -252,7 +280,9 @@
       "id": "E08",
       "requirement": "Та же информация в панели",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Chromium retrieved report and events through real Deno/PostgREST; complete live content parity remains OPEN."
+      ]
     },
     {
       "id": "F01",
@@ -288,31 +318,41 @@
       "id": "F06",
       "requirement": "Независимая приёмка",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Fake digest/unattested review rejected; actual independent owner attestation remains OPEN."
+      ]
     },
     {
       "id": "F07",
       "requirement": "История готовности",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual PostgREST/PostgreSQL saved progress snapshot, retrieved history used to calculate -33 point delta; Chromium receives persisted readiness snapshot."
+      ]
     },
     {
       "id": "F08",
       "requirement": "Не засчитывать неподтверждённое",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Wrong plan and digest, unconfirmed review rejected; actual independent evidence review remains OPEN."
+      ]
     },
     {
       "id": "F09",
       "requirement": "Возврат при регрессии",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno/PostgREST: reviewed PASS became FAIL after controlled report regression, passed=0 and delta=-33; Chromium displays 0/3."
+      ]
     },
     {
       "id": "F10",
       "requirement": "Готовность публикации отдельно",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/P01-P04-colab-integration.json: Publication remains locked even after synthetic accepted review; full readiness assessment remains OPEN."
+      ]
     },
     {
       "id": "G01",

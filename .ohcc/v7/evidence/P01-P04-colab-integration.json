@@ -1,0 +1,36 @@
+{
+  "observed":"2026-12-29",
+  "tested_commit":"08797cecfe4b8d6667d31718d97e40dbf4b82c1c",
+  "notebook":".ohcc/v7/tests/integration-qa.ipynb",
+  "runner":"Google Colab CPU, 12.67 GB RAM, disposable, no accelerator",
+  "postgres":{"version":"16.16","staging_fixture":"PASS","rollback":"observed"},
+  "postgrest":{"version":"12.2.3","local_rest":"PASS"},
+  "deno":{"version":"2.9.10","typescript":"6.0.3","typecheck":"PASS","native_http":"PASS"},
+  "node":"24.24.0",
+  "rest_checks":[
+    "actual Deno HTTP health and auth",
+    "feature flags default off",
+    "P02 REST persists verified preference and rejects update without consent",
+    "P03 failed cloud read durably defers queue",
+    "P03 real REST recovery and one simulated Telegram delivery",
+    "P03 duplicate scan and REST history",
+    "P04 no unapproved denominator",
+    "P04 reject wrong plan and persist real approval",
+    "P04 proof hash and independent review authorization",
+    "P04 persistent progress and regression"
+  ],
+  "chromium_checks":[
+    "Chromium P02 saved developer and priority from real REST",
+    "Chromium P03 persisted delivery status",
+    "Chromium P03 restored event history",
+    "Chromium P04 persisted snapshot and regression",
+    "Chromium mobile no horizontal overflow",
+    "Chromium no renderer errors or escaped requests"
+  ],
+  "completion":{"rest":"OHCC_REAL_REST_PASS 10","browser":"OHCC_REAL_BROWSER_PASS 6","browser_exit":0,"marker":"OHCC_INTEGRATION_FINISHED"},
+  "observed_transient_warnings":["apt mirror source warning","npm install script advisory","initial PostgREST readiness probe HTTP 503; subsequent GET succeeded"],
+  "runtime_disconnected_and_deleted":true,
+  "scope":"Actual native Deno HTTP, PostgREST and PostgreSQL v7 schema plus Chromium. Legacy observation function and selected legacy persistence, OpenHands, GitHub, Telegram and owner identity/review are fixtures. No actual provider call, Telegram delivery, main/production deployment or production credential check.",
+  "criterion_disposition":{"technical_pass":["B05","B06","F07","F09"],"open_criterion_notes":"The four are narrow selection, priority, durable progress and regression behaviors with end-to-end fixture data. External identity, actual independent owner review, actual provider delivery, publication readiness and complete P01 rollback remain open. No P05-P09 implementation resumed."},
+  "production_stop_gate":true
+}
