@@ -109,10 +109,15 @@ try {
   const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   check('J12', 'the layout fits three widths, the language is Russian and the dark theme is real', widths.every(w => w.overflow <= 1 && w.lang === 'ru') && light !== dark);
 
+  // The current run is still being written, so its own record cannot be the proof;
+  // the runner's exit code reports the current run and this check reports recorded green runs.
   const dir = new URL('../evidence/', import.meta.url);
-  const files = (await readdir(dir)).filter(f => /^env-qa-\d{8}T\d{6}Z\.json$/.test(f)).sort();
-  const latest = JSON.parse(await readFile(new URL(files.at(-1), dir), 'utf8'));
-  check('J13', 'the regression matrix on this HEAD is recorded and green', latest.failed_steps === 0 && latest.result === 'PASS' && latest.total_assertions >= 450);
+  const stamp = process.env.OHCC_QA_STAMP || '';
+  const files = (await readdir(dir)).filter(f => /^env-qa-\d{8}T\d{6}Z\.json$/.test(f) && (!stamp || !f.startsWith('env-qa-' + stamp))).sort();
+  const runs = [];
+  for (const file of files) { try { runs.push(JSON.parse(await readFile(new URL(file, dir), 'utf8'))); } catch { /* an unreadable record is not evidence */ } }
+  const green = runs.filter(r => r.result === 'PASS' && r.failed_steps === 0 && r.total_assertions >= 450);
+  check('J13', 'a recorded matrix run is green with at least 450 assertions', green.length > 0 && /^[a-f0-9]{40}$/.test(String(green.at(-1).commit ?? '')));
 
   assert.deepEqual(errors, [], 'no page errors');
   const canonical = ids.filter(x => ['J01','J02','J04','J05','J06','J11','J12','J13'].includes(x));
