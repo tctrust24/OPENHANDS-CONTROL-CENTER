@@ -28,6 +28,9 @@ FINAL_RC=1
 
 mkdir -p "$LOG_DIR"
 : >"$RESULTS"
+# Snapshot the tested tree before any step rewrites tracked evidence files.
+START_STATE="$LOG_DIR/start-state.json"
+python3 "$REPO/.ohcc/v7/env/worktree-state.py" "$START_STATE" >/dev/null
 
 cleanup() {
   if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; fi
@@ -224,9 +227,10 @@ else
 fi
 
 # ---------------------------------------------------------------- summary
-python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" <<'PY'
+python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" "$START_STATE" <<'PY'
 import json, subprocess, sys
-results, out, stamp, repo, logdir = sys.argv[1:6]
+results, out, stamp, repo, logdir, start_state_path = sys.argv[1:7]
+start_state_path = start_state_path
 steps, failed, total_pass = [], 0, 0
 for line in open(results):
     line = line.rstrip("\n")
@@ -240,21 +244,14 @@ for line in open(results):
                   "assertions": passes, "seconds": secs, "log": f"{logdir}/{sid}.log"})
 def git(*args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout.strip()
-def blob(path):
-    return git("hash-object", path) or None
-tracked = [p for p in git("ls-files").splitlines() if p]
-key_prefixes = ("supabase/functions/", "supabase/ohcc-", ".ohcc/v7/staging/", ".ohcc/v7/tests/", ".ohcc/v7/env/")
-key_files = [p for p in tracked if p == "index.html" or p.startswith(key_prefixes)]
-tested_blobs = {p: blob(p) for p in key_files}
-fingerprint_src = "\n".join(f"{p}:{tested_blobs[p]}" for p in sorted(tested_blobs))
-worktree_dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
+start_state = json.load(open(sys.argv[6]))
 doc = {
     "schema": "ohcc.env.qa.v1", "stamp": stamp,
-    "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "commit": git("rev-parse", "HEAD"),
-    "base_commit": git("rev-parse", "HEAD"),
-    "worktree_dirty": worktree_dirty,
-    "worktree_fingerprint": __import__("hashlib").sha256(fingerprint_src.encode()).hexdigest(),
-    "tested_blobs": tested_blobs,
+    "branch": start_state["branch"], "commit": start_state["commit"],
+    "base_commit": start_state["commit"],
+    "worktree_dirty": start_state["worktree_dirty"],
+    "worktree_fingerprint": start_state["worktree_fingerprint"],
+    "tested_blobs": start_state["tested_blobs"],
     "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
     "steps": steps, "failed_steps": failed, "total_assertions": total_pass,
     "result": "PASS" if failed == 0 else "FAIL",
