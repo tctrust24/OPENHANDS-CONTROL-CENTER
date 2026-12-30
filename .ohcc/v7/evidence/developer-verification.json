@@ -7,13 +7,13 @@
   "VERIFIED_LOCALLY": 95
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "69514bc1be99772a6651fbcfec756c0d28ceeb34",
+ "testedCommit": "d5a66db2c34ba974bceb6e24455e69ed0544b4f6",
  "testedBranch": "ohcc-v7-development",
- "testedTree": "56bb6be85f27b33e7d0ac311b949cb628345c378",
+ "testedTree": "974864221d4cabec0dd3980fa8fcd433cbef7c16",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-30T12:54:08Z",
+ "generatedAt": "2026-12-30T12:55:42Z",
  "matrix": {
   "evidence": ".ohcc/v7/evidence/env-qa-20261230T124845Z.json",
   "stamp": "20261230T124845Z",
@@ -409,6 +409,14 @@
    ],
    "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
    "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a"
+  },
+  {
+   "command": "deno run --allow-env --allow-net --allow-read --allow-run=node,psql .ohcc/v7/tests/http-github-integration.mjs",
+   "title": "real GitHub, HTTP/PostgREST and Chromium negatives",
+   "exitCode": 1,
+   "criteria": [],
+   "log": ".ohcc/v7/evidence/verify-real-GitHub-HTTP-PostgREST-and-Chromium-negatives.log",
+   "logSha256": "5ccbff1589ce26e944e5a4304ff46b69226e96ced27e23ae8e0659f003bb6d6b"
   }
  ],
  "criteria": [

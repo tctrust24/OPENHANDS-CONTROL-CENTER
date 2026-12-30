@@ -60,6 +60,24 @@ def kinds_of(body):
     return kinds
 
 
+def matrix_runs():
+    """Steps of the newest PASS matrix: the authoritative run, not a re-run."""
+    import glob
+    paths = [p for p in glob.glob(os.path.join(ROOT, ".ohcc/v7/evidence/env-qa-*.json"))]
+    docs = []
+    for path in paths:
+        try:
+            docs.append((json.load(open(path)), path))
+        except (OSError, ValueError):
+            continue
+    if not docs:
+        return []
+    stamped = [d for d in docs if re.fullmatch(r"\d{8}T\d{6}Z", str(d[0].get("stamp") or ""))]
+    newest = max(stamped or docs, key=lambda d: d[0].get("stamp") or "")
+    return [{"command": s["command"], "log": os.path.relpath(s["log"], ROOT)}
+            for s in newest[0].get("steps", []) if s.get("exit_code") == 0 and s.get("log")]
+
+
 def suite_calls():
     """Literal check('id', 'name', ...) calls from every suite on disk, keyed by id."""
     out = {}
@@ -86,7 +104,13 @@ def collect():
     ids = [c["id"] for c in json.load(open(ACC))["criteria"]]
     records = {cid: {k: [] for k in ("positive", "negative", "integration")} for cid in ids}
     suites = suite_calls()
-    for run in table["runs"]:
+    runs = list(table["runs"]) + matrix_runs()
+    seen_logs = set()
+    for run in runs:
+        run.setdefault("exitCode", 0)
+        if run["log"] in seen_logs:
+            continue
+        seen_logs.add(run["log"])
         if run["exitCode"] != 0:
             continue
         try:

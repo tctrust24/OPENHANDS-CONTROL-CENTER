@@ -2,7 +2,7 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `69514bc1be99772a6651fbcfec756c0d28ceeb34` (tree `56bb6be85f27`) on `ohcc-v7-development`, source worktree dirty before the run: False, generated 2026-12-30T12:54:08Z.
+Tested commit `d5a66db2c34ba974bceb6e24455e69ed0544b4f6` (tree `974864221d4c`) on `ohcc-v7-development`, source worktree dirty before the run: False, generated 2026-12-30T12:55:42Z.
 
 Bound matrix run `.ohcc/v7/evidence/env-qa-20261230T124845Z.json` (51 steps, 790 assertions, 0 failed, commit `69514bc1be99772a6651fbcfec756c0d28ceeb34`).
 

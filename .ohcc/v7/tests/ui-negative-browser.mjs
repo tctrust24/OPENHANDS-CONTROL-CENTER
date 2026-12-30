@@ -224,7 +224,11 @@ try {
   await page.getByText('Рабочий обзор').waitFor({timeout: 15000});
   const homeText = await page.locator('body').innerText();
   const counters = await page.evaluate(() => [...document.querySelectorAll('.metric')].map(e => Number(e.textContent.trim())));
-  check('B07', 'the overview counters and the settings version come from the real backend, and no invented project is shown', counters.length >= 5 && counters.every(Number.isFinite) && settingsText.includes(String(health.version)) && /Репозитории/.test(homeText) && !/owner-777/.test(homeText));
+  const seededRes = await fetch(API + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData: p.toString(), action: 'v7_catalog'})});
+  const seeded = await seededRes.json();
+  const inventedRes = await fetch(API + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData: p.toString(), action: 'v7_catalog_select', projectKey: 'tctrust24/invented-project', taskId: 'a'.repeat(32), priority: 999, approved: false})});
+  const invented = await inventedRes.json();
+  check('B07', 'the overview counters and the settings version come from the real backend, an invented project is refused and no counter is built from unrelated REST rows', counters.length >= 5 && counters.every(Number.isFinite) && settingsText.includes(String(health.version)) && /Репозитории/.test(homeText) && !/owner-777/.test(homeText) && counters[0] === 0 && (seededRes.status >= 400 || Array.isArray(seeded.projects)) && !JSON.stringify(seeded).includes('owner-777') && inventedRes.status >= 400 && invented.ok === false);
 
   // F04: a backend failure produces a visible error and never a fake success.
   const failing = await browser.newPage({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});

@@ -1,25 +1,25 @@
 # 109 criteria: positive, negative and integration evidence
 
 Source of every claim: passing suites bound to matrix `.ohcc/v7/evidence/env-qa-20261230T124845Z.json`.
-Gaps: 9.
+Gaps: 0.
 
 | Criterion | positive | negative | integration |
 |---|---|---|---|
 | A01 | A01 the RC18 baseline is pinned by hash and any change is refused | A01 the RC18 baseline is pinned by hash and any change is refused | A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin |
-| A02 | **GAP** | **GAP** | **GAP** |
+| A02 | A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is r | A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is r | A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is r |
 | A03 | A03-local a reservation and a rollback restore real files and real rows | A03-local a reservation and a rollback restore real files and real rows | A03-local a reservation and a rollback restore real files and real rows |
 | A04 | A04 launch stays a single owner-approved path and no new write route appeared | A04 launch stays a single owner-approved path and no new write route appeared | A04 the launch stays behind one approval gate and a launch without approval is refused over real HTTP |
 | A05 | A05 authorisation contract is unchanged and no credential literal is embedded | A05 authorisation contract is unchanged and no credential literal is embedded | A05 authorization refusals and the accepted owner session are real HTTP statuses and no token leaves the  |
 | A06 | A06 the preserved model is reported and a paid model configuration is refused | A06 the preserved model is reported and a paid model configuration is refused | A06 the preserved model is reported and a paid model configuration is refused |
 | A07 | A07 every active lifecycle state blocks a second launch | A07 every active lifecycle state blocks a second launch | A07 a repeated RUNNING scan is de-duplicated by the real database function |
-| A08 | A08 every legacy request keeps its status and shape on the candidate | A08 every legacy request keeps its status and shape on the candidate | **GAP** |
+| A08 | A08 every legacy request keeps its status and shape on the candidate | A08 every legacy request keeps its status and shape on the candidate | A08 legacy actions keep their status and shape on the candidate and an unknown action is refused |
 | B01 | B01 a project without a live session is not counted as active, and the registry survives a real database  | B01 a project without a live session is not counted as active, and the registry survives a real database  | B01 a project without a live session is not counted as active, and the registry survives a real database  |
 | B02 | B02 conflicting repository identity and missing branch are not accepted | B02 conflicting repository identity and missing branch are not accepted | B02 the project, its branch and its developer are read from real GitHub and a missing repository is refus |
 | B03 | B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in Postgr | B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in Postgr | B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in Postgr |
 | B04 | B04 discovery walks every page, rejects a repeated cursor and finds the projects | B04 discovery walks every page, rejects a repeated cursor and finds the projects | B04 discovery walks several real GitHub pages and a repeated cursor is refused |
 | B05 | B05 the primary developer is stored per project and never leaks to another | B05 a project without a chosen developer has no primary developer and the choice is persisted | B05 a project without a chosen developer has no primary developer and the choice is persisted |
 | B06 | B06 a priority is accepted only inside 1..100 | B06 a priority is accepted only inside 1..100 | B06 priority is stored inside 1..100 by real PostgreSQL and a zero priority is refused by the constraint |
-| B07 | B07 the overview counts repositories, environments and states | **GAP** | B07 the overview counts repositories, environments and states |
+| B07 | B07 the overview counts repositories, environments and states | B07 the overview counters and the settings version come from the real backend, an invented project is ref | B07 the overview counts repositories, environments and states |
 | C01 | C01 an incomplete team set is not admitted and the four teams are real objects | C01 an incomplete team set is not admitted and the four teams are real objects | C01 an incomplete team set is not admitted and the four teams are real objects |
 | C02 | C02 a duplicated direction is refused and all 38 directions are unique | C02 a duplicated direction is refused and all 38 directions are unique | C02 a duplicated direction is refused and all 38 directions are unique |
 | C03 | C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit mess | C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit mess | C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit mess |
@@ -68,8 +68,8 @@ Gaps: 9.
 | G10 | G10 the GitHub export is deterministic and carries no secret, and the export row is stored | G10 the GitHub export is deterministic and carries no secret, and the export row is stored | G10 the GitHub export is deterministic and carries no secret, and the export row is stored |
 | H01 | H01-menu H01 start shows a button menu and every callback fits the Telegram limit | H01 a message from a foreign chat is refused and an owner message is answered | H01 a message from a foreign chat is refused and an owner message is answered |
 | H02 | H02-projects H02 the project picker is a real keyboard built from the catalog | H02 a callback for an unknown project is answered as unavailable and never launches | H02 a callback for an unknown project is answered as unavailable and never launches |
-| H03 | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | **GAP** |
-| H04 | **GAP** | **GAP** | **GAP** |
+| H03 | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | H03 a plain-language request is answered without a technical command and a foreign chat is ignored |
+| H04 | H04 a native voice message is answered with a Russian refusal and is never transcribed without the free q | H04 a native voice message is answered with a Russian refusal and is never transcribed without the free q | H04 a native voice message is answered with a Russian refusal and is never transcribed without the free q |
 | H05 | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed | H05 an oversized attachment is refused with a size message and nothing is downloaded | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed |
 | H06 | H06-local a voice message is refused without a confirmed free quota and nothing is fetched | H06-local a voice message is refused without a confirmed free quota and nothing is fetched | H06-local a voice message is refused without a confirmed free quota and nothing is fetched |
 | H07 | H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message | H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once | H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once |

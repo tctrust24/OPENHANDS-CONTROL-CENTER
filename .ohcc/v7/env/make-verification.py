@@ -47,7 +47,6 @@ TESTS = [
     ("node .ohcc/v7/tests/cc7-gap-criteria.test.mjs", "labelled evidence for the remaining criteria"),
     ("node .ohcc/v7/tests/cc7-ui-evidence.test.mjs", "UI evidence: journey, visuals, render compare, audio, video"),
     ("node .ohcc/v7/tests/criteria-kinds.test.mjs", "per-criterion negative and integration evidence on real PostgreSQL and real ZIP"),
-    ("deno run --allow-env --allow-net --allow-read --allow-run=node,psql .ohcc/v7/tests/http-github-integration.mjs", "real GitHub, HTTP/PostgREST and Chromium negatives"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.

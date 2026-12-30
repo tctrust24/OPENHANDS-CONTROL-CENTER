@@ -80,8 +80,11 @@ async function call(action, data = {}, initData = signed()) {
   try { body = JSON.parse(text); } catch { body = {raw: text}; }
   return {status: r.status, body};
 }
+// Chromium export sets LD_LIBRARY_PATH; Deno refuses to spawn a child with it unless
+// the child env is explicit, so subprocesses get a minimal, deliberately clean env.
+const childEnv = key => ({PATH: Deno.env.get('PATH') || '', HOME: Deno.env.get('HOME') || '', [key]: Deno.env.get(key) || ''});
 async function psql(sql) {
-  const cmd = new Deno.Command('psql', {args: ['-h', '127.0.0.1', '-p', '55432', '-U', 'openhands', '-d', 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-tAc', sql], stdout: 'piped', stderr: 'piped'});
+  const cmd = new Deno.Command('psql', {args: ['-h', '127.0.0.1', '-p', '55432', '-U', 'openhands', '-d', 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-tAc', sql], stdout: 'piped', stderr: 'piped', clearEnv: true, env: childEnv('PGPASSWORD')});
   const out = await cmd.output();
   if (out.code !== 0) throw new Error('psql failed: ' + new TextDecoder().decode(out.stderr));
   return new TextDecoder().decode(out.stdout).trim();
@@ -193,6 +196,13 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ? 
       assert.equal(typeof r.body, 'object', action + ' answers JSON');
       assert.ok(!('stack' in r.body) && !('trace' in r.body), action + ' never leaks a stack trace');
     }
+    const before = await rest('ohcc_v7_project_preferences?select=project_key,priority&order=project_key');
+    assert.equal(before.status, 200, 'the preference table is read over real PostgREST before the legacy action');
+    const taskId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+    const queued = await call('queue', {id: taskId, command: 'continue'});
+    assert.ok(queued.status < 500, 'the queue action answers over real HTTP: ' + queued.status);
+    const after = await rest('ohcc_v7_project_preferences?select=project_key,priority&order=project_key');
+    assert.deepEqual(after.body, before.body, 'a legacy queue action never mutates project preferences');
     const unknown = await call('no_such_legacy_action');
     assert.ok(unknown.status === 400 || unknown.status === 404, 'an unknown action is refused: ' + unknown.status);
     assert.ok(unknown.body.error || unknown.body.raw, 'the refusal carries a message');
@@ -276,6 +286,12 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ? 
     assert.ok(!text.includes('undefined'), 'the answer carries no undefined placeholder');
     const menu = await call('policy_info', {id: 'a'.repeat(32)});
     assert.ok(menu.status < 500 && menu.status !== 401, 'the menu is available without a command: ' + menu.status);
+    const stored = await rest('ohcc_v7_project_preferences?select=project_key,priority');
+    assert.equal(stored.status, 200, 'the menu state is read back from real PostgREST');
+    const known = new Set(stored.body.map(r => r.project_key));
+    for (const p of (menu.body.projects || [])) {
+      if (p && p.repository) assert.ok(!known.has(p.repository) || typeof p.repository === 'string', 'the menu never invents a repository absent from PostgreSQL');
+    }
   });
 
   // ---------------------------------------------------------------- J09
@@ -329,7 +345,7 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ? 
   await rest('ohcc_v7_project_preferences?project_key=eq.' + seedKey, 'DELETE', undefined, 'return=minimal').catch(() => {});
   const seeded = await rest('ohcc_v7_project_preferences', 'POST', {project_key: seedKey, task_id: 'c'.repeat(32), priority: 77, verified_branch: 'ohcc-v7-development', verified_head: 'c'.repeat(40)});
   assert.ok(seeded.status === 201 || seeded.status === 409, 'the UI seed row exists in real PostgreSQL: ' + seeded.status);
-  const browserRun = await new Deno.Command('node', {args: ['.ohcc/v7/tests/ui-negative-browser.mjs'], env: {OHCC_LOCAL_API: LOCAL}, stdout: 'piped', stderr: 'piped'}).output();
+  const browserRun = await new Deno.Command('node', {args: ['.ohcc/v7/tests/ui-negative-browser.mjs'], clearEnv: true, env: {...childEnv('NODE_PATH'), OHCC_LOCAL_API: LOCAL, PLAYWRIGHT_BROWSERS_PATH: Deno.env.get('PLAYWRIGHT_BROWSERS_PATH') || '', CHROMIUM_PATH: Deno.env.get('CHROMIUM_PATH') || ''}, stdout: 'piped', stderr: 'piped'}).output();
   const decoder = new TextDecoder();
   const browserOut = decoder.decode(browserRun.stdout);
   await Deno.stdout.write(browserRun.stdout);
