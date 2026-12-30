@@ -1,0 +1,467 @@
+=== catalog.test.mjs exit=0 ===
+[{"name":"group","ok":true},{"name":"unknown","ok":true},{"name":"numeric ID rejected","ok":true},{"name":"conflict","ok":true},{"name":"primary","ok":true},{"name":"no implicit primary","ok":true},{"name":"active conflict","ok":true},{"name":"model conflict flagged","ok":true},{"name":"one model is not a conflict","ok":true},{"name":"developer conflict flagged","ok":true},{"name":"dedup","ok":true},{"name":"pagination","ok":true},{"name":"selection","ok":true},{"name":"cursor loop","ok":true},{"name":"page limit","ok":true},{"name":"false cursor","ok":true},{"name":"foreign selection","ok":true},{"name":"invalid priority","ok":true},{"name":"fractional priority","ok":true},{"name":"archived primary rejected","ok":true},{"name":"changed branch clears primary","ok":true},{"name":"identity conflict unresolved","ok":true},{"name":"archived selection","ok":true},{"name":"zero priority","ok":true},{"name":"max RC18 priority","ok":true}]
+
+=== criteria-logic.test.mjs exit=0 ===
+PASS B01 catalog separates active, paused and archived sessions per project
+PASS B02 conflicting repository identity and missing branch are not accepted
+PASS B03 a report without plan hash, build and QA evidence is never bound
+PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects
+PASS D01 the report carries the developer answer itself, not only a status
+PASS D02 the last session result and its summary are shown
+PASS D03 the stop reason is carried and the next action follows the state
+PASS D04 errors and blockers survive into the report and a build failure degrades honestly
+PASS D05 every session page is read and persisted before the next cursor is used
+PASS D06 recovery resumes from the durable checkpoint instead of restarting
+PASS D07 delivery state is separate from execution state
+PASS D08 stage, plan hash and tested commit are kept and the version is not substituted
+PASS E02 every report label and next action is Russian
+PASS E03 test results are shown, and unverified results are not invented
+PASS E05 readiness change is reported as a delta on the same plan only
+PASS E06 the next action is derived from the actual state
+PASS E07 the full source answer is preserved while credentials are removed
+PASS E08 panel and message use one field table
+PASS F01 the five preparation stages are ordered and the first incomplete one is next
+PASS F02 completed and remaining tasks are separated per stage
+PASS F03 function readiness is grouped by kind and stage
+PASS F08 unverified claims never count as readiness
+PASS F10 publication readiness is a separate state and fails closed
+PASS E01 a stop produces the report and the delivery attempt without a manual step
+PASS B02 the developer of every session is read from the provider and conflicts are flagged
+PASS A06 the model of every session is preserved read-only and never defaulted
+{"criteria":26,"ids":["B01","B02","B03","B04","D01","D02","D03","D04","D05","D06","D07","D08","E02","E03","E05","E06","E07","E08","F01","F02","F03","F08","F10","E01","A06"]}
+
+=== criteria-handler.test.mjs exit=0 ===
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A08 every legacy request keeps its status and shape on the candidate
+PASS A05 authorisation contract is unchanged and no credential literal is embedded
+PASS A04 launch stays a single owner-approved path and no new write route appeared
+{"criteria":3,"ids":["A08","A05","A04"]}
+
+=== controller-criteria.test.mjs exit=0 ===
+PASS I01 a finished phase advances to the next one without waiting an hour
+PASS I02 the team is chosen from the criterion block, not from a person
+PASS I03 an instruction can be addressed to a single criterion
+PASS I06 contradicting claims for one commit are detected deterministically
+PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan
+PASS I08 LOCKS and STOP-GATE stop every production action
+PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated
+PASS I10 the controller runs without any external AI
+PASS I04 a free-AI step is refused until the quota is confirmed
+{"criteria":9,"ids":["I01","I02","I03","I06","I07","I08","I09","I10","I04"]}
+
+=== diagnostics-criteria.test.mjs exit=0 ===
+PASS L01 every failure lands in one bounded redacted journal entry
+PASS L02 model authorisation failures are separated from owner authorisation
+PASS L03 quota and resource limits are classified and never invented
+PASS L04 connection health distinguishes failure from an unchecked connection
+PASS L05 cost is not observable without a confirmed API and is never zero-filled
+PASS L06 the analyzer stays closed until a free quota is confirmed
+PASS L07 a single confirmed profile is required and any fallback is refused
+PASS L08 every diagnostic code carries one Russian recommendation
+{"criteria":8,"ids":["L01","L02","L03","L04","L05","L06","L07","L08"]}
+
+=== builds-criteria.test.mjs exit=0 ===
+PASS K01 a build section entry is produced from a real archive
+PASS K02 the archive is current: it carries the tested commit and a version
+PASS K03 the build is bound to the tested version, its exact revision and its report
+PASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught
+PASS K05 TEST and STORE are separate channels and an unknown channel is refused
+PASS K06 the version history is newest first without duplicates
+PASS K07 the panel download link is stable and channel specific
+PASS K08 Telegram delivery is blocked without an authorised recipient
+{"criteria":8,"ids":["K01","K02","K03","K04","K05","K06","K07","K08"]}
+
+=== chat-criteria.test.mjs exit=0 ===
+PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit
+PASS H02-projects H02 the project picker is a real keyboard built from the catalog
+PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked
+PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation
+PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button
+PASS H03c-launch-expired H03 an expired confirmation token cannot launch
+PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed
+PASS H05b-attachment-limits H05 an oversized or empty document is refused before download
+PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message
+PASS H08-report-file H08 the report is shown in chat and can be sent as a document
+PASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely
+{"criteria":6,"ids":["H01","H02","H03","H05","H07","H08"],"checks":["H01-menu","H02-projects","H02b-projects-empty","H03-launch-two-step","H03b-launch-refused","H03c-launch-expired","H05-attachment","H05b-attachment-limits","H07-confirm-and-edit","H08-report-file","H-guards"]}
+
+=== ai-adapter.test.mjs exit=0 ===
+PASS I04 the offline analyser needs no key, no network and is deterministic
+PASS I05 an answer is analysed for contradictions, unsupported claims and blockers
+PASS I06 a claim with a real log is accepted and an empty claim is not
+PASS I10 the product works with no external AI at all
+PASS L06 a missing key, a missing model and a paid configuration are refused
+PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out
+{"live":"NOT_RUN","reason":"no external endpoint configured; offline analyser is the product default"}
+{"criteria":6,"ids":["I04","I05","I06","I10","L06","L07"],"checks":["I04","I05","I06","I10","L06","L07"]}
+
+=== teams-criteria.test.mjs exit=0 ===
+PASS C01 four complex teams exist, each with a role, outputs and owned criteria
+PASS C02 38 engineering directions are present, unique and owned
+PASS C03 the GitHub standard accepts a good change and refuses a bad one
+PASS C04 control logic exists before design and does not depend on it
+PASS C08 each stage and each criterion carries its own task and team
+PASS C09 specialised criteria are routed to specialised teams, never to one generic owner
+PASS C10 the admission gate admits only a complete package and names every gap
+{"criteria":7,"ids":["C01","C02","C03","C04","C08","C09","C10"]}
+
+=== redaction.test.mjs exit=0 ===
+{"cases":27,"redactions":[{"name":"assignment","count":2},{"name":"bearer","count":1},{"name":"github_token","count":1},{"name":"openai_key","count":1},{"name":"slack_token","count":1},{"name":"aws_key","count":1},{"name":"jwt","count":1},{"name":"telegram_bot","count":1},{"name":"dsn","count":1},{"name":"url_credentials","count":1}],"chars":406}
+
+=== report-binding.test.mjs exit=0 ===
+{"cases":31,"rawChars":19648,"state":"UNVERIFIED"}
+
+=== queue.test.mjs exit=0 ===
+PASS three owner decisions only
+PASS unknown decision is refused
+PASS decision without owner attestation is refused
+PASS decision without attempt id is refused
+PASS malformed attempt id is refused
+PASS retry on a fresh reservation is refused (blind resend impossible)
+PASS retry without absence attestation is refused
+PASS retry without proven dead worker is refused
+PASS retry without claim timestamp is refused
+PASS retry after lease, absence and dead worker is accepted
+PASS confirm sent needs no lease
+PASS abandon needs no lease
+PASS lease boundary is fifteen minutes
+PASS only SENDING rows need an owner decision
+PASS stale SENDING is flagged, fresh is not
+PASS view reports the stale count
+PASS view carries the attempt id and claim count
+PASS view marks an active lease
+PASS view keeps the task id for the owner panel
+PASS missing claim timestamp never looks fresh
+PASS missing claim timestamp is treated as an active lease
+PASS empty queue needs no decision
+{"cases":22}
+
+=== version-manifest.test.mjs exit=0 ===
+PASS valid manifest is accepted
+PASS json string input is accepted
+PASS wrong schema is refused
+PASS non semver version is refused
+PASS missing project is refused
+PASS unknown field is refused
+PASS unknown build policy is refused
+PASS secret marker is refused
+PASS array is refused
+PASS repository manifest validates
+PASS repository manifest keeps the tested-commit policy
+PASS repository manifest names this project
+{"cases":12}
+
+=== readiness.test.mjs exit=0 ===
+[
+  [ 'full verified owner approval', true ],
+  [ 'stale', true ],
+  [ 'unapproved denominator', true ],
+  [ 'self acceptance', true ],
+  [ 'no proof', true ],
+  [ 'unattested review', true ],
+  [ 'foreign reviewer', true ],
+  [ 'modified artifact', true ],
+  [ 'regression', true ],
+  [ 'duplicate evidence', true ],
+  [ 'stage counts', true ],
+  [ 'changed denominator', true ],
+  [ 'changed plan hash', true ],
+  [ 'failed review overrides claim', true ],
+  [ 'prototype-like stage safe', true ],
+  [ 'F05 visual evidence tracked separately', true ],
+  [ 'F05 missing visual evidence fails closed', true ],
+  [ 'F10 publication default deny', true ],
+  [ 'F10 missing release review blocks publication', true ],
+  [ 'F10 publication state is distinct', true ]
+]
+
+=== monitor-readiness-api.test.mjs exit=0 ===
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+PASS P03 stop report verified through owner-attested QA
+PASS P03 reviewed FAIL blocks verification
+PASS P03 contradictory reviews are rejected
+PASS P03 digest that does not match the file is rejected
+PASS P03 unknown criterion review is rejected
+PASS P03 version must come from the tested commit bytes
+PASS P03 monitor report carries the QA state
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+CONTROLLER PASS E07 long answer preserves tail and redacts credentials
+CONTROLLER PASS E07 monitor stores and sends full redacted answer with panel parity
+CONTROLLER PASS E07 explicit cap and safe tail marker
+CONTROLLER PASS F08 conflicting PASS/FAIL cannot be counted as accepted
+CONTROLLER PASS D08 independently reviewed other valid stage does not invalidate current stage
+CONTROLLER PASS D08 complete 109-criterion stage verifies without hidden 50-row cutoff
+CONTROLLER PASS F08 server row ceiling never gives a false PASS
+{"controllerPasses":7,"controllerFailures":0,"scope":"actual handler via Node shim, upstreams simulated"}
+FENCE PASS queue list exposes taskId attemptId and lease state
+FENCE PASS fresh SENDING cannot be retried from the API
+FENCE PASS stale attempt id is refused by the API
+FENCE PASS owner confirm closes the reservation and reports ok
+FENCE PASS decision on a closed report returns ok false
+FENCE PASS missing stop id and missing attestation are refused
+{"fencePasses":6,"fenceFailures":0}
+
+=== controller-active-guard.test.mjs exit=0 ===
+PASS RUNNING quick preview never starts
+PASS RUNNING approved quick launch never sends
+PASS STARTING quick preview never starts
+PASS STARTING approved quick launch never sends
+PASS WAITING_FOR_CONFIRMATION quick preview never starts
+PASS WAITING_FOR_CONFIRMATION approved quick launch never sends
+PASS AWAITING_CONFIRMATION quick preview never starts
+PASS AWAITING_CONFIRMATION approved quick launch never sends
+PASS double click with pending journal returns duplicate, not new operation
+PASS foreign signed owner cannot preview/launch
+PASS absence of explicit owner confirmation never sends
+PASS waiting confirmation displayed as an active session
+PASS conflicting model for same identity is unresolved
+PASS conflicting developer for same identity is unresolved
+{"passed":14,"scope":"exact latest candidate handler, Node Deno shim, synthetic read-only upstreams, zero external writes even with write flag enabled"}
+
+=== history-secret-projection.test.mjs exit=0 ===
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+PASS P03 stop report verified through owner-attested QA
+PASS P03 reviewed FAIL blocks verification
+PASS P03 contradictory reviews are rejected
+PASS P03 digest that does not match the file is rejected
+PASS P03 unknown criterion review is rejected
+PASS P03 version must come from the tested commit bytes
+PASS P03 monitor report carries the QA state
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+CONTROLLER PASS E07 long answer preserves tail and redacts credentials
+CONTROLLER PASS E07 monitor stores and sends full redacted answer with panel parity
+CONTROLLER PASS E07 explicit cap and safe tail marker
+CONTROLLER PASS F08 conflicting PASS/FAIL cannot be counted as accepted
+CONTROLLER PASS D08 independently reviewed other valid stage does not invalidate current stage
+CONTROLLER PASS D08 complete 109-criterion stage verifies without hidden 50-row cutoff
+CONTROLLER PASS F08 server row ceiling never gives a false PASS
+{"controllerPasses":7,"controllerFailures":0,"scope":"actual handler via Node shim, upstreams simulated"}
+FENCE PASS queue list exposes taskId attemptId and lease state
+FENCE PASS fresh SENDING cannot be retried from the API
+FENCE PASS stale attempt id is refused by the API
+FENCE PASS owner confirm closes the reservation and reports ok
+FENCE PASS decision on a closed report returns ok false
+FENCE PASS missing stop id and missing attestation are refused
+{"fencePasses":6,"fenceFailures":0}
+SAFETY PASS legacy history API masks credential-bearing free text
+SAFETY PASS public projection does not mutate prior immutable event payload
+{"safetyPass":2,"safetyFail":0}
+
+=== ohcc-version-fallback.test.mjs exit=0 ===
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+PASS P03 stop report verified through owner-attested QA
+PASS P03 reviewed FAIL blocks verification
+PASS P03 contradictory reviews are rejected
+PASS P03 digest that does not match the file is rejected
+PASS P03 unknown criterion review is rejected
+PASS P03 version must come from the tested commit bytes
+PASS P03 monitor report carries the QA state
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+CONTROLLER PASS E07 long answer preserves tail and redacts credentials
+CONTROLLER PASS E07 monitor stores and sends full redacted answer with panel parity
+CONTROLLER PASS E07 explicit cap and safe tail marker
+CONTROLLER PASS F08 conflicting PASS/FAIL cannot be counted as accepted
+CONTROLLER PASS D08 independently reviewed other valid stage does not invalidate current stage
+CONTROLLER PASS D08 complete 109-criterion stage verifies without hidden 50-row cutoff
+CONTROLLER PASS F08 server row ceiling never gives a false PASS
+{"controllerPasses":7,"controllerFailures":0,"scope":"actual handler via Node shim, upstreams simulated"}
+FENCE PASS queue list exposes taskId attemptId and lease state
+FENCE PASS fresh SENDING cannot be retried from the API
+FENCE PASS stale attempt id is refused by the API
+FENCE PASS owner confirm closes the reservation and reports ok
+FENCE PASS decision on a closed report returns ok false
+FENCE PASS missing stop id and missing attestation are refused
+{"fencePasses":6,"fenceFailures":0}
+MANIFEST PASS OHCC dedicated manifest at exact tested commit verifies
+MANIFEST PASS wrong project cannot verify
+MANIFEST PASS wrong declared version cannot verify
+MANIFEST PASS missing manifest cannot verify
+MANIFEST PASS existing mismatched package version cannot fall back
+MANIFEST PASS existing package version remains authoritative
+{"manifestPass":6,"manifestFail":0}
+
+=== stop-scan-resume.test.mjs exit=0 ===
+PASS bounded first scan commits only eight 50-event pages
+PASS failure resumes from committed cursor without resetting to page one
+PASS failed transaction advances neither events nor cursor
+PASS 3000-event history completes beyond former 2500 cap
+PASS finished scan never sends twice
+PASS repeated provider cursor fails closed
+PASS foreign event rejected
+PASS foreign persisted scan rejected
+{"cases":8}
+
+=== readiness-phase.test.mjs exit=0 ===
+PASS 109 denominator and exact status counts
+PASS identical stage labels split by explicit phases
+PASS legacy criteria remain unclassified, not inferred
+PASS old plan signature is unchanged
+PASS phase changes invalidate historical comparison
+PASS bad phase types rejected
+PASS prototype-like phase and stage safe
+PASS unapproved claims never become accepted
+{"passed":8}
+
+=== zip-matrix-binding.test.mjs exit=0 ===
+22 PASS
+
+=== panel-parity.test.mjs exit=0 ===
+{"cases":10,"fields":24,"chars":1057}
+
+=== provider-mapping.test.mjs exit=0 ===
+{"cases":12,"sessions":6,"projects":2}
+
+=== handler-isolated.test.mjs exit=0 ===
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS RC18 health
+PASS RC18 owner HMAC
+PASS RC18 missing auth
+PASS RC18 foreign owner
+PASS RC18 stale auth
+PASS RC18 tampered auth
+PASS RC18 duplicate auth fields
+PASS RC18 foreign origin
+PASS RC18 rejected webhook
+PASS RC18 create/stop forbidden
+PASS RC18 no upstream calls
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS v7 health
+PASS v7 owner HMAC
+PASS v7 missing auth
+PASS v7 foreign owner
+PASS v7 stale auth
+PASS v7 tampered auth
+PASS v7 duplicate auth fields
+PASS v7 foreign origin
+PASS v7 rejected webhook
+PASS v7 create/stop forbidden
+PASS v7 no upstream calls
+PASS v7 webhook sends the button menu to the owner
+PASS v7 webhook ignores a foreign chat without any call
+PASS v7 webhook rejects a wrong secret
+PASS v7 feature flags default off
+PASS v7 paginated catalog reads both sessions
+PASS v7 selection needs owner confirmation
+PASS v7 selection fails without GitHub evidence
+PASS v7 selection persists and is returned by API
+PASS v7 archived session cannot remain primary or be selected
+PASS v7 changed branch invalidates saved primary
+PASS v7 conflicting repo identity is unresolved
+PASS v7 priority bounds reject zero and 101
+PASS only synthetic preference write allowed
+PASS restore exact RC18 source and re-import handler
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS restored RC18 health
+PASS restored RC18 owner HMAC
+PASS restored RC18 missing auth
+PASS restored RC18 foreign owner
+PASS restored RC18 stale auth
+PASS restored RC18 tampered auth
+PASS restored RC18 duplicate auth fields
+PASS restored RC18 foreign origin
+PASS restored RC18 rejected webhook
+PASS restored RC18 create/stop forbidden
+PASS restored RC18 no upstream calls
+PASS restored RC18 does not expose v7 routes
+{"passed":48,"scope":"exact handler with synthetic Deno and upstreams; not production, Deno or PostgreSQL acceptance"}
+
+=== cc7-nine-fixes.test.mjs exit=0 ===
+PASS QA-001P a fully bound report is still verified after the session rule tightened
+PASS QA-002P the real package is admitted and every substitution is refused
+PASS QA-007P a confirmed amount is reported and every unusable value stays unobserved
+PASS QA-004P a build is accepted only from the fix commit or from a server-proven descendant
+PASS QA-005P Telegram accepts only a real checksum and a confirmed recipient
+PASS QA-006P a real deflated archive unpacks with per-file CRC32 and SHA256
+PASS QA-012 a stored archive is unpacked without decompression and a directory entry is skipped
+PASS QA-013 traversal, absolute and backslash names are refused before any write
+PASS QA-014 duplicates, encrypted flags and unsupported methods are refused
+PASS QA-015 a wrong CRC32, a wrong length and a bomb ratio are refused
+PASS QA-016 a manifest entry is re-verified file by file, and a swapped file is caught
+PASS QA-017 an archive must come from exactly the tested revision; no other head is accepted
+PASS QA-020 the handler path for a build refuses a foreign repository and an unproven descendant
+PASS QA-010 ancestry is decided from the provider answer, never from the caller
+PASS QA-011 the proven branch list comes only from the provider and drops other commits
+PASS QA-018 the claimed branch and the proven branch are compared, never substituted
+NOT_RUN QA-019 no GitHub token in this sandbox
+{"criteria":16,"ids":["QA-001P","QA-002P","QA-007P","QA-004P","QA-005P","QA-006P","QA-012","QA-013","QA-014","QA-015","QA-016","QA-017","QA-020","QA-010","QA-011","QA-018"]}
+
+=== independent-nine-regressions.test.mjs exit=0 ===
+PASS QA-001
+PASS QA-002
+PASS QA-003
+PASS QA-007
+PASS QA-008
+PASS QA-009
+PASS QA-004
+PASS QA-005
+PASS QA-006
+
+=== owner-zip-integrity.test.mjs exit=0 ===
+PASS K04 real complete manifest and archive
+PASS K04 corrupt archive refused
+PASS K04/G09 omitted file with recomputed source digest refused
+PASS K04 wrong manifest count refused
+PASS K04 incomplete manifest refused
+PASS K04 Unix symbolic link refused
+PASS K04 inflate stops at forged output size
+
+=== owner-build-http.test.mjs exit=0 ===
+PASS G01/G02 creates defect from panel without caller reporter; authenticated owner persisted
+PASS G09 cannot include OPEN or unauthorized owner
+PASS G08 durable assigned/fixed/verified transitions
+PASS K03 actual published bytes and source pins preview via real handler HTTP
+PASS G09 no separate artifact commit
+PASS K03 wrong source SHA
+PASS K03 wrong version
+PASS K03 wrong artifact SHA
+PASS K03 missing manifest
+PASS K03 corrupted actual ZIP
+PASS K03 forged source blob pin
+PASS K03 truncated source tree
+PASS G09 ancestry refusal
+PASS K03 real stale published artifact at eef37e1 refused
+PASS G09 no false success on zero-row compare-and-swap
+PASS G09 actual ZIP inclusion persists complete identities through HTTP and SQL
+PASS G09 IN_BUILD survives handler+database restart
+PASS G10 close and reopen preserve history, clear build binding
+{"passed":18,"scope":"actual handler via loopback HTTP; durable SQLite across process restart; actual ZIP and live GitHub tree/compare captures; upstream replay; not native Deno/PostgREST/PostgreSQL or final owner PASS"}

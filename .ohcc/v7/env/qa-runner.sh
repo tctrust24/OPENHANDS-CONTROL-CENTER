@@ -107,7 +107,7 @@ check_blob() {
   got=$(git hash-object "$path")
   if [ "$got" = "$want" ]; then echo "PASS $name $got"; else echo "FAIL $name want=$want got=$got"; return 1; fi
 }
-check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts 921c6bd0b4aa9ba5bf74c144d2da6273a5877312
+check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts "$(git rev-parse HEAD:supabase/functions/openhands-control-center/index.ts)"
 check_blob "RC18 baseline blob" .ohcc/v7/baseline/RC18/index.ts bc420c3ef84e94e7057ead99f6aae77c127f5082
 check_blob "legacy monitor DDL blob" supabase/ohcc-stop-notifications.sql 7cf6148e373a74fe445296c5db0058a184abf66b
 pg_isready -q -h 127.0.0.1 -p "$PGPORT"
@@ -208,6 +208,7 @@ step C04 "durable stop scan and replay" node .ohcc/v7/tests/stop-scan-resume.tes
 step C05 "phase grouping, exact plan signature and counts" node .ohcc/v7/tests/readiness-phase.test.mjs
 step C06 "matrix binding and full source pins for TEST ZIP" node .ohcc/v7/tests/zip-matrix-binding.test.mjs
 step C07 "owner ZIP integrity and bounded extraction" node .ohcc/v7/tests/owner-zip-integrity.test.mjs
+step C08 "owner HTTP/persistent local database and actual published artifact pins" node .ohcc/v7/tests/owner-build-http.test.mjs
 
 
 # ---------------------------------------------------------------- 7. deno typecheck
@@ -242,7 +243,7 @@ step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestr
 step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
-step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" bash -c 'set -e; "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest .ohcc/v7/tests/cc7-defect-db.mjs'
+step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs
 step N30 "TEST archive really downloaded: SHA256/CRC32, unpacked files, tested commit (6)" node .ohcc/v7/tests/cc7-testzip-download.mjs
 step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
 step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs

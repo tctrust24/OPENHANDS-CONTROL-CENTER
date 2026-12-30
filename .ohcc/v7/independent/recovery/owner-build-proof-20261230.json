@@ -1,0 +1,189 @@
+{
+  "sourceParent": "cbb6ba48f0fef138ef6559977a979482f90e6094",
+  "time": "2026-12-30T17:59:50.081633+00:00",
+  "observedOpenHands": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "priorTask": "stopped",
+    "priorSandbox": "PAUSED",
+    "dispatch": "not sent: sandbox still starting",
+    "subsequentSandbox": "ERROR",
+    "ui": "El sandbox de esta conversación encontró un error. El historial anterior es de solo lectura.",
+    "newTaskCreated": false
+  },
+  "actualBuild": {
+    "testedCommit": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+    "artifactCommit": "7bcd61d6daccad426cdcc1625b4104a4f092ff36",
+    "staleHead": "eef37e16825e22fd1ec3781c96f19a6b55f6d7f8",
+    "sha256": "219d02ce62394536d3afa8260847cbb97037fb1a99bce2b1e4ec6efa25d422b7",
+    "sourceSha256": "4482b559e38a392f75f95dd2428b5f6a43031e395ba7c6b5a758cc05f5a9234d",
+    "crc32": 3133898772,
+    "files": 45,
+    "staleRefusal": "PUBLISHED_SOURCE_DRIFT:supabase/functions/openhands-control-center/index.ts",
+    "pins": ".ohcc/v7/tests/fixtures/cc7-published-build-pins.json"
+  },
+  "changedBlobPins": {
+    "supabase/functions/openhands-control-center/index.ts": "16196085c8d75dd78d7b1fe85b6409ed479f5459",
+    "supabase/functions/openhands-control-center/v7/builds.mjs": "e57cdafad88dd7d789b70e1867c272c5f0d3a0c1",
+    "supabase/functions/openhands-control-center/v7/build-proof.mjs": "c52538c85a57a0d28763819576899f4b9d6713b6",
+    "supabase/ohcc-v7-defects.sql": "060ecc62e31df85d032c23fdcf3b7091e0f7e93c",
+    "index.html": "9576dc8dff7f65d35d42bee51b5ae485b004ba58",
+    ".ohcc/v7/tests/owner-build-http.test.mjs": "733352be78410964ae646d0299db607280202512",
+    ".ohcc/v7/tests/fixtures/cc7-published-build-pins.json": "d874d38927972c509515466edd6afe7f2e346197",
+    ".ohcc/v7/tests/cc7-defect-db.mjs": "8f66646da5eed1a132306825c59b8339f416a485",
+    ".ohcc/v7/env/qa-runner.sh": "3feb16e3c3746b1036b5d81c1e6e99d7e366e55e"
+  },
+  "tests": [
+    {
+      "test": "catalog.test.mjs",
+      "exitCode": 0,
+      "sha256": "d75ba0ee85fe4ff63d6431f96db63505e6eafde0e0b7b7987ff7dec63f125ddb"
+    },
+    {
+      "test": "criteria-logic.test.mjs",
+      "exitCode": 0,
+      "sha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+    },
+    {
+      "test": "criteria-handler.test.mjs",
+      "exitCode": 0,
+      "sha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
+    },
+    {
+      "test": "controller-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
+    },
+    {
+      "test": "diagnostics-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+    },
+    {
+      "test": "builds-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
+    },
+    {
+      "test": "chat-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+    },
+    {
+      "test": "ai-adapter.test.mjs",
+      "exitCode": 0,
+      "sha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
+    },
+    {
+      "test": "teams-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
+    },
+    {
+      "test": "redaction.test.mjs",
+      "exitCode": 0,
+      "sha256": "23ac0b3519b6b625d380c4f2c28fa2bf35c8789d3de3c9afd529bd3a28e715da"
+    },
+    {
+      "test": "report-binding.test.mjs",
+      "exitCode": 0,
+      "sha256": "d008f9f81bf3a83c234e3c1fea5af9bca4c41726d6f445df1b395a3f335d45a8"
+    },
+    {
+      "test": "queue.test.mjs",
+      "exitCode": 0,
+      "sha256": "14d3cbad3867f56cb62002296b1cfb36ca736433d88e47f441facab5324530cd"
+    },
+    {
+      "test": "version-manifest.test.mjs",
+      "exitCode": 0,
+      "sha256": "b39dcdb770d9bfec57b434b6a2a060d9c0b09b16e690766d1e273ccd73956326"
+    },
+    {
+      "test": "readiness.test.mjs",
+      "exitCode": 0,
+      "sha256": "3958c9469134b1927ae799d2f8d852cfcf5bdb53e58753f2693066d65b7105a8"
+    },
+    {
+      "test": "monitor-readiness-api.test.mjs",
+      "exitCode": 0,
+      "sha256": "d289041a5770652ccb1ad9f8b06c040482d5a2f68dda82f2f56f5e73deb6d77f"
+    },
+    {
+      "test": "controller-active-guard.test.mjs",
+      "exitCode": 0,
+      "sha256": "9feac7f7af9ab1509bcfe8d41ff9fba0d3e99b23d60c200c478592775f2d2a15"
+    },
+    {
+      "test": "history-secret-projection.test.mjs",
+      "exitCode": 0,
+      "sha256": "fa7ee1b04090ca24c65ed3156e262fbabf396b2416a1e453e9bc8eb75ab72564"
+    },
+    {
+      "test": "ohcc-version-fallback.test.mjs",
+      "exitCode": 0,
+      "sha256": "3140f4dd128c4aa3b2bffb3f01a708f71d9a3bd33df0885d45c8cd42eff3e489"
+    },
+    {
+      "test": "stop-scan-resume.test.mjs",
+      "exitCode": 0,
+      "sha256": "4e4b0b8120f77c423957d4ae03cf620873c019412f60065569abde5f385f5c4e"
+    },
+    {
+      "test": "readiness-phase.test.mjs",
+      "exitCode": 0,
+      "sha256": "e20b25d3e27955e9c525bcb8e7bb5814bcc25f6bf4b8de0780ecab716dd4de55"
+    },
+    {
+      "test": "zip-matrix-binding.test.mjs",
+      "exitCode": 0,
+      "sha256": "a3128a28fbeb4eb64c4f0f71a705e44fbe7f47a6d50b8df3503a85202b54c9a5"
+    },
+    {
+      "test": "panel-parity.test.mjs",
+      "exitCode": 0,
+      "sha256": "1b90dc4ee21d73f1a05e406f95733447e9b285828b6b3ae07a4fd69a6e4da52d"
+    },
+    {
+      "test": "provider-mapping.test.mjs",
+      "exitCode": 0,
+      "sha256": "04338729b6271d7a2ec8415ccef4bd375d4a76da809b6600363ab7e8508ab94e"
+    },
+    {
+      "test": "handler-isolated.test.mjs",
+      "exitCode": 0,
+      "sha256": "28375ba08bc28e40349647b8dc6a128a7b6fe55307e5bc56be55ab0769959a27"
+    },
+    {
+      "test": "cc7-nine-fixes.test.mjs",
+      "exitCode": 0,
+      "sha256": "bb3f3016a5002874f9678cda136cbdc802a0f1b8837dacc8f322b1134948f8c1"
+    },
+    {
+      "test": "independent-nine-regressions.test.mjs",
+      "exitCode": 0,
+      "sha256": "8bf89bee77e233646bb270bd41458e77b1b86f047f9c5b77f1c80ee96aa996d3"
+    },
+    {
+      "test": "owner-zip-integrity.test.mjs",
+      "exitCode": 0,
+      "sha256": "538575d5ff0ffea472f5d585e39057501eda2bd41b00d160f3b964590042e94a"
+    },
+    {
+      "test": "owner-build-http.test.mjs",
+      "exitCode": 0,
+      "sha256": "c7e819241b6a94eb5e025ce58595e3ccb95b6278662136ab47d33741ab88bf78"
+    }
+  ],
+  "passingSuites": 28,
+  "httpIntegrationChecks": 18,
+  "scope": "Actual HTTP handler in Node TS, actual published ZIP and exact GitHub tree/compare captures, persistent SQLite test adapter survives worker restart. GitHub/OpenHands provider replay; native Deno/PostgreSQL/PostgREST/Chromium not executed here. PostgreSQL suite updated but requires actual native environment. No full criterion PASS claimed.",
+  "logPath": ".ohcc/v7/independent/recovery/owner-build-proof-20261230.log",
+  "logSha256": "3c5a6754a23a939b4279aeaa54d6dae89d2a31904110bc610fe8ce42f816cda2",
+  "fixed": [
+    "Separate tested source commit / artifact publication commit; actual source-tree bytes and version; stale build refusal",
+    "Dedicated bounded GitHub blob archive reader up to 8 MiB; cryptographic Git object, ZIP, SHA256, CRC32 and per-file proof",
+    "Panel now previews verified TEST artifact and pins actual SHA rather than fix SHA as artifact",
+    "Authenticated defect reporter; optimistic CAS and persisted proof; strict SQL build proof constraint staged only"
+  ],
+  "stopGate": "RC18; production/main/models/keys unchanged; zero paid resources"
+}

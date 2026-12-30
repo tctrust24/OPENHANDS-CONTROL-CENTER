@@ -385,13 +385,17 @@
       "id": "G01",
       "requirement": "Общий раздел дефектов",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "G02",
       "requirement": "Реестр проекта",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "G03",
@@ -427,19 +431,25 @@
       "id": "G08",
       "requirement": "Исправление и повторное QA",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "G09",
       "requirement": "Подтверждение включения в сборку",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "G10",
       "requirement": "История закрытия и повторного открытия",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "H01",
@@ -649,7 +659,9 @@
       "id": "K03",
       "requirement": "Связь с протестированной версией",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+      ]
     },
     {
       "id": "K04",

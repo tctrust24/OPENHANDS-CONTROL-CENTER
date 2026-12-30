@@ -99,15 +99,24 @@ function newDefect(){
  modalShow(heading("Новый дефект"),caption("Номер присвоит реестр проекта "+defectRepo+"."),t,s2,k,dsc,btn("Сохранить",async()=>{try{await api("v7_defects",{projectKey:defectRepo,op:"create",title:t.value,severity:s2.value,kind:k.value,description:dsc.value});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}},"primary full"),btn("Отмена",closeModal,"secondary full"));
 }
 function defectDialog(d){
+ const selectedRepo=defectRepo;
  const box=el("div","stack");
  append(box,title(d.number+" · "+d.title),caption((ST[d.state]||d.state)+" · "+(SEV[d.severity]||d.severity)+" · "+d.kind),caption(d.description||"Без описания"),caption("Разработчик: "+(d.developer||"не назначен")),caption("Исправление: "+(d.fixCommit?d.fixCommit.slice(0,12):"нет")),caption("Сборка: "+(d.build?d.build.version+" · "+String(d.build.buildSha).slice(0,12):"нет")),title("История"));
  for(const h of d.history||[])box.append(caption((ST[h.state]||h.state)+" · "+date(h.at)));
- const run=async payload=>{try{await api("v7_defects",{projectKey:defectRepo,number:d.number,...payload});closeModal();await loadDefects(defectRepo)}catch(e){msg(e.message,true)}};
+ const run=async payload=>{try{await api("v7_defects",{projectKey:selectedRepo,number:d.number,...payload});closeModal();await loadDefects(selectedRepo)}catch(e){msg(e.message,true)}};
  const actions=el("div","actions");
  if(["OPEN","REOPENED"].includes(d.state)){const inp=el("input");inp.placeholder="Исполнитель";inp.setAttribute("aria-label","Исполнитель");box.append(inp);actions.append(btn("Передать разработчику",()=>void run({op:"assign",developer:inp.value}),"primary"))}
  if(d.state==="ASSIGNED"){const c=el("input");c.placeholder="Коммит исправления";c.setAttribute("aria-label","Коммит исправления");box.append(c);actions.append(btn("Отметить исправленным",()=>void run({op:"fix",commit:c.value}),"primary"))}
  if(d.state==="FIXED"){const ev=el("input");ev.placeholder="Ссылка на доказательство QA";ev.setAttribute("aria-label","Доказательство QA");box.append(ev);actions.append(btn("QA пройдено",()=>void run({op:"verify",result:"PASS",evidence:ev.value}),"primary"));actions.append(btn("QA не пройдено",()=>void run({op:"verify",result:"FAIL",evidence:ev.value}),"secondary"))}
- if(d.state==="VERIFIED"){const v=el("input");v.placeholder="Версия сборки";v.setAttribute("aria-label","Версия сборки");box.append(v);actions.append(btn("Включить в сборку",()=>void run({op:"build",buildSha:String(d.fixCommit||""),version:v.value}),"primary"))}
+ if(d.state==="VERIFIED"){
+   const sessions=all.filter(p=>p.repository===selectedRepo&&p.branch&&p.id&&!p.archived);
+   const sel=el("select"),info=caption("Сначала проверьте опубликованный TEST ZIP."),confirm=btn("Включить в сборку",()=>{if(proof)void run({op:"build",taskId:sel.value,buildSha:proof.testedCommit,artifactCommit:proof.artifactCommit,artifactSha256:proof.artifactSha256,version:proof.version})},"primary");
+   let proof=null;confirm.disabled=true;sel.setAttribute("aria-label","Среда сборки");
+   for(const p of sessions){const o=el("option","",p.name+" · "+p.branch);o.value=p.id;sel.append(o)}
+   const check=btn("Проверить сборку",async()=>{proof=null;confirm.disabled=true;check.disabled=true;const taskId=sel.value;info.textContent="Проверяем ZIP и исходники…";try{const r=await api("v7_defects",{projectKey:selectedRepo,number:d.number,op:"build_preview",taskId});if(sel.value!==taskId)return;proof=r.build;info.textContent="TEST "+proof.version+" · SHA256 "+proof.artifactSha256.slice(0,12)+" · "+proof.files+" файлов. Проверено.";confirm.disabled=false}catch(e){info.textContent=e.message;msg(e.message,true)}finally{check.disabled=!sessions.length}},"secondary");
+   sel.onchange=()=>{proof=null;confirm.disabled=true;info.textContent="Проверьте выбранную сборку заново."};check.disabled=!sessions.length;if(!sessions.length)info.textContent="Нет подтверждённой среды для выбора сборки.";
+   append(box,sel,info);append(actions,check,confirm);
+ }
  if(d.state==="IN_BUILD")actions.append(btn("Закрыть дефект",()=>void run({op:"close"}),"primary"));
  if(["CLOSED","IN_BUILD","VERIFIED"].includes(d.state)){const r=el("input");r.placeholder="Причина повторного открытия";r.setAttribute("aria-label","Причина повторного открытия");box.append(r);actions.append(btn("Открыть снова",()=>void run({op:"reopen",reason:r.value}),"secondary"))}
  append(box,actions);

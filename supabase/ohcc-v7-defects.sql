@@ -19,6 +19,27 @@ alter table ohcc_v7_defects
   drop constraint if exists ohcc_v7_defects_state_matches_payload;
 alter table ohcc_v7_defects
   add constraint ohcc_v7_defects_state_matches_payload
-  check (payload->>'state' = state);
+  check ((payload->>'state') is not distinct from state) not valid;
 
 alter table ohcc_v7_defects enable row level security;
+
+-- New writes may never claim inclusion or closure without the server's immutable
+-- archive/source pins. NOT VALID preserves historical rows until reviewed;
+-- existing unproved rows can be reopened, not silently marked verified.
+alter table ohcc_v7_defects drop constraint if exists ohcc_v7_defects_verified_build;
+alter table ohcc_v7_defects add constraint ohcc_v7_defects_verified_build check (
+  state not in ('IN_BUILD','CLOSED') or coalesce((
+    payload->'build'->>'channel' = 'TEST'
+    and payload->'build'->>'buildSha' = payload->'build'->>'testedCommit'
+    and payload->'build'->>'testedCommit' ~ '^[a-f0-9]{40}$'
+    and payload->'build'->>'artifactCommit' ~ '^[a-f0-9]{40}$'
+    and payload->'build'->>'artifactCommit' <> payload->'build'->>'testedCommit'
+    and payload->'build'->>'sourceSha256' ~ '^[a-f0-9]{64}$'
+    and payload->'build'->>'artifactSha256' ~ '^[a-f0-9]{64}$'
+    and payload->'build'->>'version' ~ '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+    and jsonb_typeof(payload->'build'->'crc32') = 'number'
+    and jsonb_typeof(payload->'build'->'files') = 'number'
+    and case when payload->'build'->>'crc32' ~ '^[0-9]{1,10}$' then (payload->'build'->>'crc32')::numeric between 0 and 4294967295 else false end
+    and case when payload->'build'->>'files' ~ '^[0-9]{1,5}$' then (payload->'build'->>'files')::numeric between 1 and 10000 else false end
+  ),false)
+) not valid;

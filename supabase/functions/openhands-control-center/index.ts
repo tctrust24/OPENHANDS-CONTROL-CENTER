@@ -1,5 +1,5 @@
 import { parseVersionManifest } from "./v7/version-manifest.mjs";
-import {verifyArchive} from "./v7/builds.mjs";
+import {verifyPublishedTestBuild} from "./v7/build-proof.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
@@ -12,7 +12,7 @@ import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
-import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, includeVerifiedBuild as v7IncludeVerifiedBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
+import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
 import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
@@ -1652,30 +1652,42 @@ Deno.serve(async (req: Request) => {
       if(ENV("OHCC_V7_DEFECTS_ENABLED")!=="true")return fail("Реестр дефектов отключён",403);
       const projectKey=String(body.projectKey||"").trim();
       if(!/^[\w.-]+\/[\w.-]+$/.test(projectKey))return fail("Некорректный проект");
-      const rows=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,select:"number,payload,state",order:"number.desc",limit:"200"});
+      const rows=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,select:"number,payload,state,updated_at",order:"number.desc",limit:"200"});
       const defects=rows.map((row:any)=>({...row.payload,number:row.number,state:row.state}));
       const op=String(body.op||"list");
       if(op==="list")return json({ok:true,defects});
+      if(op==="build_preview"){
+        const current=defects.find((d:any)=>d.number===String(body.number||""));
+        if(!current)return fail("Дефект не найден",404);
+        const artifactCommit=await defectBuildHead(projectKey,String(body.taskId||""));
+        const build=await defectBuildProof(current,projectKey,artifactCommit);
+        return json({ok:true,build});
+      }
       if(!writesEnabled())return fail("Запись отключена",403);
       if(op==="create"){
-        const input:any={projectId:projectKey,repository:projectKey,title:body.title,description:body.description,severity:body.severity,kind:body.kind,attachments:body.attachments,reporter:String(body.reporter||""),defects,at:new Date().toISOString()};
+        const input:any={projectId:projectKey,repository:projectKey,title:body.title,description:body.description,severity:body.severity,kind:body.kind,attachments:body.attachments,reporter:OWNER_ID,defects,at:new Date().toISOString()};
         const defect=createDefect(input);
         await db("ohcc_v7_defects",{},"POST",{project_id:projectKey,number:defect.number,payload:defect,state:defect.state},"return=minimal");
         return json({ok:true,defect});
       }
       const current=defects.find((d:any)=>d.number===String(body.number||""));
       if(!current)return fail("Дефект не найден",404);
-      const at=new Date().toISOString();
+      const row=rows.find((r:any)=>r.number===current.number);
+      if(typeof row?.updated_at!=="string"||!Number.isFinite(Date.parse(row.updated_at)))return fail("Версия записи дефекта не подтверждена",409);
+      const at=new Date(Math.max(Date.now(),Date.parse(row.updated_at)+1)).toISOString();
       const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
         :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
-        :op==="build"?await includeBuildWithAncestry(current,projectKey,String(body.buildSha||""),String(body.version||""),at)
+        :op==="build"?await includeBuildWithAncestry(current,projectKey,body,at)
         :op==="close"?closeDefect(current,{at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
         :null;
       if(!next)return fail("Неизвестная операция");
-      await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+current.number},"PATCH",{payload:next,state:next.state},"return=minimal");
-      return json({ok:true,defect:next});
+      // Compare-and-swap prevents a concurrent stale build/close/reopen overwriting a newer state.
+      const saved=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+current.number,state:"eq."+current.state,updated_at:"eq."+row.updated_at},"PATCH",{payload:next,state:next.state,updated_at:at},"return=representation");
+      if(!Array.isArray(saved)||saved.length!==1||saved[0]?.number!==current.number||saved[0]?.state!==next.state||saved[0]?.payload?.state!==next.state)return fail("Дефект изменён или не сохранён. Обновите реестр.",409);
+      if(op==="build"&&(saved[0].payload?.build?.artifactSha256!==next.build.artifactSha256||saved[0].payload?.build?.artifactCommit!==next.build.artifactCommit))return fail("Привязка архива не сохранена",409);
+      return json({ok:true,defect:saved[0].payload});
     }
     if(body.action==="v7_catalog"||body.action==="v7_catalog_select"){
       if(ENV("OHCC_V7_CATALOG_ENABLED")!=="true")return fail("Каталог v7 отключён",403);
@@ -1847,16 +1859,33 @@ Deno.serve(async (req: Request) => {
 
 
 
-async function includeBuildWithAncestry(current:any,repository:string,buildSha:string,version:string,at:string){
+async function defectBuildHead(repository:string,taskId:string){
+ const p=v7Session(await rawProject(normalizeId(taskId)));
+ if(p.identityConflict||!p.repository||p.repository.toLowerCase()!==repository.toLowerCase()||!p.branch)throw Error("G09: проект/ветка среды не подтверждены");
+ return await githubHead(p);
+}
+async function defectBuildProof(current:any,repository:string,artifactCommit:string,expected?:any){
+ if(current?.state!=="VERIFIED"||!current.qaEvidence||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
  const p={repository};
- const manifest=await repoFile(p,".ohcc/builds.json",buildSha);
- const entries=manifest?.entries;
- if(!Array.isArray(entries))throw Error("G09: реестр сборок отсутствует");
- const matches=entries.filter((e:any)=>e.testedCommit===buildSha&&e.version===version&&e.channel==="TEST");
- if(matches.length!==1)throw Error("G09: сборка не подтверждена");
- const entry=matches[0];
- if(!/^[a-f0-9]{64}$/.test(entry.sha256)||!Number.isSafeInteger(entry.crc32)||!entry.fileHashes)throw Error("G09: манифест не подтверждён");
- const archive=await v7Artifact(p,"builds/ohcc-test.zip",buildSha);
- if(!archive||archive.hash!==entry.sha256||!(await verifyArchive(entry,archive.bytes)).ok)throw Error("G09: архив не прошёл проверку");
- return await v7IncludeVerifiedBuild(current,{repository,buildSha,version,at,verify:(repo:string,base:string,head:string)=>verifyAncestry(repo,base,head,async (r:string,p:string)=>githubJson({repository:r},p,true))});
+ return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit:current.fixCommit,
+  ...(expected?{expectedSource:expected.buildSha,expectedVersion:expected.version,expectedArtifactSha256:expected.artifactSha256}:{}),
+  readTree:(sha:string)=>githubJson(p,"/git/trees/"+sha+"?recursive=1"),
+  readBlob:async(sha:string,size:number,max:number)=>{
+   if(!/^[a-f0-9]{40}$/.test(sha)||!Number.isSafeInteger(size)||size<1||size>max)throw Error("G09: размер GitHub blob не подтверждён");
+   const blob=await githubJson(p,"/git/blobs/"+sha);
+   if(blob?.sha!==sha||blob?.size!==size||blob?.encoding!=="base64"||typeof blob?.content!=="string"||blob.content.length>Math.ceil(size/3)*4+Math.ceil(size/40)+256)throw Error("G09: GitHub blob не подтверждён");
+   const data=blob.content.replace(/\s/g,"");
+   if(data.length!==4*Math.ceil(size/3)||!/^[A-Za-z0-9+/]*={0,2}$/.test(data))throw Error("G09: кодировка blob не подтверждена");
+   return Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+  },
+  verifyAncestor:(base:string,head:string)=>verifyAncestry(repository,base,head,(r:string,path:string)=>githubJson({repository:r},path,true))
+ });
+}
+async function includeBuildWithAncestry(current:any,repository:string,body:any,at:string){
+ const artifactCommit=String(body.artifactCommit||""),buildSha=String(body.buildSha||""),version=String(body.version||""),artifactSha256=String(body.artifactSha256||"");
+ if(!/^[a-f0-9]{40}$/.test(artifactCommit)||!/^[a-f0-9]{40}$/.test(buildSha)||!/^[a-f0-9]{64}$/.test(artifactSha256)||!version)throw Error("G09: сначала проверьте опубликованную TEST-сборку");
+ if(body.taskId&&await defectBuildHead(repository,String(body.taskId))!==artifactCommit)throw Error("G09: сборка изменилась, проверьте заново");
+ const proof=await defectBuildProof(current,repository,artifactCommit,{buildSha,version,artifactSha256});
+ const next=includeInBuild(current,{buildSha:proof.testedCommit,version:proof.version,at,ancestryVerified:true});
+ return {...next,build:proof};
 }

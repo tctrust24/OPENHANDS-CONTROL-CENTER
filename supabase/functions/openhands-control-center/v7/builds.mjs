@@ -176,7 +176,7 @@ export async function buildEntry({channel, bytes, testedCommit, version, qaRepor
 }
 
 /** K04: re-verify a stored archive against its manifest entry, entry by entry. */
-export async function verifyArchive(entry, bytes) {
+export async function verifyArchive(entry, bytes, limits = {}) {
   if (!entry || !/^[a-f0-9]{64}$/.test(String(entry.sha256 ?? "")) ||
       !/^[a-f0-9]{64}$/.test(String(entry.sourceSha256 ?? "")) ||
       !/^[a-f0-9]{40}$/.test(String(entry.testedCommit ?? "")) ||
@@ -199,7 +199,7 @@ export async function verifyArchive(entry, bytes) {
   if (await sha256(bytes) !== entry.sha256) problems.push("sha256");
   if (crc32(bytes) !== entry.crc32) problems.push("crc32");
   let archive;
-  try { archive = await extractArchive(bytes); } catch (error) { problems.push("extract:" + error.message); return {ok: false, problems, files: 0}; }
+  try { archive = await extractArchive(bytes, limits); } catch (error) { problems.push("extract:" + error.message); return {ok: false, problems, files: 0}; }
   if (archive.count !== entry.files) problems.push("count");
   for (const name of REQUIRED) if (!archive.files.some(f => f.name === name)) problems.push("missing:" + name);
   const hashes = entry.fileHashes && typeof entry.fileHashes === "object" ? entry.fileHashes : {};
@@ -208,7 +208,7 @@ export async function verifyArchive(entry, bytes) {
     const file = archive.files.find(f => f.name === name);
     if (!file || file.sha256 !== hash) problems.push("entry:" + name);
   }
-  return {ok: problems.length === 0, problems, files: archive.count, totalBytes: archive.totalBytes};
+  return {ok: problems.length === 0, problems, files: archive.count, totalBytes: archive.totalBytes, ...(limits.keepBytes && problems.length === 0 ? {archive} : {})};
 }
 
 /** K06: newest first, no duplicated version+channel pair. */

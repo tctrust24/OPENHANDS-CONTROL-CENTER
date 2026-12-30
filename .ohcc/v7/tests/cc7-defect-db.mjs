@@ -6,15 +6,14 @@ import {createHmac} from 'node:crypto';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
-import {buildEntry} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
+import {createHash} from 'node:crypto';
 
 const target = 'https://ebhvdcncwxymbonwonzh.supabase.co';
 let root = 'http://127.0.0.1:0';
 const local = 'http://127.0.0.1:8000';
 const bot = 'synthetic-bot';
-const repo = 'tctrust24/Test';
-const fixCommit = 'c'.repeat(40);
-const buildCommit = 'e'.repeat(40);
+const fixture=JSON.parse(readFileSync('.ohcc/v7/tests/fixtures/cc7-published-build-pins.json','utf8'));
+const repo=fixture.repository,fixCommit=fixture.source,buildCommit=fixture.source,artifactCommit=fixture.artifact;
 const pgport = Deno.env.get('PGPORT') || '55432';
 const pgdb = Deno.env.get('OHCC_QA_DB') || 'ohcc_int';
 
@@ -48,46 +47,22 @@ async function psql(sql, database = pgdb) {
   return r.stdout.trim();
 }
 
-// Real archive bytes, real sha256/crc32/file hashes: the manifest the handler compares against.
-const dir = mkdtempSync(join(tmpdir(), 'ohcc-g09-db-'));
-function makeZip(name, files) {
-  const src = join(dir, 'src-' + name);
-  for (const [path, content] of Object.entries(files)) {
-    const file = join(src, path);
-    mkdirSync(dirname(file), {recursive: true});
-    writeFileSync(file, content);
-  }
-  const out = join(dir, 'out-' + name);
-  const py = `
-import zipfile, os, sys
-root, out = sys.argv[1], sys.argv[2]
-with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-    for base, _, names in os.walk(root):
-        for n in sorted(names):
-            full = os.path.join(base, n)
-            z.write(full, os.path.relpath(full, root))
-`;
-  return {py, src, out};
+// Use the original published ZIP at the actual artifact commit, never a 3-file
+// local fixture or the later stale branch HEAD. Git blobs and compare pins were
+// captured from read-only GitHub; the handler revalidates all bytes against them.
+const dir=mkdtempSync(join(tmpdir(),'ohcc-g09-db-'));
+async function gitBytes(path){
+ const arg=artifactCommit+':'+path;
+ const r=await new Deno.Command(which('git'),{args:['show',arg],stdout:'piped',stderr:'piped',clearEnv:true,env:{PATH,HOME}}).output();
+ if(r.code!==0)throw Error('Missing published artifact commit in Git checkout: '+artifactCommit);
+ return r.stdout;
 }
-const zipsrc = makeZip('ohcc-test.zip', {
-  'index.html': '<html><body>control center</body></html>',
-  'supabase/functions/openhands-control-center/index.ts': 'export default {fetch(){}}',
-  'QA-REPORT.md': '# QA\n51 шагов, 0 падений\n',
-});
-let bytes;
-{
-  const r = await run('python3', ['-c', zipsrc.py, zipsrc.src, zipsrc.out]);
-  if (r.code !== 0) throw Error('zip build failed: ' + r.stderr.slice(0, 300));
-  bytes = new Uint8Array(readFileSync(zipsrc.out));
-}
-const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: buildCommit, version: '7.0.0', head: buildCommit, qaReport: 'QA-REPORT.md'});
-const manifest = {schema: 'ohcc.builds.v1', entries: [entry]};
-const b64 = data => Buffer.from(data).toString('base64');
-
-const ghFiles = {
-  '.ohcc/builds.json': b64(JSON.stringify(manifest)),
-  'builds/ohcc-test.zip': b64(bytes),
-};
+const manifestBytes=await gitBytes('dist/manifest.json'),bytes=await gitBytes('dist/ohcc-test.zip');
+const entry=JSON.parse(new TextDecoder().decode(manifestBytes));
+assert.equal(entry.testedCommit,buildCommit);
+const blobs=new Map([[fixture.artifactTree.tree.find(x=>x.path==='dist/manifest.json').sha,manifestBytes],[fixture.artifactTree.tree.find(x=>x.path==='dist/ohcc-test.zip').sha,bytes]]);
+for(const [sha,raw] of blobs)assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),sha);
+const buildRequest={artifactCommit,buildSha:buildCommit,version:entry.version,artifactSha256:entry.sha256};
 let compare = 'identical';
 const upstreamFetch = globalThis.fetch.bind(globalThis);
 const response = x => Response.json(x);
@@ -96,14 +71,19 @@ globalThis.fetch = async (input, opts = {}) => {
   const u = new URL(input);
   if (u.origin === local) return upstreamFetch(input, opts);
   if (u.hostname === 'api.github.com' && opts.method !== 'POST') {
-    const path = decodeURIComponent(u.pathname.replace(/^\/repos\/[^/]+\/[^/]+\/contents\//, ''));
-    if (u.pathname.includes('/contents/') && ghFiles[path] !== undefined) {
-      return response({type: 'file', encoding: 'base64', size: atob(ghFiles[path]).length, content: ghFiles[path], sha: 'f'.repeat(40)});
+    if(u.pathname.includes('/git/trees/')){
+      const sha=u.pathname.split('/').pop();const tree=sha===fixture.source?fixture.sourceTree:sha===fixture.artifact?fixture.artifactTree:sha===fixture.stale?fixture.staleTree:null;
+      return tree?response(tree):Response.json({}, {status: 404});
+    }
+    if(u.pathname.includes('/git/blobs/')){
+      const sha=u.pathname.split('/').pop(),raw=blobs.get(sha);if(!raw)return Response.json({}, {status:404});
+      const content=Buffer.from(raw).toString('base64');return response({sha,size:raw.length,encoding:'base64',content});
     }
     if (u.pathname.includes('/compare/')) {
       const [base, head] = u.pathname.split('/compare/')[1].split('...');
       if (compare === 'behind') return response({status: 'behind', base_commit: {sha: head}, merge_base_commit: {sha: head}, behind_by: 1, ahead_by: 0});
-      return response({status: base === head ? 'identical' : 'ahead', base_commit: {sha: base}, merge_base_commit: {sha: base}, behind_by: 0, ahead_by: base === head ? 0 : 1});
+      const data=base===fixture.source&&head===fixture.artifact?fixture.sourceArtifact:base===fixture.source&&head===fixture.source?fixture.sourceSame:base===fixture.source&&head===fixture.stale?fixture.sourceStale:null;
+      return data?response(data):Response.json({}, {status:404});
     }
     return Response.json({}, {status: 404});
   }
@@ -241,18 +221,29 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
   });
 
   await check('G09', 'inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL', async () => {
-    const unproven = await call('v7_defects', {projectKey: repo, number: '0002', op: 'build', buildSha: buildCommit, version: '7.0.0'});
+    const unproven = await call('v7_defects', {projectKey: repo, number: '0002', op: 'build', ...buildRequest});
     assert.equal(unproven.status, 400, 'a defect that was never verified cannot enter a build');
-    const badVersion = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', buildSha: buildCommit, version: 'v7'});
+    const badVersion = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', ...buildRequest, version: 'v7'});
     assert.equal(badVersion.status, 400);
     compare = 'behind';
-    const foreign = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', buildSha: buildCommit, version: '7.0.0'});
+    const foreign = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', ...buildRequest});
     assert.equal(foreign.status, 400, 'a build that does not contain the fix is refused');
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'VERIFIED');
     compare = 'identical';
-    const included = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', buildSha: buildCommit, version: '7.0.0'});
+    const stale=await call('v7_defects',{projectKey:repo,number:'0001',op:'build',...buildRequest,artifactCommit:fixture.stale});
+    assert.equal(stale.status,400,'actual later source drift must refuse stale published archive');
+    const wrongHash=await call('v7_defects',{projectKey:repo,number:'0001',op:'build',...buildRequest,artifactSha256:'0'.repeat(64)});
+    assert.equal(wrongHash.status,400);
+    assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'VERIFIED');
+    const included = await call('v7_defects', {projectKey: repo, number: '0001', op: 'build', ...buildRequest});
     assert.equal(included.status, 200, JSON.stringify(included));
     assert.equal(included.defect.state, 'IN_BUILD');
+    assert.equal(included.defect.build.artifactCommit,artifactCommit);
+    assert.equal(included.defect.build.artifactSha256,entry.sha256);
+    assert.equal(await psql("select payload->'build'->>'artifactCommit' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),artifactCommit);
+    assert.equal(await psql("select payload->'build'->>'artifactSha256' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),entry.sha256);
+    assert.equal(await psql("select payload->'build'->>'sourceSha256' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),entry.sourceSha256);
+    assert.equal(await psql("select payload->'build'->>'crc32' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),String(entry.crc32));
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'IN_BUILD');
     assert.equal(await psql("select payload->'build'->>'buildSha' from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), buildCommit);
     assert.equal(await psql("select payload->'build'->>'version' from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), '7.0.0');
@@ -283,6 +274,9 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     }
     assert.equal(refused, true, 'the constraint is installed and enforced by PostgreSQL');
     assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9999'"), '0');
+    let missingProof=false;try{await psql(`insert into ohcc_v7_defects(project_id,number,payload,state) values ('${repo}','9998','{"state":"IN_BUILD"}'::jsonb,'IN_BUILD')`)}catch(error){missingProof=/ohcc_v7_defects_verified_build|violates check constraint/i.test(String(error.stderr||error.message))}
+    assert.equal(missingProof,true);
+    assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9998'"),'0');
   });
 } finally {
   if (restPid) try { Deno.kill(restPid, 'SIGTERM'); } catch { /* already gone */ }
