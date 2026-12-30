@@ -21,6 +21,14 @@
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
    ]
   },
   {
@@ -45,6 +53,20 @@
      "assertions": 26,
      "first": "branch list readable",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
     }
    ]
   },
@@ -71,6 +93,20 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -95,6 +131,14 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -113,6 +157,14 @@
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
    ]
   },
   {
@@ -130,6 +182,14 @@
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
     }
    ]
   },
@@ -156,6 +216,20 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -181,6 +255,20 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -198,6 +286,14 @@
      "assertions": 12,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
     }
    ]
   },
@@ -224,6 +320,20 @@
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
    ]
   },
   {
@@ -248,6 +358,20 @@
      "assertions": 12,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
     }
    ]
   },
@@ -274,6 +398,20 @@
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
    ]
   },
   {
@@ -298,6 +436,20 @@
      "assertions": 12,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
     }
    ]
   },
@@ -324,6 +476,20 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -349,6 +515,20 @@
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
    ]
   },
   {
@@ -366,6 +546,14 @@
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
     }
    ]
   },
@@ -385,6 +573,14 @@
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
    ]
   },
   {
@@ -402,6 +598,14 @@
      "assertions": 12,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
     }
    ]
   },
@@ -428,6 +632,20 @@
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
    ]
   },
   {
@@ -452,6 +670,20 @@
      "assertions": 12,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
     }
    ]
   },
@@ -478,6 +710,20 @@
      "first": "branch list readable",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
    ]
   },
   {
@@ -495,6 +741,14 @@
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
     }
    ]
   },
@@ -514,6 +768,14 @@
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
    ]
   },
   {
@@ -531,6 +793,14 @@
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
     }
    ]
   },
@@ -550,6 +820,14 @@
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
    ]
   },
   {
@@ -567,6 +845,14 @@
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
     }
    ]
   },
@@ -586,6 +872,14 @@
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
    ]
   },
   {
@@ -603,6 +897,14 @@
      "assertions": 3,
      "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
      "passLines": 3
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
     }
    ]
   },
@@ -622,6 +924,14 @@
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
    ]
   },
   {
@@ -639,6 +949,14 @@
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
     }
    ]
   },
@@ -658,6 +976,14 @@
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
    ]
   },
   {
@@ -675,6 +1001,14 @@
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
     }
    ]
   },
@@ -694,6 +1028,14 @@
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
    ]
   },
   {
@@ -711,6 +1053,14 @@
      "assertions": 11,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
     }
    ]
   },
@@ -737,6 +1087,20 @@
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/visual-package.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
+    }
    ]
   },
   {
@@ -754,6 +1118,14 @@
      "assertions": 3,
      "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
      "passLines": 3
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/visual-package.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
     }
    ]
   },
@@ -773,6 +1145,14 @@
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
    ]
   },
   {
@@ -790,6 +1170,14 @@
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
     }
    ]
   },
@@ -809,6 +1197,14 @@
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
    ]
   },
   {
@@ -826,6 +1222,14 @@
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
     }
    ]
   },
@@ -852,6 +1256,20 @@
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
    ]
   },
   {
@@ -877,6 +1295,20 @@
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
    ]
   },
   {
@@ -894,6 +1326,14 @@
      "assertions": 11,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
     }
    ]
   },
@@ -913,6 +1353,14 @@
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
    ]
   },
   {
@@ -931,6 +1379,14 @@
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
    ]
   },
   {
@@ -948,6 +1404,14 @@
      "assertions": 11,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
     }
    ]
   },
@@ -974,6 +1438,20 @@
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
    ]
   },
   {
@@ -998,6 +1476,20 @@
      "assertions": 8,
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
     }
    ]
   },
@@ -1031,6 +1523,26 @@
      "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values",
      "passLines": 4
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/builds-persistence.test.mjs",
+     "rc": 0,
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values"
+    }
    ]
   },
   {
@@ -1056,6 +1568,20 @@
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
    ]
   },
   {
@@ -1073,6 +1599,14 @@
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
     }
    ]
   },
@@ -1092,6 +1626,14 @@
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
    ]
   },
   {
@@ -1109,6 +1651,14 @@
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
     }
    ]
   },
@@ -1128,6 +1678,14 @@
      "first": null,
      "passLines": 0
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
    ]
   },
   {
@@ -1145,6 +1703,14 @@
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
     }
    ]
   },
@@ -1164,6 +1730,14 @@
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
    ]
   },
   {
@@ -1181,6 +1755,14 @@
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
     }
    ]
   },
@@ -1200,6 +1782,14 @@
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
    ]
   },
   {
@@ -1217,6 +1807,14 @@
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
     }
    ]
   },
@@ -1236,6 +1834,14 @@
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
    ]
   },
   {
@@ -1253,6 +1859,14 @@
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
     }
    ]
   },
@@ -1279,6 +1893,20 @@
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
    ]
   },
   {
@@ -1296,6 +1924,14 @@
      "assertions": 6,
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
     }
    ]
   },
@@ -1322,6 +1958,20 @@
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
    ]
   },
   {
@@ -1339,6 +1989,14 @@
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
     }
    ]
   },
@@ -1358,6 +2016,14 @@
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
    ]
   },
   {
@@ -1375,6 +2041,14 @@
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
     }
    ]
   },
@@ -1401,6 +2075,20 @@
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
    ]
   },
   {
@@ -1418,6 +2106,14 @@
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
     }
    ]
   },
@@ -1444,6 +2140,20 @@
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
+    }
    ]
   },
   {
@@ -1461,6 +2171,14 @@
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
     }
    ]
   },
@@ -1480,6 +2198,14 @@
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
    ]
   },
   {
@@ -1497,6 +2223,14 @@
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
     }
    ]
   },
@@ -1516,6 +2250,14 @@
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
    ]
   },
   {
@@ -1533,6 +2275,14 @@
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
     }
    ]
   },
@@ -1552,6 +2302,14 @@
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
    ]
   },
   {
@@ -1569,6 +2327,14 @@
      "assertions": 12,
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
     }
    ]
   },
@@ -1588,6 +2354,14 @@
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 11
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
    ]
   },
   {
@@ -1605,6 +2379,14 @@
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
     }
    ]
   },
@@ -1624,6 +2406,14 @@
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
    ]
   },
   {
@@ -1641,6 +2431,14 @@
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
     }
    ]
   },
@@ -1660,6 +2458,14 @@
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
    ]
   },
   {
@@ -1678,6 +2484,14 @@
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
    ]
   },
   {
@@ -1695,6 +2509,14 @@
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
     }
    ]
   },
@@ -1721,6 +2543,20 @@
      "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values",
      "passLines": 4
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/builds-persistence.test.mjs",
+     "rc": 0,
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values"
+    }
    ]
   },
   {
@@ -1738,6 +2574,14 @@
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
     }
    ]
   },
@@ -1757,6 +2601,14 @@
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
    ]
   },
   {
@@ -1774,6 +2626,14 @@
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
     }
    ]
   },
@@ -1793,6 +2653,14 @@
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
    ]
   },
   {
@@ -1810,6 +2678,14 @@
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
     }
    ]
   },
@@ -1829,6 +2705,14 @@
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
    ]
   },
   {
@@ -1846,6 +2730,14 @@
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
     }
    ]
   },
@@ -1865,6 +2757,14 @@
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
    ]
   },
   {
@@ -1882,6 +2782,14 @@
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
     }
    ]
   },
@@ -1908,6 +2816,20 @@
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
    ]
   },
   {
@@ -1933,6 +2855,20 @@
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
    ]
   },
   {
@@ -1950,6 +2886,14 @@
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
     }
    ]
   }

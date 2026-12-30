@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-30T02:13:24Z",
-  "base_commit": "fe3ceb40aa8bd94c7849acaf0e45fb76be1a0804",
+  "generated": "2026-12-30T02:21:56Z",
+  "base_commit": "1fbc59008ad122e6083ecf900be7a6742cde61c3",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -11,7 +11,7 @@
   },
   "github": {
     "branches": {
-      "cc7-independent-engineering": "26945ebbd3fdf8064438e75fd4dee570bb48a1dd",
+      "cc7-independent-engineering": "1fbc59008ad122e6083ecf900be7a6742cde61c3",
       "cc7-owner-qa": "8ad78b2880feea0be9e0b7bd05776454dd87bc34",
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
@@ -59,8 +59,8 @@
     "pages": 40,
     "items": 4000,
     "empty_ids": 0,
-    "duplicate_ids": 3,
-    "unique_ids": 3997,
+    "duplicate_ids": 4,
+    "unique_ids": 3996,
     "cursors": 40,
     "stuck": false,
     "sort_broken": 1,
@@ -109,7 +109,7 @@
     },
     "events": {
       "input": 4000,
-      "accepted": 3997,
+      "accepted": 3996,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -256,8 +256,8 @@
       "ok": true,
       "detail": {
         "items": 4000,
-        "duplicates": 3,
-        "unique": 3997
+        "duplicates": 4,
+        "unique": 3996
       }
     },
     {
@@ -279,7 +279,7 @@
         "violations": 1,
         "events": {
           "input": 4000,
-          "accepted": 3997,
+          "accepted": 3996,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
@@ -358,7 +358,7 @@
       "detail": {
         "events": {
           "input": 4000,
-          "accepted": 3997,
+          "accepted": 3996,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
