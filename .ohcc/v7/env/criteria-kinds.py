@@ -22,13 +22,14 @@ OUT_MD = os.path.join(ROOT, ".ohcc/v7/evidence/criteria-109-kinds.md")
 
 NEGATIVE = re.compile(
     r"rejects?\(|throws\(|assert\.rejects|\.catch\(|=== false|!==\s*true|notEqual\(|"
+    r"detects?|detected|mismatch|differs|regress|"
     r"equal\([^)\n]*,\s*false\s*[,)]|equal\([^)\n]*,\s*'f'\s*[,)]|equal\([^)\n]*,\s*0\s*[,)]|"
     r"not\s+(?:accepted|bound|allowed|delivered|authorised|authorized|committed|stored|written|"
     r"created|changed|launched|returned|included|emitted|queued|shown|counted)|"
     r"refus|forbidden|blocked|denied|\b(?:401|403|409)\b",
     re.I)
 INTEGRATION = re.compile(
-    r"\bpg\b|postgres|psql|chromium|playwright|browser|page\.|zip|archiv|manifest|fetch\(|"
+    r"\bpg\b|postgres|psql|chromium|playwright|browser|page\.|zip|archiv|manifest|fetch\(|github|"
     r"\bhttp\b|\brest\b|handler|endpoint|\bsql\b|database|download|upload|persist|worker|offscreen",
     re.I)
 
@@ -67,7 +68,7 @@ def suite_calls():
         if not name.endswith(".mjs"):
             continue
         for call in check_calls(".ohcc/v7/tests/" + name):
-            out.setdefault(call["id"], []).append(call)
+            out.setdefault(call["id"], []).append({**call, "suite": ".ohcc/v7/tests/" + name})
     return out
 
 

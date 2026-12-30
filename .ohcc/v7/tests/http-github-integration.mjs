@@ -329,10 +329,19 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ? 
   await rest('ohcc_v7_project_preferences?project_key=eq.' + seedKey, 'DELETE', undefined, 'return=minimal').catch(() => {});
   const seeded = await rest('ohcc_v7_project_preferences', 'POST', {project_key: seedKey, task_id: 'c'.repeat(32), priority: 77, verified_branch: 'ohcc-v7-development', verified_head: 'c'.repeat(40)});
   assert.ok(seeded.status === 201 || seeded.status === 409, 'the UI seed row exists in real PostgreSQL: ' + seeded.status);
-  const browserRun = await new Deno.Command('node', {args: ['.ohcc/v7/tests/ui-negative-browser.mjs'], env: {OHCC_LOCAL_API: LOCAL}, stdout: 'inherit', stderr: 'inherit'}).output();
+  const browserRun = await new Deno.Command('node', {args: ['.ohcc/v7/tests/ui-negative-browser.mjs'], env: {OHCC_LOCAL_API: LOCAL}, stdout: 'piped', stderr: 'piped'}).output();
+  const decoder = new TextDecoder();
+  const browserOut = decoder.decode(browserRun.stdout);
+  await Deno.stdout.write(browserRun.stdout);
+  await Deno.stderr.write(browserRun.stderr);
+  let browserIds = [];
+  for (const line of browserOut.split('\n').reverse()) {
+    if (line.startsWith('{')) { try { browserIds = JSON.parse(line).ids || []; } catch { /* summary line only */ } break; }
+  }
   console.log('OHCC_BROWSER_EXIT=' + browserRun.code);
   assert.equal(browserRun.code, 0, 'the real Chromium negative pass must pass');
   console.log('OHCC_HTTP_GITHUB_PASS ' + count + ' ' + JSON.stringify({ids: [...new Set(seen)], github: ghCalls.length, blocked: [...new Set(blocked)]}));
   console.log('OHCC_GITHUB_CALLS ' + JSON.stringify(ghCalls.slice(-6)));
+  console.log(JSON.stringify({ids: [...new Set([...seen, ...browserIds])], checks: count + browserIds.length, githubCalls: ghCalls.length, blocked: [...new Set(blocked)]}));
 
 Deno.exit(0);
