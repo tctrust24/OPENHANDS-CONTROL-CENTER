@@ -5,6 +5,10 @@
 set -uo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+# A sandbox reset drops $HOME/.ohcc-env while /workspace/.ohcc-env survives, so fall back to it.
+if [[ -z "${OHCC_ENV_PREFIX:-}" && ! -d "$HOME/.ohcc-env" && -d /workspace/.ohcc-env ]]; then
+  OHCC_ENV_PREFIX=/workspace/.ohcc-env
+fi
 PREFIX="${OHCC_ENV_PREFIX:-$HOME/.ohcc-env}"
 PGPORT="${OHCC_PG_PORT:-55432}"
 STAMP="${1:-$(date -u +%Y%m%dT%H%M%SZ)}"
@@ -261,6 +265,7 @@ step N22 "chat surface: button menu, project picker, launch without commands, at
 step N32 "chat over real local HTTP: plain request, foreign chat and voice refusal through the real webhook (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3000 --allow-read .ohcc/v7/tests/chat-http-integration.mjs
 step N33 "E07 answer artifact over real HTTP: parts assembled whole, SHA256 pinned, secrets and gaps refused (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3111 --allow-read --allow-write --allow-run=psql,postgrest .ohcc/v7/tests/answer-artifact-http.test.mjs
 step N34 "G04/G06 defect registry over real HTTP: voice defect needs its recording, GitHub document byte stable across a PostgREST restart (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-server-g04-g06.mjs
+step N35 "H05 chat attachments over the real webhook: size guard before download, SHA256 of the served bytes, secret refusal, containment (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-attachments-h05.mjs
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
 step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: concurrency, 9999+, reasons (11)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs

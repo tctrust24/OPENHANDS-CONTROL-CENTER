@@ -46,7 +46,7 @@ async function webhook(update, secret = 'synthetic-webhook') {
   let body; try { body = JSON.parse(text); } catch { body = {raw: text}; }
   return {status: r.status, body};
 }
-const photoUpdate = (size) => ({update_id: 1, message: {message_id: 10, chat: {id: 123}, from: {id: 123},
+const photoUpdate = (size) => ({update_id: 1, message: {message_id: 10, chat: {id: 123, type: 'private'}, from: {id: 123, is_bot: false, first_name: 'Owner'},
   caption: 'Скриншот дефекта', photo: [{file_id: 'small', file_unique_id: 'u1', file_size: 100},
   {file_id: 'photo-1', file_unique_id: 'u2', file_size: size}]}});
 const sends = () => calls.filter(c => c.includes('/sendMessage')).length;

@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS H05-oversized H05 an oversized file is refused before any download
+PASS H05-accept H05 a real image is downloaded, hashed and offered for confirmation
+PASS H05-secret H05 a wrong webhook secret is refused
+PASS H05-containment H05 nothing left the sandbox: every non-Telegram host was blocked
+{"checks":4,"telegramCalls":4,"blockedHosts":0}
