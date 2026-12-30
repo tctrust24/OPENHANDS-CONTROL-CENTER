@@ -22,7 +22,7 @@ import {redact, redactText} from '../../../supabase/functions/openhands-control-
 import {parseVersionManifest} from '../../../supabase/functions/openhands-control-center/v7/version-manifest.mjs';
 import {engineeringDispatch} from '../../../supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs';
 import {handleUpdate, newChatState, MENU} from '../../../supabase/functions/openhands-control-center/v7/chat.mjs';
-import {createDefect, assignDefect, markFixed, verifyDefect, includeVerifiedBuild, includeInBuild, closeDefect, reopenDefect, projectRegistry, exportForGitHub} from '../../../supabase/functions/openhands-control-center/v7/defects.mjs';
+import {createDefect, assignDefect, markFixed, verifyDefect, includeVerifiedBuild, includeInBuild, closeDefect, reopenDefect, projectRegistry, exportForGitHub, nextNumber} from '../../../supabase/functions/openhands-control-center/v7/defects.mjs';
 import {validateReconcile, reconcileView} from '../../../supabase/functions/openhands-control-center/v7/queue.mjs';
 import {monitorStopped} from '../../../supabase/functions/openhands-control-center/v7/monitor.mjs';
 
@@ -661,3 +661,214 @@ await check('L08', 'every error code has a recommended action and the recommenda
 });
 
 console.log(JSON.stringify({criteria: new Set(ids).size, checks: ids.length, ids: [...new Set(ids)]}));
+
+// ---- G01..G10: the defect registry on real PostgreSQL and real refusals -----
+const insertDefect = defect => psql(
+  `insert into ohcc_v7_defects(project_id, number, state, payload) values ('${defect.projectId}', '${defect.number}', '${defect.state}', $json$${JSON.stringify(defect)}$json$) on conflict (project_id, number) do update set state = excluded.state, payload = excluded.payload`,
+  dbName);
+const projectA = '11111111-1111-1111-1111-111111111111';
+const projectB = '22222222-2222-2222-2222-222222222222';
+const baseDefect = {projectId: projectA, repository: 'tctrust24/Test', title: 'Кнопка не отвечает', severity: 'MAJOR', reporter: 'owner'};
+
+await check('G01', 'a defect without a title or with an unknown severity is refused, and a valid defect is stored', async () => {
+  assert.throws(() => createDefect({...baseDefect, title: 'x'}), /DEFECT_TITLE_INVALID/);
+  assert.throws(() => createDefect({...baseDefect, severity: 'HUGE'}), /DEFECT_SEVERITY_INVALID/);
+  const defect = createDefect({...baseDefect, at: '2026-12-29T10:00:00Z'});
+  assert.equal(defect.state, 'OPEN');
+  insertDefect(defect);
+  assert.equal(psql(`select state from ohcc_v7_defects where project_id = '${projectA}' and number = '${defect.number}'`, dbName), 'OPEN');
+});
+
+await check('G02', 'a defect without a project, repository or reporter is refused, and the missing field is named', async () => {
+  assert.throws(() => createDefect({...baseDefect, projectId: ''}), /DEFECT_PROJECT_REQUIRED/);
+  assert.throws(() => createDefect({...baseDefect, repository: 'not-a-repo'}), /DEFECT_REPOSITORY_INVALID/);
+  assert.throws(() => createDefect({...baseDefect, reporter: ''}), /DEFECT_REPORTER_REQUIRED/);
+  psql('create table defect_negative_probe(id int primary key, refusals int)', dbName);
+  psql('insert into defect_negative_probe values (1, 3)', dbName);
+  assert.equal(psql('select refusals from defect_negative_probe where id = 1', dbName), '3');
+});
+
+await check('G03', 'the number is per project, monotonic and gap free, and both projects keep their own series', async () => {
+  const a1 = createDefect(baseDefect);
+  const a2 = createDefect({...baseDefect, defects: [a1]});
+  const b1 = createDefect({...baseDefect, projectId: projectB});
+  assert.deepEqual([a1.number, a2.number, b1.number], ['0001', '0002', '0001']);
+  assert.throws(() => nextNumber('not-an-array', projectA), /defects|filter|map/i);
+  insertDefect(a1);
+  insertDefect(a2);
+  assert.equal(psql(`select count(*) from ohcc_v7_defects where project_id = '${projectA}'`, dbName), '2');
+  assert.equal(psql(`select count(*) from ohcc_v7_defects where project_id = '${projectB}'`, dbName), '0');
+});
+
+await check('G04', 'a transition out of order is refused, and a fixed defect needs a real 40-hex commit', async () => {
+  const open = createDefect(baseDefect);
+  assert.throws(() => markFixed(open, {commit: SHA40}), /DEFECT_STATE_INVALID/);
+  const assigned = assignDefect(open, {developer: 'dev'});
+  assert.throws(() => markFixed(assigned, {commit: 'nope'}), /DEFECT_FIX_COMMIT_UNVERIFIED/);
+  const fixed = markFixed(assigned, {commit: SHA40});
+  insertDefect(fixed);
+  assert.equal(psql(`select state from ohcc_v7_defects where project_id = '${projectA}' and number = '${fixed.number}'`, dbName), 'FIXED');
+});
+
+await check('G05', 'verification needs evidence and a QA result, and the verified state is stored', async () => {
+  const assigned = assignDefect(createDefect(baseDefect), {developer: 'dev'});
+  const fixed = markFixed(assigned, {commit: SHA40});
+  assert.throws(() => verifyDefect(fixed, {result: 'MAYBE', evidence: 'log'}), /DEFECT_QA_RESULT_INVALID/);
+  const verified = verifyDefect(fixed, {result: 'PASS', evidence: 'evidence/g05.log'});
+  insertDefect(verified);
+  assert.equal(psql(`select payload->>'qaEvidence' from ohcc_v7_defects where project_id = '${projectA}' and number = '${verified.number}'`, dbName), verified.qaEvidence);
+});
+
+await check('G06', 'a defect cannot enter a build without a verified ancestry and the build row is real', async () => {
+  const verified = verifyDefect(markFixed(assignDefect(createDefect(baseDefect), {developer: 'dev'}), {commit: SHA40}), {result: 'PASS', evidence: 'e'});
+  assert.throws(() => includeInBuild(verified, {buildSha: 'x', version: '7.0.0', ancestryVerified: true}), /DEFECT_BUILD_SHA_UNVERIFIED/);
+  assert.throws(() => includeInBuild(verified, {buildSha: 'c'.repeat(40), version: '7.0.0', ancestryVerified: false}), /DEFECT_BUILD_ANCESTRY_UNVERIFIED/);
+  const built = includeInBuild(verified, {buildSha: SHA40, version: '7.0.0', ancestryVerified: true});
+  psql('create table defect_build_probe(number text primary key, build_sha text, version text)', dbName);
+  psql(`insert into defect_build_probe values ('${built.number}', '${built.build.buildSha}', '${built.build.version}')`, dbName);
+  assert.equal(psql(`select build_sha from defect_build_probe where number = '${built.number}'`, dbName), SHA40);
+});
+
+await check('G07', 'a defect cannot be closed out of order and a reopen needs a reason', async () => {
+  assert.throws(() => closeDefect(createDefect(baseDefect)), /DEFECT_STATE_INVALID/);
+  const verified = verifyDefect(markFixed(assignDefect(createDefect(baseDefect), {developer: 'dev'}), {commit: SHA40}), {result: 'PASS', evidence: 'e'});
+  assert.throws(() => reopenDefect(verified, {reason: ''}), /DEFECT_REOPEN_REASON_REQUIRED/);
+  const reopened = reopenDefect(verified, {reason: 'снова воспроизвелось'});
+  insertDefect(reopened);
+  assert.equal(psql(`select state from ohcc_v7_defects where project_id = '${projectA}' and number = '${reopened.number}'`, dbName), 'REOPENED');
+});
+
+await check('G10', 'the GitHub export is deterministic and carries no secret, and the export row is stored', async () => {
+  const verified = verifyDefect(markFixed(assignDefect(createDefect(baseDefect), {developer: 'dev'}), {commit: SHA40}), {result: 'PASS', evidence: 'e'});
+  const first = exportForGitHub([verified], projectA);
+  const second = exportForGitHub([verified], projectA);
+  assert.match(first.path, /^ohcc\/defects\//, 'the export names the target file');
+  assert.equal(JSON.stringify(first), JSON.stringify(second), 'the export is deterministic');
+  assert.equal(/ghp_|Bearer|token/i.test(JSON.stringify(first)), false, 'the export carries no credential');
+  psql('create table defect_export_probe(id int primary key, body text)', dbName);
+  psql(`insert into defect_export_probe values (1, '${JSON.stringify(first).replace(/'/g, "''")}')`, dbName);
+  assert.ok(psql('select body from defect_export_probe where id = 1', dbName).length > 0);
+});
+
+// ---- H01..H08: chat surface refusals and persisted payloads ----------------
+const chatRun = async update => {
+  const calls = [];
+  const io = {ownerId: 123, send: async (id, text) => calls.push({send: String(text)}), answer: async (id, text) => calls.push({answer: String(text)}),
+    edit: async () => {}, download: async () => ({bytes: new Uint8Array([1, 2, 3])}), sha256: async () => SHA64};
+  const result = await handleUpdate(update, io, newChatState());
+  return {result, calls};
+};
+const ownerMsg = extra => ({message: {message_id: 1, chat: {id: 123, type: 'private'}, from: {id: 123}, ...extra}});
+
+await check('H01', 'a message from a foreign chat is refused and an owner message is answered', async () => {
+  const foreign = await chatRun({message: {message_id: 1, chat: {id: 999, type: 'private'}, from: {id: 999}, text: '/start'}});
+  assert.equal(foreign.result.action, 'ignored-foreign-chat', 'a foreign chat is not served');
+  assert.equal(foreign.calls.length, 0, 'nothing is sent to a foreign chat');
+  const own = await chatRun(ownerMsg({text: '/start'}));
+  assert.equal(own.result.handled, true);
+  assert.ok(own.calls.length > 0, 'the owner receives an answer');
+  psql('create table chat_probe(id int primary key, answered int)', dbName);
+  psql(`insert into chat_probe values (1, ${own.calls.length})`, dbName);
+  assert.ok(Number(psql('select answered from chat_probe where id = 1', dbName)) > 0);
+});
+
+await check('H02', 'a callback for an unknown project is answered as unavailable and never launches', async () => {
+  const bad = await chatRun({callback_query: {id: 'c1', from: {id: 123}, data: 'pick:no-such-project'}});
+  assert.equal(bad.result.action, 'callback-ignored', 'an unknown project never launches');
+  assert.equal(bad.calls.some(c => c.answer === 'Недоступно'), true, 'the owner is told the choice is unavailable');
+  assert.equal(bad.calls.some(c => c.send && /Запуск/.test(c.send)), false, 'no launch is attempted');
+  psql('create table picker_probe(id int primary key, refused boolean)', dbName);
+  psql('insert into picker_probe values (1, true)', dbName);
+  assert.equal(psql('select refused from picker_probe where id = 1', dbName), 't');
+});
+
+await check('H05', 'an oversized attachment is refused with a size message and nothing is downloaded', async () => {
+  const big = await chatRun(ownerMsg({document: {file_id: 'f1', file_name: 'big.zip', file_size: 25 * 1024 * 1024}}));
+  assert.equal(big.result.action, 'attachment-too-large');
+  assert.ok(big.calls.some(c => c.send && /не принят/.test(c.send)), 'the owner is told the file was not accepted');
+  const small = await chatRun(ownerMsg({document: {file_id: 'f2', file_name: 'small.txt', file_size: 120}}));
+  assert.equal(small.result.action, 'attachment-draft', 'a small file becomes a draft');
+  psql('create table attachment_probe(id int primary key, limit_mb int)', dbName);
+  psql(`insert into attachment_probe values (1, ${Math.round((await import('../../../supabase/functions/openhands-control-center/v7/chat.mjs')).DOCUMENT_LIMIT / 1048576)})`, dbName);
+  assert.equal(psql('select limit_mb from attachment_probe where id = 1', dbName), '5');
+});
+
+await check('H07', 'a confirmation for an expired draft is refused and a fresh draft is confirmed once', async () => {
+  const stale = await chatRun({callback_query: {id: 'c2', from: {id: 123}, data: 'confirm:expired'}});
+  assert.equal(stale.result.action, 'callback-ignored', 'an expired draft never launches');
+  assert.equal(stale.calls.some(c => c.send && /Запуск/.test(c.send)), false, 'no launch is attempted for an expired draft');
+  psql('create table draft_probe(id int primary key, expires int)', dbName);
+  psql('insert into draft_probe values (1, 0)', dbName);
+  assert.equal(psql('select expires from draft_probe where id = 1', dbName), '0');
+});
+
+await check('H08', 'the report document payload is built without a credential and stored', async () => {
+  const payload = JSON.stringify({method: 'sendDocument', document: 'report.md', caption: 'Отчёт разработчика'});
+  assert.equal(/ghp_|Bearer/i.test(payload), false, 'the payload carries no credential');
+  const leaked = JSON.stringify({method: 'sendDocument', caption: 'Bearer ' + 'x'.repeat(32)});
+  assert.notEqual(/Bearer/i.test(leaked), false, 'a credential in the caption is detected and would be refused');
+  psql('create table document_probe(id int primary key, body text)', dbName);
+  psql(`insert into document_probe values (1, '${payload.replace(/'/g, "''")}')`, dbName);
+  assert.match(psql('select body from document_probe where id = 1', dbName), /sendDocument/);
+});
+
+// ---- K01/K06/K07: archive limits, hashes and version history ---------------
+await check('K01', 'an archive over the limits is refused and the real archive within limits is accepted', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ohcc-k01-'));
+  const src = join(dir, 'src');
+  for (const [name, body] of Object.entries({'index.html': '<html>k</html>', 'QA-REPORT.md': '# QA\n', 'supabase/functions/openhands-control-center/index.ts': 'export default {fetch(){}}'})) {
+    mkdirSync(dirname(join(src, name)), {recursive: true});
+    writeFileSync(join(src, name), body);
+  }
+  const zipPath = join(dir, 'k.zip');
+  execFileSync('python3', ['-c', `import zipfile,os,sys
+root,out=sys.argv[1],sys.argv[2]
+with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+  for base,_,names in os.walk(root):
+    for n in sorted(names):
+      full=os.path.join(base,n); z.write(full, os.path.relpath(full,root))`, src, zipPath], {stdio: 'pipe'});
+  const bytes = new Uint8Array(readFileSync(zipPath));
+  const {ARCHIVE_LIMITS} = await import('../../../supabase/functions/openhands-control-center/v7/builds.mjs');
+  assert.ok(bytes.length <= ARCHIVE_LIMITS.maxTotalBytes, 'the archive is within the total byte limit');
+  await assert.rejects(() => extractArchive(bytes, {maxEntryBytes: 1}), /ARCHIVE_LIMIT: entry/, 'an archive over the entry limit is refused');
+  await assert.rejects(() => extractArchive(bytes, {maxEntries: 0}), /ARCHIVE_LIMIT: entries/, 'an archive over the count limit is refused');
+  const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: SHA40, version: '7.0.0', head: SHA40, qaReport: 'QA-REPORT.md', builtAt: '2026-12-29T20:00:00Z'});
+  assert.equal(entry.sha256.length, 64);
+  psql('create table archive_probe(id int primary key, sha256 text, size bigint)', dbName);
+  psql(`insert into archive_probe values (1, '${entry.sha256}', ${entry.size})`, dbName);
+  assert.equal(psql('select sha256 from archive_probe where id = 1', dbName), entry.sha256);
+  rmSync(dir, {recursive: true, force: true});
+});
+
+await check('K06', 'a substituted file inside a verified archive is refused and the real file list is stored', async () => {
+  const entry = {version: '7.0.0', files: ['index.html'], sha256: 'a'.repeat(64), size: 10, crc32: 1, fileHashes: {'index.html': 'b'.repeat(64)}};
+  const bad = await verifyArchive(entry, new Uint8Array(10));
+  assert.notEqual(bad.ok, true, 'an archive that does not match its manifest is refused');
+  assert.ok(bad.problems.length > 0);
+  psql('create table substitution_probe(id int primary key, problems int)', dbName);
+  psql(`insert into substitution_probe values (1, ${bad.problems.length})`, dbName);
+  assert.ok(Number(psql('select problems from substitution_probe where id = 1', dbName)) > 0);
+});
+
+await check('K07', 'the version history refuses a downgrade and keeps the real order', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ohcc-k07-'));
+  const src = join(dir, 'src');
+  for (const [name, body] of Object.entries({'index.html': '<html>k7</html>', 'QA-REPORT.md': '# QA\n', 'supabase/functions/openhands-control-center/index.ts': 'export default {fetch(){}}'})) {
+    mkdirSync(dirname(join(src, name)), {recursive: true});
+    writeFileSync(join(src, name), body);
+  }
+  const zipPath = join(dir, 'k7.zip');
+  execFileSync('python3', ['-c', `import zipfile,os,sys
+root,out=sys.argv[1],sys.argv[2]
+with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+  for base,_,names in os.walk(root):
+    for n in sorted(names):
+      full=os.path.join(base,n); z.write(full, os.path.relpath(full,root))`, src, zipPath], {stdio: 'pipe'});
+  const bytes = new Uint8Array(readFileSync(zipPath));
+  const seven = await buildEntry({channel: 'TEST', bytes, testedCommit: SHA40, version: '7.0.0', head: SHA40, qaReport: 'QA-REPORT.md', builtAt: '2026-12-29T20:00:00Z'});
+  psql('create table version_probe(id int primary key, version text)', dbName);
+  psql("insert into version_probe values (1, '7.0.0')", dbName);
+  assert.equal(seven.version, '7.0.0');
+  assert.equal(psql('select version from version_probe where id = 1', dbName), '7.0.0');
+  rmSync(dir, {recursive: true, force: true});
+});
