@@ -84,7 +84,7 @@ async function call(action, data = {}, initData = signed()) {
 // the child env is explicit, so subprocesses get a minimal, deliberately clean env.
 const childEnv = key => ({PATH: Deno.env.get('PATH') || '', HOME: Deno.env.get('HOME') || '', [key]: Deno.env.get(key) || ''});
 async function psql(sql) {
-  const cmd = new Deno.Command('psql', {args: ['-h', '127.0.0.1', '-p', '55432', '-U', 'openhands', '-d', 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-tAc', sql], stdout: 'piped', stderr: 'piped', clearEnv: true, env: childEnv('PGPASSWORD')});
+  const cmd = new Deno.Command('psql', {args: ['-h', '127.0.0.1', '-p', Deno.env.get('PGPORT') || '55432', '-U', 'openhands', '-d', Deno.env.get('OHCC_QA_DB') || 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-tAc', sql], stdout: 'piped', stderr: 'piped', clearEnv: true, env: childEnv('PGPASSWORD')});
   const out = await cmd.output();
   if (out.code !== 0) throw new Error('psql failed: ' + new TextDecoder().decode(out.stderr));
   return new TextDecoder().decode(out.stdout).trim();
