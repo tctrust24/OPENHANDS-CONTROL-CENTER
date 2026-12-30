@@ -393,18 +393,20 @@
     {
       "id": "G02",
       "requirement": "Реестр проекта",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
-        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS.",
+        ".ohcc/v7/independent/recovery/owner-merged-native-20261230.log: Native Deno HTTP/PostgREST/PostgreSQL project-scoped registry; actual Chromium project page, counts, isolation, empty state and return navigation. Positive and negative cases; exact merged source. Tested c35727efa98480fa43cdba6bf2f9c78ceb42cfa8; local isolated scope, production STOP-GATE."
       ]
     },
     {
       "id": "G03",
       "requirement": "Уникальные номера",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS.",
+        ".ohcc/v7/independent/recovery/owner-merged-native-20261230.log: Native PostgreSQL 17.12 unique atomic counter: 24 concurrent creates, per-project isolation, 9999/10000/10001 and direct RPC 10002; unavailable counter fails closed, no false row. SQL constraint and durable HTTP tests. Tested c35727efa98480fa43cdba6bf2f9c78ceb42cfa8; local isolated scope, production STOP-GATE."
       ]
     },
     {
@@ -456,10 +458,11 @@
     {
       "id": "G10",
       "requirement": "История закрытия и повторного открытия",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
-        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS.",
+        ".ohcc/v7/independent/recovery/owner-merged-native-20261230.log: Actual Deno/PostgreSQL history survives close/reopen, both reasons required, refusal of blank reason, prior close reason preserved; browser history and controls verified. Tested c35727efa98480fa43cdba6bf2f9c78ceb42cfa8; local isolated scope, production STOP-GATE."
       ]
     },
     {
@@ -567,8 +570,10 @@
     {
       "id": "I10",
       "requirement": "Работа без внешнего ИИ",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-merged-native-20261230.log: Native Deno/PostgREST plus actual Chromium: offline analysis without external provider/key, persisted analysis and delivery/panel parity, contradictory claims cannot promote readiness. Tested c35727efa98480fa43cdba6bf2f9c78ceb42cfa8; local isolated scope, production STOP-GATE."
+      ]
     },
     {
       "id": "J01",
@@ -751,8 +756,10 @@
     {
       "id": "L07",
       "requirement": "Запрет платного fallback",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-merged-native-20261230.log: Offline adapter rejects paid configuration and missing key; actual Deno report remains offline with invalid external provider; real webhook refused voice when free quota unconfirmed. No paid fallback or external model call in tested paths. Tested c35727efa98480fa43cdba6bf2f9c78ceb42cfa8; local isolated scope, production STOP-GATE."
+      ]
     },
     {
       "id": "L08",

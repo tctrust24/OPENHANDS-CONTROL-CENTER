@@ -1,0 +1,123 @@
+Visible Colab output transcribed from actual run; not a downloaded raw terminal log.
+TESTED SOURCE c35727efa98480fa43cdba6bf2f9c78ceb42cfa8
+edd5041ce6d8abd556dd1573203b98afcb85cb49 (index.ts)
+c73fc3b5fd1d400e6c5f04e58ceb222ab0ae7c94 (ai-adapter.mjs)
+b3d2364690712c544eac32880f4f98fa7f31c0dd (controller-native.mjs)
+Node v24.24.0; Deno 2.9.10; PostgreSQL 17.12 (Ubuntu 17.12-1.pgdg24.04+1); PostgREST 12.2.3 archive SHA256 OK; real Playwright Chromium.
+DENO_CHECK_EXIT=0
+PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler
+PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC
+PASS E07 native Deno direct panel has full answer and exact parity
+PASS E07 source cap explicit in actual HTTP
+PASS I10 native Deno analysis runs without external AI and never changes readiness
+PASS D08 real reviews valid other stage do not invalidate current stage
+PASS F08 real contradictory reviews do not become PASS
+PASS D08 real PostgREST 109 independent review rows
+PASS F08 real PostgREST ceiling fails closed
+OHCC_CONTROLLER_REAL_REST_PASS 8
+PASS Chromium report complete raw text equality
+PASS Chromium report tail and secret redaction
+PASS Chromium report delivery visible
+PASS Chromium mobile no horizontal document overflow
+PASS Chromium no renderer errors or escaped requests
+OHCC_CONTROLLER_BROWSER_PASS 5
+OHCC_CONTROLLER_BROWSER_EXIT=0
+NATIVE_CONTROLLER_EXIT=0
+PASS I10-history the stored offline analysis is rendered without altering reported readiness
+PASS I10-panel the live report panel renders the same offline analysis
+{"checks":14,"criteria":14,"ids":["B07","D02","D01","D03","D04","D07","D08","E03","E04","E05","E06","E08","I10-history","I10-panel"]}
+BROWSER_REPORT_EXIT=0
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+{"controllerPasses":7,"controllerFailures":0,"scope":"actual handler via Node shim, upstreams simulated"}
+{"fencePasses":6,"fenceFailures":0}
+PASS I10 actual handler reports missing/available offline analysis without paid fallback or acceptance promotion
+MONITOR_EXIT=0
+PASS I04 the offline analyser needs no key, no network and is deterministic
+PASS I05 an answer is analysed for contradictions, unsupported claims and blockers
+PASS I06 a claim with a real log is accepted and an empty claim is not
+PASS I10 the product works with no external AI at all
+PASS L06 a missing key, a missing model and a paid configuration are refused
+PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out
+{"live":"NOT_RUN","reason":"no external endpoint configured; offline analyser is the product default"}
+AI_OFFLINE_EXIT=0
+PASS H03-http H03 a plain-language request and the menu are answered by the real handler over HTTP, with no technical command and no outbound call
+PASS H03-foreign H03 a foreign chat is refused over the real webhook and receives no answer
+PASS H04-http H04 a native voice message is refused in Russian over the real webhook and is never downloaded or transcribed
+PASS H04-quota H04 a voice message stays refused while the free transcription quota is not confirmed
+{"ids":["H03-http","H03-foreign","H04-http","H04-quota"],"checks":4,"outbound":4,"blocked":["app.all-hands.dev/api/v1/app-conversations"]}
+CHAT_HTTP_EXIT=0
+PASS G02 the defect registry answers over real HTTP for one project only
+PASS G03 numbers are per project, monotonic and stored in PostgreSQL
+PASS G05 an attachment is kept with its hash and a voice defect without a transcript is refused
+PASS G07 the defect is handed to the named existing developer and a second assignment is refused
+PASS G08 a fix is a claim only: QA needs evidence and a FAIL reopens the stored defect
+PASS G09 inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL
+PASS G10 closing and reopening keep every state in the stored history
+PASS G03-concurrency twenty-four simultaneous defects get twenty-four different numbers
+PASS G03-big numbering passes 9999 without collisions and the registry keeps numeric order
+PASS G10-reasons closing and reopening store their own reasons in the database history
+PASS G09-db-guard the database itself refuses a row whose state disagrees with its payload
+{"ids":["G02","G03","G05","G07","G08","G09","G10","G03-concurrency","G03-big","G10-reasons","G09-db-guard"],"checks":11}
+DEFECT_DB_EXIT=0
+PASS G02-pages every project gets its own registry page with its own counts and history reasons
+PASS G03-big numbering stays unique and readable after 9999 and refuses a taken number
+PASS G10-reasons closing and reopening each keep their own reason in the stored history
+PASS G11 the shipped install script survives real PostgreSQL 17 with a unique number and a state check
+{"criteria":10,"ids":["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10"]}
+DEFECT_UNIT_SQL_EXIT=0
+PASS G02-shared the shared section lists every project repository, with or without defects
+PASS G02-page the project registry page shows only its own defects, newest number first
+PASS G02-metrics the page counts its own open, closed and reopened defects
+PASS G10-reasons the dialog shows why the defect was closed and why it was reopened
+PASS G10-fields a reopened defect offers the next step for its own state only
+PASS G02-back the shared section is reachable again from a registry page
+PASS G02-isolation a second project opens its own page and never mixes registries
+PASS G10-closed a closed defect offers a reopening that requires its own reason
+PASS G02-empty a project without defects still has its own empty registry page
+DEFECT_REGISTRY_BROWSER_EXIT=0
+PASS G01 one shared section offers every project and keeps registries apart
+PASS G02 the project registry shows its own defects newest first with numbers
+PASS G02b opening another project opens another registry
+PASS G10 the dialog shows the whole closing history and offers a reopen with a reason
+PASS G09 a closed defect shows the build it was included in
+PASS G07 a defect is handed to the named developer, not to a new one
+PASS G08 an assigned defect offers no build inclusion before QA
+PASS G07b an open defect is assigned through the existing developer field
+PASS G09-ui-locked inclusion is disabled before archive verification
+PASS G09-ui-negative a rejected archive cannot be included
+PASS G09-ui-preview successful preview makes inclusion possible
+PASS G09-ui-selection changing sessions invalidates proof
+PASS G09-ui-pins the real button submits immutable preview pins and selected existing session
+DEFECT_PANEL_BROWSER_EXIT=0
+PASS J06 the product runs in a real Chromium engine, not a simulated DOM
+PASS J01 every section loads and shows its own functional screen
+PASS J02 text contrast, layout width and heading boxes are measured, not assumed
+PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked
+PASS J05 every button is wired and the defect scenario opens and cancels without leftovers
+PASS J01b the refresh control really asks the server again
+PASS J11 server text stays text, no storage secrets, and the first paint is measured
+PASS J12 the layout fits three widths, the language is Russian and the dark theme is real
+PASS J13 a recorded matrix run is green with at least 450 assertions
+PRODUCT_BROWSER_EXIT=0
+PASS G01/G02 creates defect from panel without caller reporter; authenticated owner persisted
+PASS G03 counter unavailable fails closed without allocating a row
+PASS G09 cannot include OPEN or unauthorized owner
+PASS G08 durable assigned/fixed/verified transitions
+PASS K03 actual published bytes and source pins preview via real handler HTTP
+PASS G09 no separate artifact commit
+PASS K03 wrong source SHA
+PASS K03 wrong version
+PASS K03 wrong artifact SHA
+PASS K03 missing manifest
+PASS K03 corrupted actual ZIP
+PASS K03 forged source blob pin
+PASS K03 truncated source tree
+PASS G09 ancestry refusal
+PASS K03 real stale published artifact at eef37e1 refused
+PASS G09 no false success on zero-row compare-and-swap
+PASS G09 actual ZIP inclusion persists complete identities through HTTP and SQL
+PASS G09 IN_BUILD survives handler+database restart
+PASS G10 close and reopen preserve history, clear build binding
+{"passed":19,"scope":"actual handler via loopback HTTP; durable SQLite across process restart; actual ZIP and live GitHub tree/compare captures; upstream replay; not native Deno/PostgREST/PostgreSQL or final owner PASS"}
+OWNER_BUILD_HTTP_EXIT=0
+CC7_OWNER_NATIVE_FINISHED tested=c35727efa98480fa43cdba6bf2f9c78ceb42cfa8 typecheck=0 native=0 browser=0 monitor=0 offline=0 chat=0 defects=0 defect_sql=0 registry_browser=0 defects_browser=0 product_browser=0 build_http=0

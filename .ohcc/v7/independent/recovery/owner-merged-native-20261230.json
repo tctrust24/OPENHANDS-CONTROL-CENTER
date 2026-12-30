@@ -1,0 +1,141 @@
+{
+  "sourceCommit": "c35727efa98480fa43cdba6bf2f9c78ceb42cfa8",
+  "sourceParent": "1ee90b510aa7424c4cec95980f01066f4fa5cbd1",
+  "developerHead": "17c14a212d0293dc1f7086151eb97f3df28c7ddf",
+  "transferSha256": "0313227fe64fab583d286e58139cfc26e7a7052fc255c59d006cf39564eca716",
+  "transferFiles": 482,
+  "runtime": {
+    "node": "24.24.0",
+    "deno": "2.9.10",
+    "postgresql": "17.12",
+    "postgrest": "12.2.3",
+    "browser": "real Chromium via Playwright"
+  },
+  "commands": [
+    {
+      "command": "deno check index.ts",
+      "exit": 0
+    },
+    {
+      "command": "controller-native.mjs (Deno, native REST + Chromium)",
+      "exit": 0
+    },
+    {
+      "command": "criteria-panel-browser.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "monitor-readiness-api.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "ai-adapter.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "chat-http-integration.mjs (Deno)",
+      "exit": 0
+    },
+    {
+      "command": "cc7-defect-db.mjs (Deno PostgreSQL)",
+      "exit": 0
+    },
+    {
+      "command": "defects-criteria.test.mjs (Node PostgreSQL)",
+      "exit": 0
+    },
+    {
+      "command": "defects-registry-browser.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "defects-panel-browser.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "product-qa-browser.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "owner-build-http.test.mjs",
+      "exit": 0
+    }
+  ],
+  "newPass": {
+    "G02": "Native Deno HTTP/PostgREST/PostgreSQL project-scoped registry; actual Chromium project page, counts, isolation, empty state and return navigation. Positive and negative cases; exact merged source.",
+    "G03": "Native PostgreSQL 17.12 unique atomic counter: 24 concurrent creates, per-project isolation, 9999/10000/10001 and direct RPC 10002; unavailable counter fails closed, no false row. SQL constraint and durable HTTP tests.",
+    "G10": "Actual Deno/PostgreSQL history survives close/reopen, both reasons required, refusal of blank reason, prior close reason preserved; browser history and controls verified.",
+    "I10": "Native Deno/PostgREST plus actual Chromium: offline analysis without external provider/key, persisted analysis and delivery/panel parity, contradictory claims cannot promote readiness.",
+    "L07": "Offline adapter rejects paid configuration and missing key; actual Deno report remains offline with invalid external provider; real webhook refused voice when free quota unconfirmed. No paid fallback or external model call in tested paths."
+  },
+  "counts": {
+    "PASS": 21,
+    "OPEN": 88
+  },
+  "groups": {
+    "A": {
+      "PASS": 2,
+      "OPEN": 6
+    },
+    "B": {
+      "PASS": 2,
+      "OPEN": 5
+    },
+    "C": {
+      "PASS": 0,
+      "OPEN": 10
+    },
+    "D": {
+      "PASS": 2,
+      "OPEN": 6
+    },
+    "E": {
+      "PASS": 2,
+      "OPEN": 6
+    },
+    "F": {
+      "PASS": 3,
+      "OPEN": 7
+    },
+    "G": {
+      "PASS": 5,
+      "OPEN": 5
+    },
+    "H": {
+      "PASS": 0,
+      "OPEN": 8
+    },
+    "I": {
+      "PASS": 1,
+      "OPEN": 9
+    },
+    "J": {
+      "PASS": 1,
+      "OPEN": 13
+    },
+    "K": {
+      "PASS": 2,
+      "OPEN": 6
+    },
+    "L": {
+      "PASS": 1,
+      "OPEN": 7
+    }
+  },
+  "developerClaims": {
+    "assertions": 873,
+    "steps": 59,
+    "blocked": 1,
+    "verifiedLocally": 91,
+    "notIndependentlyAccepted": true
+  },
+  "limitations": [
+    "Provider upstreams intercepted; no production writes or real paid requests.",
+    "H03 plain text accepted but actual developer launch not tested; H04 refusal proved but successful native STT not tested.",
+    "E07 redacted answer full up to 200000 characters, explicit cap tested; unlimited full source still OPEN.",
+    "D08 semantic stage/version binding tested with synthetic GitHub responses; real external proof pending.",
+    "A02 production synchronization cannot be accepted under STOP-GATE.",
+    "93 initial open, 5 newly accepted; remaining 88. No complete 109-criterion run."
+  ],
+  "logSha256": "36f543577add90ead260d87f9e3c2fdce5959c99e0bf25d7f6d5240cca200cd3"
+}
