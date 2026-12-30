@@ -1,0 +1,9 @@
+{
+  "file": "ohcc-test.zip",
+  "sha256": "ddcfaac7740efb8e71794acbaf81d054bbb9f576a832faf78fad18f3b3982774",
+  "crc32": 2266402902,
+  "size": 483635,
+  "sourceSha256": "83a549ffab7d8ccbd76686f2d947b29b7ebaf5ae7710bc9e386ab7d3f6620e6b",
+  "sourceCommit": "c52d532060c2947c9c8e3e5d325bc8b463ddcfb1",
+  "qaScope": "PARTIAL_OWNER_QA"
+}
