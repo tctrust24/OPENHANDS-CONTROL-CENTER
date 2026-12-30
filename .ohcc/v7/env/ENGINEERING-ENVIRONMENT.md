@@ -227,12 +227,13 @@ throw. Deployed configuration is compared through the single public `GET /health
 Telegram Supabase function: `version` and `commands` must equal the repository `VERSION` and
 `COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
 
-Status on 2026-12-30 (`base_commit` `7bcd61d`, evidence `.ohcc/v7/evidence/env-readonly-verify.json`):
-GitHub and deployed-health checks pass (branch, five pinned blob hashes, `main` still
-`9bacc2cc…`, `DEP-VERSION 6.0-RC18`, `DEP-COMMANDS 25`, `DEP-POLICY APPROVED_ONLY`), while the
-provider conversation endpoints answer **HTTP 401** with the sandbox-scoped `OPENHANDS_API_KEY`,
-so 9 pagination/event checks report FAIL instead of inventing data. Recorded as blocker
-`BLK-OH-CLOUD-401` in `.ohcc/v7/evidence/env-blockers.json`.
+Status on 2026-12-30: **24 checks, 0 fail** (`.ohcc/v7/evidence/env-readonly-verify.json`).
+The earlier "HTTP 401" run was a mistake in the invocation, not in the provider: the sandbox injects
+`OPENHANDS_API_KEY` only when the command text names it, and that run started the script without the
+variable. With the key in the process environment `/users/me`, `/app-conversations/search` and
+`/conversation/{id}/events/search` answer 200: 23 sessions over 3 pages, 4000 events over 40 pages,
+no duplicated id, a poisoned duplicate is refused by reconcileEvents. The false blocker
+`BLK-OH-CLOUD-401` was deleted from `env-blockers.json`; read-only GETs remain the only provider calls.
 
 Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
 (`a4e59e79…` candidate handler, `bc420c3e…` RC18 baseline, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
@@ -276,3 +277,24 @@ The candidate handler `supabase/functions/openhands-control-center/index.ts` is 
 deployed function still runs the RC18 baseline `bc420c3ef84e94e7057ead99f6aae77c127f5082`
 and reports `6.0-RC18` / 25 commands through `/health`; the two pins are intentionally
 different and the difference is recorded in `STATUS.md` after every candidate change.
+
+## 10. Registry, defect persistence and the real archive
+
+`python3 .ohcc/v7/env/make-registry.py` writes `.ohcc/v7/evidence/CC7-109-REGISTRY.{json,md}`:
+109 records, each with the owner status read from `acceptance.json` (never rewritten), the local
+verdict, positive/negative/integration checks with suite, log path, log SHA256 and exit code, the
+source files that mention the criterion or own its test, the commands and the artifacts. Current
+counts: 12 owner-accepted, 95 verified locally, 2 blocked, 109 with all three kinds, 109 with a log.
+
+Two runtime suites close gaps that were only domain logic before:
+
+- `cc7-defect-db.mjs` (step N29) drives the handler over HTTP into the real PostgREST and real
+  PostgreSQL: create, assign, fix, verify, include in a build, close, reopen; every state is read
+  back with `psql`, and the database constraint refuses a row whose `state` disagrees with its
+  payload. It found a real bug: `db()` parsed an empty body, but PostgREST answers a write with
+  `Prefer: return=minimal` by `201` and no body, so every defect write would have failed with
+  "Unexpected end of JSON input". The helper now returns `[]` for an empty answer.
+- `cc7-testzip-download.mjs` (step N30) serves `dist/` over HTTP on the `/builds/<file>` route the
+  panel advertises, downloads the archive, recomputes SHA256 and CRC32, unpacks it, compares every
+  required file with the manifest, and proves with `git merge-base --is-ancestor` that the tested
+  commit is in this history; a swapped file and a flipped byte are refused.

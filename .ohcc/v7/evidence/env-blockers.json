@@ -1,6 +1,6 @@
 {
  "schema": "ohcc.blockers.v1",
- "generated": "2026-12-30T13:45Z",
+ "generated": "2026-12-30T14:10Z",
  "context": "phase ENV complete, P01-P04 local remainder executed on the dedicated sandbox",
  "blockers": [
   {
@@ -42,14 +42,6 @@
    "reason": "A native voice message needs a real bot with an authorised test destination. No TELEGRAM_BOT_TOKEN/TELEGRAM_OWNER_ID exists here and no voice transport was attempted.",
    "not_faked": "The intake path was NOT exercised against Telegram. Only the local refusal path is proven: voice is refused without a confirmed free recognition quota (H06-local) and nothing is downloaded.",
    "unblock": "Owner supplies a dedicated test bot and a test chat that may receive one voice message."
-  },
-  {
-   "id": "BLK-OH-CLOUD-401",
-   "criterion": "D07, D08, H05, H06 (authenticated OpenHands pagination and history)",
-   "state": "BLOCKED",
-   "reason": "The OPENHANDS_API_KEY available in this sandbox returns HTTP 401 on /app-conversations/search and /conversation/{id}/events/search, so live pagination and event history cannot be read. Re-checked 2026-12-30: GitHub and the deployed /health reads pass (GH-BRANCH, GH-BLOB x5, DEP-VERSION, DEP-COMMANDS, DEP-POLICY), only the provider conversation endpoints answer 401.",
-   "not_faked": "No conversation page, cursor or event was invented. The read-only run stores only counts, status codes and hashes; pages=0/status=401.",
-   "unblock": "Owner supplies a cloud API key scoped for the OpenHands app-conversations endpoints, or confirms the endpoints are unavailable for this account."
   }
  ],
  "resolved_this_session": [

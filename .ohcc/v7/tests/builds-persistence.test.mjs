@@ -81,7 +81,7 @@ await check('K03-substitution', 'a tampered artifact, a swapped file and a rewri
 });
 
 await check('G09-persistence', 'the manifest is stored in real PostgreSQL 17 and read back unchanged', () => {
-  const base = {PGHOST: '127.0.0.1', PGPORT: '55432', PGUSER: 'openhands'};
+  const base = {PGHOST: '127.0.0.1', PGPORT: process.env.PGPORT || '55432', PGUSER: 'openhands'};
   const admin = args => execFileSync('psql', args, {env: {...process.env, ...base, PGDATABASE: 'postgres'}, stdio: 'pipe'}).toString();
   const db = {...base, PGDATABASE: 'ohcc_builds'};
   const run = args => execFileSync('psql', args, {env: {...process.env, ...db}, stdio: 'pipe'}).toString();

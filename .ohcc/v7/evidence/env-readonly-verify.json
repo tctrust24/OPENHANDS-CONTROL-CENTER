@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-30T13:37:30Z",
-  "base_commit": "4d5ba5b685fe762b9b4ea28d3f9a2dabf26665df",
+  "generated": "2026-12-30T13:43:18Z",
+  "base_commit": "f50083a6d62ae5202aa5f05af74c01a8a8ec3e06",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -12,11 +12,11 @@
   "github": {
     "branches": {
       "cc7-independent-engineering": "749d4eeada60fa122fd1f4bf7bab25bde1f67085",
-      "cc7-owner-qa": "e35d5266fdc9e9583d78f6bed1faa2f6338a6672",
+      "cc7-owner-qa": "6612c3253ee3f94b631d4fd80ee7fa48a722c69a",
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
       "ohcc-v7-controller-audit": "60151c2a6d31ea7053b13f6a83faea81788c7c5f",
-      "ohcc-v7-development": "4d5ba5b685fe762b9b4ea28d3f9a2dabf26665df"
+      "ohcc-v7-development": "f50083a6d62ae5202aa5f05af74c01a8a8ec3e06"
     },
     "blobs": {
       "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:supabase/functions/openhands-control-center/index.ts": {
@@ -46,44 +46,45 @@
     "id_sha256_12": "d7bddfbc16a8"
   },
   "conversation_pagination": {
-    "pages": 0,
-    "items": 0,
+    "pages": 3,
+    "items": 23,
     "duplicates": 0,
-    "cursors": 0,
+    "cursors": 2,
     "stuck": false,
-    "complete": false,
-    "status": 401,
-    "error": "unsupported-response"
+    "complete": true,
+    "status": 200,
+    "unique_ids": 23
   },
   "event_pagination": {
-    "pages": 0,
-    "items": 0,
+    "pages": 40,
+    "items": 4000,
     "empty_ids": 0,
     "duplicate_ids": 0,
-    "unique_ids": 0,
-    "cursors": 0,
+    "unique_ids": 4000,
+    "cursors": 40,
     "stuck": false,
     "sort_broken": 0,
     "complete": false,
-    "status": 401,
-    "error": "unsupported-response"
+    "status": 200
   },
   "adapters": {
     "mapped": {
-      "sessions": 0,
-      "withIdentity": 0,
-      "unresolved": 0,
+      "sessions": 23,
+      "withIdentity": 15,
+      "unresolved": 8,
       "withoutId": 0
     },
     "direct": {
-      "sessionCount": 0,
-      "projectCount": 0,
-      "unresolved": 0,
+      "sessionCount": 23,
+      "projectCount": 12,
+      "unresolved": 8,
       "conflictingActive": 0
     },
     "discover": {
-      "ok": false,
-      "error": "replay exhausted at page 0"
+      "ok": true,
+      "sessionCount": 23,
+      "projectCount": 12,
+      "pagesWalked": 3
     },
     "failClosed": [
       {
@@ -103,17 +104,17 @@
       }
     ],
     "eventsMapped": {
-      "input": 0,
-      "valid": 0
+      "input": 4000,
+      "valid": 4000
     },
     "events": {
-      "input": 0,
-      "accepted": 0,
+      "input": 4000,
+      "accepted": 4000,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
-      "poisonedConflicts": 0,
-      "ok": false
+      "poisonedConflicts": 1,
+      "ok": true
     }
   },
   "deployed": {
@@ -196,18 +197,18 @@
     {
       "id": "PG-1",
       "check": "conversation pages readable with items[] and next_page_id",
-      "ok": false,
+      "ok": true,
       "detail": {
-        "status": 401
+        "status": 200
       }
     },
     {
       "id": "PG-2",
       "check": "walk terminated by the provider (no next_page_id)",
-      "ok": false,
+      "ok": true,
       "detail": {
-        "pages": 0,
-        "items": 0
+        "pages": 3,
+        "items": 23
       }
     },
     {
@@ -223,29 +224,29 @@
       "check": "cursor advanced on every paged step",
       "ok": true,
       "detail": {
-        "cursors": 0
+        "cursors": 2
       }
     },
     {
       "id": "PG-5",
       "check": "provider items carry the identity fields the real mapping needs",
-      "ok": false,
+      "ok": true,
       "detail": {}
     },
     {
       "id": "EV-1",
       "check": "own session event history readable",
-      "ok": false,
+      "ok": true,
       "detail": {
-        "status": 401
+        "status": 200
       }
     },
     {
       "id": "EV-2",
       "check": "every event has a non-empty id",
-      "ok": false,
+      "ok": true,
       "detail": {
-        "items": 0,
+        "items": 4000,
         "empty": 0
       }
     },
@@ -254,18 +255,18 @@
       "check": "repeated ids across live pages are detected without loss",
       "ok": true,
       "detail": {
-        "items": 0,
+        "items": 4000,
         "duplicates": 0,
-        "unique": 0
+        "unique": 4000
       }
     },
     {
       "id": "EV-5",
       "check": "event cursors strictly advance and a bounded walk never claims completeness",
-      "ok": false,
+      "ok": true,
       "detail": {
-        "cursors": 0,
-        "pages": 0,
+        "cursors": 40,
+        "pages": 40,
         "complete": false,
         "bound": 40
       }
@@ -273,17 +274,17 @@
     {
       "id": "EV-4",
       "check": "timestamp drift across live pages is detected and normalised to ascending order",
-      "ok": false,
+      "ok": true,
       "detail": {
         "violations": 0,
         "events": {
-          "input": 0,
-          "accepted": 0,
+          "input": 4000,
+          "accepted": 4000,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
-          "poisonedConflicts": 0,
-          "ok": false
+          "poisonedConflicts": 1,
+          "ok": true
         }
       }
     },
@@ -293,9 +294,9 @@
       "ok": true,
       "detail": {
         "mapped": {
-          "sessions": 0,
-          "withIdentity": 0,
-          "unresolved": 0,
+          "sessions": 23,
+          "withIdentity": 15,
+          "unresolved": 8,
           "withoutId": 0
         }
       }
@@ -306,9 +307,9 @@
       "ok": true,
       "detail": {
         "direct": {
-          "sessionCount": 0,
-          "projectCount": 0,
-          "unresolved": 0,
+          "sessionCount": 23,
+          "projectCount": 12,
+          "unresolved": 8,
           "conflictingActive": 0
         }
       }
@@ -316,11 +317,13 @@
     {
       "id": "AD-DISCOVER",
       "check": "discoverCatalog walks the real cursors to the same catalog",
-      "ok": false,
+      "ok": true,
       "detail": {
         "discover": {
-          "ok": false,
-          "error": "replay exhausted at page 0"
+          "ok": true,
+          "sessionCount": 23,
+          "projectCount": 12,
+          "pagesWalked": 3
         }
       }
     },
@@ -351,16 +354,16 @@
     {
       "id": "AD-EVENTS",
       "check": "reconcileEvents accepts real events, dedups replay and flags a conflicting duplicate",
-      "ok": false,
+      "ok": true,
       "detail": {
         "events": {
-          "input": 0,
-          "accepted": 0,
+          "input": 4000,
+          "accepted": 4000,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,
-          "poisonedConflicts": 0,
-          "ok": false
+          "poisonedConflicts": 1,
+          "ok": true
         }
       }
     },
@@ -387,17 +390,7 @@
       "detail": {}
     }
   ],
-  "failed": 9,
-  "failed_ids": [
-    "PG-1",
-    "PG-2",
-    "PG-5",
-    "EV-1",
-    "EV-2",
-    "EV-5",
-    "EV-4",
-    "AD-DISCOVER",
-    "AD-EVENTS"
-  ],
-  "result": "FAIL"
+  "failed": 0,
+  "failed_ids": [],
+  "result": "PASS"
 }

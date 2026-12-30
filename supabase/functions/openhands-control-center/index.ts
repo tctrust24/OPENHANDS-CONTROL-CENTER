@@ -415,7 +415,11 @@ async function db(table:string, params:Record<string,string>={}, method="GET", b
     if(r.status===409) throw Error("Операция уже зарегистрирована или требует сверки. Повтор запрещён.");
     throw Error("Хранилище HTTP "+r.status+". Проверьте установку OHCC-5.0-install.sql в проекте Telegram.");
   }
-  return r.status===204?[]:await r.json();
+  if(r.status===204)return [];
+  const text=await r.text();
+  // PostgREST answers a write with `Prefer: return=minimal` by 201 and an empty body.
+  if(!text)return [];
+  try{return JSON.parse(text);}catch{throw Error("Хранилище вернуло некорректный ответ");}
 }
 async function enrichAndRegister(projects:any[]){
  if(!projects.length)return;

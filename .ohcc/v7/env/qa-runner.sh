@@ -238,6 +238,8 @@ step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestr
 step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
+step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" bash -c 'set -e; "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3 .ohcc/v7/tests/cc7-defect-db.mjs'
+step N30 "TEST archive really downloaded: SHA256/CRC32, unpacked files, tested commit (6)" node .ohcc/v7/tests/cc7-testzip-download.mjs
 step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
 step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs
 step N27 "UI evidence: functional journey, visual values, render compare, audio, video, unconfirmed acceptance (6)" node .ohcc/v7/tests/cc7-ui-evidence.test.mjs
