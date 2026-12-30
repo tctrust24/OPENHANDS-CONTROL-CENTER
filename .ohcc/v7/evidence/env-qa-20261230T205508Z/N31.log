@@ -1,0 +1,10 @@
+PASS G02-shared the shared section lists every project repository, with or without defects
+PASS G02-page the project registry page shows only its own defects, newest number first
+PASS G02-metrics the page counts its own open, closed and reopened defects
+PASS G10-reasons the dialog shows why the defect was closed and why it was reopened
+PASS G10-fields a reopened defect offers the next step for its own state only
+PASS G02-back the shared section is reachable again from a registry page
+PASS G02-isolation a second project opens its own page and never mixes registries
+PASS G10-closed a closed defect offers a reopening that requires its own reason
+PASS G02-empty a project without defects still has its own empty registry page
+{"criteria":9,"ids":["G02-shared","G02-page","G02-metrics","G10-reasons","G10-fields","G02-back","G02-isolation","G10-closed","G02-empty"]}
