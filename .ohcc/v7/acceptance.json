@@ -654,8 +654,10 @@
     {
       "id": "K04",
       "requirement": "SHA256, CRC и распаковка",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/controller-6e4a845-acceptance.json: independent actual published TEST ZIP SHA256/CRC32, 45/45 member hashes, successful extraction; negative corruption test PASS. Narrow K04 acceptance only; archive must be regenerated and rechecked for changed source; no phase activation or release approval."
+      ]
     },
     {
       "id": "K05",

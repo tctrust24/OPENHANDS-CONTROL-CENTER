@@ -4,6 +4,7 @@
 // Nothing here touches production: the archive is local, the manifest is local, the only
 // external identity checked is the local git commit.
 import assert from 'node:assert/strict';
+import {matrixEvidencePath, matrixSummary, verifyMatrixPins} from './qa-matrix-summary.mjs';
 import {execFileSync} from 'node:child_process';
 import {deflateRawSync} from 'node:zlib';
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync} from 'node:fs';
@@ -117,11 +118,11 @@ function assertPayloadEquals(tableCommit, buildCommit) {
 }
 
 function qaReport(head) {
-  const dir = join(root, '.ohcc/v7/evidence');
-  const latest = readdirSync(dir).filter(n => /^env-qa-\d{8}T\d{6}Z\.json$/.test(n)).sort().pop();
-  assert.ok(latest, 'a stamped matrix run exists');
-  const matrix = JSON.parse(readFileSync(join(dir, latest), 'utf8'));
   const table = JSON.parse(readFileSync(join(root, '.ohcc/v7/evidence/developer-verification.json'), 'utf8'));
+  const rawMatrix = JSON.parse(readFileSync(join(root, matrixEvidencePath(table.matrix)), 'utf8'));
+  const matrix = matrixSummary(rawMatrix, table.matrix);
+  const paths = git('ls-tree','-r','--name-only',head).split('\n').filter(Boolean);
+  const pinCount = verifyMatrixPins(rawMatrix, paths, (commit,name)=>git('rev-parse',commit+':'+name), head);
   const counts = table.counts;
   return [
     '# QA-REPORT CC7.0 (TEST)',
@@ -129,7 +130,9 @@ function qaReport(head) {
     'Version: ' + version,
     'Tested commit: ' + table.testedCommit,
     'Tested branch: ' + table.testedBranch,
-    'Evidence stamp: ' + (matrix.stamp ?? matrix.generatedAt ?? 'unknown'),
+    'Evidence stamp: ' + matrix.stamp,
+    'Matrix run commit: ' + matrix.commit,
+    'Verified matrix inputs: ' + pinCount,
     'Verification generated: ' + (table.generatedAt ?? 'unknown'),
     'Criteria table commit: ' + table.testedCommit,
     'Archive source commit: ' + head,
@@ -184,8 +187,6 @@ if (proveArg) {
 const head = git('rev-parse', 'HEAD');
 const dirty = git('status', '--porcelain', '--', ':!.ohcc/v7/evidence', ':!dist');
 const entries = payloadFiles().map(name => ({name, data: readFileSync(join(root, name))}));
-entries.push({name: 'QA-REPORT.md', data: Buffer.from(qaReport(head), 'utf8')});
-const bytes = zipStore(entries);
 
 if (verifyOnly) {
   assert.ok(existsSync(manifestPath), 'dist/manifest.json exists');
@@ -195,8 +196,7 @@ if (verifyOnly) {
   assert.equal(result.ok, true, 'the stored archive still matches its manifest: ' + result.problems);
   // The report names the commit the archive was built from, so the rebuild must use it,
   // not the current HEAD.
-  const rebuiltEntries = entries.filter(e => e.name !== 'QA-REPORT.md')
-    .concat([{name: 'QA-REPORT.md', data: Buffer.from(qaReport(stored.testedCommit), 'utf8')}]);
+  const rebuiltEntries = entries.concat([{name: 'QA-REPORT.md', data: Buffer.from(qaReport(stored.testedCommit), 'utf8')}]);
   const rebuilt = await extractArchive(zipStore(rebuiltEntries));
   assert.deepEqual(Object.fromEntries(rebuilt.files.map(f => [f.name, f.sha256])), stored.fileHashes, 'a rebuild from the current tree yields the same file hashes');
   assert.equal(crc32(archive), stored.crc32);
@@ -206,6 +206,7 @@ if (verifyOnly) {
   assert.equal(dirty, '', 'the worktree must be clean to bind the archive to a commit');
   const tableCommit = JSON.parse(readFileSync(join(root, '.ohcc/v7/evidence/developer-verification.json'), 'utf8')).testedCommit;
   const compared = assertPayloadEquals(tableCommit, head);
+  const bytes = zipStore(entries.concat([{name: 'QA-REPORT.md', data: Buffer.from(qaReport(head), 'utf8')}]));
   const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: head, version, head, qaReport: 'QA-REPORT.md'});
   entry.criteriaCommit = tableCommit;
   entry.payloadCompared = compared;

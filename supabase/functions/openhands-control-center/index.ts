@@ -1,3 +1,4 @@
+import { parseVersionManifest } from "./v7/version-manifest.mjs";
 import {verifyArchive} from "./v7/builds.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
@@ -1335,6 +1336,14 @@ async function v7BindingEvidence(p:any,report:any){
   try{
    const file=await v7Artifact(p,"package.json",tested);
    if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));if(typeof data?.version==="string"&&data.version.trim())artifactVersion=data.version.trim().slice(0,80);}
+   else if(String(p.repository).toLowerCase()==="tctrust24/openhands-control-center"){
+    // Only the Control Center's own dedicated manifest at the exact tested commit.
+    const manifestFile=await v7Artifact(p,".ohcc/version.json",tested);
+    if(manifestFile){
+     const manifest=parseVersionManifest(new TextDecoder().decode(manifestFile.bytes));
+     if(manifest.project.toLowerCase()===String(p.repository).toLowerCase())artifactVersion=manifest.version;
+    }
+   }
   }catch{artifactVersion=null;}
   let qa:any=null;
   if(out.plan){
@@ -1369,6 +1378,11 @@ function v7StopIO(){
  const lookup=(key:any)=>({task_id:"eq."+normalizeId(key.taskId),stop_event_id:"eq."+key.stopId});
  return {
   async checkpoint(id:string){const rows=await db("ohcc_v7_event_cursors",{task_id:"eq."+id,select:"checkpoint"});return rows[0]?.checkpoint??null;},
+  ...(ENV("OHCC_V7_RESUMABLE_SCAN_ENABLED")==="true"?{
+   async loadScan(key:any){const rows=await db("ohcc_v7_stop_queue",{...lookup(key),select:"scan_revision,scan_state"});if(rows.length!==1)throw Error("Очередь сканирования не подтверждена");return {revision:rows[0].scan_revision,state:rows[0].scan_state};},
+   async persistScanPage(key:any,events:any[],old:string|null,next:string,revision:number,state:any){await db("rpc/ohcc_v7_persist_stop_scan",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_events:events,p_old:old,p_next:next,p_revision:revision,p_state:state});},
+   async countObserved(key:any,cutoff:string){return await db("rpc/ohcc_v7_count_observed",{},"POST",{p_task:key.taskId,p_cutoff:cutoff});}
+  }:{}),
   async fetchCloudPage(id:string,cursor:string){
    const data=await openhands("/api/v1/conversation/"+normalizeId(id)+"/events/search",{limit:"50",sort_order:"TIMESTAMP_DESC",...(cursor?{page_id:cursor}:{})});
    return {items:Array.isArray(data)?data:data?.items,next:cursorValue(data?.next_page_id)||""};
@@ -1381,7 +1395,7 @@ function v7StopIO(){
   reportAnswer(e:any){return lastDeveloperMessage([e]);},
   async persistPage(id:string,events:any[],old:string|null,next:string){await db("rpc/ohcc_v7_persist_page",{},"POST",{p_task:id,p_events:events,p_old:old,p_next:next});},
   async findReport(key:any){const rows=await db("ohcc_v7_stop_reports",{...lookup(key),select:"report,delivery"});return rows[0]??null;},
-  async buildReport(n:any,events:any[]){
+  async buildReport(n:any,events:any[],observedCount=events.length){
    const p={id:n.task_id,repository:n.repository,branch:n.branch,execution:n.execution,sandbox:n.sandbox};
    const ordered=[...events].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
    const last=ordered.find(e=>e.text);
@@ -1397,7 +1411,7 @@ function v7StopIO(){
    }catch{/* No source available: report observed facts only. */}
    const evidence=await v7BindingEvidence(p,current);
    const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(p.repository,current?.testedCommit)});
-   return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
+   return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:observedCount,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
@@ -1696,7 +1710,16 @@ Deno.serve(async (req: Request) => {
       if(!Number.isSafeInteger(offset)||offset<0||offset>100000)return fail("Некорректная страница");
       if(body.action==="v7_event_history"){
        const events=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:"51",offset:String(offset)});
-       return json({ok:true,events:events.slice(0,50),next:events.length>50?offset+50:null});
+       // Legacy event rows may contain text produced before structured credential
+       // masking. Keep immutable replay bytes, but never expose those strings to UI.
+       const safeEvents=events.slice(0,50).map((row:any)=>{
+        const payload={...(row.payload??{})};
+        for(const key of ["text","error","kind","source"]){
+         if(typeof payload[key]==="string")payload[key]=redact(payload[key]).text;
+        }
+        return {...row,payload};
+       });
+       return json({ok:true,events:safeEvents,next:events.length>50?offset+50:null});
       }
       const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc,stop_event_id.desc",limit:"51",offset:String(offset)});
       const reports=rows.map((row:any)=>({...row,report:{...(row.report??{}),verification:row.report?.verification??legacyVerification()}}));

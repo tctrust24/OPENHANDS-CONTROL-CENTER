@@ -191,6 +191,14 @@ step N14 "P08 build manifest, SHA256/CRC32, real unzip and version history (8)" 
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
+step DB3 "real PostgreSQL atomic resumable stop scan" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/stop-scan-resume.sql'
+step C01 "active-session launch guard" node .ohcc/v7/tests/controller-active-guard.test.mjs
+step C02 "secret-safe history API" node .ohcc/v7/tests/history-secret-projection.test.mjs
+step C03 "exact-commit Control Center version fallback" node .ohcc/v7/tests/ohcc-version-fallback.test.mjs
+step C04 "durable stop scan and replay" node .ohcc/v7/tests/stop-scan-resume.test.mjs
+step C05 "phase grouping, exact plan signature and counts" node .ohcc/v7/tests/readiness-phase.test.mjs
+step C06 "matrix binding and full source pins for TEST ZIP" node .ohcc/v7/tests/zip-matrix-binding.test.mjs
+
 
 # ---------------------------------------------------------------- 7. deno typecheck
 step D01 "Deno 2.9.10 typecheck of candidate function" "${DENO_ENV[@]}" deno check supabase/functions/openhands-control-center/index.ts
@@ -206,6 +214,7 @@ step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" ba
 # ---------------------------------------------------------------- 9. browser catalog
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
 step B02 "Chromium owner reconciliation dialog with intercepted REST" node .ohcc/v7/tests/queue-ui-browser.test.mjs
+step B03 "Chromium readiness phases and task filters" node .ohcc/v7/tests/readiness-phase-browser.test.mjs
 step PANEL1 "Chromium report panel shows the message field table (12)" node .ohcc/v7/tests/criteria-panel-browser.test.mjs
 step N15 "defect registry on real PostgreSQL 17 and real git (11)" node .ohcc/v7/tests/defects-criteria.test.mjs
 step N16 "defect registry in Chromium: shared section, per project numbers, history" node .ohcc/v7/tests/defects-panel-browser.test.mjs

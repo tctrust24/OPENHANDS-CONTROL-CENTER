@@ -1,3 +1,4 @@
+import {redactText} from "./redact.mjs";
 // Dependency-injected recovery; checkpoint only after durable page persistence.
 export async function recoverHistory(taskId,io,maxPages=50){
  let cursor=await io.checkpoint(taskId), seen=new Set(), count=0;
@@ -24,5 +25,5 @@ export async function deliverReport(key,io){
  // UNCERTAIN, never in a resend.
  const attempt=row.attempt_id??null;
  try{const receipt=await io.send(row.report);if(!receipt||receipt.ok!==true)throw Error("Нет подтверждения доставки");await io.mark(key,"SENT",attempt);return "SENT";}
- catch(e){try{await io.mark(key,"UNCERTAIN",attempt,String(e?.message??"Неопределённая доставка").slice(0,200));}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
+ catch(e){try{await io.mark(key,"UNCERTAIN",attempt,redactText(String(e?.message??"Неопределённая доставка"), {maxChars:200}));}catch{/* Reserved SENDING remains non-retryable. */}return "UNCERTAIN";}
 }
