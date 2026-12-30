@@ -1,7 +1,0 @@
-NOTICE:  database "ohcc_rollback" does not exist, skipping
-PASS cron scheduling stripped from legacy DDL
-PASS legacy monitoring schema seeded with marker 17
-NOTICE:  database "ohcc_restore_test" does not exist, skipping
-PASS pre-migration backup restore preserved legacy marker
-PASS restored copy contains no v7 tables
-PASS staging SQL P02 P03 P04 applied to candidate database

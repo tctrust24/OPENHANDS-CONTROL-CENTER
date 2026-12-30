@@ -1,8 +1,0 @@
-PASS C01 four complex teams exist, each with a role, outputs and owned criteria
-PASS C02 38 engineering directions are present, unique and owned
-PASS C03 the GitHub standard accepts a good change and refuses a bad one
-PASS C04 control logic exists before design and does not depend on it
-PASS C08 each stage and each criterion carries its own task and team
-PASS C09 specialised criteria are routed to specialised teams, never to one generic owner
-PASS C10 the admission gate admits only a complete package and names every gap
-{"criteria":7,"ids":["C01","C02","C03","C04","C08","C09","C10"]}
