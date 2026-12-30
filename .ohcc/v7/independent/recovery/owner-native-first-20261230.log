@@ -1,0 +1,25 @@
+Observed free Colab CPU notebook output, 2026-12-30; excerpt recorded from actual visible execution, not downloaded full raw log.
+TESTED SOURCE 1cb13ae99aaf9d4437ec93b245d179c4e369479c
+16196085c8d75dd78d7b1fe85b6409ed479f5459
+c52538c85a57a0d28763819576899f4b9d6713b6
+8f66646da5eed1a132306825c59b8339f416a485
+v24.24.0
+Deno 2.9.10; PostgreSQL 16.16; PostgREST 12.2.3
+DENO_CHECK_EXIT=1
+TS2345: expectedSource optional but required in inferred verifyPublishedTestBuild parameter (index.ts 1870)
+TS2353: buildSha not inferred in includeInBuild options (index.ts 1889)
+PASS G02 the defect registry answers over real HTTP for one project only
+PASS G03 numbers are per project, monotonic and stored in PostgreSQL
+PASS G05 an attachment is kept with its hash and a voice defect without a transcript is refused
+PASS G07 the defect is handed to the named existing developer and a second assignment is refused
+PASS G08 a fix is a claim only: QA needs evidence and a FAIL reopens the stored defect
+PASS G09 inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL
+PASS G10 closing and reopening keep every state in the stored history
+PASS G09-db-guard the database itself refuses a row whose state disagrees with its payload
+NATIVE_DEFECT_EXIT=0
+OWNER_HTTP_EXIT=0
+BROWSER_DEFECT_EXIT=0
+BROWSER_PRODUCT_EXIT=0
+BROWSER_REPORT_EXIT=0
+CC7_OWNER_NATIVE_FINISHED tested=1cb13ae99aaf9d4437ec93b245d179c4e369479c native=0 http=0 browser=0 product=0 report=0 typecheck=1
+No criteria closed by this incomplete run. PostgreSQL 16.16 differs from pinned 17.12. Browser uses synthetic upstream API; native database and HTTP handler are real, upstream GitHub responses recorded from actual repo. Production not touched.

@@ -1,0 +1,74 @@
+=== call-graph-fixed.log ===
+{"cases":13,"pipelineCalls":2,"mappingCalls":2}
+
+=== call-graph.test.mjs.log ===
+file:///workspace/scratch/71307068f6c4/cc7-recovery/.ohcc/v7/tests/call-graph.test.mjs:27
+if (failed.length) throw Error(JSON.stringify(failed));
+                         ^
+
+Error: [["stop IO builds through the pipeline",false]]
+    at file:///workspace/scratch/71307068f6c4/cc7-recovery/.ohcc/v7/tests/call-graph.test.mjs:27:26
+
+Node.js v24.24.0
+
+=== canonical-release.test.mjs.log ===
+
+=== confirmed-branch.test.mjs.log ===
+
+=== engineering-canonical.test.mjs.log ===
+
+=== engineering-dispatch.test.mjs.log ===
+
+=== engineering.test.mjs.log ===
+
+=== gates.test.mjs.log ===
+Independent gate fixtures passed; not production acceptance
+
+=== history.test.mjs.log ===
+[
+  [ 'two pages', true ],
+  [ 'foreign event rejected', true ],
+  [ 'checkpoint preserved on failure', true ],
+  [ 'single send', true ],
+  [ 'ambiguous no retry', true ]
+]
+
+=== integration.test.mjs.log ===
+
+=== monitor.test.mjs.log ===
+[
+  [ 'running skipped', true ],
+  [ 'stop delivered once', true ],
+  [ 'foreign stop rejected', true ]
+]
+
+=== owner-report.test.mjs.log ===
+
+=== preparation.test.mjs.log ===
+[
+  [ 'empty', true ],
+  [ 'prototype gate', true ],
+  [ 'render gate', true ],
+  [ 'engineering gate', true ],
+  [ 'admission gate', true ],
+  [ 'no evidence', true ],
+  [ 'full', true ],
+  [ 'no launch', true ]
+]
+
+=== readiness-independent.test.mjs.log ===
+
+=== reports.test.mjs.log ===
+[
+  [ 'progress', true ],
+  [ 'regression', true ],
+  [ 'redaction', true ],
+  [ 'no acceptance', true ],
+  [ 'stale', true ],
+  [ 'different plan', true ],
+  [ 'running', true ],
+  [ 'unknown reason', true ],
+  [ 'render', true ]
+]
+
+=== trusted-analysis.test.mjs.log ===

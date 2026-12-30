@@ -1868,7 +1868,7 @@ async function defectBuildProof(current:any,repository:string,artifactCommit:str
  if(current?.state!=="VERIFIED"||!current.qaEvidence||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
  const p={repository};
  return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit:current.fixCommit,
-  ...(expected?{expectedSource:expected.buildSha,expectedVersion:expected.version,expectedArtifactSha256:expected.artifactSha256}:{}),
+  expectedSource:expected?.buildSha,expectedVersion:expected?.version,expectedArtifactSha256:expected?.artifactSha256,
   readTree:(sha:string)=>githubJson(p,"/git/trees/"+sha+"?recursive=1"),
   readBlob:async(sha:string,size:number,max:number)=>{
    if(!/^[a-f0-9]{40}$/.test(sha)||!Number.isSafeInteger(size)||size<1||size>max)throw Error("G09: размер GitHub blob не подтверждён");

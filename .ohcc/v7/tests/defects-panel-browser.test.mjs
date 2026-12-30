@@ -8,11 +8,15 @@ const {chromium} = createRequire(import.meta.url)('playwright');
 const source = await readFile(new URL('../../../index.html', import.meta.url), 'utf8');
 const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), headless: true, args: ['--no-sandbox']});
 const page = await browser.newPage({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
-const errors = [], unexpected = [];
+const errors = [], unexpected = [], buildCalls = [];
+let denyPreview = true;
+const proof = {testedCommit: '1'.repeat(40), artifactCommit: '2'.repeat(40), artifactSha256: '3'.repeat(64), version: '7.0.0', files: 45};
 const project = {id: 'a'.repeat(32), name: 'Test', repository: 'tctrust24/Test', branch: 'main', execution: 'FINISHED', sandbox: 'PAUSED', developer: 'owner-777', model: 'openhands/deepseek-v4.1-flash'};
 const other = {...project, id: 'b'.repeat(32), name: 'Other', repository: 'tctrust24/Other', branch: 'dev'};
+const secondSession = {...project, id: 'c'.repeat(32), name: 'Test alternate', branch: 'test'};
 const history = states => states.map((state, i) => ({state, at: '2026-12-29T10:0' + i + ':00Z', by: 'owner'}));
 const testDefects = [
+  {id: 'tctrust24/Test#0003', projectId: 'tctrust24/Test', repository: 'tctrust24/Test', number: '0003', title: 'Проверенный дефект', severity: 'MAJOR', kind: 'VISUAL', state: 'VERIFIED', developer: 'owner-777', attachments: [], history: history(['OPEN','ASSIGNED','FIXED','VERIFIED'])},
   {id: 'tctrust24/Test#0002', projectId: 'tctrust24/Test', repository: 'tctrust24/Test', number: '0002', title: 'Кнопка не отвечает', severity: 'MAJOR', kind: 'VISUAL', state: 'ASSIGNED', developer: 'owner-777', attachments: [{name: 'shot.png', size: 10, sha256: 'a'.repeat(64)}], history: history(['OPEN', 'ASSIGNED'])},
   {id: 'tctrust24/Test#0001', projectId: 'tctrust24/Test', repository: 'tctrust24/Test', number: '0001', title: 'Опечатка в отчёте', severity: 'MINOR', kind: 'TEXT', state: 'OPEN', developer: null, attachments: [], history: history(['OPEN'])},
 ];
@@ -29,7 +33,9 @@ await page.route('**/*', async r => {
     if (r.request().method() === 'OPTIONS') return r.fulfill({status: 204, headers});
     const body = r.request().postDataJSON();
     let result;
-    if (body.action === 'list') result = {ok: true, projects: [project, other]};
+    if (body.action === 'list') result = {ok: true, projects: [project, other, secondSession]};
+    else if (body.action === 'v7_defects' && body.op === 'build_preview') {buildCalls.push(body); result = denyPreview ? {ok: false, error: 'Архив не подтверждён'} : {ok: true, build: proof};}
+    else if (body.action === 'v7_defects' && body.op === 'build') {buildCalls.push(body); result = {ok: true};}
     else if (body.action === 'v7_defects') result = {ok: true, defects: body.projectKey === 'tctrust24/Other' ? otherDefects : testDefects};
     else {unexpected.push(body.action); result = {ok: false, error: 'Unexpected test request'};}
     return r.fulfill({status: 200, headers, json: result});
@@ -77,6 +83,26 @@ try {
   const developerInput = await page.locator('#modal input[aria-label="Исполнитель"]').count();
   check('G07b', 'an open defect is assigned through the existing developer field', developerInput === 1 && /Передать разработчику/.test(fresh) && /Разработчик: не назначен/.test(fresh));
   await page.locator('#modal button', {hasText: 'Закрыть'}).click();
+
+  await page.locator('button.project', {hasText: 'Проверенный дефект'}).click();
+  const confirm = page.locator('#modal').getByRole('button', {name:'Включить в сборку',exact:true});
+  const preview = page.locator('#modal').getByRole('button', {name:'Проверить сборку',exact:true});
+  check('G09-ui-locked', 'inclusion is disabled before archive verification', await confirm.isDisabled());
+  await preview.click();
+  await page.locator('#modal').getByText('Архив не подтверждён',{exact:true}).waitFor();
+  check('G09-ui-negative', 'a rejected archive cannot be included', await confirm.isDisabled());
+  denyPreview = false;
+  await preview.click();
+  await page.locator('#modal').getByText(/SHA256 333333333333/).waitFor();
+  check('G09-ui-preview', 'successful preview makes inclusion possible', await confirm.isEnabled());
+  await page.selectOption('#modal select[aria-label="Среда сборки"]', secondSession.id);
+  check('G09-ui-selection', 'changing sessions invalidates proof', await confirm.isDisabled());
+  await preview.click();
+  await page.locator('#modal').getByText(/SHA256 333333333333/).waitFor();
+  await confirm.click();
+  await page.locator('#modal').waitFor({state:'hidden'});
+  const write = buildCalls.find(x=>x.op==='build');
+  check('G09-ui-pins', 'the real button submits immutable preview pins and selected existing session', write?.taskId===secondSession.id && write?.projectKey===project.repository && write?.number==='0003' && write?.buildSha===proof.testedCommit && write?.artifactCommit===proof.artifactCommit && write?.artifactSha256===proof.artifactSha256 && write?.version===proof.version && buildCalls.filter(x=>x.op==='build').length===1);
 
   assert.deepEqual(errors, [], 'no page errors');
   assert.deepEqual(unexpected, [], 'no unexpected requests');

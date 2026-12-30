@@ -1,0 +1,94 @@
+{
+  "base": "1cb13ae99aaf9d4437ec93b245d179c4e369479c",
+  "additionalSuites": 15,
+  "passAfterFix": 15,
+  "tests": [
+    {
+      "name": "call-graph-fixed.log",
+      "sha256": "0a2239ad4fe07b0cffffe07a9127cf3682b696cf39cff98dd145497ee1a19ea9",
+      "exitCode": 0
+    },
+    {
+      "name": "call-graph.test.mjs.log",
+      "sha256": "3910fc270d98d02236f1fe1b287335cf371d0b277f730e6f7cbd5374b7fdf29c",
+      "exitCode": 1
+    },
+    {
+      "name": "canonical-release.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "confirmed-branch.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "engineering-canonical.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "engineering-dispatch.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "engineering.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "gates.test.mjs.log",
+      "sha256": "2ab41b73995e22ed9a0615b49c352fb14eea5dca25a64dba5960063dbacac8f5",
+      "exitCode": 0
+    },
+    {
+      "name": "history.test.mjs.log",
+      "sha256": "11fdd786d66111078fba773294a37ce4ff8a384e6910c002257820640073c92b",
+      "exitCode": 0
+    },
+    {
+      "name": "integration.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "monitor.test.mjs.log",
+      "sha256": "d5bf07f76c9a3e9858c6d4dfdb96fa65e1c98447b8e38cc7ab0720b41ff65c7f",
+      "exitCode": 0
+    },
+    {
+      "name": "owner-report.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "preparation.test.mjs.log",
+      "sha256": "2ff527cf4d1c6cca34324aa0af3e18271740b8e5a09e6862c2180afc1a33817d",
+      "exitCode": 0
+    },
+    {
+      "name": "readiness-independent.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "reports.test.mjs.log",
+      "sha256": "a31a7700d698857de26d9328a092f11d563f0cdbb6484d3b96df0dd90a28034e",
+      "exitCode": 0
+    },
+    {
+      "name": "trusted-analysis.test.mjs.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    }
+  ],
+  "fix": "Static call-graph regex now matches existing observedCount optional argument without dropping requirement that stop report calls boundStopReport; no production code changed. C09/C10 in runner.",
+  "logPath": ".ohcc/v7/independent/recovery/owner-extra-20261230.log",
+  "logSha256": "6b0a3d7fa5fa55a525fbaa61c2ab99306b995adb80b1125ea2e52073bc7da63c",
+  "changedBlobPins": {
+    ".ohcc/v7/tests/call-graph.test.mjs": "2616f8266d73641221c8c6e67cf7e4a5d7095c2e",
+    ".ohcc/v7/env/qa-runner.sh": "c683cb797c4ed96ca6e6223c1b4a7266f9d757db"
+  }
+}

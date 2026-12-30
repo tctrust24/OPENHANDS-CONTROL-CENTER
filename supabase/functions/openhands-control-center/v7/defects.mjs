@@ -79,7 +79,10 @@ export async function includeVerifiedBuild(defect, {repository, buildSha, versio
   return includeInBuild(defect, {buildSha, version, at, ancestryVerified: true});
 }
 
-/** G09: inclusion in a build needs a verified fix and a named build. */
+/** G09: inclusion in a build needs a verified fix and a named build.
+ * @param {any} defect
+ * @param {{buildSha?: string,version?: string,at?: string,ancestryVerified?: boolean}} [options]
+ */
 export function includeInBuild(defect, {buildSha, version, at, ancestryVerified = false} = {}) {
   if (defect.state !== "VERIFIED") fail("DEFECT_STATE_INVALID:" + defect.state);
   if (!/^[a-f0-9]{40}$/.test(String(buildSha ?? ""))) fail("DEFECT_BUILD_SHA_UNVERIFIED");

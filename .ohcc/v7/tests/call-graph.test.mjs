@@ -14,7 +14,7 @@ const checks = [
   ["handler imports the provider mapping", /import \{ mapConversationItem \} from "\.\/v7\/provider-map\.mjs"/.test(handler)],
   ["handler imports the panel projection", /panelProjection \} from "\.\/v7\/reports\.mjs"/.test(handler)],
   ["summarize uses the real mapping", /function summarize\(raw: any\) \{[\s\S]{0,300}mapConversationItem\(/.test(handler)],
-  ["stop IO builds through the pipeline", /async buildReport\(n:any,events:any\[\]\)\{[\s\S]{0,3000}boundStopReport\(/.test(handler)],
+  ["stop IO builds through the pipeline", /async buildReport\(n:any,events:any\[\](?:,observedCount=events.length)?\)\{[\s\S]{0,3000}boundStopReport\(/.test(handler)],
   ["report route binds and projects the panel", /body\.action==="v7_stop_report"[\s\S]{0,600}panelProjection\(report\)/.test(handler)],
   ["history route marks legacy reports", /reports=rows\.map\([\s\S]{0,200}legacyVerification\(\)/.test(handler)],
   ["stop delivery keeps the notice on build failure", delivery.includes("must never be dropped") && /catch \(e\) \{\s*\n\s*report=\{taskId:key\.taskId,degraded:true/.test(delivery)],

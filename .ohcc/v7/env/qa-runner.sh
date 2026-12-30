@@ -209,6 +209,8 @@ step C05 "phase grouping, exact plan signature and counts" node .ohcc/v7/tests/r
 step C06 "matrix binding and full source pins for TEST ZIP" node .ohcc/v7/tests/zip-matrix-binding.test.mjs
 step C07 "owner ZIP integrity and bounded extraction" node .ohcc/v7/tests/owner-zip-integrity.test.mjs
 step C08 "owner HTTP/persistent local database and actual published artifact pins" node .ohcc/v7/tests/owner-build-http.test.mjs
+step C09 "report pipeline call graph" node .ohcc/v7/tests/call-graph.test.mjs
+step C10 "history, monitor, preparation and reports regressions" bash -c 'set -e; for t in history monitor preparation reports; do node ".ohcc/v7/tests/$t.test.mjs"; done'
 
 
 # ---------------------------------------------------------------- 7. deno typecheck
