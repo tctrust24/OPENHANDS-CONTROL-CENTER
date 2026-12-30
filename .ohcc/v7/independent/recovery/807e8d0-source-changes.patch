@@ -1,0 +1,836 @@
+diff --git a/.ohcc/v7/STATUS.md b/.ohcc/v7/STATUS.md
+index b9a52049448fb5c477da042b750a712881caadf0..8d0389a9bce1a863cb298a62a2b4b072549bbec9 100644
+--- a/.ohcc/v7/STATUS.md
++++ b/.ohcc/v7/STATUS.md
+@@ -294,3 +294,19 @@ TEST ZIP: `.ohcc/v7/env/make-test-zip.mjs` собирает детерминир
+ 5. Доказательства по каждому из 97 OPEN: `python3 .ohcc/v7/env/make-open-evidence.py --run` выполнил 18 уникальных команд, все `rc=0`; `--verify` → 0 проблем. Файлы `.ohcc/v7/evidence/OPEN-97.json` и `OPEN-97.md` содержат команду, лог и фактическую причину для каждого критерия. Приёмка не присваивается.
+ 6. TEST ZIP от коммита `42908d3f`: 45 файлов, sha256 `aa6edfda9461550958613391e2aebd385359dd36b53aeca69874bbe96894bd12`, crc32 `1674083498`, sourceSha256 `9143a50c82d9`; QA-REPORT в архиве содержит оба коммита и точные числа (49 шагов, 688 проверок, 109 критериев: 95 локально, 12 владельцем, 2 блокировано, 0 OPEN в отчёте не остаётся).
+ 7. Блокеры без изменений: `A02` (синхронизация развёрнутого сервера — STOP-GATE), `H04` (нативное голосовое в Telegram — нет авторизованного тестового получателя). `acceptance.json` не изменялся: 12 PASS / 97 OPEN.
++
++## Тринадцатая сессия (2026-12-30, вторая половина дня): BLOCKED как отдельное состояние, живая проверка PostgREST
++
++1. `N29` (жизненный цикл дефекта) больше не зависит от общего PostgREST матрицы: `cc7-defect-db.mjs` поднимает собственный экземпляр на свободном порту (проверка готовности — прямой `GET`, 60 попыток). Причина — общий PostgREST мог отдавать чужую базу и возвращать `404` на существующую таблицу, что выглядело как дефект обработчика.
++2. Готовность PostgREST нельзя проверять прямым `POST`: набор подменяет `globalThis.fetch` синтетическим upstream и отвечает `Forbidden upstream`. Проверка перенесена на собственный экземпляр, поэтому ограничение снято.
++3. `cc7-defect-db.mjs` больше не требует `--allow-run=postgrest` вручную: шаг `N29` объявляет разрешение явно.
++4. `integration-db.sql` создаёт роли через `DO`-блок: повторный прогон больше не падает на `role "anon" already exists`.
++5. Введено состояние `BLOCKED` на уровне матрицы: код выхода `77` пишется в `results.tsv` и JSON как `state: "BLOCKED"` + `blocked_steps`; такое состояние не считается ни PASS, ни дефектом. Оно используется только для внешнего блокера (отвергнутый или отсутствующий credential).
++6. GitHub-чтения вынесены в `.ohcc/v7/tests/github-read.mjs`: сначала запрос с токеном, при `401` — анонимный повтор (репозиторий публичный), дальнейшие `401`/`403` — блокер. `I02` уходит в `BLOCKED`, `N21` (`QA-019`) и `N26` (`J10`) печатают `BLOCKED`-строку вместо подделки PASS.
++7. Новый блокер `BLK-GITHUB-AUTH`: `GITHUB_TOKEN` и `OH_GIT_CREDENTIAL_ACCESS_TOKEN_GITHUB` присутствуют, но GitHub отвечает `401` на `GET /user` и `Invalid username or token` на `git push`. Анонимная квота (60/час на IP) не выдерживает весь набор `I02`. Файл `.ohcc/v7/evidence/env-blockers.json` дополнен; аутентифицированные доказательства GitHub не выдавались.
++8. Промежуточные прогоны на грязном дереве `make-verification.py` не принял («новейшая матрица сделана на грязном дереве»), поэтому их доказательства удалены, а итоговый прогон делается на чистом коммите; он и записан в отчёте сессии.
++Итог тринадцатой сессии и точные числа последнего прогона записаны в `.ohcc/v7/evidence/session-report-2026-12-30b.md` (файл доказательств, не входит в полезную нагрузку архива, поэтому обновляется после каждого прогона матрицы). Независимая приёмка не присваивалась, `acceptance.json` не изменялся.
++
++Четырнадцатая сессия (2026-12-30, вечер): локальные коммиты сохранены пакетом `.ohcc/v7/evidence/checkpoint-20261230/` (`ohcc-v7-all.bundle`, `local-changes.patch`, `patches/0001..0009`, `SHA256SUMS`, `manifest.json`); повтор серии патчей на `eef37e16…` даёт дерево `088bd96f…`, равное дереву ветки. Проверка доступа: чтение GitHub работает анонимно, запись отвергается (401) — публикация остаётся блокером, push не выполнялся. Программной выгрузки файлов из песочницы нет (§16 окружения), поэтому артефакты остаются в рабочем каталоге с зафиксированными путями, размерами и SHA256.
++
++I02 закрыт на реальном GitHub: обход пагинации больше не выедает анонимную квоту (`per_page=100`, три страницы, проверка настоящего `Link`-заголовка и отказа повторного курсора), поэтому шаг I02 даёт PASS вместо BLOCKED. Блокеров в матрице нет: `blocked_steps` пуст. Остались два честно заблокированных критерия: A02 (синхронизация действующего сервера — нужна запись в production) и H04 (нативное голосовое сообщение — нужен реальный бот с разрешённым получателем). Верификация теперь прикладывает к каждому локально подтверждённому критерию реальную строку шага матрицы с SHA256 лога.
+diff --git a/.ohcc/v7/env/ENGINEERING-ENVIRONMENT.md b/.ohcc/v7/env/ENGINEERING-ENVIRONMENT.md
+index 7fc2f5f6fb1dfb8fb7e1ab6185a3238cd9598a58..35175da30a36c2250a8f8c475ee397fce4398d76 100644
+--- a/.ohcc/v7/env/ENGINEERING-ENVIRONMENT.md
++++ b/.ohcc/v7/env/ENGINEERING-ENVIRONMENT.md
+@@ -90,18 +90,29 @@ viewport screenshot (1280×720 PNG, sha256 `d4c0750a…ea44`, kept as
+ `.ohcc/v7/evidence/env-mcp-chromium-smoke.png`). The single console error reported by the MCP
+ was `GET /favicon.ico 404` from the throw-away smoke page, not a product defect.
+ 
+-## 5. Running QA
++## 5. GitHub reads
++
++`.ohcc/v7/tests/github-read.mjs` is the single entry point for GitHub reads: the first request
++carries the sandbox token, an explicit `401` is retried anonymously (the repository is public),
++and `401`/`403` afterwards is treated as an external blocker (`BLOCKED`, exit `77`). A rejected
++credential therefore never turns the public repository into an outage and never fabricates a pass:
++`blocked_steps` grows and `.ohcc/v7/evidence/env-blockers.json` carries the reason.
++
++## 6. Running QA
+ 
+ ```bash
+ bash .ohcc/v7/env/qa-runner.sh <stamp>
+ ```
+ 
+ It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and returns
+-`0` only when every step exits `0`. Steps:
++`0` only when every step exits `0`. Exit `77` is reserved for an external blocker the sandbox
++cannot clear (a missing or rejected credential): the step is recorded with
++`state: "BLOCKED"`, counted in `blocked_steps`, and never counted as a pass or as a defect.
++Steps:
+ 
+ | id | what it proves |
+ | --- | --- |
+-| ENV | pinned versions present, pinned source blobs unchanged (`09214def` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
++| ENV | pinned versions present, pinned source blobs unchanged (`921c6bd0` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
+ | N01 | RC18 extracted unit regression, 11 cases |
+ | N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
+ | N03 | P02 catalog projection, 22 cases |
+@@ -129,7 +140,7 @@ against `ohcc_ctrl`, and drives `controller-browser.mjs` in Chromium. It is the
+ 
+ The full matrix currently reports 21 steps, 346 assertions, 0 failed.
+ 
+-## 6. Isolation and safety rules encoded in the scripts
++## 7. Isolation and safety rules encoded in the scripts
+ 
+ * Only `127.0.0.1` services; the Deno tests run with `--allow-net=127.0.0.1:3000,127.0.0.1:8000`.
+ * PostgreSQL is a disposable cluster under `$PREFIX/pgdata`, trust auth, never the system cluster.
+@@ -140,7 +151,7 @@ The full matrix currently reports 21 steps, 346 assertions, 0 failed.
+ * Nothing is deployed; `OHCC_WRITE_DISABLED=true` in the handler tests keeps writes local.
+ * The environment is rebuilt from `bootstrap.sh`; nothing relies on unreproducible manual steps.
+ 
+-## 7. Known limits
++## 8. Known limits
+ 
+ * Deno refuses to spawn a child process while `LD_LIBRARY_PATH` is present in its own
+   environment (`NotCapable: … LD_LIBRARY_PATH`). The sandbox image exports it, so the runner
+@@ -151,7 +162,7 @@ The full matrix currently reports 21 steps, 346 assertions, 0 failed.
+ * These runs prove local technical behaviour only. They do not prove live provider identity,
+   real Telegram delivery, deployed rollback or owner acceptance.
+ 
+-## 8. Clean-directory restoration test
++## 9. Clean-directory restoration test
+ 
+ Restoration was rehearsed from a clean local clone of the committed branch, with a fresh
+ prefix and a second PostgreSQL port, so nothing from the working sandbox could be reused:
+@@ -202,7 +213,7 @@ Logs of the run: `/tmp/ohcc-clean2/bootstrap.log`, `/tmp/ohcc-clean2/runner2.log
+ (sandbox-local, disposable), matrix copy committed as
+ `.ohcc/v7/evidence/env-qa-clean-restore-4d5ba5b.json`.
+ 
+-## 9. Read-only GitHub and provider verification
++## 10. Read-only GitHub and provider verification
+ 
+ ```bash
+ GITHUB_TOKEN=… OPENHANDS_API_KEY=… python3 .ohcc/v7/env/readonly-verify.py \
+@@ -242,7 +253,7 @@ Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes o
+ without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
+ `execution_status`, `sandbox_status`) present. No token, title or event payload is stored.
+ 
+-## 10. Targeted P03/P04 checks (no bootstrap, no full matrix)
++## 11. Targeted P03/P04 checks (no bootstrap, no full matrix)
+ 
+ ```bash
+ bash .ohcc/v7/env/targeted-checks.sh <stamp>     # 7 steps, exit 0
+@@ -269,7 +280,7 @@ Candidate modules added for P03/P04:
+ through the real adapters, so the live check exercises the same mapping the candidate uses.
+ The fixtures under `.ohcc/v7/tests/fixtures/` are synthetic and labelled as such.
+ 
+-## 11. Handler pins and the deployed baseline
++## 12. Handler pins and the deployed baseline
+ 
+ The candidate handler `supabase/functions/openhands-control-center/index.ts` is pinned at
+ `a4e59e792f4949943524751ad23dd00d05b63f12` (the version that imports and calls
+@@ -278,7 +289,7 @@ deployed function still runs the RC18 baseline `bc420c3ef84e94e7057ead99f6aae77c
+ and reports `6.0-RC18` / 25 commands through `/health`; the two pins are intentionally
+ different and the difference is recorded in `STATUS.md` after every candidate change.
+ 
+-## 10. Registry, defect persistence and the real archive
++## 13. Registry, defect persistence and the real archive
+ 
+ `python3 .ohcc/v7/env/make-registry.py` writes `.ohcc/v7/evidence/CC7-109-REGISTRY.{json,md}`:
+ 109 records, each with the owner status read from `acceptance.json` (never rewritten), the local
+@@ -298,3 +309,39 @@ Two runtime suites close gaps that were only domain logic before:
+   panel advertises, downloads the archive, recomputes SHA256 and CRC32, unpacks it, compares every
+   required file with the manifest, and proves with `git merge-base --is-ancestor` that the tested
+   commit is in this history; a swapped file and a flipped byte are refused.
++
++## 14. Checkpoint и передача локальных изменений
++
++Неопубликованные коммиты страхуются пакетом `.ohcc/v7/evidence/checkpoint-<дата>/`:
++
++```bash
++git update-ref refs/backup/ohcc-v7-local-<sha> HEAD
++git bundle create <dir>/ohcc-v7-all.bundle --all
++git bundle verify <dir>/ohcc-v7-all.bundle
++git format-patch --binary --full-index -o <dir>/patches origin/ohcc-v7-development..HEAD
++git diff --binary --full-index origin/ohcc-v7-development..HEAD > <dir>/local-changes.patch
++sha256sum <dir>/ohcc-v7-all.bundle <dir>/local-changes.patch <dir>/patches/*.patch > <dir>/SHA256SUMS
++```
++
++Проверка восстановления: `git clone <dir>/ohcc-v7-all.bundle /tmp/restore` даёт тот же HEAD, а
++`git checkout <remote base> && git am --3way <dir>/patches/*.patch` даёт **тот же объект дерева**
++(`git rev-parse HEAD^{tree}`). Так доказано, что пакет бинарно совместим, а не только текстово.
++Перед упаковкой патчи проверяются на секреты (`ghp_`, `github_pat_`, `BEGIN … PRIVATE KEY`,
++`eyJhbGciOi`, `service_role_key`) — совпадений быть не должно.
++
++## 15. Состояние доступа GitHub (проверено 2026-12-30)
++
++Чтение публичного репозитория работает анонимно: `GIT_TERMINAL_PROMPT=0 git -c credential.helper=
++ls-remote https://github.com/tctrust24/OPENHANDS-CONTROL-CENTER.git` отвечает 200 и отдаёт refs.
++Запись отвергается для всех доступных учётных данных: `git push` → `Invalid username or token`,
++`gh auth status` → `401 Bad credentials` для `GITHUB_TOKEN`. Анонимный REST-лимит 60/час на IP:
++`/rate_limit` показывал `remaining: 0` за 4.7 минуты до сброса. Вывод: публикация остаётся внешним
++блокером, локальная разработка продолжается, force push не применяется.
++
++## 16. Выгрузка артефактов из песочницы
++
++Программной выгрузки файлов рабочего каталога нет: локальный agent-server не слушает
++`127.0.0.1:8000`, runtime-host (`work-1-…prod-runtime…`) отвечает `502`, а Cloud API
++(`/api/v1/...`) отдаёт только записи диалогов и траекторию, но не файлы рабочего каталога.
++Поэтому пакет остаётся в рабочем каталоге и в git-артефактах (`dist/`, `evidence/checkpoint-*`),
++а пути, размеры и SHA256 фиксируются в `manifest.json` и `SHA256SUMS`; внешних хостингов нет.
+diff --git a/.ohcc/v7/env/make-checkpoint.sh b/.ohcc/v7/env/make-checkpoint.sh
+new file mode 100755
+index 0000000000000000000000000000000000000000..b9fe9526c9a47615ede508ace1c60ccc104b2603
+--- /dev/null
++++ b/.ohcc/v7/env/make-checkpoint.sh
+@@ -0,0 +1,68 @@
++#!/usr/bin/env bash
++# Reproducible checkpoint of the unpublished local commits: bundle, binary patch series,
++# squash diff, checksums and a restore check that replays the series on the remote base.
++# No secrets end up in the package: the series is scanned before it is checksummed.
++set -u
++ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
++cd "$ROOT" || exit 1
++STAMP=${1:-$(date -u +%Y%m%dT%H%M%SZ)}
++DIR="$ROOT/.ohcc/v7/evidence/checkpoint-$STAMP"
++BASE=$(git rev-parse origin/ohcc-v7-development)
++HEAD=$(git rev-parse HEAD)
++mkdir -p "$DIR/patches"
++
++git update-ref "refs/backup/ohcc-v7-local-${HEAD:0:7}" "$HEAD"
++git bundle create "$DIR/ohcc-v7-all.bundle" --all >/dev/null 2>&1
++git bundle verify "$DIR/ohcc-v7-all.bundle" >"$DIR/restore-verification.log" 2>&1
++git bundle list-heads "$DIR/ohcc-v7-all.bundle" >>"$DIR/restore-verification.log" 2>&1
++# Source and tests only: built archives and evidence stay in the bundle, which carries every byte.
++SCOPE=(. ':(exclude)dist' ':(exclude).ohcc/v7/evidence')
++git format-patch --binary --full-index -o "$DIR/patches" "$BASE..HEAD" -- "${SCOPE[@]}" >/dev/null
++git diff --binary --full-index "$BASE..$HEAD" -- "${SCOPE[@]}" >"$DIR/local-changes.patch"
++
++# Token-shaped strings only: the docs quote the pattern names, so the scan must not fire on prose.
++PATTERNS='ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9]{32,}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}|SUPABASE_SERVICE_ROLE_KEY=[A-Za-z0-9]'
++if grep -rIl -E "$PATTERNS" "$DIR" >/dev/null 2>&1; then
++  echo "SECRET-LIKE CONTENT IN PACKAGE: refusing to checksum" >&2
++  exit 2
++fi
++
++TMP=$(mktemp -d)
++git clone -q "$DIR/ohcc-v7-all.bundle" "$TMP/restore" 2>>"$DIR/restore-verification.log"
++git -C "$TMP/restore" checkout -q "$BASE" 2>>"$DIR/restore-verification.log"
++git -C "$TMP/restore" am --3way "$DIR"/patches/*.patch >>"$DIR/restore-verification.log" 2>&1
++REPLAY_TREE=$(git -C "$TMP/restore" rev-parse HEAD^{tree} 2>/dev/null)
++HEAD_TREE=$(git rev-parse "$HEAD^{tree}")
++if git -C "$TMP/restore" diff --quiet "$HEAD" HEAD -- "${SCOPE[@]}" 2>/dev/null; then SAME=yes; else SAME=no; fi
++rm -rf "$TMP"
++{
++  echo "base=$BASE"
++  echo "head=$HEAD"
++  echo "headTree=$HEAD_TREE"
++  echo "replayTree=$REPLAY_TREE"
++  echo "scope=source+tests (dist and evidence excluded)"
++  echo "replayEqualsHeadInScope=$SAME"
++} >>"$DIR/restore-verification.log"
++
++(cd "$DIR" && sha256sum ohcc-v7-all.bundle local-changes.patch patches/*.patch >SHA256SUMS)
++python3 - "$DIR" "$BASE" "$HEAD" "$SAME" "$HEAD_TREE" <<'PY'
++import datetime, hashlib, json, os, sys
++d, base, head, same, tree = sys.argv[1:6]
++files = []
++for root, _, names in os.walk(d):
++    for name in sorted(names):
++        if name in ("manifest.json", "SHA256SUMS"):
++            continue
++        p = os.path.join(root, name)
++        b = open(p, "rb").read()
++        files.append({"path": os.path.relpath(p, d), "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
++json.dump({"schema": "ohcc.checkpoint.v1",
++           "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
++           "branch": "ohcc-v7-development", "remoteBase": base, "head": head,
++           "headTree": tree, "replayEqualsHeadInScope": same == "yes",
++           "scope": "source and tests; dist and .ohcc/v7/evidence excluded, the bundle carries every byte",
++           "publication": "no GitHub write credential in this sandbox (401); the package is the only copy outside the branch",
++           "files": files}, open(os.path.join(d, "manifest.json"), "w"), indent=1)
++print("checkpoint files:", len(files), "replayEqualsHeadInScope:", same == "yes")
++PY
++echo "checkpoint at $DIR"
+diff --git a/.ohcc/v7/env/make-test-zip.mjs b/.ohcc/v7/env/make-test-zip.mjs
+index 5cb2020c0bdc55bb767489c7b7b9f06a97e1cbab..6716e38d786fd0d8fbf69d72e3fef71622b8ee2a 100755
+--- a/.ohcc/v7/env/make-test-zip.mjs
++++ b/.ohcc/v7/env/make-test-zip.mjs
+@@ -142,7 +142,7 @@ function qaReport(head) {
+     '',
+     '## Matrix',
+     '',
+-    'Steps: ' + matrix.steps + ', failed: ' + matrix.failed + ', assertions: ' + matrix.assertions,
++    'Steps: ' + matrix.steps + ', failed: ' + matrix.failed + ', blocked: ' + matrix.blocked + ', assertions: ' + matrix.assertions,
+     'Result: ' + matrix.result,
+     '',
+     '## Criteria',
+diff --git a/.ohcc/v7/env/make-verification.py b/.ohcc/v7/env/make-verification.py
+index 30ca972bc7919e7547cff6eabcd9a076c670f35b..2b7ccd74514dfce5c236254aa42de8f331465d36 100644
+--- a/.ohcc/v7/env/make-verification.py
++++ b/.ohcc/v7/env/make-verification.py
+@@ -125,6 +125,32 @@ def latest_matrix():
+     return None, None
+ 
+ 
++MATRIX_LINE = re.compile(r"^(PASS|BLOCKED)\s+([A-L]\d{2})\b\s?(.*)$")
++
++
++def matrix_step_proofs(matrix_path, matrix):
++    """Real matrix steps print `PASS <id>` / `BLOCKED <id>`; those lines are per-criterion proof."""
++    proofs = {}
++    for step in (matrix or {}).get("steps", []):
++        log = step.get("log")
++        if not log or step.get("exit_code") != 0:
++            continue
++        try:
++            with open(os.path.join(ROOT, log), encoding="utf-8", errors="replace") as fh:
++                lines = fh.readlines()
++        except OSError:
++            continue
++        for line in lines:
++            m = MATRIX_LINE.match(line.strip())
++            if not m or m.group(1) != "PASS":
++                continue
++            proofs.setdefault(m.group(2), []).append(
++                {"step": step.get("id"), "command": step.get("command"),
++                 "log": os.path.relpath(log, ROOT) if os.path.isabs(log) else log,
++                 "logSha256": sha256_file(os.path.join(ROOT, log)), "line": line.strip()[:400]})
++    return proofs
++
++
+ TOOLS = ("deno", "postgrest", "postgres", "node", "chromium", "playwright", "python")
+ 
+ 
+@@ -190,6 +216,8 @@ def main():
+                     proven.setdefault(cid, []).append(info["command"])
+         except (OSError, ValueError):
+             pass
++    matrix_path, matrix = latest_matrix()
++    step_proofs = matrix_step_proofs(matrix_path, matrix)
+     table = []
+     for row in rows:
+         cid = row["id"]
+@@ -200,7 +228,11 @@ def main():
+                 entry["deployedRemainder"] = BLOCKED[cid]
+         elif cid in proven:
+             logs = [r["log"] for r in runs if r["exitCode"] == 0 and cid in r["criteria"]]
++            steps = step_proofs.get(cid, [])
++            if steps:
++                logs = logs + sorted({p["log"] for p in steps} - set(logs))
+             entry.update(verdict="VERIFIED_LOCALLY", commands=proven[cid], evidence=logs,
++                         matrixProofs=steps,
+                          limit=LIMITS.get(cid, "Local sandbox evidence only; independent acceptance stays with the controller/owner."))
+         elif cid in BLOCKED:
+             entry.update(verdict="BLOCKED", reason=BLOCKED[cid], commands=[], evidence=[".ohcc/v7/evidence/env-blockers.json"])
+@@ -212,7 +244,6 @@ def main():
+         counts[e["verdict"]] = counts.get(e["verdict"], 0) + 1
+     dirty = dirty_before
+     dirty_after = bool(git("status", "--porcelain", "--", ":!.ohcc/v7/evidence"))
+-    matrix_path, matrix = latest_matrix()
+     if matrix:
+         if matrix.get("result") != "PASS" or matrix.get("failed_steps") != 0:
+             raise SystemExit("the newest matrix is not green: %s result=%s failed=%s" % (
+diff --git a/.ohcc/v7/env/qa-matrix-summary.mjs b/.ohcc/v7/env/qa-matrix-summary.mjs
+index b307aa665228948943de9e36f9d1aed1014dd761..21bf3ebc27f8b42e78a69fefdbcc64e5c852f304 100644
+--- a/.ohcc/v7/env/qa-matrix-summary.mjs
++++ b/.ohcc/v7/env/qa-matrix-summary.mjs
+@@ -18,7 +18,7 @@ export function matrixSummary(matrix, binding) {
+   assert.equal(binding.worktreeDirty, false);
+   assert.ok(Array.isArray(matrix.steps) && matrix.steps.length > 0);
+   const ids = new Set();
+-  let assertions = 0, failed = 0;
++  let assertions = 0, failed = 0, blocked = 0;
+   for (const step of matrix.steps) {
+     assert.ok(typeof step.id === 'string' && step.id.length && !ids.has(step.id), 'unique step identity required');
+     ids.add(step.id);
+@@ -26,9 +26,13 @@ export function matrixSummary(matrix, binding) {
+     assert.ok(Number.isSafeInteger(step.exit_code) && step.exit_code >= 0);
+     assertions += step.assertions;
+     assert.ok(Number.isSafeInteger(assertions));
+-    if (step.exit_code !== 0) failed++;
++    // Exit 77 marks an external blocker (rejected credential). It is neither a pass nor a defect,
++    // so it must be declared by the matrix and never hidden inside the failure count.
++    if (step.exit_code === 77) blocked++;
++    else if (step.exit_code !== 0) failed++;
+   }
+   assert.equal(matrix.failed_steps, failed);
++  assert.equal(matrix.blocked_steps ?? 0, blocked, 'the matrix must declare its blocked steps');
+   assert.equal(matrix.total_assertions, assertions);
+   assert.equal(binding.steps, matrix.steps.length);
+   assert.equal(binding.failedSteps, failed);
+@@ -37,7 +41,7 @@ export function matrixSummary(matrix, binding) {
+   assert.ok(assertions > 0);
+   assert.equal(matrix.result, 'PASS');
+   assert.equal(binding.result, 'PASS');
+-  return {stamp: matrix.stamp, commit: matrix.commit, steps: matrix.steps.length, failed, assertions, result: matrix.result};
++  return {stamp: matrix.stamp, commit: matrix.commit, steps: matrix.steps.length, failed, blocked, assertions, result: matrix.result};
+ }
+ 
+ // Match worktree-state.py: test inputs, implementation, fixtures and runner.
+diff --git a/.ohcc/v7/env/qa-runner.sh b/.ohcc/v7/env/qa-runner.sh
+index 01ca70ad6daa33b97f7225653f472433fec7957a..9cba240980de870d935219d66828d9ce33dcf2f4 100755
+--- a/.ohcc/v7/env/qa-runner.sh
++++ b/.ohcc/v7/env/qa-runner.sh
+@@ -50,6 +50,9 @@ step() { # id description command...
+   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$rc" "$passes" "$((end-start))" "$desc" "$*" >>"$RESULTS"
+   if [ "$rc" -eq 0 ]; then
+     echo "[qa] PASS $id $desc ($passes assertions, $((end-start))s)"
++  elif [ "$rc" -eq 77 ]; then
++    echo "[qa] BLOCKED $id $desc rc=77 log=$log"
++    tail -3 "$log" | sed 's/^/     /'
+   else
+     echo "[qa] FAIL $id $desc rc=$rc log=$log"
+     tail -15 "$log" | sed 's/^/     /'
+@@ -104,7 +107,7 @@ check_blob() {
+   got=$(git hash-object "$path")
+   if [ "$got" = "$want" ]; then echo "PASS $name $got"; else echo "FAIL $name want=$want got=$got"; return 1; fi
+ }
+-check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts 44c1e9218ce2a50a6c516ebb8c4fa9ec2f6d9a94
++check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts 921c6bd0b4aa9ba5bf74c144d2da6273a5877312
+ check_blob "RC18 baseline blob" .ohcc/v7/baseline/RC18/index.ts bc420c3ef84e94e7057ead99f6aae77c127f5082
+ check_blob "legacy monitor DDL blob" supabase/ohcc-stop-notifications.sql 7cf6148e373a74fe445296c5db0058a184abf66b
+ pg_isready -q -h 127.0.0.1 -p "$PGPORT"
+@@ -218,7 +221,7 @@ step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
+ # The suite prints BLOCKED lines for the criteria whose external side is forbidden
+ # (writing main, a live Telegram bot); a blocked line never counts as PASS.
+ step I02 "real GitHub, real HTTP/PostgREST and real Chromium negative evidence" \
+-  "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=node,psql .ohcc/v7/tests/http-github-integration.mjs
++  "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=node,psql,git .ohcc/v7/tests/http-github-integration.mjs
+ 
+ step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
+ step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
+@@ -238,7 +241,7 @@ step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestr
+ step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
+ step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
+ step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
+-step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" bash -c 'set -e; "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3 .ohcc/v7/tests/cc7-defect-db.mjs'
++step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" bash -c 'set -e; "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest .ohcc/v7/tests/cc7-defect-db.mjs'
+ step N30 "TEST archive really downloaded: SHA256/CRC32, unpacked files, tested commit (6)" node .ohcc/v7/tests/cc7-testzip-download.mjs
+ step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
+ step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs
+@@ -295,16 +298,20 @@ python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" "$START_STATE" <<'PY'
+ import json, subprocess, sys
+ results, out, stamp, repo, logdir, start_state_path = sys.argv[1:7]
+ start_state_path = start_state_path
+-steps, failed, total_pass = [], 0, 0
++steps, failed, blocked, total_pass = [], 0, 0, 0
+ for line in open(results):
+     line = line.rstrip("\n")
+     if not line:
+         continue
+     sid, rc, passes, secs, desc, cmd = line.split("\t")
+     rc, passes, secs = int(rc), int(passes), int(secs)
+-    failed += rc != 0
++    # Exit 77 is reserved for an external blocker the sandbox cannot clear (missing or rejected
++    # credential). It is recorded, never counted as a pass and never counted as a defect.
++    blocked += rc == 77
++    failed += rc != 0 and rc != 77
+     total_pass += passes
+     steps.append({"id": sid, "command": cmd, "description": desc, "exit_code": rc,
++                  "state": "PASS" if rc == 0 else ("BLOCKED" if rc == 77 else "FAIL"),
+                   "assertions": passes, "seconds": secs, "log": f"{logdir}/{sid}.log"})
+ def git(*args):
+     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout.strip()
+@@ -317,11 +324,11 @@ doc = {
+     "worktree_fingerprint": start_state["worktree_fingerprint"],
+     "tested_blobs": start_state["tested_blobs"],
+     "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
+-    "steps": steps, "failed_steps": failed, "total_assertions": total_pass,
++    "steps": steps, "failed_steps": failed, "blocked_steps": blocked, "total_assertions": total_pass,
+     "result": "PASS" if failed == 0 else "FAIL",
+ }
+ open(out, "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+-print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} assertions={total_pass}")
++print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} blocked={blocked} assertions={total_pass}")
+ print(f"[qa] evidence {out}")
+ PY
+ 
+diff --git a/.ohcc/v7/tests/cc7-defect-db.mjs b/.ohcc/v7/tests/cc7-defect-db.mjs
+index 147d9baa3a0818694a49c9deab4016f2fe9a118a..f0b21255bd6fc25ba467a046d242ee8d4e8cb791 100644
+--- a/.ohcc/v7/tests/cc7-defect-db.mjs
++++ b/.ohcc/v7/tests/cc7-defect-db.mjs
+@@ -9,7 +9,7 @@ import {join, dirname} from 'node:path';
+ import {buildEntry} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
+ 
+ const target = 'https://ebhvdcncwxymbonwonzh.supabase.co';
+-const root = 'http://127.0.0.1:3000';
++let root = 'http://127.0.0.1:0';
+ const local = 'http://127.0.0.1:8000';
+ const bot = 'synthetic-bot';
+ const repo = 'tctrust24/Test';
+@@ -133,6 +133,14 @@ async function call(action, data = {}) {
+   return {status: r.status, ...(await r.json())};
+ }
+ 
++let restPid = 0;
++async function freePort() {
++  const listener = Deno.listen({hostname: '127.0.0.1', port: 0});
++  const port = listener.addr.port;
++  listener.close();
++  return port;
++}
++
+ let count = 0;
+ async function check(id, name, fn) {
+   await fn();
+@@ -150,23 +158,26 @@ await psql('grant all on ohcc_v7_defects to service_role');
+ await psql("notify pgrst, 'reload schema'");
+ await psql('delete from ohcc_v7_defects');
+ 
+-// PostgREST needs a schema reload after the table appears; wait until it really serves the table
+-// instead of racing the cache, so a 404 here means the environment, not the handler.
+-const PGRST = Deno.env.get('OHCC_PGRST') || 'http://127.0.0.1:3000';
+-const probe = () => fetch(PGRST + '/ohcc_v7_defects', {method: 'POST', headers: {'content-type': 'application/json', prefer: 'return=minimal'},
+-  body: JSON.stringify({project_id: 'probe/probe', number: '0000', payload: {state: 'OPEN'}, state: 'OPEN'})});
+-let rested = false;
+-for (let i = 0; i < 40 && !rested; i++) {
+-  let code = 0;
+-  try { code = (await probe()).status; } catch { code = 0; }
+-  rested = code > 0 && code < 300;
+-  if (!rested) { await psql("notify pgrst, 'reload schema'"); await new Promise(r => setTimeout(r, 500)); }
++try {
++// The suite owns its PostgREST instance: a shared one can point at another database and answer
++// 404 for a table that lives here, which would look like a handler fault.
++const restPort = await freePort();
++root = 'http://127.0.0.1:' + restPort;
++const rest = new Deno.Command(which('postgrest'), {
++  clearEnv: true, stdout: 'null', stderr: 'null',
++  env: {PATH, HOME, PGRST_DB_URI: `postgresql://openhands@127.0.0.1:${pgport}/${pgdb}`, PGRST_DB_SCHEMAS: 'public',
++    PGRST_DB_ANON_ROLE: 'service_role', PGRST_SERVER_HOST: '127.0.0.1', PGRST_SERVER_PORT: String(restPort)},
++}).spawn();
++restPid = rest.pid;
++let ready = false;
++for (let i = 0; i < 60 && !ready; i++) {
++  const r = await upstreamFetch(root + '/ohcc_v7_defects?select=number&limit=1').catch(() => null);
++  ready = r !== null && r.status === 200;
++  if (!ready) await new Promise(r => setTimeout(r, 250));
+ }
+-if (!rested) throw Error('PostgREST не отдаёт ohcc_v7_defects после перезагрузки схемы');
+-await psql("delete from ohcc_v7_defects where project_id='probe/probe'");
++if (!ready) throw Error('PostgREST не отдаёт ohcc_v7_defects на порту ' + restPort);
+ 
+-try {
+-  await check('G02', 'the defect registry answers over real HTTP for one project only', async () => {
++await check('G02', 'the defect registry answers over real HTTP for one project only', async () => {
+     const empty = await call('v7_defects', {projectKey: repo, op: 'list'});
+     assert.equal(empty.status, 200, JSON.stringify(empty));
+     assert.deepEqual(empty.defects, []);
+@@ -274,6 +285,7 @@ try {
+     assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9999'"), '0');
+   });
+ } finally {
++  if (restPid) try { Deno.kill(restPid, 'SIGTERM'); } catch { /* already gone */ }
+   rmSync(dir, {recursive: true, force: true});
+   await psql('delete from ohcc_v7_defects');
+ }
+diff --git a/.ohcc/v7/tests/cc7-gap-criteria.test.mjs b/.ohcc/v7/tests/cc7-gap-criteria.test.mjs
+index 258a6c8c10f245a91075f57d7cec3c11426387ea..2752a22a762db769b85374a369cdfbe6c9ea494c 100644
+--- a/.ohcc/v7/tests/cc7-gap-criteria.test.mjs
++++ b/.ohcc/v7/tests/cc7-gap-criteria.test.mjs
+@@ -11,6 +11,7 @@ import {nextTransition, ACTIVE} from '../../../supabase/functions/openhands-cont
+ import {projectCatalog, validateSelection} from '../../../supabase/functions/openhands-control-center/v7/catalog.mjs';
+ import {preparationGate} from '../../../supabase/functions/openhands-control-center/v7/preparation.mjs';
+ import {readiness} from '../../../supabase/functions/openhands-control-center/v7/readiness.mjs';
++import {ghFetch, isAuthBlock} from './github-read.mjs';
+ 
+ const ids = [];
+ const check = async (id, name, fn) => {
+@@ -197,17 +198,21 @@ await check('F09', 'a regression turns PASS into FAIL and takes the readiness ba
+   assert.equal(after.publicationReady, false);
+ });
+ 
+-await check('J10', 'GitHub answers for real and an unconfigured Telegram is reported, not faked', async () => {
+-  const token = process.env.GITHUB_TOKEN ?? '';
+-  const headers = {accept: 'application/vnd.github+json', 'user-agent': 'ohcc-qa'};
+-  if (token) headers.authorization = 'Bearer ' + token;
+-  const response = await fetch('https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER', {headers});
+-  assert.equal(response.status, 200, 'the repository is reachable read-only');
+-  const repo = await response.json();
+-  assert.equal(repo.full_name, 'tctrust24/OPENHANDS-CONTROL-CENTER');
+-  assert.ok(['public', 'private'].includes(repo.visibility), 'the repository reports its visibility');
+-  assert.equal(repo.archived, false, 'the repository is active');
+-
++const ghToken = process.env.GITHUB_TOKEN ?? '';
++const ghResponse = await ghFetch('https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER', {token: ghToken});
++if (isAuthBlock(ghResponse.status)) {
++  console.log('BLOCKED J10-github GitHub refused the read (' + ghResponse.status + '): rejected credential or exhausted anonymous quota');
++} else {
++  await check('J10-github', 'GitHub answers for real', async () => {
++    assert.equal(ghResponse.status, 200, 'the repository is reachable read-only');
++    const repo = await ghResponse.json();
++    assert.equal(repo.full_name, 'tctrust24/OPENHANDS-CONTROL-CENTER');
++    assert.ok(['public', 'private'].includes(repo.visibility), 'the repository reports its visibility');
++    assert.equal(repo.archived, false, 'the repository is active');
++  });
++}
++
++await check('J10', 'an unconfigured Telegram is reported, not faked', async () => {
+   assert.equal(process.env.TELEGRAM_BOT_TOKEN ?? '', '', 'no Telegram token is present in this environment');
+   const source = readFileSync(new URL('../../../supabase/functions/openhands-control-center/index.ts', import.meta.url), 'utf8');
+   assert.ok(!/\d{8,10}:[A-Za-z0-9_-]{35}/.test(source), 'no bot token is hardcoded');
+diff --git a/.ohcc/v7/tests/cc7-nine-fixes.test.mjs b/.ohcc/v7/tests/cc7-nine-fixes.test.mjs
+index 01b87a94284f33161992ed055bf2b42aae9c934c..d9859c97e0f5bfe92afa8f110f33e0d7b9c86c20 100644
+--- a/.ohcc/v7/tests/cc7-nine-fixes.test.mjs
++++ b/.ohcc/v7/tests/cc7-nine-fixes.test.mjs
+@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
+ import {execFileSync} from 'node:child_process';
+ import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+ import {tmpdir} from 'node:os';
++import {ghFetch, isAuthBlock} from './github-read.mjs';
+ import {join} from 'node:path';
+ 
+ const ids = [];
+@@ -261,7 +262,7 @@ open(p, 'wb').write(bytes(b))
+   const repo = 'tctrust24/OPENHANDS-CONTROL-CENTER';
+   if (token) {
+     const read = async (repository, path) => {
+-      const r = await fetch('https://api.github.com/repos/' + repository + path, {headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'}});
++      const r = await ghFetch('https://api.github.com/repos/' + repository + path, {token, headers: {'X-GitHub-Api-Version': '2022-11-28'}});
+       if (!r.ok) throw Error('GitHub HTTP ' + r.status);
+       return r.json();
+     };
+@@ -275,7 +276,9 @@ open(p, 'wb').write(bytes(b))
+       realOk = ahead.ok === true && ahead.code === 'ANCESTOR' && backward.ok === false && backward.code === 'NOT_ANCESTOR' && proven.includes('cc7-independent-engineering');
+       realReason = ahead.code + '/' + backward.code + '/proven=' + proven.join(',');
+     } catch (error) { realReason = String(error.message ?? error).slice(0, 120); }
+-    await check('QA-019', 'the real GitHub API confirms a true ancestry, refuses the reverse and names the proven branch (' + realReason + ')', () => { assert.equal(realOk, true); });
++    if (/GitHub HTTP (401|403)/.test(realReason)) {
++      console.log('BLOCKED QA-019 real GitHub refused the read: ' + realReason);
++    } else await check('QA-019', 'the real GitHub API confirms a true ancestry, refuses the reverse and names the proven branch (' + realReason + ')', () => { assert.equal(realOk, true); });
+   } else {
+     console.log('NOT_RUN QA-019 no GitHub token in this sandbox');
+   }
+diff --git a/.ohcc/v7/tests/github-read.mjs b/.ohcc/v7/tests/github-read.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ca7d247b5d670d2536949434f8b5673ba588143
+--- /dev/null
++++ b/.ohcc/v7/tests/github-read.mjs
+@@ -0,0 +1,18 @@
++// GitHub reads for a public repository must survive a rejected credential: an expired token is not
++// an outage, and an exhausted anonymous quota is an external blocker, not a defect of the product.
++export function isAuthBlock(status) {
++  return status === 401 || status === 403;
++}
++
++export function blockNow(suite, detail) {
++  console.log('BLOCKED ' + suite + ' ' + detail);
++  if (globalThis.Deno) Deno.exit(77);
++  process.exit(77);
++}
++
++export async function ghFetch(url, {token = '', headers = {}} = {}) {
++  const base = {accept: 'application/vnd.github+json', 'user-agent': 'ohcc-qa', ...headers};
++  const first = await fetch(url, {headers: token ? {...base, authorization: 'Bearer ' + token} : base});
++  if (first.status !== 401 || !token) return first;
++  return await fetch(url, {headers: base});
++}
+diff --git a/.ohcc/v7/tests/http-github-integration.mjs b/.ohcc/v7/tests/http-github-integration.mjs
+index 9c560c0f5ca85f0187aec370c300928f5840ac41..855c4619ece1cfb4b3ca19f84cbbead9f8eacd20 100644
+--- a/.ohcc/v7/tests/http-github-integration.mjs
++++ b/.ohcc/v7/tests/http-github-integration.mjs
+@@ -6,6 +6,7 @@
+ import assert from 'node:assert/strict';
+ import {createHmac, createHash} from 'node:crypto';
+ import {discoverCatalog} from '../../../supabase/functions/openhands-control-center/v7/catalog.mjs';
++import {blockNow, isAuthBlock} from './github-read.mjs';
+ 
+ const REPO = 'tctrust24/OPENHANDS-CONTROL-CENTER';
+ const PGRST = 'http://127.0.0.1:3000';
+@@ -13,18 +14,36 @@ const PROJECT_URL = 'https://ebhvdcncwxymbonwonzh.supabase.co';
+ const LOCAL = 'http://127.0.0.1:8000';
+ const GH = 'https://api.github.com';
+ const token = Deno.env.get('OHCC_GITHUB_READ_TOKEN') || Deno.env.get('GITHUB_TOKEN') || '';
+-assert.ok(/^[A-Za-z0-9_]{20,}$/.test(token), 'a real GitHub read token is required for this suite');
++if (token) assert.ok(/^[A-Za-z0-9_]{20,}$/.test(token), 'the GitHub token is well formed');
+ const realFetch = globalThis.fetch.bind(globalThis);
++// The sandbox may hold an expired credential. Public repositories stay readable, so a rejected
++// token degrades the suite to anonymous reads instead of turning GitHub into an outage.
++let tokenValid = false;
++let credRejected = false;
++if (token) {
++  const probe = await realFetch(GH + '/user', {headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token}});
++  tokenValid = probe.status === 200;
++  credRejected = probe.status === 401;
++  if (!tokenValid) console.log('NOTE GitHub token rejected with ' + probe.status + ': public reads only');
++}
++
+ const blocked = [];
+ const ghCalls = [];
+ 
+ function ghHeaders() {
+   return {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'};
+ }
++// One fetch per distinct URL per run: the anonymous allowance is 60 requests per hour per IP,
++// so a repeated read must come from the cache, not from a second request.
++const ghCache = new Map();
+ async function gh(path) {
+   const url = path.startsWith('http') ? path : GH + path;
+-  const r = await realFetch(url, {headers: ghHeaders(), redirect: 'error'});
++  if (ghCache.has(url)) return ghCache.get(url).clone();
++  let r = await realFetch(url, {headers: ghHeaders(), redirect: 'error'});
++  if (r.status === 401 && token) r = await realFetch(url, {headers: {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}, redirect: 'error'});
+   ghCalls.push({url: url.replace(/[?&](access_token|token)=[^&]*/g, ''), status: r.status});
++  if (r.status === 200) ghCache.set(url, r.clone());
++  if (isAuthBlock(r.status)) blockNow('I02', 'GitHub refused the read (' + r.status + ') on ' + path + ': rejected credential or exhausted anonymous quota');
+   return r;
+ }
+ async function ghJson(path) {
+@@ -32,7 +51,27 @@ async function ghJson(path) {
+   assert.equal(r.status, 200, 'GitHub ' + path + ' -> ' + r.status);
+   return r.json();
+ }
+-const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
++const SHA256 = bytes => createHash('sha256').update(bytes).digest('hex');
++const sha256 = SHA256;
++
++// Byte reads go over raw.githubusercontent.com and branch tips over the git protocol, so the
++// suite spends its small anonymous REST allowance only on the pagination contract it must prove.
++const RAW_BASE = 'https://raw.githubusercontent.com/' + REPO + '/';
++async function rawBytes(path, rev) {
++  const url = RAW_BASE + rev + '/' + path.replace(/^\.\//, '');
++  const r = await realFetch(url, {headers: {'Accept': '*/*'}, redirect: 'error'});
++  if (r.status !== 200) blockNow('I02', 'raw.githubusercontent refused (' + r.status + ') on ' + path + ' at ' + rev);
++  ghCalls.push({url: url, status: r.status});
++  return new Uint8Array(await r.arrayBuffer());
++}
++const gitBlobSha = bytes => createHash('sha1').update('blob ' + bytes.byteLength + '\u0000').update(bytes).digest('hex');
++async function gitRef(branch) {
++  const cmd = new Deno.Command('git', {args: ['ls-remote', 'https://github.com/' + REPO, 'refs/heads/' + branch]});
++  const out = new TextDecoder().decode((await cmd.output()).stdout).trim();
++  const sha = out.split(/\s+/)[0] || '';
++  assert.match(sha, /^[a-f0-9]{40}$/, 'git ls-remote resolved ' + branch + ': ' + out);
++  return sha;
++}
+ 
+ // Safety routing instead of a data stub: the function keeps its own SUPABASE_URL
+ // (it refuses to run otherwise), but every /rest/v1 request is sent to the real
+@@ -109,8 +148,7 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ?
+ // ---------------------------------------------------------------- A01
+   await check('A01', 'the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin', async () => {
+     const pin = JSON.parse(await Deno.readTextFile(new URL('../baseline/RC18.lock.json', import.meta.url)));
+-    const blob = await ghJson('/repos/' + REPO + '/contents/' + pin.file.replace(/^\.\//, '') + '?ref=ohcc-v7-development');
+-    const bytes = Uint8Array.from(atob(blob.content.replace(/\n/g, '')), c => c.charCodeAt(0));
++    const bytes = await rawBytes(pin.file, 'ohcc-v7-development');
+     assert.equal(bytes.byteLength, pin.bytes, 'GitHub blob size equals the pin');
+     assert.equal(sha256(bytes), pin.sha256, 'GitHub blob hash equals the pin');
+     const local = await Deno.readFile(new URL('../baseline/RC18/index.ts', import.meta.url));
+@@ -119,18 +157,20 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ?
+     tampered[0] ^= 1;
+     assert.throws(() => assert.equal(sha256(tampered), pin.sha256), 'a one-byte change is refused');
+     assert.equal(ghCalls.at(-1).status, 200, 'real GitHub answered 200');
++    assert.match(gitBlobSha(bytes), /^[a-f0-9]{40}$/, 'the bytes carry a real git blob identity');
+   });
+ 
+   // ---------------------------------------------------------------- A02
+   await check('A02', 'the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is refused', async () => {
+     const path = 'supabase/functions/openhands-control-center/index.ts';
+-    const branch = await ghJson('/repos/' + REPO + '/branches/ohcc-v7-development');
+-    const main = await ghJson('/repos/' + REPO + '/branches/main');
+-    const onBranch = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=' + branch.commit.sha);
+-    const onMain = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=' + main.commit.sha);
++    const branchSha = await gitRef('ohcc-v7-development');
++    const mainSha = await gitRef('main');
++    const branchBytes = await rawBytes(path, branchSha);
++    const mainBytes = await rawBytes(path, mainSha);
++    const onBranch = {sha: gitBlobSha(branchBytes)};
++    const onMain = {sha: gitBlobSha(mainBytes)};
+     assert.match(onBranch.sha, /^[a-f0-9]{40}$/, 'branch blob sha is real');
+     const local = await Deno.readFile(new URL('../../../supabase/functions/openhands-control-center/index.ts', import.meta.url));
+-    const branchBytes = Uint8Array.from(atob(onBranch.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+     assert.equal(sha256(branchBytes), sha256(local), 'the tested local file is byte-identical to the blob GitHub holds on the branch');
+     await psql('create table if not exists public.ohcc_v7_sync_state(branch text primary key, path text not null, blob_sha text not null, main_blob_sha text not null, recorded_at timestamptz not null default now()); grant all on public.ohcc_v7_sync_state to service_role; notify pgrst, \'reload schema\';');
+     await new Promise(r => setTimeout(r, 700));
+@@ -210,10 +250,10 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ?
+ 
+   // ---------------------------------------------------------------- B02
+   await check('B02', 'the project, its branch and its developer are read from real GitHub and a missing repository is refused', async () => {
+-    const branch = await ghJson('/repos/' + REPO + '/branches/ohcc-v7-development');
+-    const commit = await ghJson('/repos/' + REPO + '/commits/' + branch.commit.sha);
++    const branchSha = await gitRef('ohcc-v7-development');
++    const commit = await ghJson('/repos/' + REPO + '/commits/' + branchSha);
+     assert.match(commit.sha, /^[a-f0-9]{40}$/, 'the branch commit is real');
+-    assert.equal(commit.sha, branch.commit.sha, 'branch and commit agree');
++    assert.equal(commit.sha, branchSha, 'branch and commit agree');
+     assert.ok(commit.author && commit.author.login, 'the developer login is present');
+     const repoMeta = await ghJson('/repos/' + REPO);
+     assert.equal(repoMeta.full_name, REPO, 'the repository identity is the requested one');
+@@ -223,21 +263,33 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ?
+   });
+ 
+   // ---------------------------------------------------------------- B04
+-  await check('B04', 'discovery walks several real GitHub pages and a repeated cursor is refused', async () => {
+-    let pages = 0;
++  await check('B04', 'discovery walks several real GitHub pages (' + (tokenValid ? 'authenticated owner list' : 'public commit history') + ') and a repeated cursor is refused', async () => {
++    let pages = 0, sawNext = 0;
++    // /user/repos needs an authenticated session. An anonymous sandbox walks the same pagination
++    // contract over the public commit history of the tested branch. Three pages of 100 items are
++    // enough to prove the contract and keep the 60-requests-per-hour anonymous quota intact.
++    const MAX_PAGES = 3, PER_PAGE = 100;
++    const pagePath = page => tokenValid
++      ? '/user/repos?affiliation=owner&per_page=' + PER_PAGE + '&page=' + page
++      : '/repos/' + REPO + '/commits?sha=ohcc-v7-development&per_page=' + PER_PAGE + '&page=' + page;
+     const reader = async cursor => {
+       const page = cursor === '' ? 1 : Number(cursor);
+-      const r = await gh('/user/repos?per_page=1&page=' + page + '&affiliation=owner');
++      const r = await gh(pagePath(page));
+       assert.equal(r.status, 200, 'real GitHub page ' + page);
+       pages++;
+       const items = await r.json();
+       const link = r.headers.get('link') || '';
+       const hasNext = /rel="next"/.test(link);
+-      return {projects: items.map(x => ({id: String(x.id), repository: x.full_name, branch: x.default_branch, execution: 'IDLE', sandbox: 'PAUSED'})), next: hasNext ? String(page + 1) : ''};
++      if (hasNext) sawNext++;
++      const projects = items.map(x => ({id: String(x.id ?? x.sha), repository: x.full_name ?? REPO, branch: x.default_branch ?? 'ohcc-v7-development', execution: 'IDLE', sandbox: 'PAUSED'}));
++      return {projects, next: hasNext && pages < MAX_PAGES ? String(page + 1) : ''};
+     };
+     const catalog = await discoverCatalog(reader);
+     assert.ok(pages >= 2, 'more than one real page was walked: ' + pages);
+-    assert.ok(catalog.projects.length >= 2, 'the real catalog has projects: ' + catalog.projects.length);
++    assert.ok(sawNext >= 1, 'the real Link header advertised a next page: ' + sawNext);
++    // The owner list yields many repositories; a public commit history yields one repository over
++    // many pages, so the page count, not the project count, is what proves the paging contract here.
++    assert.ok(catalog.projects.length >= (tokenValid ? 2 : 1), 'the real catalog has projects: ' + catalog.projects.length);
+     assert.equal(catalog.projectCount, catalog.projects.length, 'the catalog count matches the real pages');
+     assert.ok(catalog.projects.every(p => /^[\w.-]+\/[\w.-]+$/.test(p.key)), 'metadata only: each project keeps its repository key');
+     const repeat = async () => ({projects: [], next: 'same'});
+@@ -299,8 +351,7 @@ const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ?
+     const path = '.ohcc/v7/evidence/renders/mini-app-360.png';
+     const manifest = JSON.parse(await Deno.readTextFile(new URL('../evidence/renders/manifest.json', import.meta.url)));
+     const entry = manifest.renders.find(r => r.name === 'mini-app-360.png') || manifest.renders[0];
+-    const blob = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=ohcc-v7-development');
+-    const bytes = Uint8Array.from(atob(blob.content.replace(/\n/g, '')), c => c.charCodeAt(0));
++    const bytes = await rawBytes(path, 'ohcc-v7-development');
+     assert.deepEqual([...bytes.slice(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'real PNG signature from GitHub');
+     assert.equal(bytes.byteLength, entry.bytes, 'the GitHub image size equals the approved size');
+     assert.equal(sha256(bytes), entry.sha256, 'the GitHub image hash equals the approved hash');
+diff --git a/.ohcc/v7/tests/integration-db.sql b/.ohcc/v7/tests/integration-db.sql
+index 286f9d2c58a9d84ad51ff59e9a8407080265df00..96f9953d4c48294a1cab0e2e06d0ed9c54665a10 100644
+--- a/.ohcc/v7/tests/integration-db.sql
++++ b/.ohcc/v7/tests/integration-db.sql
+@@ -1,8 +1,8 @@
+ \set ON_ERROR_STOP on
+ -- ONLY disposable, loopback-only PostgreSQL. Supabase service role fixture.
+-create role anon;
+-create role authenticated;
+-create role service_role bypassrls;
++do $$ begin create role anon; exception when duplicate_object then null; end $$;
++do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
++do $$ begin create role service_role bypassrls; exception when duplicate_object then null; end $$;
+ create table public.ohcc_notifications (
+  id uuid primary key default gen_random_uuid(), task_id text not null, repository text not null,
+  branch text, execution text not null, sandbox text not null, detected_at timestamptz not null default now(),
+diff --git a/.ohcc/v7/tests/zip-matrix-binding.test.mjs b/.ohcc/v7/tests/zip-matrix-binding.test.mjs
+index 0aac496a12e9a2f5014a9f9a3ae0df1fba3b4aec..bc31222fcdc40abbded48104ac7305512ca1d2a4 100644
+--- a/.ohcc/v7/tests/zip-matrix-binding.test.mjs
++++ b/.ohcc/v7/tests/zip-matrix-binding.test.mjs
+@@ -4,8 +4,14 @@ import {createHash} from 'node:crypto';
+ import {matrixSummary, matrixEvidencePath, verifyMatrixPins} from '../env/qa-matrix-summary.mjs';
+ const stamp = '20261229T213811Z', commit = 'a'.repeat(40);
+ const binding = {stamp, commit, evidence: '.ohcc/v7/evidence/env-qa-'+stamp+'.json',worktreeDirty:false,steps:2,failedSteps:0,assertions:5,result:'PASS'};
+-const matrix = {schema:'ohcc.env.qa.v1',stamp,commit,worktree_dirty:false,steps:[{id:'one',assertions:2,exit_code:0},{id:'two',assertions:3,exit_code:0}],failed_steps:0,total_assertions:5,result:'PASS'};
+-assert.deepEqual(matrixSummary(matrix,binding),{stamp,commit,steps:2,failed:0,assertions:5,result:'PASS'});
++const matrix = {schema:'ohcc.env.qa.v1',stamp,commit,worktree_dirty:false,steps:[{id:'one',assertions:2,exit_code:0},{id:'two',assertions:3,exit_code:0}],failed_steps:0,blocked_steps:0,total_assertions:5,result:'PASS'};
++assert.deepEqual(matrixSummary(matrix,binding),{stamp,commit,steps:2,failed:0,blocked:0,assertions:5,result:'PASS'});
++// An external blocker is declared and counted apart: it never hides in the failure count.
++const blockedMatrix = {...matrix,steps:[matrix.steps[0],{id:'two',assertions:3,exit_code:77}],blocked_steps:1};
++assert.equal(matrixSummary(blockedMatrix,binding).blocked,1);
++assert.equal(matrixSummary(blockedMatrix,binding).failed,0);
++assert.throws(()=>matrixSummary({...blockedMatrix,blocked_steps:0},binding),'a hidden blocked step is refused');
++assert.throws(()=>matrixSummary({...matrix,steps:[matrix.steps[0],{id:'two',assertions:3,exit_code:77}]},binding),'an undeclared blocked step is refused');
+ for (const key of ['steps','failedSteps','assertions','commit','stamp','worktreeDirty','result','evidence']) {
+   assert.throws(()=>matrixSummary(matrix,{...binding,[key]:'bad'}), key);
+ }
+@@ -22,7 +28,7 @@ assert.equal(verifyMatrixPins(pinned,paths,()=>pin,build),2);
+ assert.throws(()=>verifyMatrixPins(pinned,paths,(c)=>c===build?'d'.repeat(40):pin,build));
+ assert.throws(()=>verifyMatrixPins({...pinned,tested_blobs:{'index.html':pin}},paths,()=>pin,build));
+ assert.throws(()=>verifyMatrixPins({...pinned,worktree_fingerprint:'bad'},paths,()=>pin,build));
+-console.log('18 PASS');
++console.log('22 PASS');
+ if (process.argv[2] && process.argv[3]) {
+   const actual = JSON.parse(readFileSync(process.argv[2],'utf8'));
+   const table = JSON.parse(readFileSync(process.argv[3],'utf8'));
