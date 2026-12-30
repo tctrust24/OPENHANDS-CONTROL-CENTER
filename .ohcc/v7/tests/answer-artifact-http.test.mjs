@@ -9,7 +9,8 @@ import {join} from 'node:path';
 const LOCAL = 'http://127.0.0.1:8000';
 const TARGET = 'https://ebhvdcncwxymbonwonzh.supabase.co';
 const pgport = Deno.env.get('PGPORT') || '55432';
-const JWT_SECRET = 'ohcc-local-artifact-secret';
+// HS256 in PostgREST refuses a key shorter than 32 bytes (JWSInvalidSignature otherwise).
+const JWT_SECRET = 'ohcc-local-artifact-secret-0123456789abcdef0123456789abcdef';
 
 // Production answers the handler with a signed service key, so the local run signs one too:
 // PostgREST verifies it against the same secret and switches to the service_role role.
@@ -24,7 +25,6 @@ async function serviceKey() {
   return header + '.' + payload + '.' + base64url(signature);
 }
 const DB_JWT = await serviceKey();
-if (Deno.env.get('OHCC_DEBUG_TOKEN')) console.log('TOKEN', DB_JWT);
 const PGRST_PORT = 3111;
 const PGRST = 'http://127.0.0.1:' + PGRST_PORT;
 
@@ -140,7 +140,7 @@ await check('E07-http-full', 'E07 a 250k answer travels in parts and is stored w
   const [chars, sha, leaked] = stored.split('|');
   assert.equal(Number(chars), put.body.artifact.chars, 'the database holds the same character count');
   assert.equal(sha, put.body.artifact.sha256, 'the database holds the same SHA256');
-  assert.equal(leaked, 'f', 'no token pattern reaches the table');
+  assert.equal(leaked, 'false', 'no token pattern reaches the table');
 });
 
 await check('E07-http-get', 'E07 the artifact is read back over HTTP byte-identical to its SHA256', async () => {
