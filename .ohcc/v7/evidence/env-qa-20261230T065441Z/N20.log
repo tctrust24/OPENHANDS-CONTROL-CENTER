@@ -1,0 +1,4 @@
+PASS C06 the render package covers every screen and dialog at both widths and both themes
+PASS C07 the materials live in the repository and every byte matches the published hash
+PASS C07b the published checksum file is the same set, not a stale copy
+{"criteria":2,"ids":["C06","C07"],"files":32}

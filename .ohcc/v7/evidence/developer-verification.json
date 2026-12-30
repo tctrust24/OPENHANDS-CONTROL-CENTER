@@ -7,21 +7,21 @@
   "VERIFIED_LOCALLY": 95
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "207da7e6c9b459a3cf75d6a36cdef46ece190e0c",
+ "testedCommit": "aba10e8a7b32e39e281735826400f9017e064481",
  "testedBranch": "ohcc-v7-development",
- "testedTree": "acb319e126397cb19efdaad630ea39841847d7b0",
+ "testedTree": "b340a864dbcf344f200e1c9855835ff67e7fac6e",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-30T06:46:02Z",
+ "generatedAt": "2026-12-30T06:57:35Z",
  "matrix": {
-  "evidence": ".ohcc/v7/evidence/env-qa-20261230T064344Z.json",
-  "stamp": "20261230T064344Z",
-  "commit": "207da7e6c9b459a3cf75d6a36cdef46ece190e0c",
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T065441Z.json",
+  "stamp": "20261230T065441Z",
+  "commit": "aba10e8a7b32e39e281735826400f9017e064481",
   "worktreeDirty": false,
   "steps": 50,
   "failedSteps": 0,
-  "assertions": 743,
+  "assertions": 759,
   "result": "PASS"
  },
  "environment": {
@@ -407,7 +407,7 @@
     "L08"
    ],
    "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-   "logSha256": "e3cbb8f68f2decb55497ba2182f5c808dc0df978974a9fd9457fd44dc1bc7274"
+   "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a"
   }
  ],
  "criteria": [

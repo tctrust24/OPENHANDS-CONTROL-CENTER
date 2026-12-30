@@ -24,9 +24,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -123,9 +123,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -167,9 +167,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     },
     {
      "path": ".ohcc/v7/evidence/readonly-verify-final.json",
@@ -248,9 +248,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -280,9 +280,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -312,9 +312,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -344,9 +344,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -370,9 +370,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     },
     {
      "path": ".ohcc/v7/evidence/readonly-verify-final.json",
@@ -408,9 +408,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -433,9 +433,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -458,9 +458,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -483,9 +483,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -515,9 +515,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -547,9 +547,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -573,9 +573,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     },
     {
      "path": ".ohcc/v7/evidence/readonly-verify-final.json",
@@ -604,9 +604,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -629,9 +629,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -654,9 +654,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -715,9 +715,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -758,9 +758,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -783,9 +783,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -808,9 +808,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -833,9 +833,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -858,9 +858,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -883,9 +883,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -915,9 +915,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -940,9 +940,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -965,9 +965,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -990,9 +990,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1015,9 +1015,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1040,9 +1040,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1438,9 +1438,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1463,9 +1463,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1488,9 +1488,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1520,9 +1520,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1545,9 +1545,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1577,9 +1577,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1602,9 +1602,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1627,9 +1627,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1652,9 +1652,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -1684,9 +1684,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2101,9 +2101,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2126,9 +2126,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2151,9 +2151,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2176,9 +2176,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2201,9 +2201,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2233,9 +2233,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2265,9 +2265,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   },
@@ -2290,9 +2290,9 @@
     },
     {
      "path": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-     "assertions": 56,
+     "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
-     "passLines": 56
+     "passLines": 72
     }
    ]
   }

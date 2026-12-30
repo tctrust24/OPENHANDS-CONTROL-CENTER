@@ -1,13 +1,13 @@
 {
  "schema": "ohcc.criteria-kinds.v2",
  "matrix": {
-  "evidence": ".ohcc/v7/evidence/env-qa-20261230T064344Z.json",
-  "stamp": "20261230T064344Z",
-  "commit": "207da7e6c9b459a3cf75d6a36cdef46ece190e0c",
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T065441Z.json",
+  "stamp": "20261230T065441Z",
+  "commit": "aba10e8a7b32e39e281735826400f9017e064481",
   "worktreeDirty": false,
   "steps": 50,
   "failedSteps": 0,
-  "assertions": 743,
+  "assertions": 759,
   "result": "PASS"
  },
  "note": "Kinds are read from passing suite sources and their printed PASS lines. A missing kind is a reported gap, never a PASS.",
@@ -74,66 +74,6 @@
    "missing": "integration"
   },
   {
-   "id": "G01",
-   "missing": "negative"
-  },
-  {
-   "id": "G01",
-   "missing": "integration"
-  },
-  {
-   "id": "G02",
-   "missing": "negative"
-  },
-  {
-   "id": "G03",
-   "missing": "negative"
-  },
-  {
-   "id": "G03",
-   "missing": "integration"
-  },
-  {
-   "id": "G04",
-   "missing": "negative"
-  },
-  {
-   "id": "G04",
-   "missing": "integration"
-  },
-  {
-   "id": "G05",
-   "missing": "integration"
-  },
-  {
-   "id": "G06",
-   "missing": "integration"
-  },
-  {
-   "id": "G07",
-   "missing": "integration"
-  },
-  {
-   "id": "G10",
-   "missing": "integration"
-  },
-  {
-   "id": "H01",
-   "missing": "negative"
-  },
-  {
-   "id": "H01",
-   "missing": "integration"
-  },
-  {
-   "id": "H02",
-   "missing": "negative"
-  },
-  {
-   "id": "H02",
-   "missing": "integration"
-  },
-  {
    "id": "H03",
    "missing": "integration"
   },
@@ -147,26 +87,6 @@
   },
   {
    "id": "H04",
-   "missing": "integration"
-  },
-  {
-   "id": "H05",
-   "missing": "negative"
-  },
-  {
-   "id": "H07",
-   "missing": "negative"
-  },
-  {
-   "id": "H07",
-   "missing": "integration"
-  },
-  {
-   "id": "H08",
-   "missing": "negative"
-  },
-  {
-   "id": "H08",
    "missing": "integration"
   },
   {
@@ -228,22 +148,6 @@
   {
    "id": "J14",
    "missing": "integration"
-  },
-  {
-   "id": "K01",
-   "missing": "negative"
-  },
-  {
-   "id": "K06",
-   "missing": "negative"
-  },
-  {
-   "id": "K06",
-   "missing": "integration"
-  },
-  {
-   "id": "K07",
-   "missing": "negative"
   }
  ],
  "criteria": {
@@ -1771,10 +1675,27 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
      "check": "G01 one shared section offers every project and keeps registries apart",
      "suite": ".ohcc/v7/tests/defects-panel-browser.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G02": {
    "positive": [
@@ -1787,14 +1708,30 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
      "check": "G02 the project registry shows its own defects newest first with numbers",
      "suite": ".ohcc/v7/tests/defects-panel-browser.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G02 a defect without a project, repository or reporter is refused, and the missing field is named",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G02 a defect without a project, repository or reporter is refused, and the missing field is named",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
    "integration": [
     {
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
      "check": "G02 the project registry shows its own defects newest first with numbers",
      "suite": ".ohcc/v7/tests/defects-panel-browser.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G02 a defect without a project, repository or reporter is refused, and the missing field is named",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ]
   },
@@ -1804,10 +1741,27 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G03 numbers are unique and monotonic per project",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G03 the number is per project, monotonic and gap free, and both projects keep their own series",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G03 the number is per project, monotonic and gap free, and both projects keep their own series",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G03 the number is per project, monotonic and gap free, and both projects keep their own series",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G04": {
    "positive": [
@@ -1815,10 +1769,27 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G04 the GitHub document is byte stable and survives a real git commit",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G05": {
    "positive": [
@@ -1826,6 +1797,11 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G05 screenshots and files are kept with a hash and unsafe names are neutralised",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G05 verification needs evidence and a QA result, and the verified state is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
    "negative": [
@@ -1833,9 +1809,20 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G05 screenshots and files are kept with a hash and unsafe names are neutralised",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G05 verification needs evidence and a QA result, and the verified state is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "integration": []
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G05 verification needs evidence and a QA result, and the verified state is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G06": {
    "positive": [
@@ -1843,6 +1830,11 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G06 a voice defect cannot exist without its attachment",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G06 a defect cannot enter a build without a verified ancestry and the build row is real",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
    "negative": [
@@ -1850,9 +1842,20 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G06 a voice defect cannot exist without its attachment",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G06 a defect cannot enter a build without a verified ancestry and the build row is real",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "integration": []
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G06 a defect cannot enter a build without a verified ancestry and the build row is real",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G07": {
    "positive": [
@@ -1865,6 +1868,11 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
      "check": "G07 a defect is handed to the named developer, not to a new one",
      "suite": ".ohcc/v7/tests/defects-panel-browser.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G07 a defect cannot be closed out of order and a reopen needs a reason",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
    "negative": [
@@ -1872,9 +1880,20 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G07 a selected defect is handed to the existing developer and nobody else",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G07 a defect cannot be closed out of order and a reopen needs a reason",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "integration": []
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G07 a defect cannot be closed out of order and a reopen needs a reason",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "G08": {
    "positive": [
@@ -1968,6 +1987,11 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
      "check": "G10 the dialog shows the whole closing history and offers a reopen with a reason",
      "suite": ".ohcc/v7/tests/defects-panel-browser.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G10 the GitHub export is deterministic and carries no secret, and the export row is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
    "negative": [
@@ -1975,9 +1999,20 @@
      "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
      "check": "G10 closing and reopening keep the whole history with reasons",
      "suite": ".ohcc/v7/tests/defects-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G10 the GitHub export is deterministic and carries no secret, and the export row is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "integration": []
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "G10 the GitHub export is deterministic and carries no secret, and the export row is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "H01": {
    "positive": [
@@ -1985,10 +2020,27 @@
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H01 a message from a foreign chat is refused and an owner message is answered",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H01 a message from a foreign chat is refused and an owner message is answered",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H01 a message from a foreign chat is refused and an owner message is answered",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "H02": {
    "positive": [
@@ -1996,10 +2048,27 @@
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H02-projects H02 the project picker is a real keyboard built from the catalog",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H02 a callback for an unknown project is answered as unavailable and never launches",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H02 a callback for an unknown project is answered as unavailable and never launches",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H02 a callback for an unknown project is answered as unavailable and never launches",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "H03": {
    "positive": [
@@ -2029,14 +2098,30 @@
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H05 an oversized attachment is refused with a size message and nothing is downloaded",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H05 an oversized attachment is refused with a size message and nothing is downloaded",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
    "integration": [
     {
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H05 an oversized attachment is refused with a size message and nothing is downloaded",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ]
   },
@@ -2069,10 +2154,27 @@
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "H08": {
    "positive": [
@@ -2080,10 +2182,27 @@
      "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
      "check": "H08-report-file H08 the report is shown in chat and can be sent as a document",
      "suite": ".ohcc/v7/tests/chat-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H08 the report document payload is built without a credential and stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H08 the report document payload is built without a credential and stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "H08 the report document payload is built without a credential and stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "I01": {
    "positive": [
@@ -2688,14 +2807,30 @@
      "log": ".ohcc/v7/evidence/verify-P08-builds.log",
      "check": "K01 a build section entry is produced from a real archive",
      "suite": ".ohcc/v7/tests/builds-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K01 an archive over the limits is refused and the real archive within limits is accepted",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K01 an archive over the limits is refused and the real archive within limits is accepted",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
    "integration": [
     {
      "log": ".ohcc/v7/evidence/verify-P08-builds.log",
      "check": "K01 a build section entry is produced from a real archive",
      "suite": ".ohcc/v7/tests/builds-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K01 an archive over the limits is refused and the real archive within limits is accepted",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ]
   },
@@ -2817,10 +2952,27 @@
      "log": ".ohcc/v7/evidence/verify-P08-builds.log",
      "check": "K06 the version history is newest first without duplicates",
      "suite": ".ohcc/v7/tests/builds-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K06 a substituted file inside a verified archive is refused and the real file list is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
-   "integration": []
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K06 a substituted file inside a verified archive is refused and the real file list is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
+   "integration": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K06 a substituted file inside a verified archive is refused and the real file list is stored",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ]
   },
   "K07": {
    "positive": [
@@ -2828,14 +2980,30 @@
      "log": ".ohcc/v7/evidence/verify-P08-builds.log",
      "check": "K07 the panel download link is stable and channel specific",
      "suite": ".ohcc/v7/tests/builds-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K07 the version history refuses a downgrade and keeps the real order",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ],
-   "negative": [],
+   "negative": [
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K07 the version history refuses a downgrade and keeps the real order",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
+    }
+   ],
    "integration": [
     {
      "log": ".ohcc/v7/evidence/verify-P08-builds.log",
      "check": "K07 the panel download link is stable and channel specific",
      "suite": ".ohcc/v7/tests/builds-criteria.test.mjs"
+    },
+    {
+     "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+     "check": "K07 the version history refuses a downgrade and keeps the real order",
+     "suite": ".ohcc/v7/tests/criteria-kinds.test.mjs"
     }
    ]
   },

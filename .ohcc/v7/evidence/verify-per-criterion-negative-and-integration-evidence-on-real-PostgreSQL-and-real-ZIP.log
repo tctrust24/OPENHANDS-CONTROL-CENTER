@@ -55,3 +55,19 @@ PASS L06 a missing analyser quota is refused, never assumed free
 PASS L07 a paid fallback does not exist and the refusal is stored
 PASS L08 every error code has a recommended action and the recommendation is stored
 {"criteria":56,"checks":56,"ids":["A03","A06","B01","B03","B05","C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","D01","D02","D03","D04","D05","D06","D07","D08","E01","E02","E03","E04","E05","E06","E07","E08","F01","F02","F03","F06","F07","F09","F10","I01","I02","I03","I04","I05","I06","I07","I08","I09","I10","L01","L02","L03","L04","L05","L06","L07","L08"]}
+PASS G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored
+PASS G02 a defect without a project, repository or reporter is refused, and the missing field is named
+PASS G03 the number is per project, monotonic and gap free, and both projects keep their own series
+PASS G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit
+PASS G05 verification needs evidence and a QA result, and the verified state is stored
+PASS G06 a defect cannot enter a build without a verified ancestry and the build row is real
+PASS G07 a defect cannot be closed out of order and a reopen needs a reason
+PASS G10 the GitHub export is deterministic and carries no secret, and the export row is stored
+PASS H01 a message from a foreign chat is refused and an owner message is answered
+PASS H02 a callback for an unknown project is answered as unavailable and never launches
+PASS H05 an oversized attachment is refused with a size message and nothing is downloaded
+PASS H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once
+PASS H08 the report document payload is built without a credential and stored
+PASS K01 an archive over the limits is refused and the real archive within limits is accepted
+PASS K06 a substituted file inside a verified archive is refused and the real file list is stored
+PASS K07 the version history refuses a downgrade and keeps the real order

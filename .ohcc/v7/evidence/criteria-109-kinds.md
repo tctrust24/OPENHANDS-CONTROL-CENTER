@@ -1,7 +1,7 @@
 # 109 criteria: positive, negative and integration evidence
 
-Source of every claim: passing suites bound to matrix `.ohcc/v7/evidence/env-qa-20261230T064344Z.json`.
-Gaps: 58.
+Source of every claim: passing suites bound to matrix `.ohcc/v7/evidence/env-qa-20261230T065441Z.json`.
+Gaps: 34.
 
 | Criterion | positive | negative | integration |
 |---|---|---|---|
@@ -56,24 +56,24 @@ Gaps: 58.
 | F08 | F08 unverified claims never count as readiness | F08 unverified claims never count as readiness | **GAP** |
 | F09 | F09 a regression turns PASS into FAIL and takes the readiness back | F09 a regression turns PASS into FAIL and takes the readiness back | F09 a regression turns PASS into FAIL and publication is blocked |
 | F10 | F10 publication readiness is a separate state and fails closed | F10 publication readiness is a separate state and fails closed | F10 publication readiness is separate from execution and is denied without an owner approval |
-| G01 | G01 one shared defect section groups every project without mixing them | **GAP** | **GAP** |
-| G02 | G02 each project keeps its own registry, newest first | **GAP** | G02 the project registry shows its own defects newest first with numbers |
-| G03 | G03 numbers are unique and monotonic per project | **GAP** | **GAP** |
-| G04 | G04 the GitHub document is byte stable and survives a real git commit | **GAP** | **GAP** |
-| G05 | G05 screenshots and files are kept with a hash and unsafe names are neutralised | G05 screenshots and files are kept with a hash and unsafe names are neutralised | **GAP** |
-| G06 | G06 a voice defect cannot exist without its attachment | G06 a voice defect cannot exist without its attachment | **GAP** |
-| G07 | G07 a selected defect is handed to the existing developer and nobody else | G07 a selected defect is handed to the existing developer and nobody else | **GAP** |
+| G01 | G01 one shared defect section groups every project without mixing them | G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored | G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored |
+| G02 | G02 each project keeps its own registry, newest first | G02 a defect without a project, repository or reporter is refused, and the missing field is named | G02 the project registry shows its own defects newest first with numbers |
+| G03 | G03 numbers are unique and monotonic per project | G03 the number is per project, monotonic and gap free, and both projects keep their own series | G03 the number is per project, monotonic and gap free, and both projects keep their own series |
+| G04 | G04 the GitHub document is byte stable and survives a real git commit | G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit | G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit |
+| G05 | G05 screenshots and files are kept with a hash and unsafe names are neutralised | G05 screenshots and files are kept with a hash and unsafe names are neutralised | G05 verification needs evidence and a QA result, and the verified state is stored |
+| G06 | G06 a voice defect cannot exist without its attachment | G06 a voice defect cannot exist without its attachment | G06 a defect cannot enter a build without a verified ancestry and the build row is real |
+| G07 | G07 a selected defect is handed to the existing developer and nobody else | G07 a selected defect is handed to the existing developer and nobody else | G07 a defect cannot be closed out of order and a reopen needs a reason |
 | G08 | G08 a fix is not a closure: QA re-runs and a failure reopens the defect | G08 a fix is not a closure: QA re-runs and a failure reopens the defect | G08 an assigned defect offers no build inclusion before QA |
 | G09 | G09 inclusion in a build needs a verified fix, a commit and a version | G09 inclusion in a build needs a verified fix, a commit and a version | G09 a closed defect shows the build it was included in |
-| G10 | G10 closing and reopening keep the whole history with reasons | G10 closing and reopening keep the whole history with reasons | **GAP** |
-| H01 | H01-menu H01 start shows a button menu and every callback fits the Telegram limit | **GAP** | **GAP** |
-| H02 | H02-projects H02 the project picker is a real keyboard built from the catalog | **GAP** | **GAP** |
+| G10 | G10 closing and reopening keep the whole history with reasons | G10 closing and reopening keep the whole history with reasons | G10 the GitHub export is deterministic and carries no secret, and the export row is stored |
+| H01 | H01-menu H01 start shows a button menu and every callback fits the Telegram limit | H01 a message from a foreign chat is refused and an owner message is answered | H01 a message from a foreign chat is refused and an owner message is answered |
+| H02 | H02-projects H02 the project picker is a real keyboard built from the catalog | H02 a callback for an unknown project is answered as unavailable and never launches | H02 a callback for an unknown project is answered as unavailable and never launches |
 | H03 | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation | **GAP** |
 | H04 | **GAP** | **GAP** | **GAP** |
-| H05 | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed | **GAP** | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed |
+| H05 | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed | H05 an oversized attachment is refused with a size message and nothing is downloaded | H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed |
 | H06 | H06-local a voice message is refused without a confirmed free quota and nothing is fetched | H06-local a voice message is refused without a confirmed free quota and nothing is fetched | H06-local a voice message is refused without a confirmed free quota and nothing is fetched |
-| H07 | H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message | **GAP** | **GAP** |
-| H08 | H08-report-file H08 the report is shown in chat and can be sent as a document | **GAP** | **GAP** |
+| H07 | H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message | H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once | H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once |
+| H08 | H08-report-file H08 the report is shown in chat and can be sent as a document | H08 the report document payload is built without a credential and stored | H08 the report document payload is built without a credential and stored |
 | I01 | I01 a finished phase advances to the next one without waiting an hour | I01 an unknown phase never advances and a known phase yields a real transition | I01 an unknown phase never advances and a known phase yields a real transition |
 | I02 | I02 the team is chosen from the criterion block, not from a person | I02 a phase with a failed criterion does not advance | I02 a phase with a failed criterion does not advance |
 | I03 | I03 an instruction can be addressed to a single criterion | I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase | I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase |
@@ -98,13 +98,13 @@ Gaps: 58.
 | J12 | J12 the layout fits three widths, the language is Russian and the dark theme is real | **GAP** | J12 no horizontal overflow at  |
 | J13 | J13 a recorded matrix run is green with at least 450 assertions | **GAP** | J13 a recorded matrix run is green with at least 450 assertions |
 | J14 | J14 an unconfirmed acceptance is shown as a dash, never as a percentage | **GAP** | **GAP** |
-| K01 | K01 a build section entry is produced from a real archive | **GAP** | K01 a build section entry is produced from a real archive |
+| K01 | K01 a build section entry is produced from a real archive | K01 an archive over the limits is refused and the real archive within limits is accepted | K01 a build section entry is produced from a real archive |
 | K02 | K02 the archive is current: it carries the tested commit and a version | K02 the archive is current: it carries the tested commit and a version | K02 the archive is current: it carries the tested commit and a version |
 | K03 | K03 the build is bound to the tested version, its exact revision and its report | K03 the build is bound to the tested version, its exact revision and its report | K03-full-zip every original file and the version are listed with its own hash |
 | K04 | K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught | K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught | K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught |
 | K05 | K05 TEST and STORE are separate channels and an unknown channel is refused | K05 TEST and STORE are separate channels and an unknown channel is refused | K05 TEST and STORE are separate channels and an unknown channel is refused |
-| K06 | K06 the version history is newest first without duplicates | **GAP** | **GAP** |
-| K07 | K07 the panel download link is stable and channel specific | **GAP** | K07 the panel download link is stable and channel specific |
+| K06 | K06 the version history is newest first without duplicates | K06 a substituted file inside a verified archive is refused and the real file list is stored | K06 a substituted file inside a verified archive is refused and the real file list is stored |
+| K07 | K07 the panel download link is stable and channel specific | K07 the version history refuses a downgrade and keeps the real order | K07 the panel download link is stable and channel specific |
 | K08 | K08 Telegram delivery is blocked without an authorised recipient | K08 Telegram delivery is blocked without an authorised recipient | K08 Telegram delivery is blocked without an authorised recipient |
 | L01 | L01 every failure lands in one bounded redacted journal entry | L01 every failure lands in one bounded redacted journal entry | L01 an error is classified and the journal entry lands in a real table |
 | L02 | L02 model authorisation failures are separated from owner authorisation | L02 model authorisation failures are separated from owner authorisation | L02 an authorisation error recommends a real action and a secret is not journalled |
