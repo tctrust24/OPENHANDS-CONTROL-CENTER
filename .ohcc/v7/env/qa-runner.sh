@@ -232,6 +232,7 @@ step N24 "G09/K03: source and artifact identity, substitution refusal, real Post
 step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
 step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs
 step N27 "UI evidence: functional journey, visual values, render compare, audio, video, unconfirmed acceptance (6)" node .ohcc/v7/tests/cc7-ui-evidence.test.mjs
+step N28 "per-criterion negative and integration evidence on real PostgreSQL and real ZIP (56)" node .ohcc/v7/tests/criteria-kinds.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"

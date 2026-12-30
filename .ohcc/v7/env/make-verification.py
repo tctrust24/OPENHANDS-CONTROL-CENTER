@@ -46,6 +46,7 @@ TESTS = [
     ("node .ohcc/v7/tests/renders-browser.test.mjs", "real Chromium renders with PNG hashes"),
     ("node .ohcc/v7/tests/cc7-gap-criteria.test.mjs", "labelled evidence for the remaining criteria"),
     ("node .ohcc/v7/tests/cc7-ui-evidence.test.mjs", "UI evidence: journey, visuals, render compare, audio, video"),
+    ("node .ohcc/v7/tests/criteria-kinds.test.mjs", "per-criterion negative and integration evidence on real PostgreSQL and real ZIP"),
 ]
 
 # Criteria that cannot be closed in this sandbox, with the exact reason.
