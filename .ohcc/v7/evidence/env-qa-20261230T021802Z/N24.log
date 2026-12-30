@@ -1,0 +1,5 @@
+PASS G09-src-artifact the source identity and the artifact identity are separate values
+PASS K03-full-zip every original file and the version are listed with its own hash
+PASS K03-substitution a tampered artifact, a swapped file and a rewritten source hash are refused
+PASS G09-persistence the manifest is stored in real PostgreSQL 17 and read back unchanged
+{"criteria":2,"ids":["G09","K03"]}
