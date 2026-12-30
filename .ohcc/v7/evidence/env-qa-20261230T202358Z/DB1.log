@@ -1,0 +1,6 @@
+NOTICE:  role "anon" does not exist, skipping
+NOTICE:  role "authenticated" does not exist, skipping
+NOTICE:  role "service_role" does not exist, skipping
+PASS isolated staging SQL self-assertions (transactional, rolled back)
+PASS integration schema persisted in ohcc_int
+PASS PostgreSQL 17.12 (Debian 17.12-0+deb13u1)

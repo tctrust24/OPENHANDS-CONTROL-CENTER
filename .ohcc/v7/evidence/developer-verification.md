@@ -2,11 +2,11 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `b1b8dde06c84eba133904fda0e4eff717e4a1f0c` (tree `84c31ed46458`) on `ohcc-v7-development`, source worktree dirty before the run: False, generated 2026-12-30T13:26:46Z.
+Tested commit `18f587002f5557132f697ca9afe44983e89f7cfa` (tree `b88c7ce2dcf9`) on `cc7-88`, source worktree dirty before the run: True, generated 2026-12-30T20:28:25Z.
 
-Bound matrix run `.ohcc/v7/evidence/env-qa-20261230T132056Z.json` (51 steps, 790 assertions, 0 failed, commit `b1b8dde06c84eba133904fda0e4eff717e4a1f0c`).
+Bound matrix run `.ohcc/v7/evidence/env-qa-20261230T202358Z.json` (59 steps, 879 assertions, 0 failed, commit `18f587002f5557132f697ca9afe44983e89f7cfa`).
 
-Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
+Counts: ACCEPTED_BY_OWNER=21, BLOCKED=2, VERIFIED_LOCALLY=86
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -61,16 +61,16 @@ Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
 | F08 | Не засчитывать неподтверждённое | PASS | ACCEPTED_BY_OWNER |  |
 | F09 | Возврат при регрессии | PASS | ACCEPTED_BY_OWNER |  |
 | F10 | Готовность публикации отдельно | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
-| G01 | Общий раздел дефектов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| G02 | Реестр проекта | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| G03 | Уникальные номера | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
+| G01 | Общий раздел дефектов | PASS | ACCEPTED_BY_OWNER |  |
+| G02 | Реестр проекта | PASS | ACCEPTED_BY_OWNER |  |
+| G03 | Уникальные номера | PASS | ACCEPTED_BY_OWNER |  |
 | G04 | Сохранение в GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G05 | Скриншоты и файлы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G06 | Голосовые дефекты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G07 | Передача выбранных дефектов существующему разработчику | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
 | G08 | Исправление и повторное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| G09 | Подтверждение включения в сборку | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs, node .ohcc/v7/tests/builds-persistence.test.mjs |
-| G10 | История закрытия и повторного открытия | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G09 | Подтверждение включения в сборку | PASS | ACCEPTED_BY_OWNER |  |
+| G10 | История закрытия и повторного открытия | PASS | ACCEPTED_BY_OWNER |  |
 | H01 | Кнопочное меню | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H02 | Выбор проекта в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H03 | Запуск без технических команд | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
@@ -88,13 +88,13 @@ Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
 | I07 | Ручной и AUTO режимы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | I08 | LOCKS и STOP-GATE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | I09 | Предотвращение бессмысленных повторов | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
-| I10 | Работа без внешнего ИИ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/controller-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
+| I10 | Работа без внешнего ИИ | PASS | ACCEPTED_BY_OWNER |  |
 | J01 | Функциональные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J02 | Визуальные проверки | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs, node .ohcc/v7/tests/renders-browser.test.mjs |
 | J03 | Сравнение с рендерами | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | J04 | Логика управления и навигация | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
 | J05 | Кнопки и сценарии | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
-| J06 | Реальный браузер | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/product-qa-browser.test.mjs |
+| J06 | Реальный браузер | PASS | ACCEPTED_BY_OWNER |  |
 | J07 | Звук и голос | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | J08 | Видео | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | J09 | Изображения | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/renders-browser.test.mjs |
@@ -105,7 +105,7 @@ Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
 | J14 | Независимая приёмка | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-ui-evidence.test.mjs |
 | K01 | Раздел сборок | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K02 | Актуальные архивы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
-| K03 | Связь с протестированной версией | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs, node .ohcc/v7/tests/builds-persistence.test.mjs |
+| K03 | Связь с протестированной версией | PASS | ACCEPTED_BY_OWNER |  |
 | K04 | SHA256, CRC и распаковка | PASS | ACCEPTED_BY_OWNER |  |
 | K05 | TEST и STORE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K06 | История версий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
@@ -117,5 +117,5 @@ Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
 | L04 | Подключения OpenHands/GitHub | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | L05 | Расходы по подтверждённому API | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | L06 | Квота анализатора | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
-| L07 | Запрет платного fallback | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/ai-adapter.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
+| L07 | Запрет платного fallback | PASS | ACCEPTED_BY_OWNER |  |
 | L08 | Рекомендуемые действия при ошибках | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/diagnostics-criteria.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |

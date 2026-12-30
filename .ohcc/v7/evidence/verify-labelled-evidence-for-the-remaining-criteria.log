@@ -7,6 +7,7 @@ PASS C05 the prototype needs an owner approval with evidence and never launches 
 PASS F06 the developer cannot accept their own work; only the owner attestation counts
 PASS F07 readiness history keeps the previous value and reports the delta
 PASS F09 a regression turns PASS into FAIL and takes the readiness back
-PASS J10 GitHub answers for real and an unconfigured Telegram is reported, not faked
+PASS J10-github GitHub answers for real
+PASS J10 an unconfigured Telegram is reported, not faked
 PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched
-{"criteria":11,"ids":["A01","A03","A07","B05","B06","C05","F06","F07","F09","J10","H06"],"checks":["A01","A03-local","A07","B05","B06","C05","F06","F07","F09","J10","H06-local"]}
+{"criteria":11,"ids":["A01","A03","A07","B05","B06","C05","F06","F07","F09","J10","H06"],"checks":["A01","A03-local","A07","B05","B06","C05","F06","F07","F09","J10-github","J10","H06-local"]}

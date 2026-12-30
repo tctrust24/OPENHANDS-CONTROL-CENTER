@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-30T13:57:30Z",
+  "generated": "2026-12-30T20:24:40Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
-  "branch": "ohcc-v7-development",
-  "commit": "3813e5239f189c8affde870db4911b5d3568632e",
+  "branch": "cc7-88",
+  "commit": "18f587002f5557132f697ca9afe44983e89f7cfa",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -30,21 +30,21 @@
   "components": [
     {
       "path": "index.html",
-      "sha256": "2a27a35e2832427de35d25942597b77ae987a2ebbbf17c8dea0aa879ca19b11e",
-      "bytes": 65842,
-      "git_blob": "622f7d4c7cdab8ecfae99ba184dc209c8bf76d6b"
+      "sha256": "cc98fac9f93ba391193307bbfcd5984493de80a2817f921c40210c67670bfcb3",
+      "bytes": 69832,
+      "git_blob": "6a6f36dbbb5ef3452b4f59b572fd009333265173"
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079",
-      "bytes": 153252,
-      "git_blob": "921c6bd0b4aa9ba5bf74c144d2da6273a5877312"
+      "sha256": "fd0a5979369b840684e1fa10c6f32fa2f8b042ba13bd7c9bb943838e6a0baf2e",
+      "bytes": 158862,
+      "git_blob": "edd5041ce6d8abd556dd1573203b98afcb85cb49"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
-      "sha256": "003f01fce67cf2717c57d032e95ab87f01b185b45eee97672979e97b283b4a0b",
-      "bytes": 5778,
-      "git_blob": "9ae62cea48055e70c028ccb20fc1858f2a52781c"
+      "sha256": "f02265a1f980d3505f1001a09784861493beea1cb5c56cb3376c0b82055e90ed",
+      "bytes": 8386,
+      "git_blob": "c73fc3b5fd1d400e6c5f04e58ceb222ab0ae7c94"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
@@ -53,10 +53,16 @@
       "git_blob": "8a4cafbc1ec2657955efa01c1919c133d8653fae"
     },
     {
+      "path": "supabase/functions/openhands-control-center/v7/build-proof.mjs",
+      "sha256": "55c58685e80f5aff13f336161cf7ab242fc1b6227c6ddd538c7c1a7e6e20e968",
+      "bytes": 6489,
+      "git_blob": "c52538c85a57a0d28763819576899f4b9d6713b6"
+    },
+    {
       "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
-      "sha256": "ca6314eb454eecf0fddc403a2c762922b061857cbc6523949997595a9acf37ec",
-      "bytes": 11056,
-      "git_blob": "a822be34884baf3cc30995280332558aadbd2d2d"
+      "sha256": "9afab759d10459d4923c9886accc08d293ca20526fda41b893495a33aaa6fa47",
+      "bytes": 12980,
+      "git_blob": "e57cdafad88dd7d789b70e1867c272c5f0d3a0c1"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
@@ -90,9 +96,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
-      "sha256": "031a4814538b7614d02e5f033f1fdcbe47b436eee19632aba7ea7a8c27966c28",
-      "bytes": 7167,
-      "git_blob": "473e24ac79231ddfb664c88ad9c230d06122bfed"
+      "sha256": "333ad34bbbd7d17a9467952f5baf27a5f09cb4d13780a41d3e7a6d01fa8c8578",
+      "bytes": 9813,
+      "git_blob": "4c9be62ed8a85f0977932af4f5917e293d719903"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
@@ -180,9 +186,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
-      "sha256": "723e587d221d05e26d01be0637a6a9c49b0398385ddb2c78f3651712aa1b611d",
-      "bytes": 9121,
-      "git_blob": "cbfac81f658489ae2d20a24a3c628f32d5e9ed79"
+      "sha256": "bf2f7d5d0eac22895f493b2d40addf46f57a5524aec13805ef208ae6df4874c7",
+      "bytes": 9386,
+      "git_blob": "c4f014e4795872c73fe00ded6d407563a3fbe21e"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
@@ -228,9 +234,9 @@
     },
     {
       "path": "supabase/ohcc-v7-defects.sql",
-      "sha256": "c4f10bd947eb6887c3a6dcbbbdf49b592366b1b9b6f3097fb32b7eb1e064bf4c",
-      "bytes": 1149,
-      "git_blob": "c811f217657d728bae8b6c8a5df5e819b41132df"
+      "sha256": "b8c3eb3bcc9e3316c19b7eea0ba982096c164df05534d11e2ce9fed4db2e796b",
+      "bytes": 4191,
+      "git_blob": "daaaf7818838328d5964c25faa4bd0d3a7df3001"
     },
     {
       "path": ".ohcc/v7/staging/P02-preferences.sql",

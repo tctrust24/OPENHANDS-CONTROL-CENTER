@@ -75,3 +75,35 @@ do $$ begin
     execute 'grant all on ohcc_v7_defect_counters to service_role';
   end if;
 end $$;
+
+-- E07: a long developer answer is stored whole as its own artifact, addressed by task and
+-- pinned by SHA256; the panel keeps a capped copy and links here for the exact characters.
+create table if not exists ohcc_v7_answer_artifacts (
+  task_id    text       primary key,
+  sha256     text       not null check (sha256 ~ '^[a-f0-9]{64}$'),
+  chars      integer    not null check (chars > 0),
+  payload    jsonb      not null,
+  body       text       not null,
+  created_at timestamptz not null default now()
+);
+
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant all on ohcc_v7_answer_artifacts to service_role';
+  end if;
+end $$;
+
+-- E07: an answer longer than the 64 KiB request body arrives in parts and is assembled here.
+create table if not exists ohcc_v7_answer_parts (
+  task_id text    not null,
+  seq     integer not null check (seq >= 1),
+  of      integer not null check (of >= 1),
+  body    text    not null,
+  primary key (task_id, seq)
+);
+
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant all on ohcc_v7_answer_parts to service_role';
+  end if;
+end $$;

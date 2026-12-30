@@ -10,4 +10,6 @@ PASS E04 open issues and the remaining work are shown together
 PASS E05 readiness change is shown
 PASS E06 the next action is shown
 PASS E08 the panel shows the same fields as the message
-{"checks":12,"criteria":12,"ids":["B07","D02","D01","D03","D04","D07","D08","E03","E04","E05","E06","E08"]}
+PASS I10-history the stored offline analysis is rendered without altering reported readiness
+PASS I10-panel the live report panel renders the same offline analysis
+{"checks":14,"criteria":14,"ids":["B07","D02","D01","D03","D04","D07","D08","E03","E04","E05","E06","E08","I10-history","I10-panel"]}
