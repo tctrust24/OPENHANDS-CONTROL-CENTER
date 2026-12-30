@@ -1,0 +1,47 @@
+{
+  "schema": "cc7.automation-recovery.v1",
+  "observedAt": "2026-12-30T12:16:52.571475+00:00",
+  "taskId": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+  "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+  "branch": "ohcc-v7-development",
+  "sourceHead": "18e4652230342d3143dbe03a4f04ca45f6209d63",
+  "officialMatrix": {
+    "path": ".ohcc/v7/acceptance.json",
+    "blob": "db9d8e4ca8f86362c0d68d4ad78689ed8606ae7c",
+    "PASS": 12,
+    "OPEN": 97
+  },
+  "developerEvidence": {
+    "reportedAssertions": 759,
+    "reportedFailedSteps": 0,
+    "verifiedLocally": 95,
+    "blocked": 2,
+    "missingEvidenceKinds": 34,
+    "missingEvidenceCriteria": 28,
+    "testedCommit": "aba10e8a7b32e39e281735826400f9017e064481"
+  },
+  "automation": {
+    "id": "Automation_82a11941961081919edacb446d66f9ae",
+    "recordedRunsSinceReenabled": 14,
+    "priorLatestResult": null,
+    "priorDeliveryStatus": "unknown",
+    "updatedMode": "exact_schedule",
+    "nextScheduled": "2026-12-30T14:13:08+01:00"
+  },
+  "diagnosis": "Task prematurely reported FINISHED with 97 open criteria; developer-local tests are not OWNER-QA. Historical automation dispatch and exact stop cause cannot be established from run history alone.",
+  "before": {
+    "task": "finished",
+    "sandbox": "RUNNING"
+  },
+  "action": {
+    "type": "send_message",
+    "status": "accepted",
+    "scope": "target missing evidence, runtime defects, all OPEN criteria, TEST ZIP and proof; no production/main/model/key/paid resources"
+  },
+  "after": {
+    "task": "running",
+    "sandbox": "RUNNING"
+  },
+  "gate": "RC18 STOP-GATE",
+  "independentPassAdded": 0
+}
