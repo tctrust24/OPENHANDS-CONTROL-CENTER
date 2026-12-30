@@ -7,21 +7,21 @@
   "VERIFIED_LOCALLY": 86
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "e6a3abd683e9241a40e57217ee6a1a4adfaeac19",
+ "testedCommit": "17929fa854bf34ae2750990b2c04ac676152178e",
  "testedBranch": "cc7-88",
- "testedTree": "2b93defdf9976ad122824dc80f25767a5f8e88b1",
+ "testedTree": "3c5aa9686084f8d90a97ea91d3e676875988d99b",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-30T21:08:58Z",
+ "generatedAt": "2026-12-30T23:23:04Z",
  "matrix": {
-  "evidence": ".ohcc/v7/evidence/env-qa-20261230T210327Z.json",
-  "stamp": "20261230T210327Z",
-  "commit": "17c8b4f45ee7a7dedd173828ab37ca9c3a4d9d50",
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T231049Z.json",
+  "stamp": "20261230T231049Z",
+  "commit": "da255d78af4c9dcba228192a284560299ed0c5e0",
   "worktreeDirty": false,
-  "steps": 61,
+  "steps": 62,
   "failedSteps": 0,
-  "assertions": 887,
+  "assertions": 891,
   "result": "PASS"
  },
  "environment": {
@@ -465,21 +465,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS A03-local a reservation and a rollback restore real files and real rows"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan"
     }
@@ -496,13 +496,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log"
    ],
    "matrixProofs": [
     {
      "step": "N11",
      "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log",
      "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
      "line": "PASS A04 launch stays a single owner-approved path and no new write route appeared"
     }
@@ -519,13 +519,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log"
    ],
    "matrixProofs": [
     {
      "step": "N11",
      "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log",
      "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
      "line": "PASS A05 authorisation contract is unchanged and no credential literal is embedded"
     }
@@ -544,21 +544,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS A06 the model of every session is preserved read-only and never defaulted"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS A06 the preserved model is reported and a paid model configuration is refused"
     }
@@ -588,13 +588,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log"
    ],
    "matrixProofs": [
     {
      "step": "N11",
      "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N11.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N11.log",
      "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
      "line": "PASS A08 every legacy request keeps its status and shape on the candidate"
     }
@@ -613,21 +613,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS B01 catalog separates active, paused and archived sessions per project"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip"
     }
@@ -644,20 +644,20 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS B02 conflicting repository identity and missing branch are not accepted"
     },
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS B02 the developer of every session is read from the provider and conflicts are flagged"
     }
@@ -676,21 +676,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS B03 a report without plan hash, build and QA evidence is never bound"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL"
     }
@@ -707,13 +707,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects"
     }
@@ -750,13 +750,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS B07 the overview counts repositories, environments and states"
     }
@@ -775,21 +775,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C01 an incomplete team set is not admitted and the four teams are real objects"
     }
@@ -808,21 +808,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C02 38 engineering directions are present, unique and owned"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C02 a duplicated direction is refused and all 38 directions are unique"
     }
@@ -841,21 +841,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C03 the GitHub standard accepts a good change and refuses a bad one"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked"
     }
@@ -874,21 +874,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C04 control logic exists before design and does not depend on it"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C04 control logic is required before design and its absence blocks admission"
     }
@@ -907,21 +907,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS C05 the prototype needs an owner approval with evidence and never launches by itself"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C05 a prototype without owner approval is refused and an approved prototype is not refused"
     }
@@ -942,50 +942,50 @@
     ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
     ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N20.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N20.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N20",
      "command": "node .ohcc/v7/tests/visual-package.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N20.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N20.log",
      "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
      "line": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS C06 a real Chromium render at 360px has a PNG hash"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS C06 a real Chromium render at 768px has a PNG hash"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS C06 a real Chromium render at 1024px has a PNG hash"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS C06 a real Chromium render at 1440px has a PNG hash"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C06 a render set with a missing viewport is not complete"
     }
@@ -1004,21 +1004,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N20.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N20.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N20",
      "command": "node .ohcc/v7/tests/visual-package.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N20.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N20.log",
      "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
      "line": "PASS C07 the materials live in the repository and every byte matches the published hash"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier"
     }
@@ -1037,21 +1037,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C08 each stage and each criterion carries its own task and team"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C08 a stage without its own task is not addressable"
     }
@@ -1070,21 +1070,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C09 specialised criteria are routed to specialised teams, never to one generic owner"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused"
     }
@@ -1103,21 +1103,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N17",
      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N17.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N17.log",
      "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
      "line": "PASS C10 the admission gate admits only a complete package and names every gap"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL"
     }
@@ -1138,29 +1138,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D01 the report carries the developer answer itself, not only a status"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS D01 the developer answer is shown in the panel"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D01 a report without a developer answer is refused and the answer reaches a real database column"
     }
@@ -1181,29 +1181,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D02 the last session result and its summary are shown"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS D02 the developer and the preserved model are shown for the session"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D02 a result without a session is refused and the stored summary is read back"
     }
@@ -1224,29 +1224,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D03 the stop reason is carried and the next action follows the state"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS D03 the stop reason is shown"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D03 an unknown stop reason is not invented and the reason column keeps the real text"
     }
@@ -1267,29 +1267,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D04 errors and blockers survive into the report and a build failure degrades honestly"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS D04 errors and blockers are shown"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL"
     }
@@ -1308,21 +1308,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D05 every session page is read and persisted before the next cursor is used"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D05 a history page for another session is refused and the page count is persisted"
     }
@@ -1366,44 +1366,44 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS D08 stage and tested version are shown"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS D08 an unverified version yields no percentage and the stage binding is stored with the report"
     },
     {
      "step": "CN1",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
      "logSha256": "9614594ea0143a384ac9ab2ae6a13b3a3ba02f3d107627ba72c85044766145b0",
      "line": "PASS D08 real reviews valid other stage do not invalidate current stage"
     },
     {
      "step": "CN1",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
      "logSha256": "9614594ea0143a384ac9ab2ae6a13b3a3ba02f3d107627ba72c85044766145b0",
      "line": "PASS D08 real PostgREST 109 independent review rows"
     }
@@ -1422,21 +1422,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS E01 a stop produces the report and the delivery attempt without a manual step"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E01 a report is queued exactly once and a second claim of the same stop is refused"
     }
@@ -1455,21 +1455,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS E02 every report label and next action is Russian"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored"
     }
@@ -1498,21 +1498,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS E04 open issues and the remaining work are shown together"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E04 an empty issue list is not reported as a blocker and real issues are stored"
     }
@@ -1533,29 +1533,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS E05 readiness change is reported as a delta on the same plan only"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS E05 readiness change is shown"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E05 a delta across different plans is refused and a same-plan delta is stored"
     }
@@ -1576,29 +1576,29 @@
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS E06 the next action is derived from the actual state"
     },
     {
      "step": "PANEL1",
      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/PANEL1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/PANEL1.log",
      "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
      "line": "PASS E06 the next action is shown"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E06 a next action is always present and never empty for an unknown state"
     }
@@ -1617,72 +1617,72 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N33.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N33.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS E07 the full source answer is preserved while credentials are removed"
     },
     {
      "step": "N33",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3111 --allow-read --allow-write --allow-run=psql,postgrest .ohcc/v7/tests/answer-artifact-http.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N33.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N33.log",
      "logSha256": "dea4366d7e6b6d9fa14b0eb4535a83e4109faa4b2eeabdca9ed07d46784ad4c6",
      "line": "PASS E07-http-full E07 a 250k answer travels in parts and is stored whole: not capped, credential removed, SHA256 pinned"
     },
     {
      "step": "N33",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3111 --allow-read --allow-write --allow-run=psql,postgrest .ohcc/v7/tests/answer-artifact-http.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N33.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N33.log",
      "logSha256": "dea4366d7e6b6d9fa14b0eb4535a83e4109faa4b2eeabdca9ed07d46784ad4c6",
      "line": "PASS E07-http-get E07 the artifact is read back over HTTP byte-identical to its SHA256"
     },
     {
      "step": "N33",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3111 --allow-read --allow-write --allow-run=psql,postgrest .ohcc/v7/tests/answer-artifact-http.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N33.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N33.log",
      "logSha256": "dea4366d7e6b6d9fa14b0eb4535a83e4109faa4b2eeabdca9ed07d46784ad4c6",
      "line": "PASS E07-http-negative E07 an unknown task, a traversal name, an empty answer and a missing part are refused"
     },
     {
      "step": "N33",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3111 --allow-read --allow-write --allow-run=psql,postgrest .ohcc/v7/tests/answer-artifact-http.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N33.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N33.log",
      "logSha256": "dea4366d7e6b6d9fa14b0eb4535a83e4109faa4b2eeabdca9ed07d46784ad4c6",
      "line": "PASS E07-http-limit E07 an oversized part is refused with 413 and the module refuses a text above the artifact limit"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS E07 the full developer answer is not truncated and the whole text round-trips through PostgreSQL"
     },
     {
      "step": "CN1",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
      "logSha256": "9614594ea0143a384ac9ab2ae6a13b3a3ba02f3d107627ba72c85044766145b0",
      "line": "PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC"
     },
     {
      "step": "CN1",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
      "logSha256": "9614594ea0143a384ac9ab2ae6a13b3a3ba02f3d107627ba72c85044766145b0",
      "line": "PASS E07 native Deno direct panel has full answer and exact parity"
     },
     {
      "step": "CN1",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/CN1.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/CN1.log",
      "logSha256": "9614594ea0143a384ac9ab2ae6a13b3a3ba02f3d107627ba72c85044766145b0",
      "line": "PASS E07 source cap explicit in actual HTTP"
     }
@@ -1712,21 +1712,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS F01 the five preparation stages are ordered and the first incomplete one is next"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness"
     }
@@ -1745,21 +1745,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS F02 completed and remaining tasks are separated per stage"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS F02 evidence for another commit does not count and the remaining items are listed"
     }
@@ -1778,21 +1778,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS F03 function readiness is grouped by kind and stage"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL"
     }
@@ -1809,48 +1809,48 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 the home screen shows the overview counters"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 the project tab lists the real project"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 opening the project shows the execution card with the developer"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 the QA tab shows the confirmed report with the tested SHA"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 the back navigation returns to the overview"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F04 no page or console error occurred in the whole pass"
     }
@@ -1867,27 +1867,27 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F05 the primary button text keeps a contrast of at least 4.5"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F05 the body font is readable and no visible text is below 10px"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS F05 every button has a real touch height"
     }
@@ -1906,21 +1906,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS F06 the developer cannot accept their own work; only the owner attestation counts"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded"
     }
@@ -1972,21 +1972,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N10",
      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N10.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N10.log",
      "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
      "line": "PASS F10 publication readiness is a separate state and fails closed"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS F10 publication readiness is separate from execution and is denied without an owner approval"
     }
@@ -2037,36 +2037,36 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log"
    ],
    "matrixProofs": [
     {
      "step": "N15",
      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
      "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
      "line": "PASS G04 the GitHub document is byte stable and survives a real git commit"
     },
     {
      "step": "N34",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-server-g04-g06.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log",
      "logSha256": "4afc138857114acd8671c3291df1f825ff92c885bd99e9593db91d5ae6682270",
      "line": "PASS G04-server-export G04 the GitHub document built from the server registry is byte stable and survives a real git commit"
     },
     {
      "step": "N34",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-server-g04-g06.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log",
      "logSha256": "4afc138857114acd8671c3291df1f825ff92c885bd99e9593db91d5ae6682270",
      "line": "PASS G04-server-durable G04 the exported document is unchanged after PostgREST restarts, so a lost server loses no defect"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit"
     }
@@ -2083,29 +2083,29 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log"
    ],
    "matrixProofs": [
     {
      "step": "N15",
      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
      "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
      "line": "PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised"
     },
     {
      "step": "N29",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log",
      "logSha256": "a5f87f48d3e4158133f34ff673bf28408ac806fc60d7048411fd015418aa4ea7",
      "line": "PASS G05 an attachment is kept with its hash and a voice defect without a transcript is refused"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS G05 verification needs evidence and a QA result, and the verified state is stored"
     }
@@ -2122,36 +2122,36 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log"
    ],
    "matrixProofs": [
     {
      "step": "N15",
      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
      "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
      "line": "PASS G06 a voice defect cannot exist without its attachment"
     },
     {
      "step": "N34",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-server-g04-g06.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log",
      "logSha256": "4afc138857114acd8671c3291df1f825ff92c885bd99e9593db91d5ae6682270",
      "line": "PASS G06-server-refuse G06 the server refuses a voice defect that has no recording and writes nothing"
     },
     {
      "step": "N34",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-server-g04-g06.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N34.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N34.log",
      "logSha256": "4afc138857114acd8671c3291df1f825ff92c885bd99e9593db91d5ae6682270",
      "line": "PASS G06-server-store G06 a voice defect with its recording is stored in PostgreSQL and read back through the server"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS G06 a defect cannot enter a build without a verified ancestry and the build row is real"
     }
@@ -2170,37 +2170,37 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
     ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N16.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N16.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log"
    ],
    "matrixProofs": [
     {
      "step": "N15",
      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
      "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
      "line": "PASS G07 a selected defect is handed to the existing developer and nobody else"
     },
     {
      "step": "N16",
      "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N16.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N16.log",
      "logSha256": "c3b618e351fb082b1c43ac1af27d0fa0f7334f98d098fd65117356a87c4636ab",
      "line": "PASS G07 a defect is handed to the named developer, not to a new one"
     },
     {
      "step": "N29",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log",
      "logSha256": "a5f87f48d3e4158133f34ff673bf28408ac806fc60d7048411fd015418aa4ea7",
      "line": "PASS G07 the defect is handed to the named existing developer and a second assignment is refused"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS G07 a defect cannot be closed out of order and a reopen needs a reason"
     }
@@ -2219,37 +2219,37 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
     ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/C08.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N16.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/C08.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N16.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log"
    ],
    "matrixProofs": [
     {
      "step": "C08",
      "command": "node .ohcc/v7/tests/owner-build-http.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/C08.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/C08.log",
      "logSha256": "c561d9fe28baa15156d3d782b9924d4be43a35bb7ac624cc0b9689d9eb3432af",
      "line": "PASS G08 durable assigned/fixed/verified transitions"
     },
     {
      "step": "N15",
      "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N15.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N15.log",
      "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
      "line": "PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect"
     },
     {
      "step": "N16",
      "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N16.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N16.log",
      "logSha256": "c3b618e351fb082b1c43ac1af27d0fa0f7334f98d098fd65117356a87c4636ab",
      "line": "PASS G08 an assigned defect offers no build inclusion before QA"
     },
     {
      "step": "N29",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N29.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N29.log",
      "logSha256": "a5f87f48d3e4158133f34ff673bf28408ac806fc60d7048411fd015418aa4ea7",
      "line": "PASS G08 a fix is a claim only: QA needs evidence and a FAIL reopens the stored defect"
     }
@@ -2289,21 +2289,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS H01 a message from a foreign chat is refused and an owner message is answered"
     }
@@ -2320,21 +2320,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H02-projects H02 the project picker is a real keyboard built from the catalog"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS H02 a callback for an unknown project is answered as unavailable and never launches"
     }
@@ -2351,28 +2351,28 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N32.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N32.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation"
     },
     {
      "step": "N32",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3000 --allow-read .ohcc/v7/tests/chat-http-integration.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N32.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N32.log",
      "logSha256": "bd124217ac9f2eb3fa528e20456061239bdc20588232e9f27a313a012a94ccce",
      "line": "PASS H03-http H03 a plain-language request and the menu are answered by the real handler over HTTP, with no technical command and no outbound call"
     },
     {
      "step": "N32",
      "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3000 --allow-read .ohcc/v7/tests/chat-http-integration.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N32.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N32.log",
      "logSha256": "bd124217ac9f2eb3fa528e20456061239bdc20588232e9f27a313a012a94ccce",
      "line": "PASS H03-foreign H03 a foreign chat is refused over the real webhook and receives no answer"
     }
@@ -2400,21 +2400,50 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N35.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed"
     },
     {
+     "step": "N35",
+     "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-attachments-h05.mjs",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N35.log",
+     "logSha256": "278226baf861ceb8fd9c5573028d7626af8f4c03aa9c43dafe9677b9cac6a40d",
+     "line": "PASS H05-oversized H05 an oversized file is refused before any download"
+    },
+    {
+     "step": "N35",
+     "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-attachments-h05.mjs",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N35.log",
+     "logSha256": "278226baf861ceb8fd9c5573028d7626af8f4c03aa9c43dafe9677b9cac6a40d",
+     "line": "PASS H05-accept H05 a real image is downloaded, hashed and offered for confirmation"
+    },
+    {
+     "step": "N35",
+     "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-attachments-h05.mjs",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N35.log",
+     "logSha256": "278226baf861ceb8fd9c5573028d7626af8f4c03aa9c43dafe9677b9cac6a40d",
+     "line": "PASS H05-secret H05 a wrong webhook secret is refused"
+    },
+    {
+     "step": "N35",
+     "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-attachments-h05.mjs",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N35.log",
+     "logSha256": "278226baf861ceb8fd9c5573028d7626af8f4c03aa9c43dafe9677b9cac6a40d",
+     "line": "PASS H05-containment H05 nothing left the sandbox: every non-Telegram host was blocked"
+    },
+    {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS H05 an oversized attachment is refused with a size message and nothing is downloaded"
     }
@@ -2431,13 +2460,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log"
    ],
    "matrixProofs": [
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched"
     }
@@ -2454,21 +2483,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once"
     }
@@ -2485,21 +2514,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N22",
      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N22.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N22.log",
      "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
      "line": "PASS H08-report-file H08 the report is shown in chat and can be sent as a document"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS H08 the report document payload is built without a credential and stored"
     }
@@ -2518,21 +2547,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I01 a finished phase advances to the next one without waiting an hour"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I01 an unknown phase never advances and a known phase yields a real transition"
     }
@@ -2551,21 +2580,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I02 the team is chosen from the criterion block, not from a person"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I02 a phase with a failed criterion does not advance"
     }
@@ -2584,21 +2613,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I03 an instruction can be addressed to a single criterion"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase"
     }
@@ -2619,29 +2648,29 @@
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I04 a free-AI step is refused until the quota is confirmed"
     },
     {
      "step": "N23",
      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
      "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
      "line": "PASS I04 the offline analyser needs no key, no network and is deterministic"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I04 the analyser works with no key and refuses a paid configuration"
     }
@@ -2660,21 +2689,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N23",
      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
      "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
      "line": "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I05 a contradiction between two reports is detected and the detection is stored"
     }
@@ -2695,29 +2724,29 @@
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I06 contradicting claims for one commit are detected deterministically"
     },
     {
      "step": "N23",
      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
      "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
      "line": "PASS I06 a claim with a real log is accepted and an empty claim is not"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I06 an unsupported claim is refused and a claim with a log is accepted"
     }
@@ -2736,21 +2765,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I07 AUTO never advances without an approved plan and MANUAL advances only on owner acceptance"
     }
@@ -2769,21 +2798,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I08 LOCKS and STOP-GATE stop every production action"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I08 a RUNNING session blocks a duplicate launch and the STOP-GATE blocks production writes"
     }
@@ -2802,21 +2831,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-controller.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N12",
      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N12.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N12.log",
      "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
      "line": "PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS I09 the same work is not repeated twice and a different head is allowed"
     }
@@ -2843,13 +2872,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J01 every section loads and shows its own functional screen"
     }
@@ -2868,28 +2897,28 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
     ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J02 text contrast, layout width and heading boxes are measured, not assumed"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J02 the dark theme renders and differs from the light one"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J02 the whole render pass produced no page or console error"
     }
@@ -2906,27 +2935,27 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J03 every approved render matches its recorded hash"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J03 a fresh render is comparable and a visual change is detected"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J03 an injected visual change produces a different hash"
     }
@@ -2943,13 +2972,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked"
     }
@@ -2966,13 +2995,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J05 every button is wired and the defect scenario opens and cancels without leftovers"
     }
@@ -2999,13 +3028,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J07 a real audio stream plays in the page"
     }
@@ -3022,13 +3051,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J08 a real webm plays: it decodes to pixels and its clock advances"
     }
@@ -3045,13 +3074,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log"
    ],
    "matrixProofs": [
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J09 every image on the page decodes or there is none"
     }
@@ -3068,20 +3097,20 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log"
    ],
    "matrixProofs": [
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS J10-github GitHub answers for real"
     },
     {
      "step": "N26",
      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N26.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N26.log",
      "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
      "line": "PASS J10 an unconfigured Telegram is reported, not faked"
     }
@@ -3098,13 +3127,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J11 server text stays text, no storage secrets, and the first paint is measured"
     }
@@ -3121,49 +3150,49 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J12 the layout fits three widths, the language is Russian and the dark theme is real"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J12 no horizontal overflow at 360px"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J12 no horizontal overflow at 768px"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J12 no horizontal overflow at 1024px"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J12 no horizontal overflow at 1440px"
     },
     {
      "step": "N25",
      "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N25.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N25.log",
      "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
      "line": "PASS J12 the page declares its language"
     }
@@ -3180,13 +3209,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log"
    ],
    "matrixProofs": [
     {
      "step": "N18",
      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N18.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N18.log",
      "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
      "line": "PASS J13 a recorded matrix run is green with at least 450 assertions"
     }
@@ -3203,20 +3232,20 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log"
    ],
    "matrixProofs": [
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J14 an unconfirmed acceptance is shown as a dash, never as a percentage"
     },
     {
      "step": "N27",
      "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N27.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N27.log",
      "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
      "line": "PASS J14 the report counters keep the developer claim at zero PASS"
     }
@@ -3233,21 +3262,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K01 a build section entry is produced from a real archive"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS K01 an archive over the limits is refused and the real archive within limits is accepted"
     }
@@ -3264,21 +3293,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K02 the archive is current: it carries the tested commit and a version"
     },
     {
      "step": "N30",
      "command": "node .ohcc/v7/tests/cc7-testzip-download.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log",
      "logSha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d",
      "line": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS"
     }
@@ -3317,21 +3346,21 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K05 TEST and STORE are separate channels and an unknown channel is refused"
     },
     {
      "step": "N30",
      "command": "node .ohcc/v7/tests/cc7-testzip-download.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log",
      "logSha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d",
      "line": "PASS K05 the downloaded archive is a real TEST build that unpacks to the manifest"
     }
@@ -3348,29 +3377,29 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K06 the version history is newest first without duplicates"
     },
     {
      "step": "N30",
      "command": "node .ohcc/v7/tests/cc7-testzip-download.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log",
      "logSha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d",
      "line": "PASS K06 the archive is bound to the tested commit and that commit is proven by git"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS K06 a substituted file inside a verified archive is refused and the real file list is stored"
     }
@@ -3387,36 +3416,36 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K07 the panel download link is stable and channel specific"
     },
     {
      "step": "N30",
      "command": "node .ohcc/v7/tests/cc7-testzip-download.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log",
      "logSha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d",
      "line": "PASS K07 the panel link downloads the exact archive over HTTP"
     },
     {
      "step": "N30",
      "command": "node .ohcc/v7/tests/cc7-testzip-download.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N30.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N30.log",
      "logSha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d",
      "line": "PASS K07-negative a swapped archive and a broken byte are refused"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS K07 the version history refuses a downgrade and keeps the real order"
     }
@@ -3433,13 +3462,13 @@
    ],
    "evidence": [
     ".ohcc/v7/evidence/verify-P08-builds.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log"
    ],
    "matrixProofs": [
     {
      "step": "N14",
      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N14.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N14.log",
      "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
      "line": "PASS K08 Telegram delivery is blocked without an authorised recipient"
     }
@@ -3458,21 +3487,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L01 every failure lands in one bounded redacted journal entry"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L01 an error is classified and the journal entry lands in a real table"
     }
@@ -3491,21 +3520,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L02 model authorisation failures are separated from owner authorisation"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L02 an authorisation error recommends a real action and a secret is not journalled"
     }
@@ -3524,21 +3553,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L03 quota and resource limits are classified and never invented"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L03 an unobserved quota is not reported as zero and the observed value is stored"
     }
@@ -3557,21 +3586,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L04 connection health distinguishes failure from an unchecked connection"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L04 an unconfigured connection is reported as unknown, not as connected, and is stored"
     }
@@ -3590,21 +3619,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L05 cost is not observable without a confirmed API and is never zero-filled"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L05 an unmeasured cost is not invented and a measured cost is stored"
     }
@@ -3625,29 +3654,29 @@
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L06 the analyzer stays closed until a free quota is confirmed"
     },
     {
      "step": "N23",
      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N23.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N23.log",
      "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
      "line": "PASS L06 a missing key, a missing model and a paid configuration are refused"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L06 a missing analyser quota is refused, never assumed free"
     }
@@ -3676,21 +3705,21 @@
    "evidence": [
     ".ohcc/v7/evidence/verify-P07-diagnostics.log",
     ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
-    ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log"
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
+    ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log"
    ],
    "matrixProofs": [
     {
      "step": "N13",
      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N13.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N13.log",
      "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
      "line": "PASS L08 every diagnostic code carries one Russian recommendation"
     },
     {
      "step": "N28",
      "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
-     "log": ".ohcc/v7/evidence/env-qa-20261230T210327Z/N28.log",
+     "log": ".ohcc/v7/evidence/env-qa-20261230T231049Z/N28.log",
      "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
      "line": "PASS L08 every error code has a recommended action and the recommendation is stored"
     }
