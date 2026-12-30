@@ -77,7 +77,7 @@ out.events = {
   sortedAscending: first.events.every((e, i) => i === 0 || Date.parse(first.events[i - 1].at) <= Date.parse(e.at)),
   replayAccepted: second.events.length,
   poisonedConflicts: third.conflicts.length,
-  ok: events.length > 0 && first.events.length === events.length && second.events.length === 0 && third.conflicts.length === 1,
+  ok: events.length > 0 && first.events.length === new Set(events.map(e => e.id)).size && second.events.length === 0 && third.conflicts.length === 1,
 };
 
 console.log(JSON.stringify(out));

@@ -1,0 +1,396 @@
+{
+  "schema": "ohcc.readonly.verify.v2",
+  "generated": "2026-12-30T02:13:24Z",
+  "base_commit": "fe3ceb40aa8bd94c7849acaf0e45fb76be1a0804",
+  "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
+  "runtime": {
+    "model": "openhands/deepseek-v4.1-flash",
+    "profile": "Default",
+    "quota_observable": false,
+    "note": "no credit/quota route answered with data (unknown routes fall back to the SPA); continuing inside the single already-authorized free task, no paid fallback"
+  },
+  "github": {
+    "branches": {
+      "cc7-independent-engineering": "26945ebbd3fdf8064438e75fd4dee570bb48a1dd",
+      "cc7-owner-qa": "8ad78b2880feea0be9e0b7bd05776454dd87bc34",
+      "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
+      "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
+      "ohcc-v7-controller-audit": "60151c2a6d31ea7053b13f6a83faea81788c7c5f",
+      "ohcc-v7-development": "595f83a5fdc369b902693f0604389344a7d4b274"
+    },
+    "blobs": {
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:supabase/functions/openhands-control-center/index.ts": {
+        "match": true,
+        "status": 200
+      },
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:.ohcc/v7/baseline/RC18/index.ts": {
+        "match": true,
+        "status": 200
+      },
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:supabase/ohcc-stop-notifications.sql": {
+        "match": true,
+        "status": 200
+      },
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:.ohcc/v7/acceptance.json": {
+        "match": true,
+        "status": 200
+      },
+      "7eec8ce70895d99fbf519d5498b98343bab7ae77:index.html": {
+        "match": true,
+        "status": 200
+      }
+    }
+  },
+  "own_session": {
+    "count": 1,
+    "id_sha256_12": "d7bddfbc16a8"
+  },
+  "conversation_pagination": {
+    "pages": 3,
+    "items": 23,
+    "duplicates": 0,
+    "cursors": 2,
+    "stuck": false,
+    "complete": true,
+    "status": 200,
+    "unique_ids": 23
+  },
+  "event_pagination": {
+    "pages": 40,
+    "items": 4000,
+    "empty_ids": 0,
+    "duplicate_ids": 3,
+    "unique_ids": 3997,
+    "cursors": 40,
+    "stuck": false,
+    "sort_broken": 1,
+    "complete": false,
+    "status": 200
+  },
+  "adapters": {
+    "mapped": {
+      "sessions": 23,
+      "withIdentity": 15,
+      "unresolved": 8,
+      "withoutId": 0
+    },
+    "direct": {
+      "sessionCount": 23,
+      "projectCount": 12,
+      "unresolved": 8,
+      "conflictingActive": 0
+    },
+    "discover": {
+      "ok": true,
+      "sessionCount": 23,
+      "projectCount": 12,
+      "pagesWalked": 3
+    },
+    "failClosed": [
+      {
+        "name": "repeated cursor rejected",
+        "threw": true,
+        "message": "Повтор курсора: каталог неполный"
+      },
+      {
+        "name": "page limit rejected",
+        "threw": true,
+        "message": "Лимит страниц: каталог неполный"
+      },
+      {
+        "name": "malformed page rejected",
+        "threw": true,
+        "message": "Некорректная страница каталога"
+      }
+    ],
+    "eventsMapped": {
+      "input": 4000,
+      "valid": 4000
+    },
+    "events": {
+      "input": 4000,
+      "accepted": 3997,
+      "conflicts": 0,
+      "sortedAscending": true,
+      "replayAccepted": 0,
+      "poisonedConflicts": 1,
+      "ok": true
+    }
+  },
+  "deployed": {
+    "health_host": "ebhvdcncwxymbonwonzh.supabase.co",
+    "mode": "single GET /health",
+    "status": 200,
+    "body_present": true,
+    "version": "6.0-RC18",
+    "commands": 25,
+    "policy": "APPROVED_ONLY",
+    "ok": true,
+    "source_version": "6.0-RC18",
+    "source_commands": 25
+  },
+  "checks": [
+    {
+      "id": "GH-BRANCH",
+      "check": "branch list readable",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-BLOB",
+      "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@26945ebbd3fd",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-BLOB",
+      "check": "pinned blob matches .ohcc/v7/baseline/RC18/index.ts@26945ebbd3fd",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-BLOB",
+      "check": "pinned blob matches supabase/ohcc-stop-notifications.sql@26945ebbd3fd",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-BLOB",
+      "check": "pinned blob matches .ohcc/v7/acceptance.json@26945ebbd3fd",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-BLOB",
+      "check": "pinned blob matches index.html@7eec8ce70895",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "GH-MAIN",
+      "check": "main unchanged at pre-work head",
+      "ok": true,
+      "detail": {
+        "observed": "9bacc2cec7bdb3354be53b25580dfefccf34952c"
+      }
+    },
+    {
+      "id": "OWN-SESSION",
+      "check": "exactly one local conversation identifies this session",
+      "ok": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "PG-1",
+      "check": "conversation pages readable with items[] and next_page_id",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "PG-2",
+      "check": "walk terminated by the provider (no next_page_id)",
+      "ok": true,
+      "detail": {
+        "pages": 3,
+        "items": 23
+      }
+    },
+    {
+      "id": "PG-3",
+      "check": "no repeated conversation id across pages",
+      "ok": true,
+      "detail": {
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "PG-4",
+      "check": "cursor advanced on every paged step",
+      "ok": true,
+      "detail": {
+        "cursors": 2
+      }
+    },
+    {
+      "id": "PG-5",
+      "check": "provider items carry the identity fields the real mapping needs",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "id": "EV-1",
+      "check": "own session event history readable",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "EV-2",
+      "check": "every event has a non-empty id",
+      "ok": true,
+      "detail": {
+        "items": 4000,
+        "empty": 0
+      }
+    },
+    {
+      "id": "EV-3",
+      "check": "repeated ids across live pages are detected without loss",
+      "ok": true,
+      "detail": {
+        "items": 4000,
+        "duplicates": 3,
+        "unique": 3997
+      }
+    },
+    {
+      "id": "EV-5",
+      "check": "event cursors strictly advance and a bounded walk never claims completeness",
+      "ok": true,
+      "detail": {
+        "cursors": 40,
+        "pages": 40,
+        "complete": false,
+        "bound": 40
+      }
+    },
+    {
+      "id": "EV-4",
+      "check": "timestamp drift across live pages is detected and normalised to ascending order",
+      "ok": true,
+      "detail": {
+        "violations": 1,
+        "events": {
+          "input": 4000,
+          "accepted": 3997,
+          "conflicts": 0,
+          "sortedAscending": true,
+          "replayAccepted": 0,
+          "poisonedConflicts": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "AD-MAP",
+      "check": "real mapping keeps every provider session with an id and no invented identity",
+      "ok": true,
+      "detail": {
+        "mapped": {
+          "sessions": 23,
+          "withIdentity": 15,
+          "unresolved": 8,
+          "withoutId": 0
+        }
+      }
+    },
+    {
+      "id": "AD-CAT",
+      "check": "projectCatalog projects the mapped real sessions without duplicate emission",
+      "ok": true,
+      "detail": {
+        "direct": {
+          "sessionCount": 23,
+          "projectCount": 12,
+          "unresolved": 8,
+          "conflictingActive": 0
+        }
+      }
+    },
+    {
+      "id": "AD-DISCOVER",
+      "check": "discoverCatalog walks the real cursors to the same catalog",
+      "ok": true,
+      "detail": {
+        "discover": {
+          "ok": true,
+          "sessionCount": 23,
+          "projectCount": 12,
+          "pagesWalked": 3
+        }
+      }
+    },
+    {
+      "id": "AD-CURSOR",
+      "check": "repeated cursor, page limit and malformed page are rejected",
+      "ok": true,
+      "detail": {
+        "fail_closed": [
+          {
+            "name": "repeated cursor rejected",
+            "threw": true,
+            "message": "Повтор курсора: каталог неполный"
+          },
+          {
+            "name": "page limit rejected",
+            "threw": true,
+            "message": "Лимит страниц: каталог неполный"
+          },
+          {
+            "name": "malformed page rejected",
+            "threw": true,
+            "message": "Некорректная страница каталога"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AD-EVENTS",
+      "check": "reconcileEvents accepts real events, dedups replay and flags a conflicting duplicate",
+      "ok": true,
+      "detail": {
+        "events": {
+          "input": 4000,
+          "accepted": 3997,
+          "conflicts": 0,
+          "sortedAscending": true,
+          "replayAccepted": 0,
+          "poisonedConflicts": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "DEP-VERSION",
+      "check": "deployed health reports the repository RC18 version",
+      "ok": true,
+      "detail": {
+        "observed": "6.0-RC18"
+      }
+    },
+    {
+      "id": "DEP-COMMANDS",
+      "check": "deployed command count equals the repository command registry",
+      "ok": true,
+      "detail": {
+        "observed": 25
+      }
+    },
+    {
+      "id": "DEP-POLICY",
+      "check": "deployed policy is APPROVED_ONLY",
+      "ok": true,
+      "detail": {}
+    }
+  ],
+  "failed": 0,
+  "failed_ids": [],
+  "result": "PASS"
+}

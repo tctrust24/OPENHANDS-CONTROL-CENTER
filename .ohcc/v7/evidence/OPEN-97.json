@@ -1,0 +1,2901 @@
+{
+ "schema": "ohcc.open-criteria.v1",
+ "total": 97,
+ "verifiedLocally": 95,
+ "blocked": 2,
+ "note": "Acceptance is never asserted here. Each row names the command that exercises the criterion, the recorded log and the factual reason the criterion is still OPEN.",
+ "criteria": [
+  {
+   "id": "A03",
+   "requirement": "Резервирование и откат",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "A reservation and a rollback of real files and real rows are rehearsed locally; rolling back the deployed environment is a production action and stays blocked.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "A04",
+   "requirement": "Сохранить механизм запуска",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
+     "passLines": 3
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "A08",
+   "requirement": "Обратная совместимость",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
+     "passLines": 3
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "requirement": "Синхронизировать действующий сервер с GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "Synchronising the deployed server with GitHub needs the production service credential and a deployment action; both are outside the STOP-GATE. The unauthenticated call is refused with 401, which is recorded.",
+   "commands": [
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/env-blockers.json",
+     "assertions": 0,
+     "first": null,
+     "passLines": 0
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "B01",
+   "requirement": "Разделить проекты и активные/исторические среды",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "requirement": "Проверять проект, репозиторий и разработчика",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "requirement": "Разрешать привязки по доказательствам",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "requirement": "Автообнаружение проектов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "requirement": "Общий обзор",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "D01",
+   "requirement": "Содержательные ответы OpenHands",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "requirement": "Результат последней сессии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "requirement": "Причина остановки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "requirement": "Ошибки и блокеры",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "requirement": "История всех сессий",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "requirement": "Привязка результата к этапу и версии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "E01",
+   "requirement": "Автоотчёт после остановки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "requirement": "Понятный русский язык",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "requirement": "Ошибки и оставшиеся задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "requirement": "Изменение готовности",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "requirement": "Следующее действие",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS B07 the overview counts repositories, environments and states"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "requirement": "Полный исходный ответ",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    },
+    {
+     "path": ".ohcc/v7/evidence/readonly-verify-final.json",
+     "assertions": 10,
+     "first": "exactly one local conversation identifies this session",
+     "passLines": 10
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    },
+    {
+     "cmd": "python3 .ohcc/v7/env/readonly-verify.py .ohcc/v7/evidence/readonly-verify-final.json",
+     "rc": 0,
+     "assertions": 27,
+     "first": "PASS [GH-BRANCH] branch list readable {'status': 200}"
+    }
+   ]
+  },
+  {
+   "id": "F01",
+   "requirement": "Фазы и этапы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "requirement": "Выполненные и оставшиеся задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "requirement": "Готовность функций",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "requirement": "Функциональное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "A real Chromium journey (overview, projects, detail, QA tab, back) passes; owner-attested review of the build is separate.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "requirement": "Визуальное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Contrast, font size and touch height are measured in the browser; owner visual review is separate.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "requirement": "Независимая приёмка",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Self acceptance, foreign reviewers, non-independent reviews and forged digests are refused by the real readiness module; the owner attestation itself is an owner action.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "A05",
+   "requirement": "Сохранить авторизацию и токены",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-handler.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
+     "passLines": 3
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS A08 every legacy request keeps its status and shape on the candidate"
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "requirement": "Сохранить выбранную модель",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "requirement": "Четыре комплексные команды ChatGPT",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "requirement": "38 инженерных направлений",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "requirement": "Стандарт GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "requirement": "Логика управления до дизайна",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "requirement": "Интерактивный прототип и утверждение",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The preparation gate refuses a prototype without an owner approval and never authorises a launch; approving the design direction is the owner decision.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "requirement": "Полный пакет рендеров",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Five real Chromium renders at 360/768/1024/1440 and dark are produced with PNG SHA256; owner approval of the design is separate.",
+   "commands": [
+    "node .ohcc/v7/tests/visual-package.test.mjs",
+    "node .ohcc/v7/tests/renders-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+     "passLines": 3
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/visual-package.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "requirement": "Сохранение визуальных материалов в GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/visual-package.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+     "passLines": 3
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/visual-package.test.mjs",
+     "rc": 0,
+     "assertions": 3,
+     "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "requirement": "Индивидуальные этапы и задачи",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "requirement": "Специализированные критерии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "requirement": "Допуск инженерного пакета",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "passLines": 7
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 7,
+     "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "requirement": "Готовность публикации отдельно",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "passLines": 26
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+     "rc": 0,
+     "assertions": 26,
+     "first": "PASS B01 catalog separates active, paused and archived sessions per project"
+    }
+   ]
+  },
+  {
+   "id": "G01",
+   "requirement": "Общий раздел дефектов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
+   ]
+  },
+  {
+   "id": "G02",
+   "requirement": "Реестр проекта",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "requirement": "Уникальные номера",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "requirement": "Сохранение в GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
+   ]
+  },
+  {
+   "id": "G05",
+   "requirement": "Скриншоты и файлы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
+   ]
+  },
+  {
+   "id": "G06",
+   "requirement": "Голосовые дефекты",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    }
+   ]
+  },
+  {
+   "id": "G07",
+   "requirement": "Передача выбранных дефектов существующему разработчику",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
+   ]
+  },
+  {
+   "id": "G08",
+   "requirement": "Исправление и повторное QA",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
+   ]
+  },
+  {
+   "id": "G09",
+   "requirement": "Подтверждение включения в сборку",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Source and artifact identities are separate, the manifest is persisted in real PostgreSQL 17 and read back; the deployed registry is not written.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/builds-persistence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-build-source-artifact-identity-and-real-PostgreSQL-manifest.log",
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values",
+     "passLines": 4
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/builds-persistence.test.mjs",
+     "rc": 0,
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values"
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "requirement": "История закрытия и повторного открытия",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/defects-criteria.test.mjs",
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them",
+     "passLines": 11
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS G01 one shared defect section groups every project without mixing them"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS G01 one shared section offers every project and keeps registries apart"
+    }
+   ]
+  },
+  {
+   "id": "H01",
+   "requirement": "Кнопочное меню",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Buttons are proven with the exact Telegram update payloads; live delivery to an authorised chat is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "requirement": "Выбор проекта в чате",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The picker is proven against the real catalog code path; live delivery is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "requirement": "Запуск без технических команд",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Preview, confirmation, expiry and STOP-GATE refusal are proven; live delivery is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "requirement": "Нативные голосовые сообщения",
+   "acceptanceStatus": "OPEN",
+   "verdict": "BLOCKED",
+   "reason": "A native Telegram voice message needs a real bot with an authorised test destination; the intake path is proven.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/env-blockers.json",
+     "assertions": 0,
+     "first": null,
+     "passLines": 0
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "requirement": "Изображения и документы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Size check, download path and hashing are proven with a captured update; a live upload is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "requirement": "Распознавание в бесплатной квоте",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Voice intake is refused without a confirmed free recognition quota and nothing is downloaded; no live speech service is configured.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "requirement": "Подтверждение и редактирование",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Confirm and edit are proven on the captured draft; live delivery is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "requirement": "Отчёты и сборки в чате",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The report document is proven through the sendDocument payload; live delivery is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+    }
+   ]
+  },
+  {
+   "id": "I01",
+   "requirement": "Программные переходы этапов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I02",
+   "requirement": "Выбор команды по состоянию",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I03",
+   "requirement": "Адресные поручения по критериям",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I04",
+   "requirement": "Бесплатный ИИ после проверки квоты",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The offline analyser is deterministic and needs no key; a live provider call is not exercised because no authorised free endpoint exists.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "I05",
+   "requirement": "Анализ ответов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Contradictions, unsupported claims and blockers are detected on real texts; the model-assisted path is the same adapter that is refused without a key.",
+   "commands": [
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "I06",
+   "requirement": "Противоречия и недостоверность",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "A claim with a log is accepted and a bare claim is not; the live model is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "I07",
+   "requirement": "Ручной и AUTO режимы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I08",
+   "requirement": "LOCKS и STOP-GATE",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I09",
+   "requirement": "Предотвращение бессмысленных повторов",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "requirement": "Работа без внешнего ИИ",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The product analysis works with no external AI at all; the live model is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-controller.log",
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "passLines": 9
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS I01 a finished phase advances to the next one without waiting an hour"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "J01",
+   "requirement": "Функциональные проверки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J02",
+   "requirement": "Визуальные проверки",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+    "node .ohcc/v7/tests/renders-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
+    }
+   ]
+  },
+  {
+   "id": "J03",
+   "requirement": "Сравнение с рендерами",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Every approved render matches its recorded hash, a fresh render is comparable and an injected change is detected; two builds of the same page are not byte compared.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "J04",
+   "requirement": "Логика управления и навигация",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J05",
+   "requirement": "Кнопки и сценарии",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J06",
+   "requirement": "Реальный браузер",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J07",
+   "requirement": "Звук и голос",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "A real WAV generated in the page plays to completion in Chromium; audio hardware output is not measured.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "J08",
+   "requirement": "Видео",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "A real webm recorded from a canvas decodes and its clock advances in Chromium; audio hardware output is not measured.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "J09",
+   "requirement": "Изображения",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/renders-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
+     "passLines": 12
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/renders-browser.test.mjs",
+     "rc": 0,
+     "assertions": 12,
+     "first": "PASS C06 a real Chromium render at 360px has a PNG hash"
+    }
+   ]
+  },
+  {
+   "id": "J10",
+   "requirement": "Интеграции",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "GitHub answers for real read-only and Telegram is reported as unconfigured with no token in source; the live chat is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
+     "passLines": 11
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 11,
+     "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused"
+    }
+   ]
+  },
+  {
+   "id": "J11",
+   "requirement": "Безопасность и производительность",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J12",
+   "requirement": "Адаптивность, языки, темы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J13",
+   "requirement": "Регрессия",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+     "passLines": 9
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+     "rc": 0,
+     "assertions": 9,
+     "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+    }
+   ]
+  },
+  {
+   "id": "J14",
+   "requirement": "Независимая приёмка",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The UI shows an unconfirmed acceptance as a dash and never as a percentage; the independent controller run is separate.",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters",
+     "passLines": 16
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+     "rc": 0,
+     "assertions": 16,
+     "first": "PASS F04 the home screen shows the overview counters"
+    }
+   ]
+  },
+  {
+   "id": "K01",
+   "requirement": "Раздел сборок",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "K02",
+   "requirement": "Актуальные архивы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "K03",
+   "requirement": "Связь с протестированной версией",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "The archive is bound to the exact tested revision, every file is hashed, and a tampered artifact, a swapped file or a rewritten source hash are refused.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs",
+    "node .ohcc/v7/tests/builds-persistence.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-build-source-artifact-identity-and-real-PostgreSQL-manifest.log",
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values",
+     "passLines": 4
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/builds-persistence.test.mjs",
+     "rc": 0,
+     "assertions": 4,
+     "first": "PASS G09-src-artifact the source identity and the artifact identity are separate values"
+    }
+   ]
+  },
+  {
+   "id": "K05",
+   "requirement": "TEST и STORE",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "K06",
+   "requirement": "История версий",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "K07",
+   "requirement": "Скачивание из панели",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "K08",
+   "requirement": "Файлы или защищённые ссылки в Telegram",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P08-builds.log",
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS K01 a build section entry is produced from a real archive"
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "requirement": "Журнал ошибок",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "requirement": "Ошибки авторизации моделей",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "requirement": "Квоты и ресурсы",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "requirement": "Подключения OpenHands/GitHub",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "requirement": "Расходы по подтверждённому API",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "requirement": "Квота анализатора",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Missing key, missing model and a paid configuration are refused; no live provider is called.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "requirement": "Запрет платного fallback",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "No paid fallback exists: the adapter refuses a non-free configuration and performs no network call; the live provider is not exercised.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    },
+    {
+     "path": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "passLines": 6
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    },
+    {
+     "cmd": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+     "rc": 0,
+     "assertions": 6,
+     "first": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "requirement": "Рекомендуемые действия при ошибках",
+   "acceptanceStatus": "OPEN",
+   "verdict": "VERIFIED_LOCALLY",
+   "reason": "Local sandbox evidence only; independent acceptance stays with the controller/owner.",
+   "commands": [
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+   ],
+   "logs": [
+    {
+     "path": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "passLines": 8
+    }
+   ],
+   "executed": [
+    {
+     "cmd": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+     "rc": 0,
+     "assertions": 8,
+     "first": "PASS L01 every failure lands in one bounded redacted journal entry"
+    }
+   ]
+  }
+ ]
+}
