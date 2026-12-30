@@ -176,6 +176,32 @@ Evidence: `.ohcc/v7/evidence/env-clean-restore-bootstrap.log`,
 Bootstrap is idempotent: a second run on the same prefix exits `0` with 15 PASS and does not
 re-download or re-initialise anything.
 
+### 8a. Restoration re-run on the current branch head
+
+Rehearsed again from a clean clone of `ohcc-v7-development` at commit
+`4d5ba5b685fe762b9b4ea28d3f9a2dabf26665df`:
+
+```bash
+git clone --branch ohcc-v7-development <repo> /tmp/ohcc-clean2/repo
+OHCC_ENV_PREFIX=/tmp/ohcc-clean2/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/bootstrap.sh
+OHCC_ENV_PREFIX=/tmp/ohcc-clean2/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/qa-runner.sh clean-restore
+```
+
+Bootstrap exit `0`, 17 PASS, 0 FAIL, stamp `chromium 156.0.8078.129`, `deno 2.9.10`,
+`postgrest 12.2.3`, `node 24.22.3`, `playwright 1.66.1`, `postgresql 17.12`,
+`playwright_chromium chromium-1260`, `postgres_port 55433`; the Chromium smoke screenshot
+reproduced `sha256 3f07aadb…d172` again, so the render is deterministic across prefixes.
+The QA runner on the fresh prefix and the second PostgreSQL port exited `0` with
+51 steps, 0 failed and 790 assertions.
+
+The first attempt on that prefix failed step I02 because the suite had pinned PostgreSQL
+port `55432`; the port now comes from `PGPORT` and the database from `OHCC_QA_DB`
+(commit `4d5ba5b`). That is exactly what the clean-directory test is for.
+
+Logs of the run: `/tmp/ohcc-clean2/bootstrap.log`, `/tmp/ohcc-clean2/runner2.log`
+(sandbox-local, disposable), matrix copy committed as
+`.ohcc/v7/evidence/env-qa-clean-restore-4d5ba5b.json`.
+
 ## 9. Read-only GitHub and provider verification
 
 ```bash
@@ -200,6 +226,13 @@ duplicate. Three synthetic fail-closed cases (repeated cursor, page limit, malfo
 throw. Deployed configuration is compared through the single public `GET /health` of the
 Telegram Supabase function: `version` and `commands` must equal the repository `VERSION` and
 `COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
+
+Status on 2026-12-30 (`base_commit` `7bcd61d`, evidence `.ohcc/v7/evidence/env-readonly-verify.json`):
+GitHub and deployed-health checks pass (branch, five pinned blob hashes, `main` still
+`9bacc2cc…`, `DEP-VERSION 6.0-RC18`, `DEP-COMMANDS 25`, `DEP-POLICY APPROVED_ONLY`), while the
+provider conversation endpoints answer **HTTP 401** with the sandbox-scoped `OPENHANDS_API_KEY`,
+so 9 pagination/event checks report FAIL instead of inventing data. Recorded as blocker
+`BLK-OH-CLOUD-401` in `.ohcc/v7/evidence/env-blockers.json`.
 
 Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
 (`a4e59e79…` candidate handler, `bc420c3e…` RC18 baseline, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
