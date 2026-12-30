@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-30T20:24:40Z",
+  "generated": "2026-12-30T20:51:05Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-88",
-  "commit": "18f587002f5557132f697ca9afe44983e89f7cfa",
+  "commit": "2e341e4f033683dc29db7c0774254bb830c1368c",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -36,15 +36,21 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "fd0a5979369b840684e1fa10c6f32fa2f8b042ba13bd7c9bb943838e6a0baf2e",
-      "bytes": 158862,
-      "git_blob": "edd5041ce6d8abd556dd1573203b98afcb85cb49"
+      "sha256": "9d0e3b414c1fc9791a073a45f438f5689975c2fc9a851a856273a2ba116a9700",
+      "bytes": 162060,
+      "git_blob": "970a13ee5d5ce253f6ef93070c1af8da87715a59"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
       "sha256": "f02265a1f980d3505f1001a09784861493beea1cb5c56cb3376c0b82055e90ed",
       "bytes": 8386,
       "git_blob": "c73fc3b5fd1d400e6c5f04e58ceb222ab0ae7c94"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/answer-artifact.mjs",
+      "sha256": "ba19fffde9601b3e1b1db74463dfe9ab53b67bb48aae58f08ddbd28c80ae4822",
+      "bytes": 3030,
+      "git_blob": "c839363c8c599b72024b2a23eee2e76515f2eb9d"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
@@ -234,9 +240,9 @@
     },
     {
       "path": "supabase/ohcc-v7-defects.sql",
-      "sha256": "b8c3eb3bcc9e3316c19b7eea0ba982096c164df05534d11e2ce9fed4db2e796b",
-      "bytes": 4191,
-      "git_blob": "daaaf7818838328d5964c25faa4bd0d3a7df3001"
+      "sha256": "fb3c3882a29ba272a84d95b36a265a1227911cf9b7889f4bc862e15928bad867",
+      "bytes": 5369,
+      "git_blob": "970ee9413af0eb4d37ed909ef4b6b0ee3cba5a42"
     },
     {
       "path": ".ohcc/v7/staging/P02-preferences.sql",

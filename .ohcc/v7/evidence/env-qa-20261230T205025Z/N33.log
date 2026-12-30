@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS E07-http-full E07 a 250k answer travels in parts and is stored whole: not capped, credential removed, SHA256 pinned
+PASS E07-http-get E07 the artifact is read back over HTTP byte-identical to its SHA256
+PASS E07-http-negative E07 an unknown task, a traversal name, an empty answer and a missing part are refused
+PASS E07-http-limit E07 an oversized part is refused with 413 and the module refuses a text above the artifact limit
+{"ids":["E07-http-full","E07-http-get","E07-http-negative","E07-http-limit"],"checks":4}
