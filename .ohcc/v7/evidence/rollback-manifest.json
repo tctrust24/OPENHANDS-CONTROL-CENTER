@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-29T19:08:22Z",
+  "generated": "2026-12-30T13:57:30Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
-  "branch": "cc7-independent-engineering",
-  "commit": "43486b6bcd8a9a013ef9a8ec4532875ab408c8c1",
+  "branch": "ohcc-v7-development",
+  "commit": "3813e5239f189c8affde870db4911b5d3568632e",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -30,33 +30,57 @@
   "components": [
     {
       "path": "index.html",
-      "sha256": "b8da00b73251bb325a0aa5832bd3a7d2d8d8bf02288ff7029b6418e1cd3a67c8",
-      "bytes": 64122,
-      "git_blob": "95d70e11b8940f4462df111a5a7e10afaa87ad3a"
+      "sha256": "2a27a35e2832427de35d25942597b77ae987a2ebbbf17c8dea0aa879ca19b11e",
+      "bytes": 65842,
+      "git_blob": "622f7d4c7cdab8ecfae99ba184dc209c8bf76d6b"
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "09056c6a5026868df8992322052bc3efd28fc39c22b05e70b6cb655636ac9d88",
-      "bytes": 142335,
-      "git_blob": "fb6815ab9f015468a73d8913fa7972436c4ef0da"
+      "sha256": "8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079",
+      "bytes": 153252,
+      "git_blob": "921c6bd0b4aa9ba5bf74c144d2da6273a5877312"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
+      "sha256": "003f01fce67cf2717c57d032e95ab87f01b185b45eee97672979e97b283b4a0b",
+      "bytes": 5778,
+      "git_blob": "9ae62cea48055e70c028ccb20fc1858f2a52781c"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
-      "sha256": "cf7353ecb2fe390962e88bac0150de026eead002c67ba01d220850a15b1f8fc3",
-      "bytes": 10444,
-      "git_blob": "75e635b61e2224b7b7c22af0e46e6f0e20814131"
+      "sha256": "a17ab6f18020680cf9967401f6147dfa63fdfdcb5b54226d3ebfdda1391e915a",
+      "bytes": 10431,
+      "git_blob": "8a4cafbc1ec2657955efa01c1919c133d8653fae"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
-      "sha256": "5308b4aa3587d6e72e3200b329dc67e6711337cc3ee209c105fcfc8034f3f6e5",
-      "bytes": 4903,
-      "git_blob": "8994197ca2fa6b6fd9095c071d43ed64b9c71d6d"
+      "sha256": "ca6314eb454eecf0fddc403a2c762922b061857cbc6523949997595a9acf37ec",
+      "bytes": 11056,
+      "git_blob": "a822be34884baf3cc30995280332558aadbd2d2d"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
-      "sha256": "24e59b64ec374cb04d51e539037cc7294d6c635497a38fc09110c58de964781b",
-      "bytes": 3740,
-      "git_blob": "d51f309d82b65b56ac96d0e2f8c099b8dd480e58"
+      "sha256": "9a7f06a12d1594810730131c824eced3b108d33658de656e3976119aa307aa6b",
+      "bytes": 3883,
+      "git_blob": "dceabe753ffabe22b593f33cf87d3ea499701ad1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/chat.mjs",
+      "sha256": "879bcfd698e47fb76579247577d28434f95fb1282f24a6066820d28c0af4f86f",
+      "bytes": 12010,
+      "git_blob": "be2b45d9b9ca01d649d8ca98dac8a700df85cbfc"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.mjs",
+      "sha256": "faf4607127abeb8facdf2b1843f379637a7cce9d381b8e2b173e00c035668ada",
+      "bytes": 384,
+      "git_blob": "e6932ad3a0213e4a1663f7878ddbe120077f5b18"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.test.mjs",
+      "sha256": "d5cebb3e7f4698f7d1882e0b10c2c2bff58b11bd28bb5eb17575b2fd8d18c4f0",
+      "bytes": 524,
+      "git_blob": "6747304455d2204255033eb5e4db8b34ca12c90b"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/controller.mjs",
@@ -66,15 +90,33 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
-      "sha256": "78fc9acdf12fad0abdd18d833359a2b1668b3a5e00f5ea552c4ab4230b586ae1",
-      "bytes": 6145,
-      "git_blob": "3520219b5190eaf88a1d048d3a33b6a866097e91"
+      "sha256": "031a4814538b7614d02e5f033f1fdcbe47b436eee19632aba7ea7a8c27966c28",
+      "bytes": 7167,
+      "git_blob": "473e24ac79231ddfb664c88ad9c230d06122bfed"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
-      "sha256": "bbd0d1e69bfa57878ee5807f90515ea48c2f7889378ad3f593de8090ca2e6ca7",
-      "bytes": 6036,
-      "git_blob": "df36c1814eee06eb9e294a478b5ef7d9a0450cf1"
+      "sha256": "2999f2337ba585830cc03dea832288a1fdc94f979f17476f679b76d6cc3f7db2",
+      "bytes": 6174,
+      "git_blob": "bfd5fd617a53d749fcee975d9587e4d320ef2200"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs",
+      "sha256": "c6963fbc6ed0231f1d0166f02d3885d8f7e92f710ea3c1ff1c2850db4ef3f345",
+      "bytes": 702,
+      "git_blob": "5c26a9ca3067ff8943d10d2376eaf3a699537c47"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs",
+      "sha256": "b1944ae9a4eba133a9f132e91f6b9b408aed795e3031df3cd42b15c39d4b0770",
+      "bytes": 2441,
+      "git_blob": "1c5ace796cc2471f6f130eeb71b9c95d9a08fc03"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs",
+      "sha256": "6ff282e0597ba1880e41468dd91e952db0cdc9d904fd6ff748ad94d7bfb8c5e4",
+      "bytes": 1277,
+      "git_blob": "ecd74561967931b0be64536ed71bd823775117f0"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/events.mjs",
@@ -84,15 +126,15 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/history.mjs",
-      "sha256": "88e852338a1a86deb361fc737245b633c6530ff0aef5726b1fdf7acaaa642f9f",
-      "bytes": 1862,
-      "git_blob": "ffa647bc721071313d78f0ec18e1add9f9166a6c"
+      "sha256": "7b6e6e21076f0fbb325e1a1a0c175ec344426435c74effa61d11f694ffd8747c",
+      "bytes": 1918,
+      "git_blob": "8f8bba454fd419575fc0d95b9db736115f4ad5fe"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
-      "sha256": "2f72ad494ef4dfd172ff8c2e04bd9783d90d6930cd7095f4fd300ca54c7080a1",
-      "bytes": 1305,
-      "git_blob": "1878f005b1cf14ae4bd0bed440247389895dc145"
+      "sha256": "c156cb5fca9c611b99f4692a2cc5cc90a06f6ab3b8882b32c20a126971e58cad",
+      "bytes": 1361,
+      "git_blob": "e972459ae3e81ef6c5f539c6c05165d23c0a1393"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/preparation.mjs",
@@ -120,9 +162,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
-      "sha256": "cd63117214cf258fa43039d05ba71ca4d243fa7afee8572c979fcbea85a683bc",
-      "bytes": 4502,
-      "git_blob": "585933c65f2ddcc5188d8fb733026286e6f3f36a"
+      "sha256": "1fac595c5632ab405aee47b4ae996515b3e44d26325a81b422d94dec18425ba3",
+      "bytes": 5300,
+      "git_blob": "51c7686dcf21c27c78e1b4cfd92c94f8f8c1d462"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
@@ -138,21 +180,27 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
-      "sha256": "ec227bcb328002825ce9a21b72223c007f5d9084bb62494cfba75677c0503372",
-      "bytes": 7370,
-      "git_blob": "784821f04ed68ad7486e611f8ab7f514d4d78e4f"
+      "sha256": "723e587d221d05e26d01be0637a6a9c49b0398385ddb2c78f3651712aa1b611d",
+      "bytes": 9121,
+      "git_blob": "cbfac81f658489ae2d20a24a3c628f32d5e9ed79"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
-      "sha256": "8d7ac36369fff41870f1c1902d595a921d86b9372d0195901fad1d4091d517c0",
-      "bytes": 3478,
-      "git_blob": "12a7ff3f80babdbba8f89d5c5f4efc3d70149b12"
+      "sha256": "bf996325c84a09b33148a97de4df1f2694309f9b615f9dcc727b44fae0fd2073",
+      "bytes": 7386,
+      "git_blob": "08af35076243085c3d2af69178f1cfbb601eeb4f"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/teams.mjs",
-      "sha256": "fb1b213dc8423e6b3b4ad69cb107d41bcdb0597da717cbf539783937b94c826d",
-      "bytes": 6012,
-      "git_blob": "6482cba60f0ce32cd83d41887ff207ba27175a18"
+      "sha256": "38aafeef27685c8a49728c09e7c57889c58045ad93b02d5fc4fcb2ce42c9db31",
+      "bytes": 6311,
+      "git_blob": "0cd3fb6a326314eb98460c3c7436f6f1fc4566a7"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/verify.mjs",
+      "sha256": "e169a8a71837866bf318c7de55dbbdfce263202a78a3473f8f38c1cf2479f3aa",
+      "bytes": 2123,
+      "git_blob": "fb641a8ce6ad10520a396d7ac023e67ad3d4cc75"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/version-manifest.mjs",
@@ -173,6 +221,12 @@
       "git_blob": "7cf6148e373a74fe445296c5db0058a184abf66b"
     },
     {
+      "path": "supabase/ohcc-v7-builds.sql",
+      "sha256": "9f6a241246cf64aba4b7d802ba033ed26dbebf597b0ee5edf7973475935c34c7",
+      "bytes": 1068,
+      "git_blob": "2988e7920df1e7fa6208c7f36d23e4965252471b"
+    },
+    {
       "path": "supabase/ohcc-v7-defects.sql",
       "sha256": "c4f10bd947eb6887c3a6dcbbbdf49b592366b1b9b6f3097fb32b7eb1e064bf4c",
       "bytes": 1149,
@@ -186,9 +240,9 @@
     },
     {
       "path": ".ohcc/v7/staging/P03-history-rpc.sql",
-      "sha256": "522445985292eb4edd59aee66c8e0c86206349e63e2b80fe89c03d5050022c80",
-      "bytes": 9801,
-      "git_blob": "ee26de7388dd3af176f4a714261a6fcbdd277ddd"
+      "sha256": "6cb0568b2838d359e77f90e661bca86950d06046191c57afc29697e7d4146ad6",
+      "bytes": 12064,
+      "git_blob": "d56573b850a7abccfd7ab69fefa6874fa161698a"
     },
     {
       "path": ".ohcc/v7/staging/P03-history.sql",
@@ -267,6 +321,12 @@
       "sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
       "bytes": 114258,
       "git_blob": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18.lock.json",
+      "sha256": "45a7f9d22579159d11f61b4c9fe327f411db9ad6d4d9330a630df4f0737e8f72",
+      "bytes": 282,
+      "git_blob": "e9e031d54f5db579d7937399122c68f7373bdba5"
     },
     {
       "path": ".ohcc/v7/baseline/ROLLBACK.md",

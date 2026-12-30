@@ -1,0 +1,12 @@
+PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit
+PASS H02-projects H02 the project picker is a real keyboard built from the catalog
+PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked
+PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation
+PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button
+PASS H03c-launch-expired H03 an expired confirmation token cannot launch
+PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed
+PASS H05b-attachment-limits H05 an oversized or empty document is refused before download
+PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message
+PASS H08-report-file H08 the report is shown in chat and can be sent as a document
+PASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely
+{"criteria":6,"ids":["H01","H02","H03","H05","H07","H08"],"checks":["H01-menu","H02-projects","H02b-projects-empty","H03-launch-two-step","H03b-launch-refused","H03c-launch-expired","H05-attachment","H05b-attachment-limits","H07-confirm-and-edit","H08-report-file","H-guards"]}

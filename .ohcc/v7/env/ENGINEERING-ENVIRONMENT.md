@@ -90,18 +90,29 @@ viewport screenshot (1280×720 PNG, sha256 `d4c0750a…ea44`, kept as
 `.ohcc/v7/evidence/env-mcp-chromium-smoke.png`). The single console error reported by the MCP
 was `GET /favicon.ico 404` from the throw-away smoke page, not a product defect.
 
-## 5. Running QA
+## 5. GitHub reads
+
+`.ohcc/v7/tests/github-read.mjs` is the single entry point for GitHub reads: the first request
+carries the sandbox token, an explicit `401` is retried anonymously (the repository is public),
+and `401`/`403` afterwards is treated as an external blocker (`BLOCKED`, exit `77`). A rejected
+credential therefore never turns the public repository into an outage and never fabricates a pass:
+`blocked_steps` grows and `.ohcc/v7/evidence/env-blockers.json` carries the reason.
+
+## 6. Running QA
 
 ```bash
 bash .ohcc/v7/env/qa-runner.sh <stamp>
 ```
 
 It writes `.ohcc/v7/evidence/env-qa-<stamp>.json`, a per-step log directory and returns
-`0` only when every step exits `0`. Steps:
+`0` only when every step exits `0`. Exit `77` is reserved for an external blocker the sandbox
+cannot clear (a missing or rejected credential): the step is recorded with
+`state: "BLOCKED"`, counted in `blocked_steps`, and never counted as a pass or as a defect.
+Steps:
 
 | id | what it proves |
 | --- | --- |
-| ENV | pinned versions present, pinned source blobs unchanged (`09214def` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
+| ENV | pinned versions present, pinned source blobs unchanged (`921c6bd0` candidate handler, `bc420c3e` RC18 baseline, `7cf6148e`) |
 | N01 | RC18 extracted unit regression, 11 cases |
 | N02 | isolated handler checks RC18/candidate/catalog/restore, 45 checks |
 | N03 | P02 catalog projection, 22 cases |
@@ -129,7 +140,7 @@ against `ohcc_ctrl`, and drives `controller-browser.mjs` in Chromium. It is the 
 
 The full matrix currently reports 21 steps, 346 assertions, 0 failed.
 
-## 6. Isolation and safety rules encoded in the scripts
+## 7. Isolation and safety rules encoded in the scripts
 
 * Only `127.0.0.1` services; the Deno tests run with `--allow-net=127.0.0.1:3000,127.0.0.1:8000`.
 * PostgreSQL is a disposable cluster under `$PREFIX/pgdata`, trust auth, never the system cluster.
@@ -140,7 +151,7 @@ The full matrix currently reports 21 steps, 346 assertions, 0 failed.
 * Nothing is deployed; `OHCC_WRITE_DISABLED=true` in the handler tests keeps writes local.
 * The environment is rebuilt from `bootstrap.sh`; nothing relies on unreproducible manual steps.
 
-## 7. Known limits
+## 8. Known limits
 
 * Deno refuses to spawn a child process while `LD_LIBRARY_PATH` is present in its own
   environment (`NotCapable: … LD_LIBRARY_PATH`). The sandbox image exports it, so the runner
@@ -151,7 +162,7 @@ The full matrix currently reports 21 steps, 346 assertions, 0 failed.
 * These runs prove local technical behaviour only. They do not prove live provider identity,
   real Telegram delivery, deployed rollback or owner acceptance.
 
-## 8. Clean-directory restoration test
+## 9. Clean-directory restoration test
 
 Restoration was rehearsed from a clean local clone of the committed branch, with a fresh
 prefix and a second PostgreSQL port, so nothing from the working sandbox could be reused:
@@ -176,7 +187,33 @@ Evidence: `.ohcc/v7/evidence/env-clean-restore-bootstrap.log`,
 Bootstrap is idempotent: a second run on the same prefix exits `0` with 15 PASS and does not
 re-download or re-initialise anything.
 
-## 9. Read-only GitHub and provider verification
+### 8a. Restoration re-run on the current branch head
+
+Rehearsed again from a clean clone of `ohcc-v7-development` at commit
+`4d5ba5b685fe762b9b4ea28d3f9a2dabf26665df`:
+
+```bash
+git clone --branch ohcc-v7-development <repo> /tmp/ohcc-clean2/repo
+OHCC_ENV_PREFIX=/tmp/ohcc-clean2/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/bootstrap.sh
+OHCC_ENV_PREFIX=/tmp/ohcc-clean2/env OHCC_PG_PORT=55433 bash .ohcc/v7/env/qa-runner.sh clean-restore
+```
+
+Bootstrap exit `0`, 17 PASS, 0 FAIL, stamp `chromium 156.0.8078.129`, `deno 2.9.10`,
+`postgrest 12.2.3`, `node 24.22.3`, `playwright 1.66.1`, `postgresql 17.12`,
+`playwright_chromium chromium-1260`, `postgres_port 55433`; the Chromium smoke screenshot
+reproduced `sha256 3f07aadb…d172` again, so the render is deterministic across prefixes.
+The QA runner on the fresh prefix and the second PostgreSQL port exited `0` with
+51 steps, 0 failed and 790 assertions.
+
+The first attempt on that prefix failed step I02 because the suite had pinned PostgreSQL
+port `55432`; the port now comes from `PGPORT` and the database from `OHCC_QA_DB`
+(commit `4d5ba5b`). That is exactly what the clean-directory test is for.
+
+Logs of the run: `/tmp/ohcc-clean2/bootstrap.log`, `/tmp/ohcc-clean2/runner2.log`
+(sandbox-local, disposable), matrix copy committed as
+`.ohcc/v7/evidence/env-qa-clean-restore-4d5ba5b.json`.
+
+## 10. Read-only GitHub and provider verification
 
 ```bash
 GITHUB_TOKEN=… OPENHANDS_API_KEY=… python3 .ohcc/v7/env/readonly-verify.py \
@@ -201,6 +238,14 @@ throw. Deployed configuration is compared through the single public `GET /health
 Telegram Supabase function: `version` and `commands` must equal the repository `VERSION` and
 `COMMANDS` registry, and the policy must stay `APPROVED_ONLY`.
 
+Status on 2026-12-30: **24 checks, 0 fail** (`.ohcc/v7/evidence/env-readonly-verify.json`).
+The earlier "HTTP 401" run was a mistake in the invocation, not in the provider: the sandbox injects
+`OPENHANDS_API_KEY` only when the command text names it, and that run started the script without the
+variable. With the key in the process environment `/users/me`, `/app-conversations/search` and
+`/conversation/{id}/events/search` answer 200: 23 sessions over 3 pages, 4000 events over 40 pages,
+no duplicated id, a poisoned duplicate is refused by reconcileEvents. The false blocker
+`BLK-OH-CLOUD-401` was deleted from `env-blockers.json`; read-only GETs remain the only provider calls.
+
 Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes on GitHub
 (`a4e59e79…` candidate handler, `bc420c3e…` RC18 baseline, `7cf6148e…`, `0df9fc61…`, `d68933d2…`), `main` still at
 `9bacc2cc…`, and the live provider contract — `items` + `next_page_id` on
@@ -208,7 +253,7 @@ Read-only GETs only. 24 checks pass: branch heads, five pinned git blob hashes o
 without overlap, identity fields (`id`, `selected_repository`, `selected_branch`,
 `execution_status`, `sandbox_status`) present. No token, title or event payload is stored.
 
-## 10. Targeted P03/P04 checks (no bootstrap, no full matrix)
+## 11. Targeted P03/P04 checks (no bootstrap, no full matrix)
 
 ```bash
 bash .ohcc/v7/env/targeted-checks.sh <stamp>     # 7 steps, exit 0
@@ -235,7 +280,7 @@ Candidate modules added for P03/P04:
 through the real adapters, so the live check exercises the same mapping the candidate uses.
 The fixtures under `.ohcc/v7/tests/fixtures/` are synthetic and labelled as such.
 
-## 11. Handler pins and the deployed baseline
+## 12. Handler pins and the deployed baseline
 
 The candidate handler `supabase/functions/openhands-control-center/index.ts` is pinned at
 `a4e59e792f4949943524751ad23dd00d05b63f12` (the version that imports and calls
@@ -243,3 +288,60 @@ The candidate handler `supabase/functions/openhands-control-center/index.ts` is 
 deployed function still runs the RC18 baseline `bc420c3ef84e94e7057ead99f6aae77c127f5082`
 and reports `6.0-RC18` / 25 commands through `/health`; the two pins are intentionally
 different and the difference is recorded in `STATUS.md` after every candidate change.
+
+## 13. Registry, defect persistence and the real archive
+
+`python3 .ohcc/v7/env/make-registry.py` writes `.ohcc/v7/evidence/CC7-109-REGISTRY.{json,md}`:
+109 records, each with the owner status read from `acceptance.json` (never rewritten), the local
+verdict, positive/negative/integration checks with suite, log path, log SHA256 and exit code, the
+source files that mention the criterion or own its test, the commands and the artifacts. Current
+counts: 12 owner-accepted, 95 verified locally, 2 blocked, 109 with all three kinds, 109 with a log.
+
+Two runtime suites close gaps that were only domain logic before:
+
+- `cc7-defect-db.mjs` (step N29) drives the handler over HTTP into the real PostgREST and real
+  PostgreSQL: create, assign, fix, verify, include in a build, close, reopen; every state is read
+  back with `psql`, and the database constraint refuses a row whose `state` disagrees with its
+  payload. It found a real bug: `db()` parsed an empty body, but PostgREST answers a write with
+  `Prefer: return=minimal` by `201` and no body, so every defect write would have failed with
+  "Unexpected end of JSON input". The helper now returns `[]` for an empty answer.
+- `cc7-testzip-download.mjs` (step N30) serves `dist/` over HTTP on the `/builds/<file>` route the
+  panel advertises, downloads the archive, recomputes SHA256 and CRC32, unpacks it, compares every
+  required file with the manifest, and proves with `git merge-base --is-ancestor` that the tested
+  commit is in this history; a swapped file and a flipped byte are refused.
+
+## 14. Checkpoint и передача локальных изменений
+
+Неопубликованные коммиты страхуются пакетом `.ohcc/v7/evidence/checkpoint-<дата>/`:
+
+```bash
+git update-ref refs/backup/ohcc-v7-local-<sha> HEAD
+git bundle create <dir>/ohcc-v7-all.bundle --all
+git bundle verify <dir>/ohcc-v7-all.bundle
+git format-patch --binary --full-index -o <dir>/patches origin/ohcc-v7-development..HEAD
+git diff --binary --full-index origin/ohcc-v7-development..HEAD > <dir>/local-changes.patch
+sha256sum <dir>/ohcc-v7-all.bundle <dir>/local-changes.patch <dir>/patches/*.patch > <dir>/SHA256SUMS
+```
+
+Проверка восстановления: `git clone <dir>/ohcc-v7-all.bundle /tmp/restore` даёт тот же HEAD, а
+`git checkout <remote base> && git am --3way <dir>/patches/*.patch` даёт **тот же объект дерева**
+(`git rev-parse HEAD^{tree}`). Так доказано, что пакет бинарно совместим, а не только текстово.
+Перед упаковкой патчи проверяются на секреты (`ghp_`, `github_pat_`, `BEGIN … PRIVATE KEY`,
+`eyJhbGciOi`, `service_role_key`) — совпадений быть не должно.
+
+## 15. Состояние доступа GitHub (проверено 2026-12-30)
+
+Чтение публичного репозитория работает анонимно: `GIT_TERMINAL_PROMPT=0 git -c credential.helper=
+ls-remote https://github.com/tctrust24/OPENHANDS-CONTROL-CENTER.git` отвечает 200 и отдаёт refs.
+Запись отвергается для всех доступных учётных данных: `git push` → `Invalid username or token`,
+`gh auth status` → `401 Bad credentials` для `GITHUB_TOKEN`. Анонимный REST-лимит 60/час на IP:
+`/rate_limit` показывал `remaining: 0` за 4.7 минуты до сброса. Вывод: публикация остаётся внешним
+блокером, локальная разработка продолжается, force push не применяется.
+
+## 16. Выгрузка артефактов из песочницы
+
+Программной выгрузки файлов рабочего каталога нет: локальный agent-server не слушает
+`127.0.0.1:8000`, runtime-host (`work-1-…prod-runtime…`) отвечает `502`, а Cloud API
+(`/api/v1/...`) отдаёт только записи диалогов и траекторию, но не файлы рабочего каталога.
+Поэтому пакет остаётся в рабочем каталоге и в git-артефактах (`dist/`, `evidence/checkpoint-*`),
+а пути, размеры и SHA256 фиксируются в `manifest.json` и `SHA256SUMS`; внешних хостингов нет.

@@ -1,3 +1,4 @@
+import {redactText} from "./redact.mjs";
 import {recoverHistory,deliverReport} from "./history.mjs";
 export async function monitorStopped(task,io){
  if(!task||!["FINISHED","ERROR","STOPPED"].includes(task.execution))return {state:"SKIPPED"};
@@ -9,7 +10,7 @@ export async function monitorStopped(task,io){
   try {
    report=await io.buildReport(task,stop);
   } catch (e) {
-   report={taskId:task.id,degraded:true,reason:"Отчёт не построен; остановка сохранена",error:String(e?.message??e).slice(0,200),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
+   report={taskId:task.id,degraded:true,reason:"Отчёт не построен; остановка сохранена",error:redactText(String(e?.message??e), {maxChars:200}),summary:"Не подтверждено",raw:"Не подтверждено",issues:[],next:"Повторить сборку отчёта",independentlyVerified:false,delivery:"Не подтверждено",verification:{state:"UNVERIFIED",verified:false,reasons:[{code:"BUILD_FAILED",message:"Отчёт не построен: доказательства недоступны"}]}};
   }
   await io.ensureReport(task.id,stop.id,report);
  }

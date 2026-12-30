@@ -24,7 +24,7 @@ with zipfile.ZipFile(os.path.join(root, 'ohcc-test.zip'), 'w', zipfile.ZIP_DEFLA
         z.write(os.path.join(root, 'src', name), name)
 `], {stdio: 'pipe'});
   const bytes = new Uint8Array(readFileSync(join(dir, 'ohcc-test.zip')));
-  const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0', qaReport: 'QA-REPORT.md', builtAt: '2026-12-29T10:00:00Z'});
+  const entry = await buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0', qaReport: 'QA-REPORT.md', builtAt: '2026-12-29T10:00:00Z', head: commit});
 
   await check('K01', 'a build section entry is produced from a real archive', () => {
     assert.equal(entry.file, 'ohcc-test.zip');
@@ -36,12 +36,16 @@ with zipfile.ZipFile(os.path.join(root, 'ohcc-test.zip'), 'w', zipfile.ZIP_DEFLA
     assert.equal(entry.testedCommit, commit);
     assert.equal(entry.version, '7.0.0');
     await assert.rejects(() => buildEntry({channel: 'TEST', bytes, testedCommit: 'nope', version: '7.0.0'}), /COMMIT_UNVERIFIED/);
-    return buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0'}).then(x => assert.equal(x.testedCommit, commit));
+    return buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0', head: commit}).then(x => assert.equal(x.testedCommit, commit));
   });
 
-  await check('K03', 'the build is bound to the tested version and its report', () => {
+  await check('K03', 'the build is bound to the tested version, its exact revision and its report', async () => {
     assert.equal(entry.qaReport, 'QA-REPORT.md');
     assert.match(entry.testedCommit, /^[a-f0-9]{40}$/);
+    assert.equal(entry.ancestry, 'SAME_COMMIT');
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0'}), /BUILD_HEAD_UNVERIFIED/);
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0', head: 'a'.repeat(40)}), /BUILD_ANCESTRY_UNVERIFIED/);
+    await assert.rejects(() => buildEntry({channel: 'TEST', bytes, testedCommit: commit, version: '7.0.0', head: 'short'}), /HEAD_UNVERIFIED/);
   });
 
   await check('K04', 'SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught', () => {
@@ -63,7 +67,7 @@ with zipfile.ZipFile(os.path.join(root, 'ohcc-test.zip'), 'w', zipfile.ZIP_DEFLA
 
   await check('K05', 'TEST and STORE are separate channels and an unknown channel is refused', async () => {
     await assert.rejects(() => buildEntry({channel: 'PROD', bytes, testedCommit: commit, version: '7.0.0'}), /CHANNEL_UNKNOWN/);
-    return buildEntry({channel: 'STORE', bytes, testedCommit: commit, version: '7.0.0'}).then(store => {
+    return buildEntry({channel: 'STORE', bytes, testedCommit: commit, version: '7.0.0', head: commit}).then(store => {
       assert.equal(store.file, 'ohcc-store.zip');
       assert.notEqual(store.download, entry.download);
     });

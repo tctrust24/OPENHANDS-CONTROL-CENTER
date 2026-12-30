@@ -1,0 +1,23 @@
+PASS three owner decisions only
+PASS unknown decision is refused
+PASS decision without owner attestation is refused
+PASS decision without attempt id is refused
+PASS malformed attempt id is refused
+PASS retry on a fresh reservation is refused (blind resend impossible)
+PASS retry without absence attestation is refused
+PASS retry without proven dead worker is refused
+PASS retry without claim timestamp is refused
+PASS retry after lease, absence and dead worker is accepted
+PASS confirm sent needs no lease
+PASS abandon needs no lease
+PASS lease boundary is fifteen minutes
+PASS only SENDING rows need an owner decision
+PASS stale SENDING is flagged, fresh is not
+PASS view reports the stale count
+PASS view carries the attempt id and claim count
+PASS view marks an active lease
+PASS view keeps the task id for the owner panel
+PASS missing claim timestamp never looks fresh
+PASS missing claim timestamp is treated as an active lease
+PASS empty queue needs no decision
+{"cases":22}

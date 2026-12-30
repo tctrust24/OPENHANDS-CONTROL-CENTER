@@ -1,0 +1,197 @@
+{
+  "observedAt": "2026-12-30T16:35:34.249380+00:00",
+  "sourceBase": "eef37e16825e22fd1ec3781c96f19a6b55f6d7f8",
+  "ownerParent": "2863d9d3891b65da79e77b5129e9166e7a1ba6ae",
+  "recoveredCheckpoint": "18b6a62",
+  "patchSha256": "7d8cb267916a101acc8d2a921d4bb0b4283d852d5fd971b20629bda6334e9aad",
+  "patchScope": "14 files; not all 21 unpublished commits from OpenHands",
+  "materializedVerifiedGitBlobs": 170,
+  "testedChangedBlobPins": {
+    ".ohcc/v7/STATUS.md": "8d0389a9bce1a863cb298a62a2b4b072549bbec9",
+    ".ohcc/v7/env/ENGINEERING-ENVIRONMENT.md": "35175da30a36c2250a8f8c475ee397fce4398d76",
+    ".ohcc/v7/env/make-checkpoint.sh": "b9fe9526c9a47615ede508ace1c60ccc104b2603",
+    ".ohcc/v7/env/make-test-zip.mjs": "6716e38d786fd0d8fbf69d72e3fef71622b8ee2a",
+    ".ohcc/v7/env/make-verification.py": "2b7ccd74514dfce5c236254aa42de8f331465d36",
+    ".ohcc/v7/env/qa-matrix-summary.mjs": "21bf3ebc27f8b42e78a69fefdbcc64e5c852f304",
+    ".ohcc/v7/env/qa-runner.sh": "720b6ecfcabac830e33a54d77427e422aa4f5c06",
+    ".ohcc/v7/tests/cc7-defect-db.mjs": "f0b21255bd6fc25ba467a046d242ee8d4e8cb791",
+    ".ohcc/v7/tests/cc7-gap-criteria.test.mjs": "2752a22a762db769b85374a369cdfbe6c9ea494c",
+    ".ohcc/v7/tests/cc7-nine-fixes.test.mjs": "d9859c97e0f5bfe92afa8f110f33e0d7b9c86c20",
+    ".ohcc/v7/tests/github-read.mjs": "1ca7d247b5d670d2536949434f8b5673ba588143",
+    ".ohcc/v7/tests/http-github-integration.mjs": "855c4619ece1cfb4b3ca19f84cbbead9f8eacd20",
+    ".ohcc/v7/tests/integration-db.sql": "96f9953d4c48294a1cab0e2e06d0ed9c54665a10",
+    ".ohcc/v7/tests/zip-matrix-binding.test.mjs": "bc31222fcdc40abbded48104ac7305512ca1d2a4",
+    "supabase/functions/openhands-control-center/v7/builds.mjs": "fd57efaeef5202be384963e23412d24934cb6efe",
+    ".ohcc/v7/tests/owner-zip-integrity.test.mjs": "8ca2c55e5753830d25cd47eac030de63de7d4ac0"
+  },
+  "publishedArchive": {
+    "testedCommit": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+    "version": "7.0.0",
+    "size": 181256,
+    "sha256": "219d02ce62394536d3afa8260847cbb97037fb1a99bce2b1e4ec6efa25d422b7",
+    "crc32": 3133898772,
+    "files": 45,
+    "sourceSha256": "4482b559e38a392f75f95dd2428b5f6a43031e395ba7c6b5a758cc05f5a9234d"
+  },
+  "publishedArchivePayloadPinComparison": "42 source files match declared testedCommit; generated evidence is separately excluded",
+  "tests": [
+    {
+      "test": "catalog.test.mjs",
+      "exitCode": 0,
+      "sha256": "d75ba0ee85fe4ff63d6431f96db63505e6eafde0e0b7b7987ff7dec63f125ddb"
+    },
+    {
+      "test": "criteria-logic.test.mjs",
+      "exitCode": 0,
+      "sha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+    },
+    {
+      "test": "criteria-handler.test.mjs",
+      "exitCode": 0,
+      "sha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
+    },
+    {
+      "test": "controller-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
+    },
+    {
+      "test": "diagnostics-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+    },
+    {
+      "test": "builds-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
+    },
+    {
+      "test": "chat-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+    },
+    {
+      "test": "ai-adapter.test.mjs",
+      "exitCode": 0,
+      "sha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
+    },
+    {
+      "test": "teams-criteria.test.mjs",
+      "exitCode": 0,
+      "sha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
+    },
+    {
+      "test": "redaction.test.mjs",
+      "exitCode": 0,
+      "sha256": "23ac0b3519b6b625d380c4f2c28fa2bf35c8789d3de3c9afd529bd3a28e715da"
+    },
+    {
+      "test": "report-binding.test.mjs",
+      "exitCode": 0,
+      "sha256": "d008f9f81bf3a83c234e3c1fea5af9bca4c41726d6f445df1b395a3f335d45a8"
+    },
+    {
+      "test": "queue.test.mjs",
+      "exitCode": 0,
+      "sha256": "14d3cbad3867f56cb62002296b1cfb36ca736433d88e47f441facab5324530cd"
+    },
+    {
+      "test": "version-manifest.test.mjs",
+      "exitCode": 0,
+      "sha256": "b39dcdb770d9bfec57b434b6a2a060d9c0b09b16e690766d1e273ccd73956326"
+    },
+    {
+      "test": "readiness.test.mjs",
+      "exitCode": 0,
+      "sha256": "3958c9469134b1927ae799d2f8d852cfcf5bdb53e58753f2693066d65b7105a8"
+    },
+    {
+      "test": "monitor-readiness-api.test.mjs",
+      "exitCode": 0,
+      "sha256": "d289041a5770652ccb1ad9f8b06c040482d5a2f68dda82f2f56f5e73deb6d77f"
+    },
+    {
+      "test": "controller-active-guard.test.mjs",
+      "exitCode": 0,
+      "sha256": "9feac7f7af9ab1509bcfe8d41ff9fba0d3e99b23d60c200c478592775f2d2a15"
+    },
+    {
+      "test": "history-secret-projection.test.mjs",
+      "exitCode": 0,
+      "sha256": "fa7ee1b04090ca24c65ed3156e262fbabf396b2416a1e453e9bc8eb75ab72564"
+    },
+    {
+      "test": "ohcc-version-fallback.test.mjs",
+      "exitCode": 0,
+      "sha256": "3140f4dd128c4aa3b2bffb3f01a708f71d9a3bd33df0885d45c8cd42eff3e489"
+    },
+    {
+      "test": "stop-scan-resume.test.mjs",
+      "exitCode": 0,
+      "sha256": "4e4b0b8120f77c423957d4ae03cf620873c019412f60065569abde5f385f5c4e"
+    },
+    {
+      "test": "readiness-phase.test.mjs",
+      "exitCode": 0,
+      "sha256": "e20b25d3e27955e9c525bcb8e7bb5814bcc25f6bf4b8de0780ecab716dd4de55"
+    },
+    {
+      "test": "zip-matrix-binding.test.mjs",
+      "exitCode": 0,
+      "sha256": "a3128a28fbeb4eb64c4f0f71a705e44fbe7f47a6d50b8df3503a85202b54c9a5"
+    },
+    {
+      "test": "panel-parity.test.mjs",
+      "exitCode": 0,
+      "sha256": "1b90dc4ee21d73f1a05e406f95733447e9b285828b6b3ae07a4fd69a6e4da52d"
+    },
+    {
+      "test": "provider-mapping.test.mjs",
+      "exitCode": 0,
+      "sha256": "04338729b6271d7a2ec8415ccef4bd375d4a76da809b6600363ab7e8508ab94e"
+    },
+    {
+      "test": "handler-isolated.test.mjs",
+      "exitCode": 0,
+      "sha256": "28375ba08bc28e40349647b8dc6a128a7b6fe55307e5bc56be55ab0769959a27"
+    },
+    {
+      "test": "cc7-nine-fixes.test.mjs",
+      "exitCode": 0,
+      "sha256": "bb3f3016a5002874f9678cda136cbdc802a0f1b8837dacc8f322b1134948f8c1"
+    },
+    {
+      "test": "independent-nine-regressions.test.mjs",
+      "exitCode": 0,
+      "sha256": "8bf89bee77e233646bb270bd41458e77b1b86f047f9c5b77f1c80ee96aa996d3"
+    },
+    {
+      "test": "owner-zip-integrity.test.mjs",
+      "exitCode": 0,
+      "sha256": "fcb5272bf89a8c3515d0e31e90066945df7acfb577179940a82852fba7613ceb"
+    }
+  ],
+  "passedSuites": 27,
+  "totalSuites": 27,
+  "logPath": ".ohcc/v7/independent/recovery/owner-recovery-20261230.log",
+  "logSha256": "33f01f00d79274156d2d211f73de11ba7154c9a7525e8457e4194e44f0b52341",
+  "fixedArchiveChecks": [
+    "omitted entry despite recomputed digest",
+    "wrong manifest count",
+    "missing mandatory complete manifest",
+    "Unix symlink",
+    "bounded decompression on forged size"
+  ],
+  "acceptedScope": [
+    "K04"
+  ],
+  "notAccepted": [
+    "G09 (server persistence not independently verified)",
+    "A02 (production synchronization prohibited)",
+    "H04 (authorized real native Telegram voice delivery)",
+    "all other OPEN criteria"
+  ],
+  "nativeIntegration": "Not run here: Deno/PostgreSQL/PostgREST and Chromium executable unavailable; suites include synthetic upstreams",
+  "stopGate": "RC18; no production/main/credentials/model changes; no new paid resources; RUNNING not interrupted",
+  "disposition": "Partial recovery; no full 109/109 claim."
+}

@@ -1,9 +1,10 @@
 // P02 read-only catalog projection. Never authorizes a launch.
 export function projectCatalog(sessions, primaryByProject = {}) {
   const groups = new Map(), unresolved = [], seen = new Map(), conflicts = new Set();
+  const identityLabel = value => typeof value === "string" && value.trim() ? value.trim() : null;
   for (const s of sessions) {
     if (!s || typeof s.id !== "string" || !s.id) { unresolved.push({reason:"missing-id"}); continue; }
-    const fingerprint = JSON.stringify([s.repository,s.branch,s.execution,s.sandbox,s.archived,s.identityConflict]);
+    const fingerprint = JSON.stringify([s.repository,s.branch,s.execution,s.sandbox,s.archived,s.identityConflict,identityLabel(s.developer),identityLabel(s.model)]);
     if (seen.has(s.id) && seen.get(s.id) !== fingerprint) conflicts.add(s.id);
     seen.set(s.id,fingerprint);
   }
@@ -16,15 +17,15 @@ export function projectCatalog(sessions, primaryByProject = {}) {
     }
     const key=s.repository.toLowerCase();
     if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null,developer:typeof s.developer==="string"&&s.developer.trim()?s.developer.trim():null,model:typeof s.model==="string"&&s.model.trim()?s.model.trim():null});
+    groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null,developer:identityLabel(s.developer),model:identityLabel(s.model)});
   }
   const projects=[...groups].map(([key,items])=>{
-    const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING"].includes(s.execution)||s.sandbox==="STARTING"));
+    const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(s.execution)||s.sandbox==="STARTING"));
     const binding=Object.hasOwn(primaryByProject,key)?primaryByProject[key]:null;
     const primary=items.find(s=>!s.archived&&binding&&s.id===binding.id&&s.branch===binding.branch)??null;
     const developers=[...new Set(items.map(s=>s.developer).filter(Boolean))].sort();
     const models=[...new Set(items.map(s=>s.model).filter(Boolean))].sort();
-    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1,developers,developerConflict:developers.length>1,models};
+    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1,developers,developerConflict:developers.length>1,models,modelConflict:models.length>1};
   }).sort((a,b)=>(b.priority??0)-(a.priority??0)||a.key.localeCompare(b.key));
   return {projects,unresolved,sessionCount:emitted.size,projectCount:projects.length};
 }

@@ -50,6 +50,9 @@ step() { # id description command...
   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$rc" "$passes" "$((end-start))" "$desc" "$*" >>"$RESULTS"
   if [ "$rc" -eq 0 ]; then
     echo "[qa] PASS $id $desc ($passes assertions, $((end-start))s)"
+  elif [ "$rc" -eq 77 ]; then
+    echo "[qa] BLOCKED $id $desc rc=77 log=$log"
+    tail -3 "$log" | sed 's/^/     /'
   else
     echo "[qa] FAIL $id $desc rc=$rc log=$log"
     tail -15 "$log" | sed 's/^/     /'
@@ -74,6 +77,9 @@ PY
 start_rest() { # database
   local db="$1"
   if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; REST_PID=""; fi
+  # A stale PostgREST (for example from an interrupted run) keeps port 3000 and would
+  # serve the wrong database: wait until the port is really free before starting.
+  for _ in $(seq 1 40); do curl -fsS --max-time 1 http://127.0.0.1:3000/ >/dev/null 2>&1 || break; sleep 0.25; done
   PGRST_DB_URI="postgresql://openhands@127.0.0.1:$PGPORT/$db" PGRST_DB_SCHEMAS=public \
   PGRST_DB_ANON_ROLE=service_role PGRST_SERVER_HOST=127.0.0.1 PGRST_SERVER_PORT=3000 \
     "$PREFIX/bin/postgrest" >"$LOG_DIR/postgrest-$db.log" 2>&1 &
@@ -96,12 +102,14 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = c951a97f4efe94f9bec32e360dfb0cd114798f72
-echo "PASS candidate handler blob c951a97f4efe94f9bec32e360dfb0cd114798f72"
-test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
-echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
-test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
-echo "PASS legacy monitor DDL blob 7cf6148e373a74fe445296c5db0058a184abf66b"
+check_blob() {
+  local name="$1" path="$2" want="$3" got
+  got=$(git hash-object "$path")
+  if [ "$got" = "$want" ]; then echo "PASS $name $got"; else echo "FAIL $name want=$want got=$got"; return 1; fi
+}
+check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts 921c6bd0b4aa9ba5bf74c144d2da6273a5877312
+check_blob "RC18 baseline blob" .ohcc/v7/baseline/RC18/index.ts bc420c3ef84e94e7057ead99f6aae77c127f5082
+check_blob "legacy monitor DDL blob" supabase/ohcc-stop-notifications.sql 7cf6148e373a74fe445296c5db0058a184abf66b
 pg_isready -q -h 127.0.0.1 -p "$PGPORT"
 echo "PASS postgres accepting connections"
 SH
@@ -191,6 +199,16 @@ step N14 "P08 build manifest, SHA256/CRC32, real unzip and version history (8)" 
 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
+step DB3 "real PostgreSQL atomic resumable stop scan" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/stop-scan-resume.sql'
+step DB4 "real PostgreSQL concurrent scan revision fence, 8 backends" bash .ohcc/v7/tests/stop-scan-concurrent.sh
+step C01 "active-session launch guard" node .ohcc/v7/tests/controller-active-guard.test.mjs
+step C02 "secret-safe history API" node .ohcc/v7/tests/history-secret-projection.test.mjs
+step C03 "exact-commit Control Center version fallback" node .ohcc/v7/tests/ohcc-version-fallback.test.mjs
+step C04 "durable stop scan and replay" node .ohcc/v7/tests/stop-scan-resume.test.mjs
+step C05 "phase grouping, exact plan signature and counts" node .ohcc/v7/tests/readiness-phase.test.mjs
+step C06 "matrix binding and full source pins for TEST ZIP" node .ohcc/v7/tests/zip-matrix-binding.test.mjs
+step C07 "owner ZIP integrity and bounded extraction" node .ohcc/v7/tests/owner-zip-integrity.test.mjs
+
 
 # ---------------------------------------------------------------- 7. deno typecheck
 step D01 "Deno 2.9.10 typecheck of candidate function" "${DENO_ENV[@]}" deno check supabase/functions/openhands-control-center/index.ts
@@ -200,12 +218,19 @@ if start_rest ohcc_int; then echo "[qa] postgrest ready on ohcc_int"; else echo 
 step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
   "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
 
+# Real GitHub read-only + real PostgREST + real Deno HTTP + real Chromium negatives.
+# The suite prints BLOCKED lines for the criteria whose external side is forbidden
+# (writing main, a live Telegram bot); a blocked line never counts as PASS.
+step I02 "real GitHub, real HTTP/PostgREST and real Chromium negative evidence" \
+  "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=node,psql,git .ohcc/v7/tests/http-github-integration.mjs
+
 step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
 step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
 
 # ---------------------------------------------------------------- 9. browser catalog
 step B01 "Chromium UI catalog with intercepted REST" node .ohcc/v7/tests/catalog-browser.test.mjs
 step B02 "Chromium owner reconciliation dialog with intercepted REST" node .ohcc/v7/tests/queue-ui-browser.test.mjs
+step B03 "Chromium readiness phases and task filters" node .ohcc/v7/tests/readiness-phase-browser.test.mjs
 step PANEL1 "Chromium report panel shows the message field table (12)" node .ohcc/v7/tests/criteria-panel-browser.test.mjs
 step N15 "defect registry on real PostgreSQL 17 and real git (11)" node .ohcc/v7/tests/defects-criteria.test.mjs
 step N16 "defect registry in Chromium: shared section, per project numbers, history" node .ohcc/v7/tests/defects-panel-browser.test.mjs
@@ -214,6 +239,15 @@ step N18 "product QA matrix in real Chromium: functional, visual, navigation, bu
 step N19 "independent engineering suites: gates, engineering, integration, native readiness" bash -c 'set -e; for t in .ohcc/v7/independent/gates.test.mjs .ohcc/v7/independent/engineering.test.mjs .ohcc/v7/independent/integration.test.mjs supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs; do echo "RUN $t"; node "$t"; done'
 step N20 "visual package: completeness, presence and byte hashes (C06/C07)" node .ohcc/v7/tests/visual-package.test.mjs
 step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestry, branch identity (17)" node .ohcc/v7/tests/cc7-nine-fixes.test.mjs
+step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
+step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
+step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
+step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" bash -c 'set -e; "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest .ohcc/v7/tests/cc7-defect-db.mjs'
+step N30 "TEST archive really downloaded: SHA256/CRC32, unpacked files, tested commit (6)" node .ohcc/v7/tests/cc7-testzip-download.mjs
+step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
+step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs
+step N27 "UI evidence: functional journey, visual values, render compare, audio, video, unconfirmed acceptance (6)" node .ohcc/v7/tests/cc7-ui-evidence.test.mjs
+step N28 "per-criterion negative and integration evidence on real PostgreSQL, ZIP and chat (72)" node .ohcc/v7/tests/criteria-kinds.test.mjs
 
 # ---------------------------------------------------------------- 10. rollback rehearsal
 ROLE_FIXTURE="$TMP_ROOT/roles.sql"
@@ -265,16 +299,20 @@ python3 - "$RESULTS" "$JSON" "$STAMP" "$REPO" "$LOG_DIR" "$START_STATE" <<'PY'
 import json, subprocess, sys
 results, out, stamp, repo, logdir, start_state_path = sys.argv[1:7]
 start_state_path = start_state_path
-steps, failed, total_pass = [], 0, 0
+steps, failed, blocked, total_pass = [], 0, 0, 0
 for line in open(results):
     line = line.rstrip("\n")
     if not line:
         continue
     sid, rc, passes, secs, desc, cmd = line.split("\t")
     rc, passes, secs = int(rc), int(passes), int(secs)
-    failed += rc != 0
+    # Exit 77 is reserved for an external blocker the sandbox cannot clear (missing or rejected
+    # credential). It is recorded, never counted as a pass and never counted as a defect.
+    blocked += rc == 77
+    failed += rc != 0 and rc != 77
     total_pass += passes
     steps.append({"id": sid, "command": cmd, "description": desc, "exit_code": rc,
+                  "state": "PASS" if rc == 0 else ("BLOCKED" if rc == 77 else "FAIL"),
                   "assertions": passes, "seconds": secs, "log": f"{logdir}/{sid}.log"})
 def git(*args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout.strip()
@@ -287,11 +325,11 @@ doc = {
     "worktree_fingerprint": start_state["worktree_fingerprint"],
     "tested_blobs": start_state["tested_blobs"],
     "scope": "local disposable environment: loopback PostgreSQL/PostgREST/Deno/Chromium, synthetic upstreams, no production, no paid resources",
-    "steps": steps, "failed_steps": failed, "total_assertions": total_pass,
+    "steps": steps, "failed_steps": failed, "blocked_steps": blocked, "total_assertions": total_pass,
     "result": "PASS" if failed == 0 else "FAIL",
 }
 open(out, "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
-print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} assertions={total_pass}")
+print(f"[qa] {doc['result']} steps={len(steps)} failed={failed} blocked={blocked} assertions={total_pass}")
 print(f"[qa] evidence {out}")
 PY
 

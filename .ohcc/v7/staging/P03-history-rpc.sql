@@ -126,3 +126,26 @@ begin
 end $$;
 revoke all on function public.ohcc_v7_reconcile_sending(text,text,text,boolean,uuid,boolean) from public,anon,authenticated;
 grant execute on function public.ohcc_v7_reconcile_sending(text,text,text,boolean,uuid,boolean) to service_role;
+
+-- Resumable stop history; staging only. Existing queue and immutable event
+-- page commits share a single transaction. Enable OHCC_V7_RESUMABLE_SCAN_ENABLED
+-- only after migration and acceptance; no legacy production configuration changed.
+alter table public.ohcc_v7_stop_queue add column scan_revision integer not null default 0 check(scan_revision>=0), add column scan_state jsonb;
+grant update(scan_revision,scan_state) on public.ohcc_v7_stop_queue to service_role;
+create or replace function public.ohcc_v7_persist_stop_scan(p_task text,p_stop text,p_events jsonb,p_old text,p_next text,p_revision integer,p_state jsonb)
+returns void language plpgsql security invoker set search_path=public,pg_temp as $$
+declare actual integer;
+begin
+ if p_revision is null or p_revision<0 or jsonb_typeof(p_state) is distinct from 'object' or p_state->>'schema' is distinct from 'ohcc.stop-scan.v1' or p_state->>'taskId' is distinct from p_task or p_state->>'stopId' is distinct from p_stop or octet_length(p_state::text)>1500000 then raise exception 'invalid scan state'; end if;
+ select scan_revision into actual from ohcc_v7_stop_queue where task_id=p_task and stop_event_id=p_stop for update;
+ if not found or actual is distinct from p_revision then raise exception 'scan revision conflict'; end if;
+ if exists(select 1 from ohcc_v7_stop_reports where task_id=p_task and stop_event_id=p_stop) then raise exception 'report already built'; end if;
+ perform public.ohcc_v7_persist_page(p_task,p_events,p_old,p_next);
+ update ohcc_v7_stop_queue set scan_revision=scan_revision+1,scan_state=p_state where task_id=p_task and stop_event_id=p_stop;
+end $$;
+create or replace function public.ohcc_v7_count_observed(p_task text,p_cutoff timestamptz)
+returns bigint language sql stable security invoker set search_path=public,pg_temp as $$
+ select count(*) from public.ohcc_v7_events where task_id=p_task and occurred_at<=p_cutoff;
+$$;
+revoke all on function public.ohcc_v7_persist_stop_scan(text,text,jsonb,text,text,integer,jsonb),public.ohcc_v7_count_observed(text,timestamptz) from public,anon,authenticated;
+grant execute on function public.ohcc_v7_persist_stop_scan(text,text,jsonb,text,text,integer,jsonb),public.ohcc_v7_count_observed(text,timestamptz) to service_role;

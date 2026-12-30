@@ -654,8 +654,11 @@
     {
       "id": "K04",
       "requirement": "SHA256, CRC и распаковка",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/controller-6e4a845-acceptance.json: independent actual published TEST ZIP SHA256/CRC32, 45/45 member hashes, successful extraction; negative corruption test PASS. Narrow K04 acceptance only; archive must be regenerated and rechecked for changed source; no phase activation or release approval.",
+        ".ohcc/v7/independent/recovery/owner-recovery-20261230.json: owner independently verified actual published ZIP and re-executed complete manifest, corruption, missing entry/count/hash, symlink and bounded inflate tests; exact changed blob pins and full logs. K04 only; candidate must be checked again after regeneration; no release approval."
+      ]
     },
     {
       "id": "K05",

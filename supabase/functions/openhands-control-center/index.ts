@@ -1,3 +1,4 @@
+import { parseVersionManifest } from "./v7/version-manifest.mjs";
 import {verifyArchive} from "./v7/builds.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
@@ -12,6 +13,7 @@ import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
 import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, includeVerifiedBuild as v7IncludeVerifiedBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
+import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
 // TELEGRAM_WEBHOOK_SECRET, OHCC_GITHUB_READ_TOKEN, OHCC_WRITE_DISABLED,
@@ -413,7 +415,11 @@ async function db(table:string, params:Record<string,string>={}, method="GET", b
     if(r.status===409) throw Error("Операция уже зарегистрирована или требует сверки. Повтор запрещён.");
     throw Error("Хранилище HTTP "+r.status+". Проверьте установку OHCC-5.0-install.sql в проекте Telegram.");
   }
-  return r.status===204?[]:await r.json();
+  if(r.status===204)return [];
+  const text=await r.text();
+  // PostgREST answers a write with `Prefer: return=minimal` by 201 and an empty body.
+  if(!text)return [];
+  try{return JSON.parse(text);}catch{throw Error("Хранилище вернуло некорректный ответ");}
 }
 async function enrichAndRegister(projects:any[]){
  if(!projects.length)return;
@@ -912,13 +918,13 @@ async function telegram(
   return result.result;
 }
 
-async function sendMessage(chatId: string, text: string) {
+async function sendMessage(chatId: string, text: string, buttons?: Record<string, unknown>) {
   // Telegram text limit, do not silently truncate the command report.
   if(text.length>3900){let offset=0;while(offset<text.length){let end=Math.min(offset+3900,text.length);if(end<text.length){const nl=text.lastIndexOf("\n",end);if(nl>offset)end=nl+1;}await sendMessage(chatId,text.slice(offset,end));offset=end;}return;}
   return telegram("sendMessage", {
     chat_id: chatId,
     text: text.slice(0, 4000),
-    reply_markup: {
+    reply_markup: buttons ?? {
       inline_keyboard: [[{
         text: "OpenHands Control Center",
         web_app: { url: APP_URL }
@@ -926,6 +932,65 @@ async function sendMessage(chatId: string, text: string) {
     }
   });
 }
+
+async function sendDocument(chatId: string, name: string, content: string|Uint8Array, caption="") {
+  const form = new FormData();
+  form.append("chat_id", chatId);
+  if (caption) form.append("caption", caption.slice(0, 1000));
+  const type = typeof content === "string" ? "text/markdown" : "application/octet-stream";
+  form.append("document", new Blob([content as BlobPart], {type}), name);
+  const response = await requestWithDeadline("https://api.telegram.org/bot" + BOT_TOKEN + "/sendDocument",
+    {method: "POST", body: form}, "Telegram: sendDocument", false, 20000);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw Error("Telegram API HTTP " + response.status);
+  return result.result;
+}
+
+async function downloadTelegramFile(fileId: string) {
+  const info = await telegram("getFile", {file_id: fileId});
+  const path = String(info?.file_path || "");
+  if (!/^[A-Za-z0-9_./-]{1,200}$/.test(path) || path.includes("..")) throw Error("Некорректный путь файла Telegram");
+  const response = await requestWithDeadline("https://api.telegram.org/file/bot" + BOT_TOKEN + "/" + path, {}, "Telegram: getFile", true, 20000);
+  if (!response.ok) throw Error("Telegram file HTTP " + response.status);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length > 5 * 1024 * 1024) throw Error("Файл больше 5 МБ");
+  return {name: path.split("/").pop() || "file", bytes};
+}
+
+const CHAT_STATE = newChatState();
+const chatError = (error: unknown) => error instanceof TypeError ? "Сетевая ошибка"
+  : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g, "[адрес скрыт]") : "Ошибка";
+const chatIo = {
+  ownerId: OWNER_ID,
+  writeCommands: WRITE_COMMANDS,
+  send: (chatId: string, text: string, buttons?: Record<string, unknown>) => sendMessage(chatId, text, buttons),
+  answer: (id: string, text?: string) => telegram("answerCallbackQuery", text ? {callback_query_id: id, text} : {callback_query_id: id}),
+  projects: async () => {
+    try { const catalog = await execute("projects"); return {ok: true, projects: catalog.projects, catalogError: catalog.catalogError ?? null}; }
+    catch (error) { return {ok: false, projects: [], catalogError: chatError(error)}; }
+  },
+  run: (command: string, id: string) => execute(command, id),
+  reportText: russianReport,
+  report: async (id: string) => {
+    try { return {ok: true, text: russianReport(await structuredReport(id))}; }
+    catch (error) { return {ok: false, error: chatError(error)}; }
+  },
+  preview: async (id: string, command: string) => {
+    try { const preview = await previewQuick(id, command); return {ok: true, alreadyRunning: preview.alreadyRunning ?? false, binding: preview.binding ?? null}; }
+    catch (error) { return {ok: false, error: chatError(error)}; }
+  },
+  launch: async (id: string, payload: {binding: unknown, requestId: string}) => {
+    const result = await quickLaunch({id, command: "continue", approved: true, requestId: payload.requestId, binding: payload.binding});
+    return {ok: true, text: russianReport(result)};
+  },
+  download: (fileId: string) => downloadTelegramFile(fileId),
+  sendFile: (chatId: string, file: {name: string, content: string, caption?: string}) => sendDocument(chatId, file.name, file.content, file.caption ?? ""),
+  sha256: async (bytes: Uint8Array) => {
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as BufferSource));
+    return [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  },
+  uuid: () => crypto.randomUUID()
+};
 
 const GLOBAL_COMMANDS=new Set(["start","help","projects","sync","settings"]);
 async function readiness(p:any,command="continue",approvalId="",knownRaw?:any){
@@ -1275,6 +1340,14 @@ async function v7BindingEvidence(p:any,report:any){
   try{
    const file=await v7Artifact(p,"package.json",tested);
    if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));if(typeof data?.version==="string"&&data.version.trim())artifactVersion=data.version.trim().slice(0,80);}
+   else if(String(p.repository).toLowerCase()==="tctrust24/openhands-control-center"){
+    // Only the Control Center's own dedicated manifest at the exact tested commit.
+    const manifestFile=await v7Artifact(p,".ohcc/version.json",tested);
+    if(manifestFile){
+     const manifest=parseVersionManifest(new TextDecoder().decode(manifestFile.bytes));
+     if(manifest.project.toLowerCase()===String(p.repository).toLowerCase())artifactVersion=manifest.version;
+    }
+   }
   }catch{artifactVersion=null;}
   let qa:any=null;
   if(out.plan){
@@ -1309,6 +1382,11 @@ function v7StopIO(){
  const lookup=(key:any)=>({task_id:"eq."+normalizeId(key.taskId),stop_event_id:"eq."+key.stopId});
  return {
   async checkpoint(id:string){const rows=await db("ohcc_v7_event_cursors",{task_id:"eq."+id,select:"checkpoint"});return rows[0]?.checkpoint??null;},
+  ...(ENV("OHCC_V7_RESUMABLE_SCAN_ENABLED")==="true"?{
+   async loadScan(key:any){const rows=await db("ohcc_v7_stop_queue",{...lookup(key),select:"scan_revision,scan_state"});if(rows.length!==1)throw Error("Очередь сканирования не подтверждена");return {revision:rows[0].scan_revision,state:rows[0].scan_state};},
+   async persistScanPage(key:any,events:any[],old:string|null,next:string,revision:number,state:any){await db("rpc/ohcc_v7_persist_stop_scan",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_events:events,p_old:old,p_next:next,p_revision:revision,p_state:state});},
+   async countObserved(key:any,cutoff:string){return await db("rpc/ohcc_v7_count_observed",{},"POST",{p_task:key.taskId,p_cutoff:cutoff});}
+  }:{}),
   async fetchCloudPage(id:string,cursor:string){
    const data=await openhands("/api/v1/conversation/"+normalizeId(id)+"/events/search",{limit:"50",sort_order:"TIMESTAMP_DESC",...(cursor?{page_id:cursor}:{})});
    return {items:Array.isArray(data)?data:data?.items,next:cursorValue(data?.next_page_id)||""};
@@ -1321,7 +1399,7 @@ function v7StopIO(){
   reportAnswer(e:any){return lastDeveloperMessage([e]);},
   async persistPage(id:string,events:any[],old:string|null,next:string){await db("rpc/ohcc_v7_persist_page",{},"POST",{p_task:id,p_events:events,p_old:old,p_next:next});},
   async findReport(key:any){const rows=await db("ohcc_v7_stop_reports",{...lookup(key),select:"report,delivery"});return rows[0]??null;},
-  async buildReport(n:any,events:any[]){
+  async buildReport(n:any,events:any[],observedCount=events.length){
    const p={id:n.task_id,repository:n.repository,branch:n.branch,execution:n.execution,sandbox:n.sandbox};
    const ordered=[...events].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
    const last=ordered.find(e=>e.text);
@@ -1337,7 +1415,7 @@ function v7StopIO(){
    }catch{/* No source available: report observed facts only. */}
    const evidence=await v7BindingEvidence(p,current);
    const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(p.repository,current?.testedCommit)});
-   return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:events.length,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
+   return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:observedCount,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
@@ -1515,58 +1593,12 @@ Deno.serve(async (req: Request) => {
         return fail("Unauthorized webhook", 401);
       }
 
-      const message = body.message;
-
-      if (
-        !message ||
-        String(message.from?.id) !== OWNER_ID ||
-        message.chat?.type !== "private" || String(message.chat?.id) !== OWNER_ID
-      ) {
-        return json({ ok: true });
-      }
-
-      const chatId = String(message.chat.id);
-      const text = String(message.text || "").trim();
-      const parts = text.split(/\s+/);
-      const command = parts[0]
-        .replace(/^\//, "")
-        .split("@")[0];
-
-      if (command === "start" || command === "help") {
-        await sendMessage(
-          chatId,
-          "OpenHands Control Center\n\n" +
-          "Откройте приложение для управления проектами.\n\n" +
-          Object.entries(COMMANDS)
-            .map(([key, value]) => "/" + key + " — " + value)
-            .join("\n")
-        );
-
-        return json({ ok: true });
-      }
-
-      // Изменяющие операции доступны только из Mini App.
-      if (WRITE_COMMANDS.has(command)) {
-        await sendMessage(
-          chatId,
-          "Для отправки утверждённого поручения откройте Mini App, выберите разработчика и подтвердите команду. STOP-GATE и APPROVED_ONLY обязательны."
-        );
-
-        return json({ ok: true });
-      }
-
       try {
-        const data = await execute(command, parts[1] || "");
-
-        await sendMessage(
-          chatId,
-          russianReport(data)
-        );
+        await v7ChatUpdate(body, chatIo, CHAT_STATE);
       } catch (error) {
-        await sendMessage(
-          chatId,
-          error instanceof TypeError ? "Сетевая ошибка" : error instanceof Error ? error.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]") : "Ошибка"
-        );
+        // Reply with the redacted reason only to the owner chat; never echo provider URLs.
+        const chatId = String(body?.message?.chat?.id ?? body?.callback_query?.message?.chat?.id ?? "");
+        if (chatId === OWNER_ID) await sendMessage(chatId, chatError(error)).catch(() => {});
       }
 
       return json({ ok: true });
@@ -1682,7 +1714,16 @@ Deno.serve(async (req: Request) => {
       if(!Number.isSafeInteger(offset)||offset<0||offset>100000)return fail("Некорректная страница");
       if(body.action==="v7_event_history"){
        const events=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:"51",offset:String(offset)});
-       return json({ok:true,events:events.slice(0,50),next:events.length>50?offset+50:null});
+       // Legacy event rows may contain text produced before structured credential
+       // masking. Keep immutable replay bytes, but never expose those strings to UI.
+       const safeEvents=events.slice(0,50).map((row:any)=>{
+        const payload={...(row.payload??{})};
+        for(const key of ["text","error","kind","source"]){
+         if(typeof payload[key]==="string")payload[key]=redact(payload[key]).text;
+        }
+        return {...row,payload};
+       });
+       return json({ok:true,events:safeEvents,next:events.length>50?offset+50:null});
       }
       const rows=await db("ohcc_v7_stop_reports",{task_id:"eq."+id,select:"stop_event_id,report,delivery,created_at",order:"created_at.desc,stop_event_id.desc",limit:"51",offset:String(offset)});
       const reports=rows.map((row:any)=>({...row,report:{...(row.report??{}),verification:row.report?.verification??legacyVerification()}}));

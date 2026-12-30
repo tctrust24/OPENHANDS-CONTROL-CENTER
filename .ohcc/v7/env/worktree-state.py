@@ -4,13 +4,13 @@ import hashlib, json, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-KEY_PREFIXES = ("supabase/functions/", "supabase/ohcc-", ".ohcc/v7/staging/", ".ohcc/v7/tests/", ".ohcc/v7/env/")
+KEY_PREFIXES = ("supabase/functions/", "supabase/ohcc-", ".ohcc/v7/staging/", ".ohcc/v7/tests/", ".ohcc/v7/env/", ".ohcc/v7/independent/", ".ohcc/v7/baseline/")
 
 def git(*args: str) -> str:
     return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True).stdout.strip()
 
 tracked = [p for p in git("ls-files").splitlines() if p]
-key_files = [p for p in tracked if p == "index.html" or p.startswith(KEY_PREFIXES)]
+key_files = [p for p in tracked if p in ("index.html", ".ohcc/version.json", ".ohcc/v7/VERSION") or p.startswith(KEY_PREFIXES)]
 blobs = {p: git("hash-object", p) for p in key_files}
 fingerprint = hashlib.sha256("\n".join(f"{p}:{blobs[p]}" for p in sorted(blobs)).encode()).hexdigest()
 doc = {

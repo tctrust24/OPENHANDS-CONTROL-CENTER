@@ -1,7 +1,7 @@
 {
   "schema": "ohcc.readonly.verify.v2",
-  "generated": "2026-12-29T17:37:10Z",
-  "base_commit": "fd42981d84e5f7ceb83c325829dbb9caf42754ae",
+  "generated": "2026-12-30T13:43:18Z",
+  "base_commit": "f50083a6d62ae5202aa5f05af74c01a8a8ec3e06",
   "mode": "GET only; no write, no deployment, no production mutation; evidence stores counts, field names, hashes only",
   "runtime": {
     "model": "openhands/deepseek-v4.1-flash",
@@ -11,25 +11,27 @@
   },
   "github": {
     "branches": {
+      "cc7-independent-engineering": "749d4eeada60fa122fd1f4bf7bab25bde1f67085",
+      "cc7-owner-qa": "6612c3253ee3f94b631d4fd80ee7fa48a722c69a",
       "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
       "ohcc-6.0-release-candidate": "8a2c18cf57ce8ad403d3831f23ad154272aed052",
-      "ohcc-v7-controller-audit": "9db26b390d3483305d7aad0a479b32935186c04c",
-      "ohcc-v7-development": "fd42981d84e5f7ceb83c325829dbb9caf42754ae"
+      "ohcc-v7-controller-audit": "60151c2a6d31ea7053b13f6a83faea81788c7c5f",
+      "ohcc-v7-development": "f50083a6d62ae5202aa5f05af74c01a8a8ec3e06"
     },
     "blobs": {
-      "ohcc-v7-development:supabase/functions/openhands-control-center/index.ts": {
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:supabase/functions/openhands-control-center/index.ts": {
         "match": true,
         "status": 200
       },
-      "ohcc-v7-development:.ohcc/v7/baseline/RC18/index.ts": {
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:.ohcc/v7/baseline/RC18/index.ts": {
         "match": true,
         "status": 200
       },
-      "ohcc-v7-development:supabase/ohcc-stop-notifications.sql": {
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:supabase/ohcc-stop-notifications.sql": {
         "match": true,
         "status": 200
       },
-      "ohcc-v7-development:.ohcc/v7/acceptance.json": {
+      "26945ebbd3fdf8064438e75fd4dee570bb48a1dd:.ohcc/v7/acceptance.json": {
         "match": true,
         "status": 200
       },
@@ -45,40 +47,42 @@
   },
   "conversation_pagination": {
     "pages": 3,
-    "items": 28,
+    "items": 23,
     "duplicates": 0,
     "cursors": 2,
     "stuck": false,
     "complete": true,
-    "status": 200
+    "status": 200,
+    "unique_ids": 23
   },
   "event_pagination": {
-    "pages": 22,
-    "items": 2170,
+    "pages": 40,
+    "items": 4000,
     "empty_ids": 0,
     "duplicate_ids": 0,
-    "cursors": 21,
+    "unique_ids": 4000,
+    "cursors": 40,
     "stuck": false,
     "sort_broken": 0,
-    "complete": true,
+    "complete": false,
     "status": 200
   },
   "adapters": {
     "mapped": {
-      "sessions": 28,
+      "sessions": 23,
       "withIdentity": 15,
-      "unresolved": 13,
+      "unresolved": 8,
       "withoutId": 0
     },
     "direct": {
-      "sessionCount": 28,
+      "sessionCount": 23,
       "projectCount": 12,
-      "unresolved": 13,
+      "unresolved": 8,
       "conflictingActive": 0
     },
     "discover": {
       "ok": true,
-      "sessionCount": 28,
+      "sessionCount": 23,
       "projectCount": 12,
       "pagesWalked": 3
     },
@@ -100,12 +104,12 @@
       }
     ],
     "eventsMapped": {
-      "input": 2170,
-      "valid": 2170
+      "input": 4000,
+      "valid": 4000
     },
     "events": {
-      "input": 2170,
-      "accepted": 2170,
+      "input": 4000,
+      "accepted": 4000,
       "conflicts": 0,
       "sortedAscending": true,
       "replayAccepted": 0,
@@ -136,7 +140,7 @@
     },
     {
       "id": "GH-BLOB",
-      "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@ohcc-v7-deve",
+      "check": "pinned blob matches supabase/functions/openhands-control-center/index.ts@26945ebbd3fd",
       "ok": true,
       "detail": {
         "status": 200
@@ -144,7 +148,7 @@
     },
     {
       "id": "GH-BLOB",
-      "check": "pinned blob matches .ohcc/v7/baseline/RC18/index.ts@ohcc-v7-deve",
+      "check": "pinned blob matches .ohcc/v7/baseline/RC18/index.ts@26945ebbd3fd",
       "ok": true,
       "detail": {
         "status": 200
@@ -152,7 +156,7 @@
     },
     {
       "id": "GH-BLOB",
-      "check": "pinned blob matches supabase/ohcc-stop-notifications.sql@ohcc-v7-deve",
+      "check": "pinned blob matches supabase/ohcc-stop-notifications.sql@26945ebbd3fd",
       "ok": true,
       "detail": {
         "status": 200
@@ -160,7 +164,7 @@
     },
     {
       "id": "GH-BLOB",
-      "check": "pinned blob matches .ohcc/v7/acceptance.json@ohcc-v7-deve",
+      "check": "pinned blob matches .ohcc/v7/acceptance.json@26945ebbd3fd",
       "ok": true,
       "detail": {
         "status": 200
@@ -204,7 +208,7 @@
       "ok": true,
       "detail": {
         "pages": 3,
-        "items": 28
+        "items": 23
       }
     },
     {
@@ -242,33 +246,46 @@
       "check": "every event has a non-empty id",
       "ok": true,
       "detail": {
-        "items": 2170,
+        "items": 4000,
         "empty": 0
       }
     },
     {
       "id": "EV-3",
-      "check": "event ids are distinct across pages",
+      "check": "repeated ids across live pages are detected without loss",
       "ok": true,
       "detail": {
-        "duplicates": 0
-      }
-    },
-    {
-      "id": "EV-4",
-      "check": "TIMESTAMP_DESC sort held across pages",
-      "ok": true,
-      "detail": {
-        "violations": 0
+        "items": 4000,
+        "duplicates": 0,
+        "unique": 4000
       }
     },
     {
       "id": "EV-5",
-      "check": "event cursors advanced and were bounded",
+      "check": "event cursors strictly advance and a bounded walk never claims completeness",
       "ok": true,
       "detail": {
-        "cursors": 21,
-        "pages": 22
+        "cursors": 40,
+        "pages": 40,
+        "complete": false,
+        "bound": 40
+      }
+    },
+    {
+      "id": "EV-4",
+      "check": "timestamp drift across live pages is detected and normalised to ascending order",
+      "ok": true,
+      "detail": {
+        "violations": 0,
+        "events": {
+          "input": 4000,
+          "accepted": 4000,
+          "conflicts": 0,
+          "sortedAscending": true,
+          "replayAccepted": 0,
+          "poisonedConflicts": 1,
+          "ok": true
+        }
       }
     },
     {
@@ -277,9 +294,9 @@
       "ok": true,
       "detail": {
         "mapped": {
-          "sessions": 28,
+          "sessions": 23,
           "withIdentity": 15,
-          "unresolved": 13,
+          "unresolved": 8,
           "withoutId": 0
         }
       }
@@ -290,9 +307,9 @@
       "ok": true,
       "detail": {
         "direct": {
-          "sessionCount": 28,
+          "sessionCount": 23,
           "projectCount": 12,
-          "unresolved": 13,
+          "unresolved": 8,
           "conflictingActive": 0
         }
       }
@@ -304,7 +321,7 @@
       "detail": {
         "discover": {
           "ok": true,
-          "sessionCount": 28,
+          "sessionCount": 23,
           "projectCount": 12,
           "pagesWalked": 3
         }
@@ -340,8 +357,8 @@
       "ok": true,
       "detail": {
         "events": {
-          "input": 2170,
-          "accepted": 2170,
+          "input": 4000,
+          "accepted": 4000,
           "conflicts": 0,
           "sortedAscending": true,
           "replayAccepted": 0,

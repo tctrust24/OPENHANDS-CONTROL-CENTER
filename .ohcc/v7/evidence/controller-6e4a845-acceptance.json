@@ -1,0 +1,153 @@
+{
+  "schema": "ohcc.controller.independent-qa.v1",
+  "scope": "CC7 isolated Node tests and real published ZIP integrity; no production writes, cloud calls or new paid resources",
+  "publishedHead": "6e4a8458ef46faa24d478a8282981133b0d9c932",
+  "developerMatrix": {
+    "path": ".ohcc/v7/evidence/env-qa-20261229T213811Z.json",
+    "commit": "697d26a07b6a8753746e7df3f5807813f9be56b7",
+    "steps": 40,
+    "assertions": 546,
+    "failed": 0,
+    "reportedResult": "PASS",
+    "pinnedBlobsVerifiedAtTestedCommit": 103,
+    "matchesPublishedHead": 102,
+    "notIndependentNativeRerun": true,
+    "driftPath": ".ohcc/v7/env/make-test-zip.mjs"
+  },
+  "publishedArchive": {
+    "testedCommit": "944f1a7f771bd30b4d44d66663dca3f751456b20",
+    "criteriaCommit": "94d53aa0a188319f5d9cd6f7655d12bb7aca66f4",
+    "sha256": "faee9de9a5655474a44eac337de9eb5b1943e04c0b0ebaa39ab1d9002a49526a",
+    "crc32": 3614724500,
+    "size": 176460,
+    "files": 45,
+    "pythonZipCrc": "PASS",
+    "memberHashes": "45/45 PASS",
+    "safeExtraction": "PASS",
+    "reportQuality": "FAIL: malformed steps/counters and unbound latest file; fixed in candidate; archive must be regenerated"
+  },
+  "independent": {
+    "runtime": "Node 24.24.0",
+    "suites": 34,
+    "passed": 34,
+    "log": ".ohcc/v7/evidence/controller-6e4a845-node.log",
+    "logSha256": "624e514d70b8f3ee9ab67c772e939514a984609968498e4fce7889887d412ba9",
+    "candidateFiles": [
+      {
+        "path": ".ohcc/v7/env/make-test-zip.mjs",
+        "sha256": "642284d57602f536fb5cfe63152aa922897fc863bb987c190c1bb655c790fd26",
+        "gitBlob": "7aca4e716edceebbd6324d6e2b01e52d5a88c076"
+      },
+      {
+        "path": ".ohcc/v7/env/qa-matrix-summary.mjs",
+        "sha256": "658dd772f91c0c005433b2b6eb50b9afb71303d1a145c042533fc86da6808e55",
+        "gitBlob": "b307aa665228948943de9e36f9d1aed1014dd761"
+      },
+      {
+        "path": ".ohcc/v7/env/qa-runner.sh",
+        "sha256": "b0949701f969ef84572666b83c6ee8f11e1e38f0c57afbe91ff4c086638a5928",
+        "gitBlob": "c138e6f887c5e431c95bda78226fe9fd520128ab"
+      },
+      {
+        "path": ".ohcc/v7/env/worktree-state.py",
+        "sha256": "281887a4c49eb3fa000208035be60d1a8ed34f5d63e42e8e91cd81ac61ac0d54",
+        "gitBlob": "ee020798cede39a0aba63a6fc8ebfcfe34ccb44b"
+      },
+      {
+        "path": ".ohcc/v7/staging/P03-history-rpc.sql",
+        "sha256": "6cb0568b2838d359e77f90e661bca86950d06046191c57afc29697e7d4146ad6",
+        "gitBlob": "d56573b850a7abccfd7ab69fefa6874fa161698a"
+      },
+      {
+        "path": ".ohcc/v7/tests/controller-active-guard.test.mjs",
+        "sha256": "79b0955fbaf26ba06a76fd1bea54048dcf710666ddd7b664421a2c2a6007d5ca",
+        "gitBlob": "b742e6ca3715de49fbb1d363cccdffd6702c3a01"
+      },
+      {
+        "path": ".ohcc/v7/tests/history-secret-projection.test.mjs",
+        "sha256": "47b58eeb5425693092a51e54fc55ee48a936b3518c2f54c1fa9efbf708daac41",
+        "gitBlob": "e9fa3d03d1e453865286e6a05db86b48957a0f46"
+      },
+      {
+        "path": ".ohcc/v7/tests/ohcc-version-fallback.test.mjs",
+        "sha256": "b292f280e95687a8660802302af334e4b854a088e404916d5fe1a0d4c6b22748",
+        "gitBlob": "f9ceec56d84303f621e870695d9d9dd6e7e12143"
+      },
+      {
+        "path": ".ohcc/v7/tests/readiness-phase-browser.test.mjs",
+        "sha256": "fce1cab0349a71f316cf3f00b75e79f71f656a1aca2488b9d5898e94835eb2e0",
+        "gitBlob": "b50dbcf388c4f5cf49c23a65e9615205e3f76657"
+      },
+      {
+        "path": ".ohcc/v7/tests/readiness-phase.test.mjs",
+        "sha256": "347f9474d8a01b312edf211520318b75f5f77a0d395b2b8d9d2f284999e5ccc3",
+        "gitBlob": "449982d8c75798b8a0f400c4e15f3d3cd83dc153"
+      },
+      {
+        "path": ".ohcc/v7/tests/stop-scan-resume.sql",
+        "sha256": "99bbfa79e7316ba737c591bf19a93a4cdf82863f78d558c3de9088302e7cdc33",
+        "gitBlob": "c812b841cedba37557952b612ab18a53d6e2b9b7"
+      },
+      {
+        "path": ".ohcc/v7/tests/stop-scan-resume.test.mjs",
+        "sha256": "6a94902a88610f8c89feadd366b2ae463490b469659dbe1beaedca10c4ad8f61",
+        "gitBlob": "6b132abbea25cbf059c2d4c59bcdc01c25b8d747"
+      },
+      {
+        "path": ".ohcc/v7/tests/zip-matrix-binding.test.mjs",
+        "sha256": "0cc711c9ee0d6d817f8f06712d0ab1b42dd26587d8c6ac90257b6c761b254943",
+        "gitBlob": "0aac496a12e9a2f5014a9f9a3ae0df1fba3b4aec"
+      },
+      {
+        "path": "index.html",
+        "sha256": "a9c91f49dd546bd65ba34ef5b625b9dd29747cbb5402b033d285edb936a9013a",
+        "gitBlob": "9a01fd175ada6c0b913249f593e719f7c0085f0f"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/index.ts",
+        "sha256": "70887933cd6da568478381c0387dd92f6349e6c0b5fc26a4672a05e8dc14ea08",
+        "gitBlob": "44c1e9218ce2a50a6c516ebb8c4fa9ec2f6d9a94"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
+        "sha256": "746a871cf44c30f73ea8d65c92309b2f26ad3a208903a55c411ca4c3862061b2",
+        "gitBlob": "175fd396e2434aeafb1849e75f9ad2a44c3b8654"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/history.mjs",
+        "sha256": "7b6e6e21076f0fbb325e1a1a0c175ec344426435c74effa61d11f694ffd8747c",
+        "gitBlob": "8f8bba454fd419575fc0d95b9db736115f4ad5fe"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
+        "sha256": "c156cb5fca9c611b99f4692a2cc5cc90a06f6ab3b8882b32c20a126971e58cad",
+        "gitBlob": "e972459ae3e81ef6c5f539c6c05165d23c0a1393"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
+        "sha256": "1fac595c5632ab405aee47b4ae996515b3e44d26325a81b422d94dec18425ba3",
+        "gitBlob": "51c7686dcf21c27c78e1b4cfd92c94f8f8c1d462"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
+        "sha256": "bf996325c84a09b33148a97de4df1f2694309f9b615f9dcc727b44fae0fd2073",
+        "gitBlob": "08af35076243085c3d2af69178f1cfbb601eeb4f"
+      }
+    ],
+    "scopeLimitation": "Node Deno shim and synthetic upstreams; native PostgreSQL, Deno and Chromium not rerun here."
+  },
+  "zipGeneratorFixture": {
+    "syntheticOnly": true,
+    "build": "PASS",
+    "verify": "PASS",
+    "boundMatrixDespiteNewerUnrelatedFile": "PASS",
+    "staleInputRejection": "PASS",
+    "logSha256": "a1898ca6cec56c9f38b980fbbc645fd259165c7d8a5a31cc271643bf6ea3b214"
+  },
+  "criterionDecision": {
+    "K04": "PASS: actual published TEST archive independently validated SHA256, CRC32, all hashes and extracted bytes; corruption rejected by builds-criteria test; not overall publication approval",
+    "allOtherOpenCriteria": "UNCHANGED until native/live evidence and independent review",
+    "P05-P09": "NOT ACTIVATED"
+  },
+  "production": "RC18 STOP-GATE; no deployment or token/model changes"
+}

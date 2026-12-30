@@ -1,0 +1,46 @@
+PASS A01 the RC18 baseline is pinned by hash and any change is refused
+PASS A03-local a reservation and a rollback restore real files and real rows
+PASS A07 every active lifecycle state blocks a second launch
+PASS B05 the primary developer is stored per project and never leaks to another
+PASS B06 a priority is accepted only inside 1..100
+PASS C05 the prototype needs an owner approval with evidence and never launches by itself
+PASS F06 the developer cannot accept their own work; only the owner attestation counts
+PASS F07 readiness history keeps the previous value and reports the delta
+PASS F09 a regression turns PASS into FAIL and takes the readiness back
+FAIL J10 GitHub answers for real and an unconfigured Telegram is reported, not faked
+AssertionError [ERR_ASSERTION]: the repository is reachable read-only
+
+401 !== 200
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:204:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:17:9)
+    at async file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:200:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 401,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the repository is reachable read-only
+
+401 !== 200
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:204:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:17:9)
+    at async file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/cc7-gap-criteria.test.mjs:200:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 401,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

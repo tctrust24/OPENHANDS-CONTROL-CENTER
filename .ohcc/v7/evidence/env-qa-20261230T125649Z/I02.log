@@ -1,0 +1,16 @@
+Listening on http://127.0.0.1:8000/
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin
+BLOCKED A02 main is not synchronized with the development branch: main=4d9ba6f0ffd61ad65d713c886ead0cdabbfb0be3 branch=44c1e9218ce2a50a6c516ebb8c4fa9ec2f6d9a94; writing main or deploying is forbidden by the task
+PASS A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is refused
+PASS A04 the launch stays behind one approval gate and a launch without approval is refused over real HTTP
+PROBE no-initData 401 {"ok":false,"error":"Доступ запрещён"}
+PROBE forged 401 {"ok":false,"error":"Доступ запрещён"}
+PASS A05 authorization refusals and the accepted owner session are real HTTP statuses and no token leaves the server
+PASS A07 a repeated RUNNING scan is de-duplicated by the real database function
+[0m[1m[31merror[0m: Uncaught (in promise) AssertionError: the operation table is reachable over real PostgREST
+    assert.ok(persisted.status === 200, 'the operation table is reachable over real PostgREST');
+[0m[31m           ^[0m
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m203[0m:[0m[33m12[0m
+    at async [0m[1m[3mcheck[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m101[0m:[0m[33m3[0m)
+    at async [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m191[0m:[0m[33m3[0m

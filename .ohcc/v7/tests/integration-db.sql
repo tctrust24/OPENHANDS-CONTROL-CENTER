@@ -1,8 +1,8 @@
 \set ON_ERROR_STOP on
 -- ONLY disposable, loopback-only PostgreSQL. Supabase service role fixture.
-create role anon;
-create role authenticated;
-create role service_role bypassrls;
+do $$ begin create role anon; exception when duplicate_object then null; end $$;
+do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
+do $$ begin create role service_role bypassrls; exception when duplicate_object then null; end $$;
 create table public.ohcc_notifications (
  id uuid primary key default gen_random_uuid(), task_id text not null, repository text not null,
  branch text, execution text not null, sandbox text not null, detected_at timestamptz not null default now(),

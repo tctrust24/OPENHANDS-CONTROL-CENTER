@@ -1,0 +1,41 @@
+{
+ "schema": "ohcc.renders.v1",
+ "generatedAt": "2026-12-30T13:57:43.563Z",
+ "renders": [
+  {
+   "name": "mini-app-360.png",
+   "width": 360,
+   "height": 780,
+   "bytes": 36665,
+   "sha256": "04d89a4ecf7621aeee9206ab861e9d96ccfd3c33ddc82586359c185ff400da51"
+  },
+  {
+   "name": "mini-app-768.png",
+   "width": 768,
+   "height": 1024,
+   "bytes": 50074,
+   "sha256": "51908aa91563f4c472e741fc344a163c111ca949bb6ad1bce8e9d09e558bca57"
+  },
+  {
+   "name": "mini-app-1024.png",
+   "width": 1024,
+   "height": 900,
+   "bytes": 50987,
+   "sha256": "18471fcf76c30792b8356c6ceb56afcdc65ae647b7529382bbf94eadb57bb3ab"
+  },
+  {
+   "name": "mini-app-1440.png",
+   "width": 1440,
+   "height": 900,
+   "bytes": 52995,
+   "sha256": "4dc3949b51ea3733d30e7a31e9a52eaaad364f10a92de667198500290cbdb039"
+  },
+  {
+   "name": "mini-app-dark.png",
+   "width": 390,
+   "height": 844,
+   "bytes": 45161,
+   "sha256": "2ce4eae7c2fc9d1d720685eef6eacfe0b0d8113606caacfff4b86e8a09e901c4"
+  }
+ ]
+}

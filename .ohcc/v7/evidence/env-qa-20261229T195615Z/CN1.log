@@ -1,0 +1,16 @@
+Listening on http://127.0.0.1:8000/
+PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC
+PASS E07 native Deno direct panel has full answer and exact parity
+PASS E07 source cap explicit in actual HTTP
+PASS D08 real reviews valid other stage do not invalidate current stage
+PASS F08 real contradictory reviews do not become PASS
+PASS D08 real PostgREST 109 independent review rows
+PASS F08 real PostgREST ceiling fails closed
+OHCC_CONTROLLER_REAL_REST_PASS 7
+PASS Chromium report complete raw text equality
+PASS Chromium report tail and secret redaction
+PASS Chromium report delivery visible
+PASS Chromium mobile no horizontal document overflow
+PASS Chromium no renderer errors or escaped requests
+OHCC_CONTROLLER_BROWSER_PASS 5
+OHCC_CONTROLLER_BROWSER_EXIT=0

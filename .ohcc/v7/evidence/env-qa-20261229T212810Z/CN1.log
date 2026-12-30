@@ -1,0 +1,13 @@
+Listening on http://127.0.0.1:8000/
+AssertionError [ERR_ASSERTION]: {"status":400,"ok":false,"error":"READ_TIMEOUT: Supabase: ohcc_v7_project_preferences — сервис не ответил после повторной проверки. Команда не отправлена."}
+
+false !== true
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/controller/controller-native.mjs:85:126 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

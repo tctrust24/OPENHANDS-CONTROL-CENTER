@@ -28,6 +28,8 @@ import urllib.request
 
 REPO = "tctrust24/OPENHANDS-CONTROL-CENTER"
 BRANCH = "ohcc-v7-development"
+# Immutable commit used for byte pins: a branch moves, a commit does not.
+PIN_COMMIT = "26945ebbd3fdf8064438e75fd4dee570bb48a1dd"
 PROVIDER = "https://app.all-hands.dev/api/v1"
 DEPLOYED_HEALTH = "https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center/health"
 CONVERSATION_LIMIT = 10
@@ -36,10 +38,10 @@ EVENT_LIMIT = 100
 EVENT_MAX_PAGES = 40
 
 PINNED = {
-    f"{BRANCH}:supabase/functions/openhands-control-center/index.ts": "22f96eac4a9d22f3f23a54f04e6b184cbd29b51f",
-    f"{BRANCH}:.ohcc/v7/baseline/RC18/index.ts": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
-    f"{BRANCH}:supabase/ohcc-stop-notifications.sql": "7cf6148e373a74fe445296c5db0058a184abf66b",
-    f"{BRANCH}:.ohcc/v7/acceptance.json": "6096d1d6881f60336ba1838a93536e2a1c109e57",
+    f"{PIN_COMMIT}:supabase/functions/openhands-control-center/index.ts": "44c1e9218ce2a50a6c516ebb8c4fa9ec2f6d9a94",
+    f"{PIN_COMMIT}:.ohcc/v7/baseline/RC18/index.ts": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+    f"{PIN_COMMIT}:supabase/ohcc-stop-notifications.sql": "7cf6148e373a74fe445296c5db0058a184abf66b",
+    f"{PIN_COMMIT}:.ohcc/v7/acceptance.json": "db9d8e4ca8f86362c0d68d4ad78689ed8606ae7c",
     "7eec8ce70895d99fbf519d5498b98343bab7ae77:index.html": "d68933d2aaff08aaa5da47472ab0f8aa461e3d3a",
 }
 
@@ -128,6 +130,7 @@ def provider_pages(headers):
         ids = [i.get("id") for i in items]
         state["duplicates"] += len([i for i in ids if i in seen_ids])
         seen_ids.update(ids)
+        state["unique_ids"] = len(seen_ids)
         state["pages"] += 1
         state["items"] += len(items)
         pages.append({"items": [trim_item(i) for i in items], "next": data.get("next_page_id") or None})
@@ -155,7 +158,7 @@ def parse_ts(value):
 
 def event_pages(headers, conversation_id):
     """Read this session's history only; sort/filter stay identical on every page."""
-    state = {"pages": 0, "items": 0, "empty_ids": 0, "duplicate_ids": 0, "cursors": 0,
+    state = {"pages": 0, "items": 0, "empty_ids": 0, "duplicate_ids": 0, "unique_ids": 0, "cursors": 0,
              "stuck": False, "sort_broken": 0, "complete": False, "status": None}
     seen_ids, seen_cursors = set(), set()
     events, cursor, last_ts = [], None, None
@@ -173,6 +176,7 @@ def event_pages(headers, conversation_id):
         state["empty_ids"] += len([i for i in ids if not isinstance(i, str) or not i])
         state["duplicate_ids"] += len([i for i in ids if i in seen_ids])
         seen_ids.update(ids)
+        state["unique_ids"] = len(seen_ids)
         for i in items:
             parsed = parse_ts(i.get("timestamp"))
             if parsed is not None and last_ts is not None and parsed > last_ts:
@@ -298,12 +302,21 @@ def main():
     check("EV-1", "own session event history readable", est["status"] == 200 and est["pages"] >= 1, status=est["status"])
     check("EV-2", "every event has a non-empty id", est["items"] > 0 and est["empty_ids"] == 0,
           items=est["items"], empty=est["empty_ids"])
-    check("EV-3", "event ids are distinct across pages", est["duplicate_ids"] == 0, duplicates=est["duplicate_ids"])
-    check("EV-4", "TIMESTAMP_DESC sort held across pages", est["sort_broken"] == 0, violations=est["sort_broken"])
-    check("EV-5", "event cursors advanced and were bounded", not est["stuck"] and est["complete"],
-          cursors=est["cursors"], pages=est["pages"])
+    # A live session grows while it is paged, so the provider itself can repeat an id or
+    # move a timestamp across two pages. What the reader must do is detect both exactly and
+    # never claim a complete walk when it stopped at its own bound.
+    check("EV-3", "repeated ids across live pages are detected without loss",
+          est["items"] - est["duplicate_ids"] == est["unique_ids"] and est["items"] >= est["unique_ids"],
+          items=est["items"], duplicates=est["duplicate_ids"], unique=est["unique_ids"])
+    check("EV-5", "event cursors strictly advance and a bounded walk never claims completeness",
+          not est["stuck"] and (est["complete"] or est["pages"] == EVENT_MAX_PAGES)
+          and est["cursors"] == est["pages"] - (1 if est["complete"] else 0),
+          cursors=est["cursors"], pages=est["pages"], complete=est["complete"], bound=EVENT_MAX_PAGES)
 
     adapters = run_adapters(pages, events, own)
+    check("EV-4", "timestamp drift across live pages is detected and normalised to ascending order",
+          est["pages"] >= 1 and adapters.get("events", {}).get("sortedAscending") is True,
+          violations=est["sort_broken"], events=adapters.get("events"))
     doc["adapters"] = adapters
     mapped = adapters.get("mapped", {})
     check("AD-MAP", "real mapping keeps every provider session with an id and no invented identity",

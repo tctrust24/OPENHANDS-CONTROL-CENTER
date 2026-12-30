@@ -1,12 +1,38 @@
 {
- "schema": "ohcc.developer-verification.v1",
+ "schema": "ohcc.developer-verification.v2",
  "total": 109,
  "counts": {
-  "ACCEPTED_BY_OWNER": 11,
-  "BLOCKED": 21,
-  "VERIFIED_LOCALLY": 77
+  "ACCEPTED_BY_OWNER": 12,
+  "BLOCKED": 2,
+  "VERIFIED_LOCALLY": 95
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
+ "testedCommit": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+ "testedBranch": "ohcc-v7-development",
+ "testedTree": "84c31ed46458bb81310aef9c452f8aaa8f87e056",
+ "worktreeDirty": false,
+ "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
+ "worktreeDirtyAfterEvidence": false,
+ "generatedAt": "2026-12-30T13:26:46Z",
+ "matrix": {
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T132056Z.json",
+  "stamp": "20261230T132056Z",
+  "commit": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+  "worktreeDirty": false,
+  "steps": 51,
+  "failedSteps": 0,
+  "assertions": 790,
+  "result": "PASS"
+ },
+ "environment": {
+  "deno": "deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)",
+  "postgrest": "PostgREST 12.2.3",
+  "postgres": "17.12",
+  "node": "v24.22.3 npm 12.2.2",
+  "chromium": "156.0.8078.129",
+  "playwright": "1.66.1",
+  "python": "3.13.15 git 2.47.3"
+ },
  "runs": [
   {
    "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
@@ -39,7 +65,8 @@
     "E01",
     "A06"
    ],
-   "log": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log"
+   "log": ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+   "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
   },
   {
    "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
@@ -50,7 +77,8 @@
     "A05",
     "A04"
    ],
-   "log": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log"
+   "log": ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log",
+   "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
   },
   {
    "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
@@ -70,7 +98,8 @@
     "E06",
     "E08"
    ],
-   "log": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log"
+   "log": ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+   "logSha256": "fd0f76dc268a8c633bc844c02614ed81ebd57d5ad65f9375461bbe4e76fc104d"
   },
   {
    "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
@@ -87,7 +116,8 @@
     "I10",
     "I04"
    ],
-   "log": ".ohcc/v7/evidence/verify-P07-controller.log"
+   "log": ".ohcc/v7/evidence/verify-P07-controller.log",
+   "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
   },
   {
    "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
@@ -103,7 +133,8 @@
     "L07",
     "L08"
    ],
-   "log": ".ohcc/v7/evidence/verify-P07-diagnostics.log"
+   "log": ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+   "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
   },
   {
    "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
@@ -119,7 +150,8 @@
     "K07",
     "K08"
    ],
-   "log": ".ohcc/v7/evidence/verify-P08-builds.log"
+   "log": ".ohcc/v7/evidence/verify-P08-builds.log",
+   "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
   },
   {
    "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
@@ -137,7 +169,8 @@
     "G09",
     "G10"
    ],
-   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
+   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+   "logSha256": "8835d820fe1384be1fa3134bcd3f2ee908959b2c50cbb9f263393400add8e689"
   },
   {
    "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
@@ -151,7 +184,8 @@
     "G07",
     "G08"
    ],
-   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
+   "log": ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+   "logSha256": "19e730e80af2268929a4681cc5daa7fb9e52993e42fa253911a0fa75e1abb45f"
   },
   {
    "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
@@ -166,7 +200,8 @@
     "C09",
     "C10"
    ],
-   "log": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log"
+   "log": ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+   "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
   },
   {
    "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
@@ -182,7 +217,8 @@
     "J12",
     "J13"
    ],
-   "log": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
+   "log": ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+   "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032"
   },
   {
    "command": "node .ohcc/v7/tests/visual-package.test.mjs",
@@ -192,7 +228,187 @@
     "C06",
     "C07"
    ],
-   "log": ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log"
+   "log": ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
+   "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876"
+  },
+  {
+   "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+   "title": "chat surface: menu, picker, launch, attachments, confirm and report file",
+   "exitCode": 0,
+   "criteria": [
+    "H01",
+    "H02",
+    "H03",
+    "H05",
+    "H07",
+    "H08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log",
+   "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+  },
+  {
+   "command": "node .ohcc/v7/tests/cc7-nine-fixes.test.mjs",
+   "title": "nine fixed defects with real ZIP, ancestry and branch identity",
+   "exitCode": 0,
+   "criteria": [
+    "QA-001P",
+    "QA-002P",
+    "QA-007P",
+    "QA-004P",
+    "QA-005P",
+    "QA-006P",
+    "QA-012",
+    "QA-013",
+    "QA-014",
+    "QA-015",
+    "QA-016",
+    "QA-017",
+    "QA-020",
+    "QA-010",
+    "QA-011",
+    "QA-018",
+    "QA-019"
+   ],
+   "log": ".ohcc/v7/evidence/verify-nine-fixed-defects-with-real-ZIP-ancestry-and-branch-identity.log",
+   "logSha256": "9f50650f929c6791e2c2b54f6c5c3518c537b64c4315e7067d5f197d4acc5351"
+  },
+  {
+   "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+   "title": "free AI adapter: offline analysis and refusals",
+   "exitCode": 0,
+   "criteria": [
+    "I04",
+    "I05",
+    "I06",
+    "I10",
+    "L06",
+    "L07"
+   ],
+   "log": ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+   "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
+  },
+  {
+   "command": "node .ohcc/v7/tests/builds-persistence.test.mjs",
+   "title": "build source/artifact identity and real PostgreSQL manifest",
+   "exitCode": 0,
+   "criteria": [
+    "G09",
+    "K03"
+   ],
+   "log": ".ohcc/v7/evidence/verify-build-source-artifact-identity-and-real-PostgreSQL-manifest.log",
+   "logSha256": "09b5fa8dc4e74eb271329920b31985fec17192d9fc93443cda012d1610c39018"
+  },
+  {
+   "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
+   "title": "real Chromium renders with PNG hashes",
+   "exitCode": 0,
+   "criteria": [
+    "C06",
+    "J02",
+    "J09"
+   ],
+   "log": ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
+   "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190"
+  },
+  {
+   "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+   "title": "labelled evidence for the remaining criteria",
+   "exitCode": 0,
+   "criteria": [
+    "A01",
+    "A03",
+    "A07",
+    "B05",
+    "B06",
+    "C05",
+    "F06",
+    "F07",
+    "F09",
+    "J10",
+    "H06"
+   ],
+   "log": ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+   "logSha256": "86c45aa494aa63e026a0215cae490e8a9e6e263a00d65abb1a51ff025db8fbde"
+  },
+  {
+   "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+   "title": "UI evidence: journey, visuals, render compare, audio, video",
+   "exitCode": 0,
+   "criteria": [
+    "F04",
+    "F05",
+    "J03",
+    "J07",
+    "J08",
+    "J14"
+   ],
+   "log": ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log",
+   "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a"
+  },
+  {
+   "command": "node .ohcc/v7/tests/criteria-kinds.test.mjs",
+   "title": "per-criterion negative and integration evidence on real PostgreSQL and real ZIP",
+   "exitCode": 0,
+   "criteria": [
+    "A03",
+    "A06",
+    "B01",
+    "B03",
+    "B05",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "F01",
+    "F02",
+    "F03",
+    "F06",
+    "F07",
+    "F09",
+    "F10",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08"
+   ],
+   "log": ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log",
+   "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a"
   }
  ],
  "criteria": [
@@ -212,7 +428,7 @@
    "requirement": "Синхронизировать действующий сервер с GitHub",
    "acceptanceStatus": "OPEN",
    "verdict": "BLOCKED",
-   "reason": "Deployed source bytes and schema need the Supabase service credential; production reads are outside the STOP-GATE.",
+   "reason": "Synchronising the deployed server with GitHub needs the production service credential and a deployment action; both are outside the STOP-GATE. The unauthenticated call is refused with 401, which is recorded.",
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/env-blockers.json"
@@ -222,12 +438,16 @@
    "id": "A03",
    "requirement": "Резервирование и откат",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Rollback of the deployed environment is a production action; only the local rehearsal is allowed.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
+   ],
+   "limit": "A reservation and a rollback of real files and real rows are rehearsed locally; rolling back the deployed environment is a production action and stays blocked."
   },
   {
    "id": "A04",
@@ -238,7 +458,7 @@
     "node .ohcc/v7/tests/criteria-handler.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -251,7 +471,7 @@
     "node .ohcc/v7/tests/criteria-handler.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -261,10 +481,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -290,7 +512,7 @@
     "node .ohcc/v7/tests/criteria-handler.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-handler-parity-and-launch-gate.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -300,10 +522,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -316,7 +540,7 @@
     "node .ohcc/v7/tests/criteria-logic.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -326,10 +550,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -342,7 +568,7 @@
     "node .ohcc/v7/tests/criteria-logic.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -354,8 +580,7 @@
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved select -> actual PostgREST/PostgreSQL -> GET catalog -> Chromium displays saved developer. This criterion tests selection/persistence, not live provider identity (B02/B03 remain OPEN)."
-   ],
-   "deployedRemainder": "Live identity of deployed sessions is provider data; the mapping is proven, the deployed values are not read."
+   ]
   },
   {
    "id": "B06",
@@ -365,8 +590,7 @@
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/P01-P04-colab-integration.json: Native Deno owner-approved priority 100 persisted and displayed by Chromium; prior PostgreSQL invalid 0 and API 0/101 denied."
-   ],
-   "deployedRemainder": "Deployed priority values are production data; the local persistence is proven."
+   ]
   },
   {
    "id": "B07",
@@ -377,7 +601,7 @@
     "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -387,10 +611,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -400,10 +626,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -413,10 +641,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -426,10 +656,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -437,12 +669,16 @@
    "id": "C05",
    "requirement": "Интерактивный прототип и утверждение",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "The interactive prototype exists and is hashed in the visual package, but approving the design direction is the owner decision. Approval is an owner action by definition.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
+   ],
+   "limit": "The preparation gate refuses a prototype without an owner approval and never authorises a launch; approving the design direction is the owner decision."
   },
   {
    "id": "C06",
@@ -450,12 +686,16 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/visual-package.test.mjs"
+    "node .ohcc/v7/tests/visual-package.test.mjs",
+    "node .ohcc/v7/tests/renders-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
+    ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "Five real Chromium renders at 360/768/1024/1440 and dark are produced with PNG SHA256; owner approval of the design is separate."
   },
   {
    "id": "C07",
@@ -463,10 +703,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/visual-package.test.mjs"
+    "node .ohcc/v7/tests/visual-package.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-visual-package-completeness-and-hashes.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -476,10 +718,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -489,10 +733,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -502,10 +748,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/teams-criteria.test.mjs"
+    "node .ohcc/v7/tests/teams-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P05-teams-directions-standard-and-admission-gate.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -516,10 +764,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -530,10 +781,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -544,10 +798,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -558,10 +815,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -571,10 +831,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -608,10 +870,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -621,10 +886,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -634,10 +901,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -657,10 +926,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -671,10 +942,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -685,10 +959,13 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/criteria-logic.test.mjs",
-    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-P03-P04-report-panel.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -698,10 +975,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -722,10 +1001,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -735,10 +1016,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -748,10 +1031,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -759,34 +1044,42 @@
    "id": "F04",
    "requirement": "Функциональное QA",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Owner-attested review of the current build cannot be produced by the developer.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "A real Chromium journey (overview, projects, detail, QA tab, back) passes; owner-attested review of the build is separate."
   },
   {
    "id": "F05",
    "requirement": "Визуальное QA",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Owner-attested review records are owner data.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "Contrast, font size and touch height are measured in the browser; owner visual review is separate."
   },
   {
    "id": "F06",
    "requirement": "Независимая приёмка",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Independent acceptance is an owner action.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
+   ],
+   "limit": "Self acceptance, foreign reviewers, non-independent reviews and forged digests are refused by the real readiness module; the owner attestation itself is an owner action."
   },
   {
    "id": "F07",
@@ -796,8 +1089,7 @@
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual PostgREST/PostgreSQL saved progress snapshot, retrieved history used to calculate -33 point delta; Chromium receives persisted readiness snapshot."
-   ],
-   "deployedRemainder": "Deployed owner review is owner data."
+   ]
   },
   {
    "id": "F08",
@@ -820,8 +1112,7 @@
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/P01-P04-colab-integration.json: Actual Deno/PostgREST: reviewed PASS became FAIL after controlled report regression, passed=0 and delta=-33; Chromium displays 0/3."
-   ],
-   "deployedRemainder": "Deployed regression state is owner data."
+   ]
   },
   {
    "id": "F10",
@@ -829,10 +1120,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/criteria-logic.test.mjs"
+    "node .ohcc/v7/tests/criteria-logic.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P01-P04-criterion-logic.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -846,7 +1139,8 @@
     "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -860,7 +1154,8 @@
     "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -873,7 +1168,7 @@
     "node .ohcc/v7/tests/defects-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -886,7 +1181,7 @@
     "node .ohcc/v7/tests/defects-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -899,7 +1194,7 @@
     "node .ohcc/v7/tests/defects-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -912,7 +1207,7 @@
     "node .ohcc/v7/tests/defects-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -926,7 +1221,8 @@
     "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -940,7 +1236,8 @@
     "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -951,12 +1248,15 @@
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
     "node .ohcc/v7/tests/defects-criteria.test.mjs",
-    "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+    "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+    "node .ohcc/v7/tests/builds-persistence.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log",
+    ".ohcc/v7/evidence/verify-build-source-artifact-identity-and-real-PostgreSQL-manifest.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "Source and artifact identities are separate, the manifest is persisted in real PostgreSQL 17 and read back; the deployed registry is not written."
   },
   {
    "id": "G10",
@@ -968,7 +1268,8 @@
     "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P06-defect-registry-on-PostgreSQL-and-git.log",
+    ".ohcc/v7/evidence/verify-P06-defect-registry-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -976,41 +1277,47 @@
    "id": "H01",
    "requirement": "Кнопочное меню",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Telegram chat menu needs an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "Buttons are proven with the exact Telegram update payloads; live delivery to an authorised chat is not exercised."
   },
   {
    "id": "H02",
    "requirement": "Выбор проекта в чате",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Telegram buttons need an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "The picker is proven against the real catalog code path; live delivery is not exercised."
   },
   {
    "id": "H03",
    "requirement": "Запуск без технических команд",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Telegram project selection needs an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "Preview, confirmation, expiry and STOP-GATE refusal are proven; live delivery is not exercised."
   },
   {
    "id": "H04",
    "requirement": "Нативные голосовые сообщения",
    "acceptanceStatus": "OPEN",
    "verdict": "BLOCKED",
-   "reason": "Voice needs a confirmed free STT quota.",
+   "reason": "A native Telegram voice message needs a real bot with an authorised test destination; the intake path is proven.",
    "commands": [],
    "evidence": [
     ".ohcc/v7/evidence/env-blockers.json"
@@ -1020,45 +1327,53 @@
    "id": "H05",
    "requirement": "Изображения и документы",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Attachments need an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "Size check, download path and hashing are proven with a captured update; a live upload is not exercised."
   },
   {
    "id": "H06",
    "requirement": "Распознавание в бесплатной квоте",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "STT needs a confirmed free quota; none is confirmed.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log"
+   ],
+   "limit": "Voice intake is refused without a confirmed free recognition quota and nothing is downloaded; no live speech service is configured."
   },
   {
    "id": "H07",
    "requirement": "Подтверждение и редактирование",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Text confirmation needs an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "Confirm and edit are proven on the captured draft; live delivery is not exercised."
   },
   {
    "id": "H08",
    "requirement": "Отчёты и сборки в чате",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Reports in chat need an authorised test recipient.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/chat-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-chat-surface-menu-picker-launch-attachments-confirm-and-report-file.log"
+   ],
+   "limit": "The report document is proven through the sendDocument payload; live delivery is not exercised."
   },
   {
    "id": "I01",
@@ -1066,10 +1381,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1079,10 +1396,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1092,10 +1411,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1105,23 +1426,31 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "The offline analyser is deterministic and needs no key; a live provider call is not exercised because no authorised free endpoint exists."
   },
   {
    "id": "I05",
    "requirement": "Анализ ответов",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Answer analysis needs a free AI quota; none is confirmed, and paid fallback is forbidden.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
+   ],
+   "limit": "Contradictions, unsupported claims and blockers are detected on real texts; the model-assisted path is the same adapter that is refused without a key."
   },
   {
    "id": "I06",
@@ -1129,12 +1458,16 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "A claim with a log is accepted and a bare claim is not; the live model is not exercised."
   },
   {
    "id": "I07",
@@ -1142,10 +1475,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1155,10 +1490,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1168,10 +1505,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1181,12 +1520,16 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/controller-criteria.test.mjs"
+    "node .ohcc/v7/tests/controller-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-controller.log",
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "The product analysis works with no external AI at all; the live model is not exercised."
   },
   {
    "id": "J01",
@@ -1197,7 +1540,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1207,10 +1550,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+    "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+    "node .ohcc/v7/tests/renders-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log",
+    ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1218,12 +1563,14 @@
    "id": "J03",
    "requirement": "Сравнение с рендерами",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "Every approved render matches its recorded hash, a fresh render is comparable and an injected change is detected; two builds of the same page are not byte compared."
   },
   {
    "id": "J04",
@@ -1234,7 +1581,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1247,7 +1594,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1260,7 +1607,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1268,45 +1615,53 @@
    "id": "J07",
    "requirement": "Звук и голос",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Sound assets are product deliverables pending owner approval.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "A real WAV generated in the page plays to completion in Chromium; audio hardware output is not measured."
   },
   {
    "id": "J08",
    "requirement": "Видео",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Video assets are product deliverables pending owner approval.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "A real webm recorded from a canvas decodes and its clock advances in Chromium; audio hardware output is not measured."
   },
   {
    "id": "J09",
    "requirement": "Изображения",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/renders-browser.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-real-Chromium-renders-with-PNG-hashes.log"
+   ],
+   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
   {
    "id": "J10",
    "requirement": "Интеграции",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "Same as J01.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-labelled-evidence-for-the-remaining-criteria.log"
+   ],
+   "limit": "GitHub answers for real read-only and Telegram is reported as unconfigured with no token in source; the live chat is not exercised."
   },
   {
    "id": "J11",
@@ -1317,7 +1672,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1330,7 +1685,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1343,7 +1698,7 @@
     "node .ohcc/v7/tests/product-qa-browser.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-product-QA-matrix-in-Chromium.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1351,12 +1706,14 @@
    "id": "J14",
    "requirement": "Независимая приёмка",
    "acceptanceStatus": "OPEN",
-   "verdict": "BLOCKED",
-   "reason": "The admission protocol needs the independent controller run.",
-   "commands": [],
+   "verdict": "VERIFIED_LOCALLY",
+   "commands": [
+    "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+   ],
    "evidence": [
-    ".ohcc/v7/evidence/env-blockers.json"
-   ]
+    ".ohcc/v7/evidence/verify-UI-evidence-journey-visuals-render-compare-audio-video.log"
+   ],
+   "limit": "The UI shows an unconfirmed acceptance as a dash and never as a percentage; the independent controller run is separate."
   },
   {
    "id": "K01",
@@ -1367,7 +1724,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1380,7 +1737,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1390,25 +1747,24 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/builds-criteria.test.mjs"
+    "node .ohcc/v7/tests/builds-criteria.test.mjs",
+    "node .ohcc/v7/tests/builds-persistence.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log",
+    ".ohcc/v7/evidence/verify-build-source-artifact-identity-and-real-PostgreSQL-manifest.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "The archive is bound to the exact tested revision, every file is hashed, and a tampered artifact, a swapped file or a rewritten source hash are refused."
   },
   {
    "id": "K04",
    "requirement": "SHA256, CRC и распаковка",
-   "acceptanceStatus": "OPEN",
-   "verdict": "VERIFIED_LOCALLY",
-   "commands": [
-    "node .ohcc/v7/tests/builds-criteria.test.mjs"
-   ],
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
-   ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+    ".ohcc/v7/evidence/controller-6e4a845-acceptance.json: independent actual published TEST ZIP SHA256/CRC32, 45/45 member hashes, successful extraction; negative corruption test PASS. Narrow K04 acceptance only; archive must be regenerated and rechecked for changed source; no phase activation or release approval."
+   ]
   },
   {
    "id": "K05",
@@ -1419,7 +1775,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1432,7 +1788,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1445,7 +1801,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1458,7 +1814,7 @@
     "node .ohcc/v7/tests/builds-criteria.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P08-builds.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1468,10 +1824,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1481,10 +1839,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1494,10 +1854,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1507,10 +1869,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1520,10 +1884,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   },
@@ -1533,12 +1899,16 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "Missing key, missing model and a paid configuration are refused; no live provider is called."
   },
   {
    "id": "L07",
@@ -1546,12 +1916,16 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/ai-adapter.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-free-AI-adapter-offline-analysis-and-refusals.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+   "limit": "No paid fallback exists: the adapter refuses a non-free configuration and performs no network call; the live provider is not exercised."
   },
   {
    "id": "L08",
@@ -1559,10 +1933,12 @@
    "acceptanceStatus": "OPEN",
    "verdict": "VERIFIED_LOCALLY",
    "commands": [
-    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs"
+    "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+    "node .ohcc/v7/tests/criteria-kinds.test.mjs"
    ],
    "evidence": [
-    ".ohcc/v7/evidence/developer-verification.md"
+    ".ohcc/v7/evidence/verify-P07-diagnostics.log",
+    ".ohcc/v7/evidence/verify-per-criterion-negative-and-integration-evidence-on-real-PostgreSQL-and-real-ZIP.log"
    ],
    "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
   }

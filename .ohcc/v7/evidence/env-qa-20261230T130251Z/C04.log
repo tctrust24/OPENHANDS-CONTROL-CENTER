@@ -1,0 +1,9 @@
+PASS bounded first scan commits only eight 50-event pages
+PASS failure resumes from committed cursor without resetting to page one
+PASS failed transaction advances neither events nor cursor
+PASS 3000-event history completes beyond former 2500 cap
+PASS finished scan never sends twice
+PASS repeated provider cursor fails closed
+PASS foreign event rejected
+PASS foreign persisted scan rejected
+{"cases":8}

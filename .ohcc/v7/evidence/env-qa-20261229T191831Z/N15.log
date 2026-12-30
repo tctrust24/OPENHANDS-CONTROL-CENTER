@@ -1,0 +1,36 @@
+PASS G01 one shared defect section groups every project without mixing them
+PASS G02 each project keeps its own registry, newest first
+PASS G03 numbers are unique and monotonic per project
+PASS G04 the GitHub document is byte stable and survives a real git commit
+PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised
+PASS G06 a voice defect cannot exist without its attachment
+PASS G07 a selected defect is handed to the existing developer and nobody else
+PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /DEFECT_VERSION_UNVERIFIED/. Input:
+
+'Error: DEFECT_BUILD_ANCESTRY_UNVERIFIED'
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:124:12
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:13:47)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:119:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: Error: DEFECT_BUILD_ANCESTRY_UNVERIFIED
+      at fail (file:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/v7/defects.mjs:7:30)
+      at includeInBuild (file:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/v7/defects.mjs:85:67)
+      at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:124:25
+      at getActual (node:assert:611:5)
+      at strict.throws (node:assert:759:24)
+      at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:124:12
+      at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:13:47)
+      at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:119:9,
+  expected: /DEFECT_VERSION_UNVERIFIED/,
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -8,7 +8,8 @@ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePa
 const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 const errors=[],unexpected=[],writes=[];
 const repo='tctrust24/Test',key=repo.toLowerCase(),id='a'.repeat(32),archive='b'.repeat(32);
-const sessions=[{id,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED'},{id:archive,repository:repo,branch:'old',execution:'ARCHIVED',sandbox:'ARCHIVED',archived:true}];
+const peer='c'.repeat(32);
+const sessions=[{id,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',model:'model-a'},{id:peer,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',model:'model-b'},{id:archive,repository:repo,branch:'old',execution:'ARCHIVED',sandbox:'ARCHIVED',archived:true}];
 let saved=null;
 page.on('pageerror',e=>errors.push(e.message));
 page.on('dialog',d=>d.accept());
@@ -46,6 +47,8 @@ try{
  check('archived option visible but disabled',await primary.locator('option[value="'+archive+'"]').isDisabled());
  check('default primary unselected',await primary.inputValue()==='');
  check('100 priority choices',await priority.locator('option').count()===100);
+ check('model conflict shown to the owner',await dialog.getByText('Разные модели в проекте: требуется сверка владельцем').count()===1);
+ check('both models listed',await dialog.getByText('Модель: model-a, model-b',{exact:false}).count()>=1);
  await primary.selectOption(id);await priority.selectOption('100');
  await dialog.getByRole('button',{name:'Сохранить выбор'}).click();
  await page.getByText('Выбор сохранён. Поручение не отправлено.').waitFor();

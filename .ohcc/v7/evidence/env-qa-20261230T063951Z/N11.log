@@ -1,0 +1,6 @@
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A08 every legacy request keeps its status and shape on the candidate
+PASS A05 authorisation contract is unchanged and no credential literal is embedded
+PASS A04 launch stays a single owner-approved path and no new write route appeared
+{"criteria":3,"ids":["A08","A05","A04"]}

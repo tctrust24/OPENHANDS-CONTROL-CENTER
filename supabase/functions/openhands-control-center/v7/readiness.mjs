@@ -3,7 +3,7 @@ const sha=x=>typeof x==="string"&&/^[a-f0-9]{40}$/.test(x);
 const digest=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const kinds=["function","functional","visual","independent","release"];
 export function validatePlan(plan){
- if(!Array.isArray(plan)||!plan.length||plan.length>2000||plan.some(x=>!x||typeof x.id!=="string"||!/^[a-zA-Z0-9_-]{1,80}$/.test(x.id)||typeof x.stage!=="string"||!x.stage.trim()||x.stage.length>160||!kinds.includes(x.kind))||new Set(plan.map(x=>x.id)).size!==plan.length)throw Error("Некорректный план");
+ if(!Array.isArray(plan)||!plan.length||plan.length>2000||plan.some(x=>!x||typeof x.id!=="string"||!/^[a-zA-Z0-9_-]{1,80}$/.test(x.id)||typeof x.stage!=="string"||!x.stage.trim()||x.stage.length>160||!kinds.includes(x.kind)||(x.phase!==undefined&&(typeof x.phase!=="string"||!x.phase.trim()||x.phase.length>160)))||new Set(plan.map(x=>x.id)).size!==plan.length)throw Error("Некорректный план");
  return plan;
 }
 /** @param {{planApproved:boolean,planHash:string,owner:string,reviews:Array<{id:string,commit:string,planHash:string,digest:string,path:string,reviewer:string,independent:boolean,status:string}>}|null} [authority] */
@@ -11,7 +11,7 @@ export function readiness(plan,evidence,head,previous=null,authority=null){
  validatePlan(plan);
  if(!sha(head)||!Array.isArray(evidence))throw Error("Версия или доказательства не подтверждены");
  const approved=!!authority&&digest(authority.planHash)&&authority.planApproved===true&&typeof authority.owner==="string"&&authority.owner.trim().length>0;
- const groups=Object.create(null),stages=Object.create(null),rows=[];
+ const groups=Object.create(null),stages=Object.create(null),phases=new Map(),rows=[];
  for(const item of plan){
   const matches=evidence.filter(e=>e?.id===item.id&&e.commit===head);
   const e=matches.length===1?matches[0]:null;
@@ -23,14 +23,20 @@ export function readiness(plan,evidence,head,previous=null,authority=null){
   // Any FAIL claim for this commit wins, including the case of several evidence rows
   // where no single row could be chosen; otherwise the state stays OPEN.
   const state=pass?"PASS":matches.some(r=>r.status==="FAIL")||reviews.some(r=>r.status==="FAIL")?"FAIL":"OPEN";
-  rows.push({id:item.id,state,claimed:e?.status??null});
+  const phase=item.phase??null;
+  rows.push({id:item.id,phase,stage:item.stage,kind:item.kind,state,claimed:e?.status??null});
+  const group=phases.get(phase)??{phase,total:0,pass:0,fail:0,open:0,stages:new Map()};
+  phases.set(phase,group);
+  const stage=group.stages.get(item.stage)??{stage:item.stage,total:0,pass:0,fail:0,open:0};
+  group.stages.set(item.stage,stage);
+  for(const g of [group,stage]){g.total++;g[state==="PASS"?"pass":state==="FAIL"?"fail":"open"]++;}
   for(const [map,key] of [[groups,item.kind],[stages,item.stage]]){const g=map[key]??={total:0,pass:0,fail:0};g.total++;if(pass)g.pass++;if(state==="FAIL")g.fail++;}
  }
  const passed=rows.filter(x=>x.state==="PASS").length;
  const visualIds=plan.filter(x=>x.kind==="visual").map(x=>x.id);
  const visual={tracked:visualIds.length>0,ids:visualIds,passed:0,missing:[],unverified:[]};
  for(const id of visualIds){const row=rows.find(r=>r.id===id);if(!row||row.claimed===null)visual.missing.push(id);else if(row.state!=="PASS")visual.unverified.push(id);else visual.passed++;}
- const signature=JSON.stringify(plan.map(x=>[x.id,x.stage,x.kind]).sort((a,b)=>a[0].localeCompare(b[0])));
+ const signature=JSON.stringify(plan.map(x=>x.phase===undefined?[x.id,x.stage,x.kind]:[x.id,x.stage,x.kind,x.phase]).sort((a,b)=>a[0].localeCompare(b[0])));
  const planHash=approved?authority.planHash:null;
  const percent=approved?Math.floor(passed*100/plan.length):null;
  // F05/F10 prerequisites: publication is a separate state, default deny, and visual or
@@ -48,5 +54,7 @@ export function readiness(plan,evidence,head,previous=null,authority=null){
   else if(visual.tracked&&visual.unverified.length)reasons.push({code:"VISUAL_EVIDENCE_UNVERIFIED",ids:visual.unverified.slice(0,50)});
   return{state:reasons.length?"BLOCKED":"READY",reasons};
  })();
- return {head,signature,planHash,planApproved:approved,groups,stages,rows,passed,total:plan.length,percent,delta:approved&&previous?.planHash===planHash&&previous.signature===signature&&Number.isInteger(previous.percent)?percent-previous.percent:null,visual,publication,publicationReady:publication.state==="READY"};
+ const phaseGroups=[...phases.values()].map(g=>({...g,stages:[...g.stages.values()]}));
+ const counts={pass:passed,fail:rows.filter(r=>r.state==="FAIL").length,open:rows.filter(r=>r.state==="OPEN").length};
+ return {head,signature,planHash,planApproved:approved,groups,stages,phaseGroups,counts,rows,passed,total:plan.length,percent,delta:approved&&previous?.planHash===planHash&&previous.signature===signature&&Number.isInteger(previous.percent)?percent-previous.percent:null,visual,publication,publicationReady:publication.state==="READY"};
 }

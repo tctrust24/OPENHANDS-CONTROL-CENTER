@@ -1,0 +1,9 @@
+PASS L01 every failure lands in one bounded redacted journal entry
+PASS L02 model authorisation failures are separated from owner authorisation
+PASS L03 quota and resource limits are classified and never invented
+PASS L04 connection health distinguishes failure from an unchecked connection
+PASS L05 cost is not observable without a confirmed API and is never zero-filled
+PASS L06 the analyzer stays closed until a free quota is confirmed
+PASS L07 a single confirmed profile is required and any fallback is refused
+PASS L08 every diagnostic code carries one Russian recommendation
+{"criteria":8,"ids":["L01","L02","L03","L04","L05","L06","L07","L08"]}

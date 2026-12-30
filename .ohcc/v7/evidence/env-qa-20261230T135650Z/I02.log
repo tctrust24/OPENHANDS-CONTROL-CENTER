@@ -1,0 +1,14 @@
+Listening on http://127.0.0.1:8000/
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin
+[0m[1m[31merror[0m: Uncaught (in promise) AssertionError: the tested local file is byte-identical to the blob GitHub holds on the branch
++ actual - expected
+
++ '70887933cd6da568478381c0387dd92f6349e6c0b5fc26a4672a05e8dc14ea08'
+- '8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079'
+
+    assert.equal(sha256(branchBytes), sha256(local), 'the tested local file is byte-identical to the blob GitHub holds on the branch');
+[0m[31m           ^[0m
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m134[0m:[0m[33m12[0m
+    at async [0m[1m[3mcheck[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m101[0m:[0m[33m3[0m)
+    at async [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m125[0m:[0m[33m3[0m
