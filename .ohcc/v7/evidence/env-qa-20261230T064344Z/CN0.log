@@ -1,0 +1,3 @@
+NOTICE:  database "ohcc_ctrl" does not exist, skipping
+psql:.ohcc/v7/tests/isolated-sql.sql:61: NOTICE:  PASS P02 P03 P04 schema/regression fixture
+PASS isolated controller database ready
