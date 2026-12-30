@@ -1,0 +1,72 @@
+{
+  "schema": "ohcc.s18.publish.v1",
+  "generated": "2026-12-30T22:17:39Z",
+  "branch": "cc7-88",
+  "head": "82ffd7ba912e99db2b0f49aa41ced3f446458a02",
+  "base": "18f587002f5557132f697ca9afe44983e89f7cfa",
+  "ownerHead": "b9c4db2c3a89359ae297ca8b0251dc79dd91f396",
+  "ownerMatrix": {
+    "checked": "2026-12-30",
+    "PASS": 21,
+    "OPEN": 88,
+    "total": 109,
+    "note": "git show b9c4db2:.ohcc/v7/acceptance.json equals the working copy: 21 PASS / 88 OPEN. Acceptance statuses were not modified."
+  },
+  "matrix": {
+    "steps": 61,
+    "failed": 0,
+    "blocked": 1,
+    "assertions": 887,
+    "evidence": ".ohcc/v7/evidence/env-qa-20261230T210327Z.json",
+    "blockedStep": "I02 real GitHub integration (exit 77 BLOCKED: no write credential, production writes forbidden)"
+  },
+  "newSteps": [
+    {
+      "id": "N33",
+      "criteria": [
+        "E07"
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "N34",
+      "criteria": [
+        "G04",
+        "G06"
+      ],
+      "assertions": 4
+    }
+  ],
+  "testZip": {
+    "path": "dist/ohcc-test.zip",
+    "testedCommit": "3a1ecfe6a516cd4ff928f22632033ee3020c47fa",
+    "files": 47,
+    "bytes": 206433,
+    "sha256": "d6ac79aa30df1b8ae9d0f1eeb422cf33e7309cfa7d1080b143f6803d298f986f",
+    "crc32": 3504038736,
+    "sourceSha256": "203fbfe0317ba1a5ed45f60d25ae4aa728106152811f1f21ac8432fba829c460"
+  },
+  "githubPush": {
+    "attempted": true,
+    "result": "BLOCKED",
+    "commands": [
+      "git push origin cc7-88",
+      "git push https://x-access-token:$GITHUB_TOKEN@github.com/tctrust24/OPENHANDS-CONTROL-CENTER.git cc7-88:cc7-88",
+      "git push https://x-access-token:$OH_GIT_CREDENTIAL_ACCESS_TOKEN_GITHUB@github.com/... cc7-88:cc7-88",
+      "curl -H 'Authorization: Bearer $OH_GIT_CREDENTIAL_ACCESS_TOKEN_GITHUB' https://api.github.com/user"
+    ],
+    "errors": [
+      "Password for 'https://ghu_...@github.com': (interactive prompt, token in origin URL is stale)",
+      "GITHUB_TOKEN is empty in this sandbox (${#GITHUB_TOKEN}=0)",
+      "Invalid username or token for OH_GIT_CREDENTIAL_ACCESS_TOKEN_GITHUB",
+      "api.github.com/user -> 401 Bad credentials"
+    ],
+    "readOnlyStillWorks": "anonymous clone/fetch of the public repository works; no write credential exists"
+  },
+  "localPublication": {
+    "developmentBranch": "ohcc-v7-development -> 3a1ecfe (fast-forward of origin/ohcc-v7-development eef37e1)",
+    "note": "local development branch now holds S18; the remote push is the only blocked step"
+  },
+  "cost": "0 (local sandbox only; no paid service, no new environment, model and keys unchanged)",
+  "mainUntouched": true
+}
