@@ -6,14 +6,23 @@ export const STATES = ["OPEN", "ASSIGNED", "FIXED", "VERIFIED", "IN_BUILD", "CLO
 
 const fail = code => { throw Error(code); };
 
-/** G03: one counter per project, monotonic and gap free. */
+/** G03: one counter per project, monotonic and gap free; five digits stay readable after 9999. */
 export function nextNumber(defects, projectId) {
   const used = defects.filter(d => d.projectId === projectId).map(d => Number(d.number) || 0);
-  return String((used.length ? Math.max(...used) : 0) + 1).padStart(4, "0");
+  return formatNumber((used.length ? Math.max(...used) : 0) + 1);
 }
 
+export function formatNumber(value) {
+  const number = Number(value);
+  if (!Number.isSafeInteger(number) || number < 1) fail("DEFECT_NUMBER_INVALID");
+  return String(number).padStart(4, "0");
+}
+
+/** G03: the same order for the registry, the panel and the export, also beyond 9999. */
+export const byNumberDesc = (a, b) => (Number(b.number) || 0) - (Number(a.number) || 0);
+
 /** G01/G02/G05/G06: a defect always belongs to one project and keeps its attachments. */
-export function createDefect({projectId, repository, title, description = "", severity, kind = "TEXT", attachments = [], reporter, defects = [], at} = {}) {
+export function createDefect({projectId, repository, title, description = "", severity, kind = "TEXT", attachments = [], reporter, defects = [], number, at} = {}) {
   if (!projectId) fail("DEFECT_PROJECT_REQUIRED");
   if (!/^[\w.-]+\/[\w.-]+$/.test(String(repository ?? ""))) fail("DEFECT_REPOSITORY_INVALID");
   const text = String(title ?? "").trim();
@@ -25,10 +34,11 @@ export function createDefect({projectId, repository, title, description = "", se
     if (!item?.name || !(item.size > 0) || !/^[a-f0-9]{64}$/.test(String(item.sha256 ?? ""))) fail("DEFECT_ATTACHMENT_INVALID");
   }
   if (kind === "VOICE" && !attachments.length) fail("DEFECT_VOICE_TRANSCRIPT_REQUIRED");
-  const number = nextNumber(defects, projectId);
+  const assigned = number === undefined ? nextNumber(defects, projectId) : formatNumber(number);
+  if (defects.some(d => d.projectId === projectId && d.number === assigned)) fail("DEFECT_NUMBER_TAKEN");
   const stamp = at ?? null;
   return {
-    id: projectId + "#" + number, projectId, repository, number, title: text,
+    id: projectId + "#" + assigned, projectId, repository, number: assigned, title: text,
     description: String(description).slice(0, 4000), severity, kind,
     attachments: attachments.map(item => ({name: safeName(item.name), size: item.size, sha256: item.sha256})),
     reporter, state: "OPEN", developer: null, fixCommit: null, qaEvidence: null,
@@ -38,8 +48,9 @@ export function createDefect({projectId, repository, title, description = "", se
 
 const safeName = name => String(name).replace(/[^\w.\-]/g, "_").slice(0, 120);
 
-function move(defect, state, extra = {}, at) {
-  return {...defect, ...extra, state, history: [...defect.history, {state, at: at ?? null, by: extra.by ?? null}]};
+function move(defect, state, extra = {}, at, reason = null) {
+  return {...defect, ...extra, state,
+    history: [...defect.history, {state, at: at ?? null, by: extra.by ?? null, reason: reason ? String(reason).slice(0, 500) : null}]};
 }
 
 /** G07: hand a defect to the developer that already works on the project. */
@@ -91,22 +102,58 @@ export function includeInBuild(defect, {buildSha, version, at, ancestryVerified 
   return move(defect, "IN_BUILD", {build: {buildSha, version}}, at);
 }
 
-/** G10: closing is explicit and reversible with a reason. */
-export function closeDefect(defect, {at} = {}) {
+/** G10: closing is explicit and keeps its reason in the history. */
+export function closeDefect(defect, {reason, at} = {}) {
   if (defect.state !== "IN_BUILD") fail("DEFECT_STATE_INVALID:" + defect.state);
-  return move(defect, "CLOSED", {}, at);
+  const text = String(reason ?? "").trim();
+  if (!text) fail("DEFECT_CLOSE_REASON_REQUIRED");
+  if (text.length > 500) fail("DEFECT_CLOSE_REASON_TOO_LONG");
+  return move(defect, "CLOSED", {closeReason: text, closedAt: at ?? null}, at, text);
 }
 
+/** G10: reopening is explicit, needs a reason and keeps it in the history. */
 export function reopenDefect(defect, {reason, at} = {}) {
-  if (!reason) fail("DEFECT_REOPEN_REASON_REQUIRED");
+  if (!String(reason ?? "").trim()) fail("DEFECT_REOPEN_REASON_REQUIRED");
   if (!["CLOSED", "IN_BUILD", "VERIFIED"].includes(defect.state)) fail("DEFECT_STATE_INVALID:" + defect.state);
-  return move(defect, "REOPENED", {reopenedReason: String(reason).slice(0, 500), build: null}, at);
+  const text = String(reason).trim();
+  if (text.length > 500) fail("DEFECT_REOPEN_REASON_TOO_LONG");
+  return move(defect, "REOPENED", {reopenedReason: text, reopenedAt: at ?? null, build: null}, at, text);
 }
 
 /** G02: the registry of one project, newest first. */
 export function projectRegistry(defects, projectId) {
-  return defects.filter(d => d.projectId === projectId)
-    .sort((a, b) => Number(b.number) - Number(a.number));
+  return defects.filter(d => d.projectId === projectId).sort(byNumberDesc);
+}
+
+/** G02: everything one registry page shows, derived from the same rows as the list. */
+export function registryPage(defects, projectId) {
+  const rows = projectRegistry(defects, projectId);
+  const count = state => rows.filter(d => d.state === state).length;
+  const reasons = rows.flatMap(d => d.history.filter(h => h.reason).map(h => ({number: d.number, state: h.state, reason: h.reason, at: h.at})));
+  return {
+    projectId, total: rows.length, open: rows.filter(d => d.state !== "CLOSED").length,
+    byState: Object.fromEntries(STATES.map(state => [state, count(state)])),
+    newest: rows[0]?.number ?? null,
+    closings: reasons.filter(r => r.state === "CLOSED").length,
+    reopenings: reasons.filter(r => r.state === "REOPENED").length,
+    reasons: reasons.slice(0, 50),
+    rows,
+  };
+}
+
+/** G01/G02: one summary row per project for the shared section. */
+export function registrySummary(defects) {
+  const byProject = new Map();
+  for (const d of defects) {
+    if (!byProject.has(d.projectId)) byProject.set(d.projectId, []);
+    byProject.get(d.projectId).push(d);
+  }
+  return [...byProject].map(([projectId, rows]) => ({
+    projectId, repository: rows[0].repository, total: rows.length,
+    open: rows.filter(r => r.state !== "CLOSED").length,
+    newest: projectRegistry(rows, projectId)[0]?.number ?? null,
+    lastChange: rows.map(r => r.history.at(-1)?.at).filter(Boolean).sort().at(-1) ?? null,
+  })).sort((a, b) => a.projectId.localeCompare(b.projectId));
 }
 
 /** G01: the shared section groups every project without mixing them. */

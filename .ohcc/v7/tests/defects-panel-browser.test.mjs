@@ -34,6 +34,10 @@ await page.route('**/*', async r => {
     const body = r.request().postDataJSON();
     let result;
     if (body.action === 'list') result = {ok: true, projects: [project, other, secondSession]};
+    else if (body.action === 'v7_defects' && body.op === 'summary') result = {ok: true, projects: [
+      {projectId: 'tctrust24/Other', repository: 'tctrust24/Other', total: 1, open: 0, newest: '0001', lastChange: '2026-12-29T10:01:00Z'},
+      {projectId: 'tctrust24/Test', repository: 'tctrust24/Test', total: 3, open: 2, newest: '0003', lastChange: '2026-12-29T10:02:00Z'},
+    ]};
     else if (body.action === 'v7_defects' && body.op === 'build_preview') {buildCalls.push(body); result = denyPreview ? {ok: false, error: 'Архив не подтверждён'} : {ok: true, build: proof};}
     else if (body.action === 'v7_defects' && body.op === 'build') {buildCalls.push(body); result = {ok: true};}
     else if (body.action === 'v7_defects') result = {ok: true, defects: body.projectKey === 'tctrust24/Other' ? otherDefects : testDefects};
@@ -49,36 +53,42 @@ try {
   await page.goto('http://ohcc.test/?v7preview=1');
   await page.getByText('Синхронизировано с OpenHands').waitFor();
   await page.locator('[data-page=defects]').click();
-  await page.getByText('Всего дефектов').waitFor();
+  await page.getByText('Реестров проектов').waitFor();
+  await page.getByText('tctrust24/Other').waitFor();
+  const shared = await page.locator('body').innerText();
+  check('G01', 'one shared section offers every project and keeps registries apart', /tctrust24\/Test/.test(shared) && /tctrust24\/Other/.test(shared) && /Реестров проектов/.test(shared) && /Открытых дефектов/.test(shared));
+
+  await page.locator('button.project', {hasText: 'tctrust24/Test'}).click();
   await page.getByText('Кнопка не отвечает').waitFor();
   const test = await page.locator('body').innerText();
-  check('G01', 'one shared section offers every project and keeps registries apart', /tctrust24\/Test/.test(test) && /tctrust24\/Other/.test(test) && /Всего дефектов/.test(test) && /Открытых/.test(test));
-  check('G02', 'the project registry shows its own defects newest first with numbers', /0002 · Кнопка не отвечает/.test(test) && /0001 · Опечатка в отчёте/.test(test) && test.indexOf('0002') < test.indexOf('0001') && /Значимый/.test(test) && /Передан/.test(test));
+  check('G02', 'the project registry shows its own defects newest first with numbers', /0003 · Проверенный дефект/.test(test) && /0002 · Кнопка не отвечает/.test(test) && /0001 · Опечатка в отчёте/.test(test) && test.indexOf('0002') < test.indexOf('0001') && /Значимый/.test(test) && /Передан/.test(test));
 
-  await page.selectOption('select[aria-label="Проект реестра дефектов"]', 'tctrust24/Other');
+  await page.getByRole('button', {name: '‹ Все реестры'}).click();
+  await page.locator('button.project', {hasText: 'tctrust24/Other'}).click();
   await page.getByText('Закрытый дефект').waitFor();
   const otherText = await page.locator('body').innerText();
-  check('G02b', 'switching the project switches the registry', /0001 · Закрытый дефект/.test(otherText) && !/Кнопка не отвечает/.test(otherText) && /Закрыт/.test(otherText));
+  check('G02b', 'opening another project opens another registry', /0001 · Закрытый дефект/.test(otherText) && !/Кнопка не отвечает/.test(otherText) && /Закрыт/.test(otherText));
 
   await page.locator('button.project', {hasText: 'Закрытый дефект'}).click();
-  await page.getByText('История').waitFor();
+  await page.getByRole('heading', {name: 'История'}).waitFor();
   const closed = await page.locator('#modal').innerText();
   const reopenInput = await page.locator('#modal input[aria-label="Причина повторного открытия"]').count();
   check('G10', 'the dialog shows the whole closing history and offers a reopen with a reason', /Открыт/.test(closed) && /В сборке/.test(closed) && /Закрыт/.test(closed) && reopenInput === 1 && /Открыть снова/.test(closed));
   check('G09', 'a closed defect shows the build it was included in', /7\.0\.0/.test(closed) && /dddddddddddd/.test(closed));
   await page.locator('#modal button', {hasText: 'Закрыть'}).click();
 
-  await page.selectOption('select[aria-label="Проект реестра дефектов"]', 'tctrust24/Test');
+  await page.getByRole('button', {name: '‹ Все реестры'}).click();
+  await page.locator('button.project', {hasText: 'tctrust24/Test'}).click();
   await page.getByText('Кнопка не отвечает').waitFor();
   await page.locator('button.project', {hasText: 'Кнопка не отвечает'}).click();
-  await page.getByText('История').waitFor();
+  await page.getByRole('heading', {name: 'История'}).waitFor();
   const open = await page.locator('#modal').innerText();
   check('G07', 'a defect is handed to the named developer, not to a new one', /Разработчик: owner-777/.test(open) && /файлов: 1/.test(test));
   check('G08', 'an assigned defect offers no build inclusion before QA', !/Включить в сборку/.test(open) && !/Закрыть дефект/.test(open));
   await page.locator('#modal button', {hasText: 'Закрыть'}).click();
 
   await page.locator('button.project', {hasText: 'Опечатка в отчёте'}).click();
-  await page.getByText('История').waitFor();
+  await page.getByRole('heading', {name: 'История'}).waitFor();
   const fresh = await page.locator('#modal').innerText();
   const developerInput = await page.locator('#modal input[aria-label="Исполнитель"]').count();
   check('G07b', 'an open defect is assigned through the existing developer field', developerInput === 1 && /Передать разработчику/.test(fresh) && /Разработчик: не назначен/.test(fresh));

@@ -872,3 +872,6 @@ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
   assert.equal(psql('select version from version_probe where id = 1', dbName), '7.0.0');
   rmSync(dir, {recursive: true, force: true});
 });
+
+// The suite owns its database; leaving it behind would block the cluster-wide role reset.
+psql(`drop database if exists ${dbName} with (force)`, 'postgres');

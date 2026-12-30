@@ -36,6 +36,7 @@ TESTS = [
     ("node .ohcc/v7/tests/builds-criteria.test.mjs", "P08 builds"),
     ("node .ohcc/v7/tests/defects-criteria.test.mjs", "P06 defect registry on PostgreSQL and git"),
     ("node .ohcc/v7/tests/defects-panel-browser.test.mjs", "P06 defect registry in Chromium"),
+    ("node .ohcc/v7/tests/defects-registry-browser.test.mjs", "P06 per-project registry pages and reopening reasons in Chromium"),
     ("node .ohcc/v7/tests/teams-criteria.test.mjs", "P05 teams, directions, standard and admission gate"),
     ("node .ohcc/v7/tests/product-qa-browser.test.mjs", "product QA matrix in Chromium"),
     ("node .ohcc/v7/tests/visual-package.test.mjs", "visual package completeness and hashes"),

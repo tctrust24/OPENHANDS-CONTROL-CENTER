@@ -43,3 +43,35 @@ alter table ohcc_v7_defects add constraint ohcc_v7_defects_verified_build check 
     and case when payload->'build'->>'files' ~ '^[0-9]{1,5}$' then (payload->'build'->>'files')::numeric between 1 and 10000 else false end
   ),false)
 ) not valid;
+
+-- G03: the number is handed out by the database, so two simultaneous defects can never
+-- share one and the counter survives a restart. Five digits are kept as they are.
+create table if not exists ohcc_v7_defect_counters (
+  project_id text    primary key,
+  last       integer not null default 0 check (last >= 0)
+);
+
+create or replace function ohcc_v7_next_defect_number(p_project text) returns text
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare n integer;
+begin
+  if p_project is null or p_project = '' then raise exception 'DEFECT_PROJECT_REQUIRED'; end if;
+  insert into ohcc_v7_defect_counters(project_id, last) values (p_project, 1)
+  on conflict (project_id) do update set last = ohcc_v7_defect_counters.last + 1
+  returning last into n;
+  return case when n < 1000 then lpad(n::text, 4, '0') else n::text end;
+end $$;
+
+-- Existing rows keep their numbers; the counter starts above them.
+insert into ohcc_v7_defect_counters(project_id, last)
+select project_id, max(number::bigint)::integer from ohcc_v7_defects group by project_id
+on conflict (project_id) do update set last = greatest(ohcc_v7_defect_counters.last, excluded.last);
+
+revoke all on function ohcc_v7_next_defect_number(text) from public;
+-- The API role may not exist on a bare database; the grants follow the role when it does.
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant execute on function ohcc_v7_next_defect_number(text) to service_role';
+    execute 'grant all on ohcc_v7_defect_counters to service_role';
+  end if;
+end $$;

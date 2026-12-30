@@ -74,6 +74,8 @@ try {
 
   const dead = await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => !b.dataset.page && typeof b.onclick !== 'function').length);
   await page.locator('[data-page=defects]').click();
+  await page.getByText('Реестров проектов').waitFor();
+  await page.locator('button.project').first().click();
   await page.getByText('Новый дефект').waitFor();
   await page.getByText('Новый дефект').click();
   await page.getByText('Номер присвоит реестр проекта').waitFor();

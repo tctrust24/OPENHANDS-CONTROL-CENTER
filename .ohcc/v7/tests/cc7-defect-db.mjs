@@ -137,6 +137,7 @@ await psql('grant usage on schema public to service_role');
 await psql('grant all on ohcc_v7_defects to service_role');
 await psql("notify pgrst, 'reload schema'");
 await psql('delete from ohcc_v7_defects');
+await psql('delete from ohcc_v7_defect_counters');
 
 try {
 // The suite owns its PostgREST instance: a shared one can point at another database and answer
@@ -253,7 +254,9 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
   await check('G10', 'closing and reopening keep every state in the stored history', async () => {
     const reopenedNoReason = await call('v7_defects', {projectKey: repo, number: '0001', op: 'reopen'});
     assert.equal(reopenedNoReason.status, 400);
-    const closed = await call('v7_defects', {projectKey: repo, number: '0001', op: 'close'});
+    assert.equal((await call('v7_defects', {projectKey: repo, number: '0001', op: 'close'})).status,400);
+    assert.equal((await call('v7_defects', {projectKey: repo, number: '0001', op: 'close',reason:'   '})).status,400);
+    const closed = await call('v7_defects', {projectKey: repo, number: '0001', op: 'close',reason:'Сборка проверена'});
     assert.equal(closed.status, 200, JSON.stringify(closed));
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'CLOSED');
     const reopened = await call('v7_defects', {projectKey: repo, number: '0001', op: 'reopen', reason: 'Дефект вернулся'});
@@ -265,6 +268,59 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     assert.equal(await psql("select payload->>'build' from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), '');
   });
 
+  await check('G03-concurrency', 'twenty-four simultaneous defects get twenty-four different numbers', async () => {
+    const concurrentRepo = 'tctrust24/Concurrent';
+    const calls = Array.from({length: 24}, (_, i) => call('v7_defects', {projectKey: concurrentRepo, op: 'create', title: 'Параллельный дефект ' + i, severity: 'MINOR', kind: 'TEXT', reporter: 'owner'}));
+    const answers = await Promise.all(calls);
+    const numbers = answers.map(a => a.defect?.number).filter(Boolean).sort();
+    assert.equal(answers.filter(a => a.status === 200).length, 24, 'every simultaneous defect is accepted: ' + JSON.stringify(answers.map(a => a.status)));
+    assert.equal(new Set(numbers).size, 24, 'no number is handed out twice: ' + numbers.join(','));
+    assert.deepEqual(numbers, Array.from({length: 24}, (_, i) => String(i + 1).padStart(4, '0')));
+    assert.equal(await psql("select count(*) from ohcc_v7_defects where project_id='" + concurrentRepo + "'"), '24');
+    assert.equal(await psql("select count(distinct number) from ohcc_v7_defects where project_id='" + concurrentRepo + "'"), '24');
+  });
+
+  await check('G03-big', 'numbering passes 9999 without collisions and the registry keeps numeric order', async () => {
+    const bigRepo = 'tctrust24/Big';
+    await psql("insert into ohcc_v7_defect_counters(project_id,last) values ('" + bigRepo + "',9998) on conflict (project_id) do update set last=9998");
+    const made = [];
+    for (const title of ['Девять тысяч девятьсот девяносто девять', 'Десять тысяч', 'Десять тысяч один']) {
+      const answer = await call('v7_defects', {projectKey: bigRepo, op: 'create', title, severity: 'MINOR', kind: 'TEXT', reporter: 'owner'});
+      assert.equal(answer.status, 200, JSON.stringify(answer));
+      made.push(answer.defect.number);
+    }
+    assert.deepEqual(made, ['9999', '10000', '10001']);
+    assert.equal(await psql("select last from ohcc_v7_defect_counters where project_id='" + bigRepo + "'"), '10001');
+    assert.equal(await psql("select ohcc_v7_next_defect_number('" + bigRepo + "')"), '10002', 'direct SQL return beyond 9999 is numeric, not a fallback');
+    assert.equal(await psql("select count(distinct number) from ohcc_v7_defects where project_id='" + bigRepo + "'"), '3');
+    const listed = await call('v7_defects', {projectKey: bigRepo, op: 'list'});
+    assert.deepEqual(listed.defects.map(d => d.number), ['10001', '10000', '9999'], 'the registry is ordered by number, not by text');
+  });
+
+  await check('G10-reasons', 'closing and reopening store their own reasons in the database history', async () => {
+    const reasonsRepo = 'tctrust24/Reasons';
+    const created = await call('v7_defects', {projectKey: reasonsRepo, op: 'create', title: 'Дефект с историей', severity: 'MAJOR', kind: 'TEXT', reporter: 'owner'});
+    assert.equal(created.status, 200, JSON.stringify(created));
+    const number = created.defect.number;
+    await call('v7_defects', {projectKey: reasonsRepo, number, op: 'assign', developer: 'owner-777'});
+    await call('v7_defects', {projectKey: reasonsRepo, number, op: 'fix', commit: fixCommit});
+    await call('v7_defects', {projectKey: reasonsRepo, number, op: 'verify', result: 'PASS', evidence: 'qa.log'});
+    const built = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'build', ...buildRequest});
+    assert.equal(built.status, 200, JSON.stringify(built));
+    const closed = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'close', reason: 'Сборка принята владельцем'});
+    assert.equal(closed.status, 200, JSON.stringify(closed));
+    assert.equal(closed.defect.closeReason, 'Сборка принята владельцем');
+    const reopened = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'reopen', reason: 'Дефект снова виден на проде'});
+    assert.equal(reopened.status, 200, JSON.stringify(reopened));
+    assert.equal(reopened.defect.reopenedReason, 'Дефект снова виден на проде');
+    assert.equal(await psql("select payload->'history'->-2->>'reason' from ohcc_v7_defects where project_id='" + reasonsRepo + "' and number='" + number + "'"), 'Сборка принята владельцем');
+    assert.equal(await psql("select payload->'history'->-1->>'reason' from ohcc_v7_defects where project_id='" + reasonsRepo + "' and number='" + number + "'"), 'Дефект снова виден на проде');
+    assert.equal(await psql("select payload->'history'->-2->>'state' from ohcc_v7_defects where project_id='" + reasonsRepo + "' and number='" + number + "'"), 'CLOSED');
+    assert.equal(await psql("select payload->'history'->-1->>'state' from ohcc_v7_defects where project_id='" + reasonsRepo + "' and number='" + number + "'"), 'REOPENED');
+    const empty = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'reopen'});
+    assert.equal(empty.status, 400, 'a reopening without a reason is refused');
+  });
+
   await check('G09-db-guard', 'the database itself refuses a row whose state disagrees with its payload', async () => {
     let refused = false;
     try {
@@ -273,16 +329,17 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
       refused = /ohcc_v7_defects_state_matches_payload|violates check constraint/i.test(String(error.stderr || error.message));
     }
     assert.equal(refused, true, 'the constraint is installed and enforced by PostgreSQL');
-    assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9999'"), '0');
+    assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9999' and project_id='" + repo + "'"), '0');
     let missingProof=false;try{await psql(`insert into ohcc_v7_defects(project_id,number,payload,state) values ('${repo}','9998','{"state":"IN_BUILD"}'::jsonb,'IN_BUILD')`)}catch(error){missingProof=/ohcc_v7_defects_verified_build|violates check constraint/i.test(String(error.stderr||error.message))}
     assert.equal(missingProof,true);
-    assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9998'"),'0');
+    assert.equal(await psql("select count(*) from ohcc_v7_defects where number='9998' and project_id='" + repo + "'"),'0');
   });
 } finally {
   if (restPid) try { Deno.kill(restPid, 'SIGTERM'); } catch { /* already gone */ }
   rmSync(dir, {recursive: true, force: true});
   await psql('delete from ohcc_v7_defects');
+  await psql('delete from ohcc_v7_defect_counters');
 }
 
-console.log(JSON.stringify({ids: ['G02', 'G03', 'G05', 'G07', 'G08', 'G09', 'G10', 'G09-db-guard'], checks: count}));
+console.log(JSON.stringify({ids: ['G02', 'G03', 'G05', 'G07', 'G08', 'G09', 'G10', 'G03-concurrency', 'G03-big', 'G10-reasons', 'G09-db-guard'], checks: count}));
 Deno.exit(0);

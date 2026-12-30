@@ -7,6 +7,7 @@ import {join, dirname} from 'node:path';
 import {
   createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect,
   reopenDefect, projectRegistry, sharedRegistry, exportForGitHub, nextNumber, SEVERITIES,
+  registryPage, registrySummary, formatNumber,
 } from '../../../supabase/functions/openhands-control-center/v7/defects.mjs';
 
 const ids = [];
@@ -132,7 +133,9 @@ try {
   await check('G10', 'closing and reopening keep the whole history with reasons', () => {
     const {fixed} = lifecycle();
     const built = includeInBuild(verifyDefect(fixed, {result: 'PASS', evidence: 'log'}), {buildSha: 'b'.repeat(40), version: '7.0.0', ancestryVerified: true});
-    const closed = closeDefect(built);
+    assert.throws(() => closeDefect(built), /DEFECT_CLOSE_REASON_REQUIRED/);
+    assert.throws(() => closeDefect(built, {reason: "   "}), /DEFECT_CLOSE_REASON_REQUIRED/);
+    const closed = closeDefect(built,{reason: "Принято владельцем"});
     assert.equal(closed.state, 'CLOSED');
     assert.throws(() => reopenDefect(closed, {}), /DEFECT_REOPEN_REASON_REQUIRED/);
     const reopened = reopenDefect(closed, {reason: 'Дефект вернулся'});
@@ -140,6 +143,55 @@ try {
     assert.deepEqual(reopened.history.map(h => h.state), ['OPEN', 'ASSIGNED', 'FIXED', 'VERIFIED', 'IN_BUILD', 'CLOSED', 'REOPENED']);
     assert.equal(reopened.reopenedReason, 'Дефект вернулся');
     assert.equal(SEVERITIES.includes('MAJOR'), true);
+  });
+
+  await check('G02-pages', 'every project gets its own registry page with its own counts and history reasons', () => {
+    const first = createDefect({projectId: 'task-1', repository: repo, title: 'Первый дефект', severity: 'MAJOR', reporter: 'owner', at: '2026-12-29T10:00:00Z'});
+    const second = createDefect({projectId: 'task-1', repository: repo, title: 'Второй дефект', severity: 'MINOR', reporter: 'owner', defects: [first], at: '2026-12-29T10:01:00Z'});
+    const other = createDefect({projectId: 'task-2', repository: 'other/repo', title: 'Чужой дефект', severity: 'MINOR', reporter: 'owner'});
+    const closed = closeDefect(includeInBuild(verifyDefect(markFixed(assignDefect(second, {developer: 'owner-777'}), {commit: 'c'.repeat(40)}), {result: 'PASS', evidence: 'qa.log'}), {buildSha: 'b'.repeat(40), version: '7.0.0', ancestryVerified: true}), {reason: 'Проверено владельцем'});
+    const rows = [first, closed, other];
+    const page = registryPage(rows, 'task-1');
+    assert.equal(page.total, 2, 'the page only counts its own project');
+    assert.equal(page.open, 1);
+    assert.equal(page.newest, '0002');
+    assert.equal(page.byState.CLOSED, 1);
+    assert.equal(page.closings, 1);
+    assert.equal(page.reasons[0].reason, 'Проверено владельцем');
+    const summary = registrySummary(rows);
+    assert.deepEqual(summary.map(r => r.projectId), ['task-1', 'task-2'], 'the shared section lists every registry');
+    assert.equal(summary[0].total, 2);
+    assert.equal(summary[1].newest, '0001');
+  });
+
+  await check('G03-big', 'numbering stays unique and readable after 9999 and refuses a taken number', () => {
+    assert.equal(formatNumber(9999), '9999');
+    assert.equal(formatNumber(10000), '10000', 'five digits are not truncated');
+    assert.equal(formatNumber(100001), '100001');
+    let rows = [];
+    for (const n of [9998, 9999, 10000]) {
+      rows.push(createDefect({projectId: 'task-big', repository: repo, title: 'Дефект ' + n, severity: 'MINOR', reporter: 'owner', defects: rows, number: n}));
+    }
+    assert.deepEqual(rows.map(d => d.number), ['9998', '9999', '10000']);
+    assert.equal(nextNumber(rows, 'task-big'), '10001');
+    assert.deepEqual(projectRegistry(rows, 'task-big').map(d => d.number), ['10000', '9999', '9998'], 'the order is numeric, not lexicographic');
+    assert.throws(() => createDefect({projectId: 'task-big', repository: repo, title: 'Дубль', severity: 'MINOR', reporter: 'owner', defects: rows, number: 9999}), /DEFECT_NUMBER_TAKEN/);
+    assert.throws(() => formatNumber(0), /DEFECT_NUMBER_INVALID/);
+  });
+
+  await check('G10-reasons', 'closing and reopening each keep their own reason in the stored history', () => {
+    const {fixed} = lifecycle();
+    const built = includeInBuild(verifyDefect(fixed, {result: 'PASS', evidence: 'log'}), {buildSha: 'b'.repeat(40), version: '7.0.0', ancestryVerified: true});
+    const closed = closeDefect(built, {reason: 'Сборка принята', at: '2026-12-29T11:00:00Z'});
+    assert.equal(closed.closeReason, 'Сборка принята');
+    assert.deepEqual(closed.history.at(-1), {state: 'CLOSED', at: '2026-12-29T11:00:00Z', by: null, reason: 'Сборка принята'});
+    const reopened = reopenDefect(closed, {reason: 'Вернулся на проде', at: '2026-12-29T12:00:00Z'});
+    assert.equal(reopened.history.at(-1).state, 'REOPENED');
+    assert.equal(reopened.history.at(-1).reason, 'Вернулся на проде');
+    assert.equal(reopened.reopenedAt, '2026-12-29T12:00:00Z');
+    assert.equal(reopened.build, null, 'a reopened defect is no longer in a build');
+    assert.equal(reopened.history.filter(h => h.state === 'CLOSED')[0].reason, 'Сборка принята', 'the earlier closing reason survives');
+    assert.throws(() => closeDefect(reopened, {reason: 'x'}), /DEFECT_STATE_INVALID/);
   });
 
   await check('G11', 'the shipped install script survives real PostgreSQL 17 with a unique number and a state check', () => {

@@ -1,0 +1,31 @@
+Visible Colab result (transcribed, not original raw terminal file):
+TESTED SOURCE 1ee90b510aa7424c4cec95980f01066f4fa5cbd1
+19e3a286178678bae66da412f167b1184d3bf79a
+c73fc3b5fd1d400e6c5f04e58ceb222ab0ae7c94
+b3d2364690712c544eac32880f4f98fa7f31c0dd
+Node v24.24.0, Deno 2.9.10, PostgreSQL 16.16, PostgREST 12.2.3 archive SHA256 OK
+DENO_CHECK_EXIT=0
+PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler
+PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC
+PASS E07 native Deno direct panel has full answer and exact parity
+PASS E07 source cap explicit in actual HTTP
+PASS I10 native Deno analysis runs without external AI and never changes readiness
+PASS D08 real reviews valid other stage do not invalidate current stage
+PASS F08 real contradictory reviews do not become PASS
+PASS D08 real PostgREST 109 independent review rows
+PASS F08 real PostgREST ceiling fails closed
+OHCC_CONTROLLER_REAL_REST_PASS 8
+PASS Chromium report complete raw text equality
+PASS Chromium report tail and secret redaction
+PASS Chromium report delivery visible
+PASS Chromium mobile no horizontal document overflow
+PASS Chromium no renderer errors or escaped requests
+OHCC_CONTROLLER_BROWSER_PASS 5
+OHCC_CONTROLLER_BROWSER_EXIT=0
+NATIVE_CONTROLLER_EXIT=0
+PASS I10-history the stored offline analysis is rendered without altering reported readiness
+BROWSER_REPORT_EXIT=1
+locator strict mode violation: getByText('Локальный анализ ответа', { exact: true }) resolved to 2 elements; hidden history dialog and visible report.
+MONITOR_EXIT=0
+AI_OFFLINE_EXIT=0
+CC7_OWNER_NATIVE_FINISHED tested=1ee90b510aa7424c4cec95980f01066f4fa5cbd1 typecheck=0 native=0 browser=1 monitor=0 offline=0

@@ -80,11 +80,24 @@ start_rest() { # database
   # A stale PostgREST (for example from an interrupted run) keeps port 3000 and would
   # serve the wrong database: wait until the port is really free before starting.
   for _ in $(seq 1 40); do curl -fsS --max-time 1 http://127.0.0.1:3000/ >/dev/null 2>&1 || break; sleep 0.25; done
+  if curl -fsS --max-time 1 http://127.0.0.1:3000/ >/dev/null 2>&1; then
+    echo "[qa] port 3000 is still held by another process; refusing to test against an unknown database" >&2
+    return 1
+  fi
   PGRST_DB_URI="postgresql://openhands@127.0.0.1:$PGPORT/$db" PGRST_DB_SCHEMAS=public \
   PGRST_DB_ANON_ROLE=service_role PGRST_SERVER_HOST=127.0.0.1 PGRST_SERVER_PORT=3000 \
     "$PREFIX/bin/postgrest" >"$LOG_DIR/postgrest-$db.log" 2>&1 &
   REST_PID=$!
-  for _ in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null 2>&1 && return 0; sleep 0.5; done
+  # A second instance cannot bind and exits at once; the health check below would then be
+  # answered by the stale server, so the child must be alive for the port to be trusted.
+  for _ in $(seq 1 40); do
+    if ! kill -0 "$REST_PID" 2>/dev/null; then
+      echo "[qa] postgrest for $db exited before serving; see $LOG_DIR/postgrest-$db.log" >&2
+      return 1
+    fi
+    curl -fsS http://127.0.0.1:3000/ >/dev/null 2>&1 && return 0
+    sleep 0.5
+  done
   return 1
 }
 
@@ -116,8 +129,9 @@ SH
 
 cat >"$TMP_ROOT/db.sh" <<'SH'
 set -e
-# Roles are cluster-global: clear previous QA databases and roles so the fixture starts pristine.
-for db in ohcc_int ohcc_ctrl ohcc_rollback ohcc_restore_test; do dropdb --if-exists --force "$db"; done
+# Roles are cluster-global: clear every leftover QA database (any ohcc_* name) and role so the
+# fixture starts pristine; a single stray database would otherwise block DROP ROLE.
+for db in $(psql -Atc "select datname from pg_database where datname like 'ohcc!_%' escape '!'"); do dropdb --if-exists --force "$db"; done
 psql -q -d postgres -c 'DROP ROLE IF EXISTS anon; DROP ROLE IF EXISTS authenticated; DROP ROLE IF EXISTS service_role;'
 createdb ohcc_int
 out=$(psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/isolated-sql.sql 2>&1)
@@ -237,15 +251,17 @@ step B03 "Chromium readiness phases and task filters" node .ohcc/v7/tests/readin
 step PANEL1 "Chromium report panel shows the message field table (12)" node .ohcc/v7/tests/criteria-panel-browser.test.mjs
 step N15 "defect registry on real PostgreSQL 17 and real git (11)" node .ohcc/v7/tests/defects-criteria.test.mjs
 step N16 "defect registry in Chromium: shared section, per project numbers, history" node .ohcc/v7/tests/defects-panel-browser.test.mjs
+step N31 "per-project registry pages and reopening reasons in Chromium (9)" node .ohcc/v7/tests/defects-registry-browser.test.mjs
 step N17 "four teams, 38 directions, GitHub standard and admission gate (7)" node .ohcc/v7/tests/teams-criteria.test.mjs
 step N18 "product QA matrix in real Chromium: functional, visual, navigation, buttons, security, widths (8)" node .ohcc/v7/tests/product-qa-browser.test.mjs
 step N19 "independent engineering suites: gates, engineering, integration, native readiness" bash -c 'set -e; for t in .ohcc/v7/independent/gates.test.mjs .ohcc/v7/independent/engineering.test.mjs .ohcc/v7/independent/integration.test.mjs supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs; do echo "RUN $t"; node "$t"; done'
 step N20 "visual package: completeness, presence and byte hashes (C06/C07)" node .ohcc/v7/tests/visual-package.test.mjs
 step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestry, branch identity (17)" node .ohcc/v7/tests/cc7-nine-fixes.test.mjs
 step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
+step N32 "chat over real local HTTP: plain request, foreign chat and voice refusal through the real webhook (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3000 --allow-read .ohcc/v7/tests/chat-http-integration.mjs
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
-step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: IN_BUILD stored (8)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs
+step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: concurrency, 9999+, reasons (11)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs
 step N30 "TEST archive really downloaded: SHA256/CRC32, unpacked files, tested commit (6)" node .ohcc/v7/tests/cc7-testzip-download.mjs
 step N25 "real Chromium renders at four widths plus dark theme, PNG hashes (3)" node .ohcc/v7/tests/renders-browser.test.mjs
 step N26 "labelled evidence: RC18 pin, rollback, RUNNING, catalog, prototype, acceptance, history, integrations, quota (11)" node .ohcc/v7/tests/cc7-gap-criteria.test.mjs

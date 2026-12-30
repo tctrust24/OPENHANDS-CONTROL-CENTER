@@ -74,7 +74,7 @@ try {
   check('I10-history','the stored offline analysis is rendered without altering reported readiness',text.includes(offlineAnalysis.text) && text.includes('60%'));
   await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();
   await page.getByRole('button',{name:'QA и отчёт',exact:true}).click();
-  await page.getByText('Локальный анализ ответа',{exact:true}).waitFor();
+  await page.locator('#screen').getByText('Локальный анализ ответа',{exact:true}).waitFor();
   check('I10-panel','the live report panel renders the same offline analysis', (await page.locator('body').innerText()).includes(offlineAnalysis.text));
   assert.deepEqual(unexpected, [], 'no unexpected request');
   assert.deepEqual(errors, [], 'no page error');

@@ -69,22 +69,40 @@ function projects(){append(screen,heading("Проекты"),caption("Групп�
 }
 function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
 
-let defects=null,defectsError="",defectRepo="",defectLoading=false;
-async function loadDefects(repo){defectRepo=repo;defects=null;defectsError="";render();try{const d=await api("v7_defects",{projectKey:repo});if(defectRepo!==repo)return;defects=Array.isArray(d.defects)?d.defects:[];}catch(e){if(defectRepo!==repo)return;defectsError=e.message;defects=[];}render();}
+let defects=null,defectsError="",defectRepo="",defectLoadingRepo="",registryRepo="",registryRows=null,registryRowsError="";
+async function loadDefects(repo){defectRepo=repo;defects=null;defectsError="";registryRows=null;render();try{const d=await api("v7_defects",{projectKey:repo});if(defectRepo!==repo)return;defects=Array.isArray(d.defects)?d.defects:[];}catch(e){if(defectRepo!==repo)return;defectsError=e.message;defects=[];}render();}
 const SEV={BLOCKER:"Блокирующий",CRITICAL:"Критический",MAJOR:"Значимый",MINOR:"Незначительный",TRIVIAL:"Мелочь"};
 const ST={OPEN:"Открыт",ASSIGNED:"Передан",FIXED:"Исправлен",VERIFIED:"QA пройдено",IN_BUILD:"В сборке",CLOSED:"Закрыт",REOPENED:"Открыт снова"};
 function defectRow(d){const b=btn("",()=>defectDialog(d),"project");append(b,row(el("strong","",d.number+" · "+d.title),el("span","pill "+tone(d.severity),SEV[d.severity]||d.severity)),caption((ST[d.state]||d.state)+" · "+d.kind+(d.developer?" · "+d.developer:"")+(d.attachments?.length?" · файлов: "+d.attachments.length:"")));return b}
+function openRegistry(repo){registryRepo=repo;registryRowsError="";page="registry";msg("");if(defectRepo!==repo){defectRepo=repo;defects=null;defectsError="";}render();}
+async function loadRegistryRows(){if(registryRows||registryRowsError)return;try{const d=await api("v7_defects",{op:"summary"});registryRows=Array.isArray(d.projects)?d.projects:[];}catch(e){registryRowsError=e.message;registryRows=[];}if(page==="defects")render();}
 function defectsPage(){
- const repos=[...new Set(groups().map(g=>g[0].repository).filter(Boolean))];
- append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр и своя нумерация."));
+ append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр, своя нумерация и своя история закрытий."));
+ if(registryRows===null&&!registryRowsError)void loadRegistryRows();
+ if(registryRowsError){screen.append(el("div","empty",registryRowsError));return}
+ if(registryRows===null){screen.append(el("div","empty","Загружаем реестры…"));return}
+ const known=new Map(registryRows.map(r=>[r.projectId,r]));
+ const repos=[...new Set([...groups().map(g=>g[0].repository).filter(Boolean),...registryRows.map(r=>r.projectId)])].sort();
  if(!repos.length){screen.append(el("div","empty","Нет проектов с подтверждённым репозиторием"));return}
- const sel=el("select");sel.setAttribute("aria-label","Проект реестра дефектов");for(const r of repos){const o=el("option","",r);o.value=r;sel.append(o)}
- if(!repos.includes(defectRepo))defectRepo=repos[0];
- sel.value=defectRepo;sel.onchange=()=>void loadDefects(sel.value);screen.append(sel);
- if(defects===null){screen.append(el("div","empty","Загружаем реестр…"));if(!defectLoading){defectLoading=true;void loadDefects(defectRepo).finally(()=>{defectLoading=false})}return}
+ append(screen,group(metric(String(repos.length),"Реестров проектов"),metric(String(registryRows.reduce((n,r)=>n+r.open,0)),"Открытых дефектов")));
+ for(const repo of repos){
+  const r=known.get(repo);
+  const b=btn("",()=>openRegistry(repo),"project");
+  append(b,row(el("strong","",repo),el("span","pill "+tone(r&&r.open?"MAJOR":"MINOR"),r?(r.open?String(r.open)+" откр.":"закрыт"):"нет дефектов")),caption(r?"Всего: "+r.total+" · последний номер: "+(r.newest||"—")+(r.lastChange?" · изменение: "+date(r.lastChange):""):"Реестр пуст. Номер начнётся с 0001."));
+  screen.append(b);
+ }
+}
+function registryPage(){
+ const repo=registryRepo;
+ append(screen,btn("‹ Все реестры",()=>{page="defects";render();},"secondary"),heading("Реестр проекта "+repo),caption("Номера выдаёт сервер проекта. История хранит закрытия и повторные открытия с причиной."));
+ if(!repo){screen.append(el("div","empty","Проект не выбран"));return}
+ if(defectRepo!==repo){defectRepo=repo;defects=null;defectsError="";}
+ if(defects===null&&defectLoadingRepo!==repo){defectLoadingRepo=repo;void loadDefects(repo).finally(()=>{if(defectLoadingRepo===repo)defectLoadingRepo=""});}
  if(defectsError){screen.append(el("div","empty",defectsError));return}
- const open=defects.filter(d=>d.state!=="CLOSED").length;
- append(screen,group(metric(String(defects.length),"Всего дефектов"),metric(String(open),"Открытых")));
+ if(defects===null){screen.append(el("div","empty","Загружаем реестр…"));return}
+ const closed=defects.filter(d=>d.state==="CLOSED").length;
+ const reopenings=defects.filter(d=>(d.history||[]).some(h=>h.state==="REOPENED")).length;
+ append(screen,group(metric(String(defects.length),"Всего"),metric(String(defects.length-closed),"Открытых"),metric(String(closed),"Закрытых"),metric(String(reopenings),"С повторным открытием")));
  if(!defects.length)screen.append(el("div","empty","В этом проекте дефектов нет"));
  for(const d of defects)screen.append(defectRow(d));
  screen.append(btn("Новый дефект",()=>newDefect(),"primary full"));
@@ -102,7 +120,7 @@ function defectDialog(d){
  const selectedRepo=defectRepo;
  const box=el("div","stack");
  append(box,title(d.number+" · "+d.title),caption((ST[d.state]||d.state)+" · "+(SEV[d.severity]||d.severity)+" · "+d.kind),caption(d.description||"Без описания"),caption("Разработчик: "+(d.developer||"не назначен")),caption("Исправление: "+(d.fixCommit?d.fixCommit.slice(0,12):"нет")),caption("Сборка: "+(d.build?d.build.version+" · "+String(d.build.buildSha).slice(0,12):"нет")),title("История"));
- for(const h of d.history||[])box.append(caption((ST[h.state]||h.state)+" · "+date(h.at)));
+ for(const h of d.history||[])box.append(caption((ST[h.state]||h.state)+" · "+date(h.at)+(h.reason?" · причина: "+h.reason:"")));
  const run=async payload=>{try{await api("v7_defects",{projectKey:selectedRepo,number:d.number,...payload});closeModal();await loadDefects(selectedRepo)}catch(e){msg(e.message,true)}};
  const actions=el("div","actions");
  if(["OPEN","REOPENED"].includes(d.state)){const inp=el("input");inp.placeholder="Исполнитель";inp.setAttribute("aria-label","Исполнитель");box.append(inp);actions.append(btn("Передать разработчику",()=>void run({op:"assign",developer:inp.value}),"primary"))}
@@ -117,7 +135,7 @@ function defectDialog(d){
    sel.onchange=()=>{proof=null;confirm.disabled=true;info.textContent="Проверьте выбранную сборку заново."};check.disabled=!sessions.length;if(!sessions.length)info.textContent="Нет подтверждённой среды для выбора сборки.";
    append(box,sel,info);append(actions,check,confirm);
  }
- if(d.state==="IN_BUILD")actions.append(btn("Закрыть дефект",()=>void run({op:"close"}),"primary"));
+ if(d.state==="IN_BUILD"){const cr=el("input");cr.placeholder="Причина закрытия";cr.setAttribute("aria-label","Причина закрытия");box.append(cr);actions.append(btn("Закрыть дефект",()=>void run({op:"close",reason:cr.value}),"primary"))}
  if(["CLOSED","IN_BUILD","VERIFIED"].includes(d.state)){const r=el("input");r.placeholder="Причина повторного открытия";r.setAttribute("aria-label","Причина повторного открытия");box.append(r);actions.append(btn("Открыть снова",()=>void run({op:"reopen",reason:r.value}),"secondary"))}
  append(box,actions);
  modalShow(heading("Дефект "+d.number),box,btn("Закрыть",closeModal,"full secondary"));
@@ -320,7 +338,7 @@ function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="defects")defectsPage();else if(page==="settings")settingsPage();}
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
 

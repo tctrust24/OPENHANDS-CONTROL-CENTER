@@ -13,7 +13,7 @@ import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
-import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect } from "./v7/defects.mjs";
+import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect, registrySummary, byNumberDesc, formatNumber } from "./v7/defects.mjs";
 import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
 // Required secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, OPENHANDS_API_KEY,
@@ -1649,13 +1649,37 @@ Deno.serve(async (req: Request) => {
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
     }
+    // Number allocation is an atomic database operation. A missing migration or failed
+    // RPC must fail closed instead of silently issuing numbers from a partial list.
+    async function nextDefectNumber(projectKey:string){
+      const answer:any=await db("rpc/ohcc_v7_next_defect_number",{},"POST",{p_project:projectKey},"return=representation");
+      const value=Array.isArray(answer)?answer[0]:answer;
+      if(!/^\d{4,}$/.test(String(value??"")))throw Error("Номер дефекта не подтверждён сервером");
+      return formatNumber(value);
+    }
+    async function defectRows(params:Record<string,string>){
+      const all:any[]=[];const pageSize=500;
+      for(let offset=0;offset<25000;offset+=pageSize){
+        const part=await db("ohcc_v7_defects",{...params,order:"project_id.asc,number.asc",limit:String(pageSize),offset:String(offset)});
+        if(!Array.isArray(part)||part.length>pageSize)throw Error("Некорректная страница реестра");
+        all.push(...part);
+        if(part.length<pageSize)return all;
+      }
+      throw Error("Реестр превышает безопасный предел чтения; требуется постраничный запрос");
+    }
+
     if(body.action==="v7_defects"){
       if(ENV("OHCC_V7_DEFECTS_ENABLED")!=="true")return fail("Реестр дефектов отключён",403);
+      const op=String(body.op||"list");
+      if(op==="summary"){
+        const all=await defectRows({select:"number,project_id,state,payload,updated_at"});
+        return json({ok:true,projects:registrySummary(all.map((row:any)=>({...row.payload,projectId:row.project_id,number:row.number,state:row.state})))});
+      }
       const projectKey=String(body.projectKey||"").trim();
       if(!/^[\w.-]+\/[\w.-]+$/.test(projectKey))return fail("Некорректный проект");
-      const rows=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,select:"number,payload,state,updated_at",order:"number.desc",limit:"200"});
-      const defects=rows.map((row:any)=>({...row.payload,number:row.number,state:row.state}));
-      const op=String(body.op||"list");
+      const selected=String(body.number||"");
+      const rows=op==="create"?[]:op==="list"?await defectRows({project_id:"eq."+projectKey,select:"number,payload,state,updated_at"}):await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+selected,select:"number,payload,state,updated_at",limit:"1"});
+      const defects=rows.map((row:any)=>({...row.payload,number:row.number,state:row.state})).sort(byNumberDesc);
       if(op==="list")return json({ok:true,defects});
       if(op==="build_preview"){
         const current=defects.find((d:any)=>d.number===String(body.number||""));
@@ -1666,10 +1690,23 @@ Deno.serve(async (req: Request) => {
       }
       if(!writesEnabled())return fail("Запись отключена",403);
       if(op==="create"){
-        const input:any={projectId:projectKey,repository:projectKey,title:body.title,description:body.description,severity:body.severity,kind:body.kind,attachments:body.attachments,reporter:OWNER_ID,defects,at:new Date().toISOString()};
-        const defect=createDefect(input);
-        await db("ohcc_v7_defects",{},"POST",{project_id:projectKey,number:defect.number,payload:defect,state:defect.state},"return=minimal");
-        return json({ok:true,defect});
+        const base:any={projectId:projectKey,repository:projectKey,title:body.title,description:body.description,severity:body.severity,kind:body.kind,attachments:body.attachments,reporter:OWNER_ID,at:new Date().toISOString()};
+        // The number comes from the database counter, so two simultaneous defects never share
+        // one; a lost race is retried with the next number instead of surfacing as an error.
+        createDefect({...base,number:1}); // validate before advancing the database counter
+        let lastError:any=null;
+        for(let attempt=0;attempt<6;attempt++){
+          const defect=createDefect({...base,number:await nextDefectNumber(projectKey)});
+          try{
+            await db("ohcc_v7_defects",{},"POST",{project_id:projectKey,number:defect.number,payload:defect,state:defect.state},"return=minimal");
+            return json({ok:true,defect});
+          }catch(error){
+            lastError=error;
+            if(!/409|Повтор|уже зарегистрирована/i.test(String((error as Error).message)))throw error;
+            defects.push(defect);
+          }
+        }
+        throw lastError??Error("Не удалось назначить номер дефекта");
       }
       const current=defects.find((d:any)=>d.number===String(body.number||""));
       if(!current)return fail("Дефект не найден",404);
@@ -1680,7 +1717,7 @@ Deno.serve(async (req: Request) => {
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
         :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
         :op==="build"?await includeBuildWithAncestry(current,projectKey,body,at)
-        :op==="close"?closeDefect(current,{at})
+        :op==="close"?closeDefect(current,{reason:safeText(body.reason,500),at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
         :null;
       if(!next)return fail("Неизвестная операция");
