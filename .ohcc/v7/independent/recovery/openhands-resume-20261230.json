@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-30T18:16:13.258Z",
+  "taskId": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+  "repo": "tctrust24/OPENHANDS-CONTROL-CENTER",
+  "branch": "ohcc-v7-development",
+  "ownerCheckpoint": "a2a91928e74cadb4d9aae9ea016e9a0ff067ddb5",
+  "criteria": {
+    "pass": 16,
+    "open": 93
+  },
+  "firstFailedResponse": {
+    "message": "The sandbox is still starting; the message was not sent. Retry the follow-up once the sandbox is running.",
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "afterFailure": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "title": "CC7.0 Sandbox Bootstrap & P01–P04 Verification",
+    "status": "error",
+    "sandbox_status": "RUNNING",
+    "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+    "branch": "ohcc-v7-development",
+    "pull_requests": [],
+    "result": null,
+    "url": "https://app.all-hands.dev/canvas/conversations/077da792-f29e-4bf6-ad84-15964c8fb4d5"
+  },
+  "followupResponse": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "status": "accepted"
+  },
+  "confirmedStatus": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "title": "CC7.0 Sandbox Bootstrap & P01–P04 Verification",
+    "status": "running",
+    "sandbox_status": "RUNNING",
+    "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
+    "branch": "ohcc-v7-development",
+    "pull_requests": [],
+    "result": null,
+    "url": "https://app.all-hands.dev/canvas/conversations/077da792-f29e-4bf6-ad84-15964c8fb4d5"
+  },
+  "next": "No interaction while task RUNNING. Independently validate published checkpoints. RC18 STOP-GATE. ZERO COST. No new task or sandbox, production, model or keys changed."
+}
