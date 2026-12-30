@@ -1,0 +1,40 @@
+PASS P03 P04 default flags deny API
+PASS failed cloud read retains durable notice without send
+PASS subsequent monitor restores both pages and sends report
+PASS repeat monitor does not send duplicate
+PASS ambiguous Telegram send does not retry
+PASS report and event API return durable history
+PASS P04 developer PASS cannot authorize publication
+PASS P04 rejects mismatched plan approval
+PASS P04 exact plan approved but no criteria accepted
+PASS P04 evidence digest computed from exact artifact bytes
+PASS P04 rejects fake digest and unconfirmed independent review
+PASS P04 one review accepted but publication locked
+PASS P04 progress persists and regression reopens criterion
+PASS P04 review cannot accept developer FAIL
+PASS P03 stop report verified through owner-attested QA
+PASS P03 reviewed FAIL blocks verification
+PASS P03 contradictory reviews are rejected
+PASS P03 digest that does not match the file is rejected
+PASS P03 unknown criterion review is rejected
+PASS P03 version must come from the tested commit bytes
+PASS P03 monitor report carries the QA state
+{"passed":21,"scope":"actual handler; all upstreams and persistence simulated; no production writes"}
+CONTROLLER PASS E07 long answer preserves tail and redacts credentials
+CONTROLLER PASS E07 monitor stores and sends full redacted answer with panel parity
+CONTROLLER PASS E07 explicit cap and safe tail marker
+CONTROLLER PASS F08 conflicting PASS/FAIL cannot be counted as accepted
+CONTROLLER PASS D08 independently reviewed other valid stage does not invalidate current stage
+CONTROLLER PASS D08 complete 109-criterion stage verifies without hidden 50-row cutoff
+CONTROLLER PASS F08 server row ceiling never gives a false PASS
+{"controllerPasses":7,"controllerFailures":0,"scope":"actual handler via Node shim, upstreams simulated"}
+FENCE PASS queue list exposes taskId attemptId and lease state
+FENCE PASS fresh SENDING cannot be retried from the API
+FENCE PASS stale attempt id is refused by the API
+FENCE PASS owner confirm closes the reservation and reports ok
+FENCE PASS decision on a closed report returns ok false
+FENCE PASS missing stop id and missing attestation are refused
+{"fencePasses":6,"fenceFailures":0}
+SAFETY PASS legacy history API masks credential-bearing free text
+SAFETY PASS public projection does not mutate prior immutable event payload
+{"safetyPass":2,"safetyFail":0}

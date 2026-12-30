@@ -10,6 +10,9 @@ check("conflict",projectCatalog([s,{...s,branch:"other"}]).unresolved[0].reason=
 check("primary",projectCatalog([s],{"owner/repo":{id:"a",branch:"main"}}).projects[0].primaryId==="a");
 check("no implicit primary",projectCatalog([s]).projects[0].requiresSelection);
 check("active conflict",projectCatalog([s,{...s,id:"b"}]).projects[0].conflictingActive);
+check("model conflict flagged",projectCatalog([{...s,model:"model-a"},{...s,id:"b",model:"model-b",execution:"FINISHED"}]).projects[0].modelConflict===true);
+check("one model is not a conflict",projectCatalog([{...s,model:"model-a"},{...s,id:"b",model:"model-a",execution:"FINISHED"}]).projects[0].modelConflict===false);
+check("developer conflict flagged",projectCatalog([{...s,developer:"alice"},{...s,id:"b",developer:"bob",execution:"FINISHED"}]).projects[0].developerConflict===true);
 check("dedup",projectCatalog([s,s]).sessionCount===1);
 const c=await discoverCatalog(async cursor=>cursor?{projects:[{...s,id:"b"}]}:{projects:[s],next:"2"});
 check("pagination",c.sessionCount===2);

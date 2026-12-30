@@ -212,6 +212,12 @@ def main():
     dirty = dirty_before
     dirty_after = bool(git("status", "--porcelain", "--", ":!.ohcc/v7/evidence"))
     matrix_path, matrix = latest_matrix()
+    if matrix:
+        if matrix.get("result") != "PASS" or matrix.get("failed_steps") != 0:
+            raise SystemExit("the newest matrix is not green: %s result=%s failed=%s" % (
+                matrix_path, matrix.get("result"), matrix.get("failed_steps")))
+        if matrix.get("worktree_dirty"):
+            raise SystemExit("the newest matrix ran on a dirty tree: %s" % matrix_path)
     doc = {"schema": "ohcc.developer-verification.v2", "total": len(table), "counts": counts,
            "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
            "testedCommit": tested_commit,

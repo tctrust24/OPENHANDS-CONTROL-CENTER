@@ -124,7 +124,7 @@ function qaReport(head) {
   const paths = git('ls-tree','-r','--name-only',head).split('\n').filter(Boolean);
   const pinCount = verifyMatrixPins(rawMatrix, paths, (commit,name)=>git('rev-parse',commit+':'+name), head);
   const counts = table.counts;
-  return [
+  const text = [
     '# QA-REPORT CC7.0 (TEST)',
     '',
     'Version: ' + version,
@@ -157,6 +157,8 @@ function qaReport(head) {
     'developer record: no criterion is accepted here.',
     ''
   ].join('\n');
+  assert.ok(!/\[object Object\]|\bundefined\b/.test(text), 'the report must never render placeholders');
+  return text;
 }
 
 const manifestPath = join(root, 'dist/manifest.json');

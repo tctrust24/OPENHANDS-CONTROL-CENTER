@@ -25,7 +25,7 @@ export function projectCatalog(sessions, primaryByProject = {}) {
     const primary=items.find(s=>!s.archived&&binding&&s.id===binding.id&&s.branch===binding.branch)??null;
     const developers=[...new Set(items.map(s=>s.developer).filter(Boolean))].sort();
     const models=[...new Set(items.map(s=>s.model).filter(Boolean))].sort();
-    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1,developers,developerConflict:developers.length>1,models};
+    return {key,sessions:items,activeIds:active.map(s=>s.id),primaryId:primary?.id??null,priority:primary?.priority??null,requiresSelection:!primary,conflictingActive:active.length>1,developers,developerConflict:developers.length>1,models,modelConflict:models.length>1};
   }).sort((a,b)=>(b.priority??0)-(a.priority??0)||a.key.localeCompare(b.key));
   return {projects,unresolved,sessionCount:emitted.size,projectCount:projects.length};
 }

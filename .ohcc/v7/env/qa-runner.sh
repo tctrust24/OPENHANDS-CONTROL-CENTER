@@ -96,12 +96,14 @@ echo "PASS node $(node --version) npm $(npm --version)"
 echo "PASS chromium $("$CHROMIUM_PATH" --version | awk '{print $2}')"
 echo "PASS playwright $(node -p "require(process.env.NODE_PATH+'/playwright/package.json').version")"
 echo "PASS python $(python3 --version | awk '{print $2}') git $(git --version | awk '{print $3}')"
-test "$(git hash-object supabase/functions/openhands-control-center/index.ts)" = ca068bfc1a717ced9f963b66a79851d7fbb4cc5c
-echo "PASS candidate handler blob ca068bfc1a717ced9f963b66a79851d7fbb4cc5c"
-test "$(git hash-object .ohcc/v7/baseline/RC18/index.ts)" = bc420c3ef84e94e7057ead99f6aae77c127f5082
-echo "PASS RC18 baseline blob bc420c3ef84e94e7057ead99f6aae77c127f5082"
-test "$(git hash-object supabase/ohcc-stop-notifications.sql)" = 7cf6148e373a74fe445296c5db0058a184abf66b
-echo "PASS legacy monitor DDL blob 7cf6148e373a74fe445296c5db0058a184abf66b"
+check_blob() {
+  local name="$1" path="$2" want="$3" got
+  got=$(git hash-object "$path")
+  if [ "$got" = "$want" ]; then echo "PASS $name $got"; else echo "FAIL $name want=$want got=$got"; return 1; fi
+}
+check_blob "candidate handler blob" supabase/functions/openhands-control-center/index.ts 44c1e9218ce2a50a6c516ebb8c4fa9ec2f6d9a94
+check_blob "RC18 baseline blob" .ohcc/v7/baseline/RC18/index.ts bc420c3ef84e94e7057ead99f6aae77c127f5082
+check_blob "legacy monitor DDL blob" supabase/ohcc-stop-notifications.sql 7cf6148e373a74fe445296c5db0058a184abf66b
 pg_isready -q -h 127.0.0.1 -p "$PGPORT"
 echo "PASS postgres accepting connections"
 SH
@@ -192,6 +194,7 @@ step N14 "P08 build manifest, SHA256/CRC32, real unzip and version history (8)" 
 # ---------------------------------------------------------------- 6. real SQL
 step DB1 "real PostgreSQL 17 schema fixtures for P02-P04" bash "$TMP_ROOT/db.sh"
 step DB3 "real PostgreSQL atomic resumable stop scan" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/stop-scan-resume.sql'
+step DB4 "real PostgreSQL concurrent scan revision fence, 8 backends" bash .ohcc/v7/tests/stop-scan-concurrent.sh
 step C01 "active-session launch guard" node .ohcc/v7/tests/controller-active-guard.test.mjs
 step C02 "secret-safe history API" node .ohcc/v7/tests/history-secret-projection.test.mjs
 step C03 "exact-commit Control Center version fallback" node .ohcc/v7/tests/ohcc-version-fallback.test.mjs
