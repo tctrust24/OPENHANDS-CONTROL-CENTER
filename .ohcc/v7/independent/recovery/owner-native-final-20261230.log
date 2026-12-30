@@ -1,0 +1,82 @@
+Observed free Colab CPU notebook output from 2026-12-30; recorded visible run results.
+TESTED SOURCE 8ad184ae0d54ca7da17c39504862657213ec3b49
+2014472934b67e766f5a4d172a847c301ec233ac
+c52538c85a57a0d28763819576899f4b9d6713b6
+8f66646da5eed1a132306825c59b8339f416a485
+v24.24.0
+deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)
+PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+postgrest.tar.xz: OK
+PostgREST 12.2.3
+DENO_CHECK_EXIT=0
+PASS G02 the defect registry answers over real HTTP for one project only
+PASS G03 numbers are per project, monotonic and stored in PostgreSQL
+PASS G05 an attachment is kept with its hash and a voice defect without a transcript is refused
+PASS G07 the defect is handed to the named existing developer and a second assignment is refused
+PASS G08 a fix is a claim only: QA needs evidence and a FAIL reopens the stored defect
+PASS G09 inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL
+PASS G10 closing and reopening keep every state in the stored history
+PASS G09-db-guard the database itself refuses a row whose state disagrees with its payload
+{"ids":["G02","G03","G05","G07","G08","G09","G10","G09-db-guard"],"checks":8}
+NATIVE_DEFECT_EXIT=0
+PASS G01/G02 creates defect from panel without caller reporter; authenticated owner persisted
+PASS G09 cannot include OPEN or unauthorized owner
+PASS G08 durable assigned/fixed/verified transitions
+PASS K03 actual published bytes and source pins preview via real handler HTTP
+PASS G09 no separate artifact commit
+PASS K03 wrong source SHA
+PASS K03 wrong version
+PASS K03 wrong artifact SHA
+PASS K03 missing manifest
+PASS K03 corrupted actual ZIP
+PASS K03 forged source blob pin
+PASS K03 truncated source tree
+PASS G09 ancestry refusal
+PASS K03 real stale published artifact at eef37e1 refused
+PASS G09 no false success on zero-row compare-and-swap
+PASS G09 actual ZIP inclusion persists complete identities through HTTP and SQL
+PASS G09 IN_BUILD survives handler+database restart
+PASS G10 close and reopen preserve history, clear build binding
+{"passed":18,"scope":"actual handler via loopback HTTP; durable SQLite across process restart; actual ZIP and live GitHub tree/compare captures; upstream replay; not native Deno/PostgREST/PostgreSQL or final owner PASS"}
+OWNER_HTTP_EXIT=0
+PASS G01 one shared section offers every project and keeps registries apart
+PASS G02 the project registry shows its own defects newest first with numbers
+PASS G02b switching the project switches the registry
+PASS G10 the dialog shows the whole closing history and offers a reopen with a reason
+PASS G09 a closed defect shows the build it was included in
+PASS G07 a defect is handed to the named developer, not to a new one
+PASS G08 an assigned defect offers no build inclusion before QA
+PASS G07b an open defect is assigned through the existing developer field
+PASS G09-ui-locked inclusion is disabled before archive verification
+PASS G09-ui-negative a rejected archive cannot be included
+PASS G09-ui-preview successful preview makes inclusion possible
+PASS G09-ui-selection changing sessions invalidates proof
+PASS G09-ui-pins the real button submits immutable preview pins and selected existing session
+{"criteria":6,"ids":["G01","G02","G10","G09","G07","G08"]}
+BROWSER_DEFECT_EXIT=0
+PASS J06 the product runs in a real Chromium engine, not a simulated DOM
+PASS J01 every section loads and shows its own functional screen
+PASS J02 text contrast, layout width and heading boxes are measured, not assumed
+PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked
+PASS J05 every button is wired and the defect scenario opens and cancels without leftovers
+PASS J01b the refresh control really asks the server again
+PASS J11 server text stays text, no storage secrets, and the first paint is measured
+PASS J12 the layout fits three widths, the language is Russian and the dark theme is real
+PASS J13 a recorded matrix run is green with at least 450 assertions
+{"criteria":8,"ids":["J06","J01","J02","J04","J05","J11","J12","J13"],"unexpected":[]}
+BROWSER_PRODUCT_EXIT=0
+PASS B07 the overview counts repositories, environments and states
+PASS D02 the developer and the preserved model are shown for the session
+PASS D01 the developer answer is shown in the panel
+PASS D03 the stop reason is shown
+PASS D04 errors and blockers are shown
+PASS D07 delivery state is shown separately
+PASS D08 stage and tested version are shown
+PASS E03 test results are shown
+PASS E04 open issues and the remaining work are shown together
+PASS E05 readiness change is shown
+PASS E06 the next action is shown
+PASS E08 the panel shows the same fields as the message
+{"checks":12,"criteria":12,"ids":["B07","D02","D01","D03","D04","D07","D08","E03","E04","E05","E06","E08"]}
+BROWSER_REPORT_EXIT=0
+CC7_OWNER_NATIVE_FINISHED tested=8ad184ae0d54ca7da17c39504862657213ec3b49 native=0 http=0 browser=0 product=0 report=0 typecheck=0

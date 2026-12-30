@@ -1,0 +1,800 @@
+{
+  "testedCommit": "8ad184ae0d54ca7da17c39504862657213ec3b49",
+  "entries": [
+    {
+      "path": ".ohcc/v7/CONTROL.md",
+      "mode": "100644",
+      "sha": "3dc723c70916728604271d5dfa18e785db3b0b48"
+    },
+    {
+      "path": ".ohcc/v7/OPENHANDS-HANDOFF.md",
+      "mode": "100644",
+      "sha": "e45b93db6db85cda748c767aecdac92b65f90cf2"
+    },
+    {
+      "path": ".ohcc/v7/STATUS.md",
+      "mode": "100644",
+      "sha": "8d0389a9bce1a863cb298a62a2b4b072549bbec9"
+    },
+    {
+      "path": ".ohcc/v7/VERSION",
+      "mode": "100644",
+      "sha": "66ce77b7ead5c03f8d614495285190635c0889d9"
+    },
+    {
+      "path": ".ohcc/v7/VERSION-MANIFEST-OPTIONS.md",
+      "mode": "100644",
+      "sha": "4d5bd41fd075f5390a869ded4c2f0ed82d058005"
+    },
+    {
+      "path": ".ohcc/v7/acceptance.json",
+      "mode": "100644",
+      "sha": "586be7a6ad2902f8790977006685bc7c971fc41f"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-auth-logic-results.json",
+      "mode": "100644",
+      "sha": "387713027f7a160865265571e495bfbeacc6b1ea"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-db-results.json",
+      "mode": "100644",
+      "sha": "603a3085021bdd8ee109bbb1729cc7fa57a3efec"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-dispatch-results.json",
+      "mode": "100644",
+      "sha": "a7df8aa4da4098e71558be51abf62aafd4b441b5"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-guard-results.json",
+      "mode": "100644",
+      "sha": "8a3c0649f70000fa446e78f69bd020030a1166b1"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-hmac-results.json",
+      "mode": "100644",
+      "sha": "7b66c85e5c33c86fcd7d93d3f3bcfcfc48822f2a"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-static-checks.json",
+      "mode": "100644",
+      "sha": "ef54fdab7edd663d46270279452458c8632eeda7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-unit-results.json",
+      "mode": "100644",
+      "sha": "ce6a67599ea857931a22bfeeb31cf7204afc1788"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-catalog-results.json",
+      "mode": "100644",
+      "sha": "4bbc8b381bc0625d1670cbaaa2627f0b5f6330b7"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-regression.json",
+      "mode": "100644",
+      "sha": "037aac7c6442a1ae9b367be1a2b4f73f3a5d08bf"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P03-events-results.json",
+      "mode": "100644",
+      "sha": "05623557f5787a635ec4f7c9fc2c825536948129"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18.lock.json",
+      "mode": "100644",
+      "sha": "e9e031d54f5db579d7937399122c68f7373bdba5"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18/index.ts",
+      "mode": "100644",
+      "sha": "bc420c3ef84e94e7057ead99f6aae77c127f5082"
+    },
+    {
+      "path": ".ohcc/v7/baseline/ROLLBACK.md",
+      "mode": "100644",
+      "sha": "709cdba257063660e364d926646d88e7f8a73552"
+    },
+    {
+      "path": ".ohcc/v7/baseline/VERIFICATION.json",
+      "mode": "100644",
+      "sha": "b771e47128095610aa2d6759359dfd718dc0bc86"
+    },
+    {
+      "path": ".ohcc/v7/env/ENGINEERING-ENVIRONMENT.md",
+      "mode": "100644",
+      "sha": "35175da30a36c2250a8f8c475ee397fce4398d76"
+    },
+    {
+      "path": ".ohcc/v7/env/adapter-check.mjs",
+      "mode": "100644",
+      "sha": "e8675f0ba593e7087bcdc86c9e249033a0b41276"
+    },
+    {
+      "path": ".ohcc/v7/env/bootstrap.sh",
+      "mode": "100755",
+      "sha": "92bc51d95ab07e7c5f39cf40f06ed2e1e96c6019"
+    },
+    {
+      "path": ".ohcc/v7/env/criteria-kinds.py",
+      "mode": "100644",
+      "sha": "acb54233955e9d63d09e2afd75fe9cb7d3e6fd3c"
+    },
+    {
+      "path": ".ohcc/v7/env/environment-lock.json",
+      "mode": "100644",
+      "sha": "b43e988840666b5e402b61f56fb0b9bbefad4ccd"
+    },
+    {
+      "path": ".ohcc/v7/env/make-checkpoint.sh",
+      "mode": "100755",
+      "sha": "b9fe9526c9a47615ede508ace1c60ccc104b2603"
+    },
+    {
+      "path": ".ohcc/v7/env/make-criteria-evidence.py",
+      "mode": "100644",
+      "sha": "49ca7d3dffc1aedabb663ae8026b9b4d8b6eb1e0"
+    },
+    {
+      "path": ".ohcc/v7/env/make-open-evidence.py",
+      "mode": "100644",
+      "sha": "46aeec6023cb82a8cba47af0472735863bf03b74"
+    },
+    {
+      "path": ".ohcc/v7/env/make-registry.py",
+      "mode": "100644",
+      "sha": "5f802109a379acdc7797f84da45e7f52f6c4db4e"
+    },
+    {
+      "path": ".ohcc/v7/env/make-test-zip.mjs",
+      "mode": "100755",
+      "sha": "6716e38d786fd0d8fbf69d72e3fef71622b8ee2a"
+    },
+    {
+      "path": ".ohcc/v7/env/make-verification.py",
+      "mode": "100644",
+      "sha": "2b7ccd74514dfce5c236254aa42de8f331465d36"
+    },
+    {
+      "path": ".ohcc/v7/env/make-visuals.mjs",
+      "mode": "100644",
+      "sha": "98904396813c5354d5767fbbfb7ed9a13d8c3322"
+    },
+    {
+      "path": ".ohcc/v7/env/package-lock.json",
+      "mode": "100644",
+      "sha": "ddfcbc0a2634cb3ae3492d376c102ade0a73853b"
+    },
+    {
+      "path": ".ohcc/v7/env/package.json",
+      "mode": "100644",
+      "sha": "6b40154f92f2aff70a2b9c4f89768316fd0723fb"
+    },
+    {
+      "path": ".ohcc/v7/env/qa-matrix-summary.mjs",
+      "mode": "100644",
+      "sha": "21bf3ebc27f8b42e78a69fefdbcc64e5c852f304"
+    },
+    {
+      "path": ".ohcc/v7/env/qa-runner.sh",
+      "mode": "100755",
+      "sha": "c683cb797c4ed96ca6e6223c1b4a7266f9d757db"
+    },
+    {
+      "path": ".ohcc/v7/env/readonly-verify.py",
+      "mode": "100644",
+      "sha": "751870e83556f88c1a95ebf33ad8b4bd610ea6ad"
+    },
+    {
+      "path": ".ohcc/v7/env/rollback-manifest.py",
+      "mode": "100644",
+      "sha": "5a0b599ef0fbe9006092ee2612e2a921303ebf2c"
+    },
+    {
+      "path": ".ohcc/v7/env/targeted-checks.sh",
+      "mode": "100755",
+      "sha": "60e1e1e0aedee359c98f152845220cb83303b171"
+    },
+    {
+      "path": ".ohcc/v7/env/worktree-state.py",
+      "mode": "100755",
+      "sha": "ee020798cede39a0aba63a6fc8ebfcfe34ccb44b"
+    },
+    {
+      "path": ".ohcc/v7/independent/CC7-109-FINAL-TASK.md",
+      "mode": "100644",
+      "sha": "c820394882d40cfe7921cf595098f9408b2df951"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json",
+      "mode": "100644",
+      "sha": "8ff9b2070ebc0adf27884e91ed013d0139889054"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-build-proof-20261230.log",
+      "mode": "100644",
+      "sha": "fb6bf245ad399b612f5115400d887171f1ff8014"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-extra-20261230.json",
+      "mode": "100644",
+      "sha": "234901abb10457071816a79abbf59f94132bc098"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-extra-20261230.log",
+      "mode": "100644",
+      "sha": "16e67be7ff6568b537c588d90402531479689622"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-native-first-20261230.log",
+      "mode": "100644",
+      "sha": "d8383832df19b8002d559a8611bb9ea4bb54a529"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-recovery-20261230.json",
+      "mode": "100644",
+      "sha": "7ecc5707184bc024a2ea4ef7b6567c2599ce9358"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/owner-recovery-20261230.log",
+      "mode": "100644",
+      "sha": "84bcb7754a412e1f6f6dd828149d5e990b939df1"
+    },
+    {
+      "path": ".ohcc/v7/independent/spec/CC7-109-FINAL-TASK.md",
+      "mode": "100644",
+      "sha": "c820394882d40cfe7921cf595098f9408b2df951"
+    },
+    {
+      "path": ".ohcc/v7/staging/P02-preferences.sql",
+      "mode": "100644",
+      "sha": "6abbf0cd04864d8afcaade8bea1e815ef6f93dd9"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history-rpc.sql",
+      "mode": "100644",
+      "sha": "d56573b850a7abccfd7ab69fefa6874fa161698a"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history.sql",
+      "mode": "100644",
+      "sha": "84c32004d8987c0740be9c0d41f87ed2627ee6da"
+    },
+    {
+      "path": ".ohcc/v7/staging/P04-progress.sql",
+      "mode": "100644",
+      "sha": "17178fee069435803f4b0843ddb1ba571c006e8d"
+    },
+    {
+      "path": ".ohcc/v7/tests/ai-adapter.test.mjs",
+      "mode": "100644",
+      "sha": "4c7d312c7914543a7a4164f0f0b1c4ecc6c731ae"
+    },
+    {
+      "path": ".ohcc/v7/tests/builds-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "fb57cda8d1944e42e5867b2e21917703ea7f85ad"
+    },
+    {
+      "path": ".ohcc/v7/tests/builds-persistence.test.mjs",
+      "mode": "100644",
+      "sha": "39b174518e3829ee84c52ca2902550979991d35b"
+    },
+    {
+      "path": ".ohcc/v7/tests/call-graph.test.mjs",
+      "mode": "100644",
+      "sha": "2616f8266d73641221c8c6e67cf7e4a5d7095c2e"
+    },
+    {
+      "path": ".ohcc/v7/tests/catalog-browser.test.mjs",
+      "mode": "100644",
+      "sha": "9384bd838e2a94d8b6d53a2bd0e1a03805a6dcb0"
+    },
+    {
+      "path": ".ohcc/v7/tests/catalog.test.mjs",
+      "mode": "100644",
+      "sha": "3e8366c224ebf1314cf21b030704fb8697fdab57"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-defect-db.mjs",
+      "mode": "100644",
+      "sha": "8f66646da5eed1a132306825c59b8339f416a485"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "2752a22a762db769b85374a369cdfbe6c9ea494c"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-nine-fixes.test.mjs",
+      "mode": "100644",
+      "sha": "d9859c97e0f5bfe92afa8f110f33e0d7b9c86c20"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-testzip-download.mjs",
+      "mode": "100644",
+      "sha": "36b33820627caee44d711a39afc4cf6408f5e007"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+      "mode": "100644",
+      "sha": "e04f3d6fc429455ef9e8883f847f2409d6b8912b"
+    },
+    {
+      "path": ".ohcc/v7/tests/chat-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "d5a3dd93396e85044512b9dcc5afb0f86271e3cc"
+    },
+    {
+      "path": ".ohcc/v7/tests/controller-active-guard.test.mjs",
+      "mode": "100644",
+      "sha": "b742e6ca3715de49fbb1d363cccdffd6702c3a01"
+    },
+    {
+      "path": ".ohcc/v7/tests/controller-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "c9eb86c5e8b3ec803e210ce69650df9911590577"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-handler.test.mjs",
+      "mode": "100644",
+      "sha": "c410112b0c80949bdb13094819c7a288089e1534"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-kinds.test.mjs",
+      "mode": "100644",
+      "sha": "ad4d824621634051c450843aff8ea12d13088480"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-logic.test.mjs",
+      "mode": "100644",
+      "sha": "ca60c68e434619a587c22504c4a2d447809e3650"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-panel-browser.test.mjs",
+      "mode": "100644",
+      "sha": "03d6674870bda139329d336b0d01e62bacaed563"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "35ae3b175da7f9187dfe9f8f05082f96b751ac01"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-panel-browser.test.mjs",
+      "mode": "100644",
+      "sha": "3ad7408785d0ba5f8f4657c8d5fd62eea59b78f8"
+    },
+    {
+      "path": ".ohcc/v7/tests/deno-recheck.ipynb",
+      "mode": "100644",
+      "sha": "6a268aaa14d20d3577b2b2db8348604a54bbaf10"
+    },
+    {
+      "path": ".ohcc/v7/tests/diagnostics-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "aac5b7c2cd0bfda2fa64b8d4c101f4360efd02df"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/cc7-published-build-pins.json",
+      "mode": "100644",
+      "sha": "d874d38927972c509515466edd6afe7f2e346197"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/provider-shape.json",
+      "mode": "100644",
+      "sha": "9d54750163d44040ae52b0504b8663bc883c50cc"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/report-ru.json",
+      "mode": "100644",
+      "sha": "57ba6bd449094dd64b18f757cf4da17e9072b161"
+    },
+    {
+      "path": ".ohcc/v7/tests/github-read.mjs",
+      "mode": "100644",
+      "sha": "1ca7d247b5d670d2536949434f8b5673ba588143"
+    },
+    {
+      "path": ".ohcc/v7/tests/handler-isolated.test.mjs",
+      "mode": "100644",
+      "sha": "7037095ae25fb122f13e83e92ce810ab3f698e3f"
+    },
+    {
+      "path": ".ohcc/v7/tests/history-secret-projection.test.mjs",
+      "mode": "100644",
+      "sha": "e9fa3d03d1e453865286e6a05db86b48957a0f46"
+    },
+    {
+      "path": ".ohcc/v7/tests/history.test.mjs",
+      "mode": "100644",
+      "sha": "a3017a0c2e33f77e249abfee5bd5b044dffa6b31"
+    },
+    {
+      "path": ".ohcc/v7/tests/http-github-integration.mjs",
+      "mode": "100644",
+      "sha": "855c4619ece1cfb4b3ca19f84cbbead9f8eacd20"
+    },
+    {
+      "path": ".ohcc/v7/tests/independent-nine-regressions.test.mjs",
+      "mode": "100644",
+      "sha": "a421262a60eaa74ac9d928f45baaf8b158362e73"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-browser.test.mjs",
+      "mode": "100644",
+      "sha": "b65c35bd00ab914fe97650de60e2267bfef66d62"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-db.sql",
+      "mode": "100644",
+      "sha": "96f9953d4c48294a1cab0e2e06d0ed9c54665a10"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-qa.ipynb",
+      "mode": "100644",
+      "sha": "55bbff230d4e1465feda31eaf450eac0029e097e"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-real-rest.mjs",
+      "mode": "100644",
+      "sha": "fb4a78d779e49d9fbbf7099a8542049d9c599c8d"
+    },
+    {
+      "path": ".ohcc/v7/tests/isolated-qa.ipynb",
+      "mode": "100644",
+      "sha": "57108c1d4867ec649d2f8e535684ae12051c7789"
+    },
+    {
+      "path": ".ohcc/v7/tests/isolated-sql.sql",
+      "mode": "100644",
+      "sha": "20fd5580e23a4bef909b124e3b454da89e102a98"
+    },
+    {
+      "path": ".ohcc/v7/tests/monitor-readiness-api.test.mjs",
+      "mode": "100644",
+      "sha": "337050c18e4ae1f4d5caacaf5d4df19dfc732b3c"
+    },
+    {
+      "path": ".ohcc/v7/tests/monitor.test.mjs",
+      "mode": "100644",
+      "sha": "59ce0bea3aa983c233517cf0fb812c2b73bfe22d"
+    },
+    {
+      "path": ".ohcc/v7/tests/ohcc-version-fallback.test.mjs",
+      "mode": "100644",
+      "sha": "f9ceec56d84303f621e870695d9d9dd6e7e12143"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-build-http.test.mjs",
+      "mode": "100644",
+      "sha": "733352be78410964ae646d0299db607280202512"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-zip-integrity.test.mjs",
+      "mode": "100644",
+      "sha": "8ca2c55e5753830d25cd47eac030de63de7d4ac0"
+    },
+    {
+      "path": ".ohcc/v7/tests/panel-parity.test.mjs",
+      "mode": "100644",
+      "sha": "09f2fcff5609d52cf4c580d65db1778c9d33f95e"
+    },
+    {
+      "path": ".ohcc/v7/tests/preparation.test.mjs",
+      "mode": "100644",
+      "sha": "50c380585bbad048fcba521535fe03e1f2e85caa"
+    },
+    {
+      "path": ".ohcc/v7/tests/product-qa-browser.test.mjs",
+      "mode": "100644",
+      "sha": "3f2df4d60891de7b1c44e2b09c9f236331ea1528"
+    },
+    {
+      "path": ".ohcc/v7/tests/provider-mapping.test.mjs",
+      "mode": "100644",
+      "sha": "8bcaa1ad22d5c877edc3ca7318dc59882a25b920"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue-reconcile.sql",
+      "mode": "100644",
+      "sha": "ac9100d4e9fb8b945c69a7dbc9c456ae38cc1ad0"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue-ui-browser.test.mjs",
+      "mode": "100644",
+      "sha": "8212a979eb00e9641dd24d987d4f93ff8029fed2"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue.test.mjs",
+      "mode": "100644",
+      "sha": "e613dac8e587dc8073aff3624fad82bd71257723"
+    },
+    {
+      "path": ".ohcc/v7/tests/rc18-unit.cjs",
+      "mode": "100644",
+      "sha": "989f9cb6dd227b3997890bb8385e1c847ebd18ee"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness-phase-browser.test.mjs",
+      "mode": "100644",
+      "sha": "b50dbcf388c4f5cf49c23a65e9615205e3f76657"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness-phase.test.mjs",
+      "mode": "100644",
+      "sha": "449982d8c75798b8a0f400c4e15f3d3cd83dc153"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness.test.mjs",
+      "mode": "100644",
+      "sha": "9d97f43884b8d81f9e2b97b3aba933ab14063d58"
+    },
+    {
+      "path": ".ohcc/v7/tests/redaction.test.mjs",
+      "mode": "100644",
+      "sha": "46d2c216ad948ff6048f63e6e8c84e9f7a30dde4"
+    },
+    {
+      "path": ".ohcc/v7/tests/renders-browser.test.mjs",
+      "mode": "100644",
+      "sha": "53794fa39a663c816dea349c389b8fb4f2ee7e77"
+    },
+    {
+      "path": ".ohcc/v7/tests/report-binding.test.mjs",
+      "mode": "100644",
+      "sha": "5400c9b863aa3a86e1a28d915abf2c0906c9057e"
+    },
+    {
+      "path": ".ohcc/v7/tests/reports.test.mjs",
+      "mode": "100644",
+      "sha": "b803654647dc4c8a66350c4b7df47b03ac2bfa32"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-browser.test.mjs",
+      "mode": "100644",
+      "sha": "f8fef471a4c082b07318e55d8f859aa770382e1b"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-native.mjs",
+      "mode": "100644",
+      "sha": "eb7f96cdaa6e438177f22e8d179f6e118fcaabd4"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-qa.ipynb",
+      "mode": "100644",
+      "sha": "a3c427f9813402b5568a11bbc542bc003f71cae9"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-concurrent.sh",
+      "mode": "100644",
+      "sha": "4a63aa6d0b6ccdf2fc431f68b2273cd78dcec654"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-resume.sql",
+      "mode": "100644",
+      "sha": "c812b841cedba37557952b612ab18a53d6e2b9b7"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-resume.test.mjs",
+      "mode": "100644",
+      "sha": "6b132abbea25cbf059c2d4c59bcdc01c25b8d747"
+    },
+    {
+      "path": ".ohcc/v7/tests/teams-criteria.test.mjs",
+      "mode": "100644",
+      "sha": "f56bbe01e221b2ecba9b7d3bdc64ebe001585ed1"
+    },
+    {
+      "path": ".ohcc/v7/tests/ui-negative-browser.mjs",
+      "mode": "100644",
+      "sha": "15669a6d1e25acf7845b7832df95cd854be88857"
+    },
+    {
+      "path": ".ohcc/v7/tests/version-manifest.test.mjs",
+      "mode": "100644",
+      "sha": "fbc249d73a80cda02a538cb3fae16b6d5df82ec8"
+    },
+    {
+      "path": ".ohcc/v7/tests/visual-package.test.mjs",
+      "mode": "100644",
+      "sha": "91b3203e2896e2423b1da2450af8dfa7fca5fef8"
+    },
+    {
+      "path": ".ohcc/v7/tests/zip-matrix-binding.test.mjs",
+      "mode": "100644",
+      "sha": "bc31222fcdc40abbded48104ac7305512ca1d2a4"
+    },
+    {
+      "path": ".ohcc/version.json",
+      "mode": "100644",
+      "sha": "39e1ad3d45b5b1bdac638ad873927ac3968cbb92"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "sha": "9576dc8dff7f65d35d42bee51b5ae485b004ba58"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/index.ts",
+      "mode": "100644",
+      "sha": "2014472934b67e766f5a4d172a847c301ec233ac"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
+      "mode": "100644",
+      "sha": "9ae62cea48055e70c028ccb20fc1858f2a52781c"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
+      "mode": "100644",
+      "sha": "8a4cafbc1ec2657955efa01c1919c133d8653fae"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/build-proof.mjs",
+      "mode": "100644",
+      "sha": "c52538c85a57a0d28763819576899f4b9d6713b6"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
+      "mode": "100644",
+      "sha": "e57cdafad88dd7d789b70e1867c272c5f0d3a0c1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
+      "mode": "100644",
+      "sha": "dceabe753ffabe22b593f33cf87d3ea499701ad1"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/chat.mjs",
+      "mode": "100644",
+      "sha": "be2b45d9b9ca01d649d8ca98dac8a700df85cbfc"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.mjs",
+      "mode": "100644",
+      "sha": "e6932ad3a0213e4a1663f7878ddbe120077f5b18"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.test.mjs",
+      "mode": "100644",
+      "sha": "6747304455d2204255033eb5e4db8b34ca12c90b"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/controller.mjs",
+      "mode": "100644",
+      "sha": "d24d33d016873332ec382aefc690c07b2142c649"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
+      "mode": "100644",
+      "sha": "85f0d8ccce73875e3d7d6ec483c6ac1e4b50c817"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
+      "mode": "100644",
+      "sha": "bfd5fd617a53d749fcee975d9587e4d320ef2200"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs",
+      "mode": "100644",
+      "sha": "5c26a9ca3067ff8943d10d2376eaf3a699537c47"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs",
+      "mode": "100644",
+      "sha": "1c5ace796cc2471f6f130eeb71b9c95d9a08fc03"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs",
+      "mode": "100644",
+      "sha": "ecd74561967931b0be64536ed71bd823775117f0"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/events.mjs",
+      "mode": "100644",
+      "sha": "f9623eab471a1083ae15309e8647f2b92d97b415"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/history.mjs",
+      "mode": "100644",
+      "sha": "8f8bba454fd419575fc0d95b9db736115f4ad5fe"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
+      "mode": "100644",
+      "sha": "e972459ae3e81ef6c5f539c6c05165d23c0a1393"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/preparation.mjs",
+      "mode": "100644",
+      "sha": "63775727453215d5603324893937d16c2cc186fb"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/provider-map.mjs",
+      "mode": "100644",
+      "sha": "13d96da5fafcdf00a2e49386b443f752aa635efe"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/queue.mjs",
+      "mode": "100644",
+      "sha": "1dc6a084336e525945249bac43654dfc0b0e2c24"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs",
+      "mode": "100644",
+      "sha": "18312e911dce607f5d990a5fede051472956a449"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
+      "mode": "100644",
+      "sha": "51c7686dcf21c27c78e1b4cfd92c94f8f8c1d462"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
+      "mode": "100644",
+      "sha": "02f64bc0d20ca233d63eef272306d97e6b72c9ad"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/report-pipeline.mjs",
+      "mode": "100644",
+      "sha": "0f846d2b7895921faeb93030c3dc3e086ec55527"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
+      "mode": "100644",
+      "sha": "cbfac81f658489ae2d20a24a3c628f32d5e9ed79"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
+      "mode": "100644",
+      "sha": "08af35076243085c3d2af69178f1cfbb601eeb4f"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/teams.mjs",
+      "mode": "100644",
+      "sha": "0cd3fb6a326314eb98460c3c7436f6f1fc4566a7"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/verify.mjs",
+      "mode": "100644",
+      "sha": "fb641a8ce6ad10520a396d7ac023e67ad3d4cc75"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/version-manifest.mjs",
+      "mode": "100644",
+      "sha": "70925bdbeb49c8b1c49ed89d0149477cfbf84029"
+    },
+    {
+      "path": "supabase/migrations/20261227204000_ohcc_quick_launch_dependency.sql",
+      "mode": "100644",
+      "sha": "951e92243de5d68b42f6fe6ec71528b859bc743d"
+    },
+    {
+      "path": "supabase/ohcc-owner-intents-3.7.sql",
+      "mode": "100644",
+      "sha": "8aeebc1a6972c50e08997d98ecd70e8b7daf86f1"
+    },
+    {
+      "path": "supabase/ohcc-stop-notifications.sql",
+      "mode": "100644",
+      "sha": "7cf6148e373a74fe445296c5db0058a184abf66b"
+    },
+    {
+      "path": "supabase/ohcc-v7-builds.sql",
+      "mode": "100644",
+      "sha": "2988e7920df1e7fa6208c7f36d23e4965252471b"
+    },
+    {
+      "path": "supabase/ohcc-v7-defects.sql",
+      "mode": "100644",
+      "sha": "060ecc62e31df85d032c23fdcf3b7091e0f7e93c"
+    },
+    {
+      "path": "supabase/ohcc_owner_approval_registry_33.sql",
+      "mode": "100644",
+      "sha": "b1702002f8bc12f0e5b612b2500f068e9629b18f"
+    }
+  ]
+}

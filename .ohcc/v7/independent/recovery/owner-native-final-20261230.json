@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "8ad184ae0d54ca7da17c39504862657213ec3b49",
+  "handlerBlob": "2014472934b67e766f5a4d172a847c301ec233ac",
+  "buildProofBlob": "c52538c85a57a0d28763819576899f4b9d6713b6",
+  "nativeTestBlob": "8f66646da5eed1a132306825c59b8339f416a485",
+  "browserDefectTestBlob": "3ad7408785d0ba5f8f4657c8d5fd62eea59b78f8",
+  "execution": "existing free Colab CPU, actual visible notebook output recorded; disposable local server only",
+  "runtime": {
+    "node": "24.24.0",
+    "deno": "2.9.10",
+    "postgresql": "16.16",
+    "postgrest": "12.2.3",
+    "browser": "Chromium via Playwright"
+  },
+  "testCommands": [
+    {
+      "command": "deno check supabase/functions/openhands-control-center/index.ts",
+      "exit": 0
+    },
+    {
+      "command": "deno run --allow-env --allow-net=127.0.0.1 --allow-read --allow-write --allow-run=psql,postgrest,git,python3 .ohcc/v7/tests/cc7-defect-db.mjs",
+      "exit": 0,
+      "checks": 8
+    },
+    {
+      "command": "node .ohcc/v7/tests/owner-build-http.test.mjs",
+      "exit": 0,
+      "checks": 18
+    },
+    {
+      "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+      "exit": 0,
+      "checks": 13
+    },
+    {
+      "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+      "exit": 0,
+      "checks": 9
+    },
+    {
+      "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+      "exit": 0,
+      "checks": 12
+    }
+  ],
+  "publishedArchive": {
+    "sourceCommit": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+    "artifactCommit": "7bcd61d6daccad426cdcc1625b4104a4f092ff36",
+    "path": "dist/ohcc-test.zip",
+    "size": 181256,
+    "files": 45,
+    "sha256": "219d02ce62394536d3afa8260847cbb97037fb1a99bce2b1e4ec6efa25d422b7",
+    "crc32": 3133898772
+  },
+  "ownerPass": [
+    "G01",
+    "G09",
+    "K03",
+    "J06"
+  ],
+  "remainOpenNotes": {
+    "G02": "Real project registry basic tests passed; hard 200-row limit means older defects can be inaccessible.",
+    "G03": "Small per-project counter passed; lexicographic database sort above 9999 and simultaneous creation need correction and testing.",
+    "G10": "Close/reopen state history and latest reason passed; historical reasons are overwritten rather than attached to each event and not displayed.",
+    "G05": "Attachment metadata only, not bytes.",
+    "G07": "Assignment stored, real developer delivery not independently confirmed.",
+    "G08": "QA string and state machine only, independent external verification incomplete.",
+    "J13": "Browser checks a recorded matrix result, not a new complete matrix execution."
+  },
+  "limitations": [
+    "PostgreSQL 16.16 not the pinned 17.12 release; further compatibility rerun needed before release",
+    "Actual ZIP and immutable GitHub tree/compare captured; external GitHub and OpenHands/Telegram upstream replay used for local handler tests",
+    "No live production deploy or credential usage",
+    "Full 109 checks not run; STOP-GATE stays closed"
+  ],
+  "consoleLog": "owner-native-final-20261230.log",
+  "logSha256": "b7143c49a9f144267ccd6432f6ca41550c0adf213a960443ea9ae62ffffef9cd"
+}

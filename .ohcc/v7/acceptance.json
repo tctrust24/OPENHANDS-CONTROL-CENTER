@@ -384,9 +384,10 @@
     {
       "id": "G01",
       "requirement": "Общий раздел дефектов",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: Actual Chromium shared defect section and project selection, actual authenticated handler and per-project PostgreSQL records. Tested exact source 8ad184ae0d54ca7da17c39504862657213ec3b49. RC18 STOP-GATE; local staging scope."
       ]
     },
     {
@@ -394,14 +395,17 @@
       "requirement": "Реестр проекта",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
       ]
     },
     {
       "id": "G03",
       "requirement": "Уникальные номера",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+      ]
     },
     {
       "id": "G04",
@@ -413,7 +417,9 @@
       "id": "G05",
       "requirement": "Скриншоты и файлы",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+      ]
     },
     {
       "id": "G06",
@@ -425,22 +431,26 @@
       "id": "G07",
       "requirement": "Передача выбранных дефектов существующему разработчику",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+      ]
     },
     {
       "id": "G08",
       "requirement": "Исправление и повторное QA",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
       ]
     },
     {
       "id": "G09",
       "requirement": "Подтверждение включения в сборку",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: Actual published ZIP, separate source/artifact commit ancestry, native Deno/PostgREST/PostgreSQL IN_BUILD persistence and constraint, 18 HTTP checks, real browser preview and negative button checks. Tested exact source 8ad184ae0d54ca7da17c39504862657213ec3b49. RC18 STOP-GATE; local staging scope."
       ]
     },
     {
@@ -448,7 +458,8 @@
       "requirement": "История закрытия и повторного открытия",
       "status": "OPEN",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
       ]
     },
     {
@@ -592,8 +603,10 @@
     {
       "id": "J06",
       "requirement": "Реальный браузер",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: Actual Chromium, three browser suites and actual click/negative interaction checks; not simulated DOM. Tested exact source 8ad184ae0d54ca7da17c39504862657213ec3b49. RC18 STOP-GATE; local staging scope."
+      ]
     },
     {
       "id": "J07",
@@ -635,7 +648,9 @@
       "id": "J13",
       "requirement": "Регрессия",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+      ]
     },
     {
       "id": "J14",
@@ -658,9 +673,10 @@
     {
       "id": "K03",
       "requirement": "Связь с протестированной версией",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged."
+        ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: Actual GitHub published ZIP bytes and immutable source Git objects verified; source/version/SHA/CRC mismatch, stale artifact, corrupted ZIP, and a forged tree pin refused. Tested exact source 8ad184ae0d54ca7da17c39504862657213ec3b49. RC18 STOP-GATE; local staging scope."
       ]
     },
     {
