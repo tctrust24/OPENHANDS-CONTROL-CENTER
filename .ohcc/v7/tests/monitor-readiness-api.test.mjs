@@ -233,3 +233,15 @@ await fence('missing stop id and missing attestation are refused',async()=>{
  assert.equal((await request('v7_reconcile_queue',{stopEventId:row.stop_event_id,decision:'CONFIRM_SENT',attemptId:randomUUID()})).status,400);
 });
 console.log(JSON.stringify({fencePasses,fenceFailures}));if(fenceFailures)process.exitCode=1;
+
+await check('I10 actual handler reports missing/available offline analysis without paid fallback or acceptance promotion',async()=>{
+ developerAnswer='Всё готово на 100%. Сборка готова. Сборка не готова. Блокер: GitHub 401. token: offline-fake-secret';
+ env.OHCC_AI_KIND='openai-compatible';env.OHCC_AI_URL='https://invalid-provider.example';
+ const x=await request('v7_stop_report');
+ assert.equal(x.status,200);assert.equal(x.report.analysis.mode,'OFFLINE');assert.equal(x.report.analysis.state,'REVIEW');
+ assert.ok(x.report.analysis.counts.contradictions>0);assert.ok(x.report.analysis.counts.unsupported>0);
+ assert.ok(x.report.analysis.counts.blockers>0);assert.equal(x.report.independentlyVerified,false);
+ assert.equal(x.panel.find(p=>p.key==='analysis').value,x.report.analysis.text);assert.ok(x.text.includes(x.report.analysis.text));assert.doesNotMatch(JSON.stringify(x.report.analysis),/offline-fake-secret/);
+ const y=await request('structured_report');assert.equal(y.report.analysis.mode,'OFFLINE');
+ delete env.OHCC_AI_KIND;delete env.OHCC_AI_URL;
+});

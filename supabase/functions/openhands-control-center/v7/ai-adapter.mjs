@@ -62,6 +62,38 @@ export function analyseAnswer(text) {
   };
 }
 
+// Advisory offline interpretation of a real, already redacted developer response.
+// This path is intentionally independent of provider configuration and key/quota.
+// A log-looking word is not proof; this layer never grants or changes acceptance.
+export function observedAnswerAnalysis(text, sourceTruncated = false) {
+  const full = typeof text === "string" ? text : "";
+  if (!full.trim() || full === "Не подтверждено") return {
+    mode:"OFFLINE",state:"NO_ANSWER",sourceChars:0,analysedChars:0,limited:false,
+    findings:[],counts:{blockers:0,contradictions:0,unsupported:0},
+    text:"Нет доступного ответа для локального анализа. Приёмка не изменена."
+  };
+  // Bound input and number of pairs; the full original response remains elsewhere.
+  const source = full.slice(0,12000);
+  const items = sentences(source);
+  const analysed = items.slice(0,80).join("\n");
+  const limited = sourceTruncated === true || full.length > source.length || items.length > 80;
+  const result = analyseAnswer(analysed);
+  const findings = result.findings.slice(0,12).map(f=>({
+    type:f.type,line:String(f.line).slice(0,240),detail:String(f.detail).slice(0,300)
+  }));
+  const counts={blockers:result.counts.blockers,contradictions:result.counts.contradictions,unsupported:result.counts.unsupported};
+  const state=result.verdict==="REVIEW"||counts.blockers>0?"REVIEW":"NO_ALERTS";
+  const labels={BLOCKER:"Возможная ошибка или блокер",CONTRADICTION:"Возможное противоречие",UNSUPPORTED_CLAIM:"Неподтверждённое заявление"};
+  const summary=[
+    "Локальный анализ без внешнего ИИ; результат подсказочный, не независимая приёмка.",
+    "Возможные блокеры: "+counts.blockers+" · противоречия: "+counts.contradictions+" · заявления без доказательств: "+counts.unsupported,
+    ...(limited?["Проанализирован ограниченный фрагмент; полный доступный ответ сохранён отдельно."]:[]),
+    ...findings.slice(0,6).map(f=>(labels[f.type]||f.type)+": "+f.line),
+    "Наличие слова PASS, ссылки или хэша в сообщении само по себе не подтверждает тест. Приёмка не изменена."
+  ].join("\n");
+  return {mode:"OFFLINE",state,sourceChars:full.length,analysedChars:analysed.length,limited,findings,counts,text:summary};
+}
+
 export function adapterConfig(env = {}) {
   const kind = env.OHCC_AI_KIND || "offline";
   return {

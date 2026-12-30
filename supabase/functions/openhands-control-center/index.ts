@@ -7,6 +7,7 @@ import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/r
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
+import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
 import { redact } from "./v7/redact.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
@@ -1439,7 +1440,7 @@ async function structuredReport(id:string){
  const current=await reportCurrent(p,report,head).catch(()=>false);
  const evidence=evidenceReport(plan,report,head,current);
  const legacy=evidence.state!=="REPORTED"?await legacyReport(p,head):null;
- return {ok:true,project:p,report:{...evidence,legacy,lastDeveloperMessage:last}};
+ return {ok:true,project:p,report:{...evidence,legacy,lastDeveloperMessage:last,analysis:observedAnswerAnalysis(last?.text,last?.sourceTruncated===true)}};
 }
 async function v7Artifact(p:any,path:string,head:string){
  if(!safeDocPath(path)||! /^[a-f0-9]{40}$/.test(head))throw Error("Некорректная ссылка доказательства");

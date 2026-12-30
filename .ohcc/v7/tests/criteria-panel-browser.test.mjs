@@ -8,6 +8,7 @@ const source = await readFile(new URL('../../../index.html', import.meta.url), '
 const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), headless: true, args: ['--no-sandbox']});
 const page = await browser.newPage({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
 const errors = [], unexpected = [];
+const offlineAnalysis={mode:'OFFLINE',state:'REVIEW',text:'Локальный анализ без внешнего ИИ. Возможное противоречие. Приёмка не изменена.'};
 const id = 'a'.repeat(32);
 const project = {id, name: 'Test', repository: 'tctrust24/Test', branch: 'main', execution: 'FINISHED', sandbox: 'PAUSED', developer: 'owner-777', model: 'openhands/deepseek-v4.1-flash'};
 const stopped = {...project, id: 'b'.repeat(32), name: 'Second', branch: 'dev', execution: 'RUNNING', sandbox: 'RUNNING', developer: 'owner-777', model: 'openhands/deepseek-v4.1-flash'};
@@ -16,7 +17,7 @@ const report = {
   execution: 'FINISHED', sandbox: 'PAUSED', reason: 'Task finished', stage: 'P03', testedCommit: 'c'.repeat(40),
   summary: 'Очередь отчётов готова', tests: {pass: 22, fail: 0, total: 22}, progress: 60, delta: 20,
   issues: ['Telegram не подтверждён: нет тестового получателя'], next: 'Независимая приёмка',
-  raw: 'Полный ответ разработчика с деталями.', delivery: 'SENT'
+  raw: 'Полный ответ разработчика с деталями.', delivery: 'SENT', analysis: offlineAnalysis
 };
 page.on('pageerror', e => errors.push(e.message));
 await page.route('**/*', async r => {
@@ -31,7 +32,7 @@ await page.route('**/*', async r => {
     if (body.action === 'list') result = {ok: true, projects: [project, stopped]};
     else if (body.action === 'self_test') result = {ok: true, version: 'synthetic', checks: {}};
     else if (body.action === 'project_overview') result = {ok: true, project, head: 'c'.repeat(40), writeEnabled: false, policy: {exclusive: true, stopGate: false, checkedSha: 'c'.repeat(40)}};
-    else if (body.action === 'structured_report') result = {ok: true, report: {percent: 60, detail: 'Отчёт разработчика', total: 109, pass: 5, fail: 0, open: 104, testedCommit: 'c'.repeat(40), head: 'c'.repeat(40), stage: 'P03', summary: 'Очередь отчётов готова', groups: [], issues: [], lastDeveloperMessage: {timestamp: '2026-12-29T10:00:00Z', text: 'Полный ответ разработчика с деталями.'}}};
+    else if (body.action === 'structured_report') result = {ok: true, report: {percent: 60, detail: 'Отчёт разработчика', total: 109, pass: 5, fail: 0, open: 104, testedCommit: 'c'.repeat(40), head: 'c'.repeat(40), stage: 'P03', summary: 'Очередь отчётов готова', groups: [], issues: [], analysis: offlineAnalysis, lastDeveloperMessage: {timestamp: '2026-12-29T10:00:00Z', text: 'Полный ответ разработчика с деталями.'}}};
     else if (body.action === 'v7_report_history') result = {ok: true, reports: [{created_at: '2026-12-29T10:01:00Z', delivery: 'SENT', report}], next: null};
     else {unexpected.push(body.action); result = {ok: false, error: 'Unexpected test request'};}
     return r.fulfill({status: 200, headers, json: result});
@@ -70,6 +71,11 @@ try {
   check('E05', 'readiness change is shown', text.includes('60%') && text.includes('20 п.п.'));
   check('E06', 'the next action is shown', text.includes('Следующее действие: Независимая приёмка'));
   check('E08', 'the panel shows the same fields as the message', ['Репозиторий', 'Этап', 'Версия', 'Результат'].length === 4 && text.includes('tctrust24/Test') && text.includes('Этап: P03') && text.includes('Версия: ' + 'c'.repeat(40)));
+  check('I10-history','the stored offline analysis is rendered without altering reported readiness',text.includes(offlineAnalysis.text) && text.includes('60%'));
+  await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();
+  await page.getByRole('button',{name:'QA и отчёт',exact:true}).click();
+  await page.getByText('Локальный анализ ответа',{exact:true}).waitFor();
+  check('I10-panel','the live report panel renders the same offline analysis', (await page.locator('body').innerText()).includes(offlineAnalysis.text));
   assert.deepEqual(unexpected, [], 'no unexpected request');
   assert.deepEqual(errors, [], 'no page error');
   console.log(JSON.stringify({checks: count, criteria: ids.length, ids}));

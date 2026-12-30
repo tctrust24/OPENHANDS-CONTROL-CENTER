@@ -2,6 +2,7 @@
 // The developer's full answer is preserved after safe redaction; the panel and the
 // Telegram text are two renderings of one field table, so they cannot drift apart.
 import {redact, redactText, sourceDigest} from "./redact.mjs";
+import {observedAnswerAnalysis} from "./ai-adapter.mjs";
 
 /**
  * The branch OpenHands claims and the branch GitHub proves are two different facts.
@@ -50,6 +51,7 @@ export function stopReport(input, redactFn){
     summary: clean(r.summary),
     raw: answer.text, rawChars: answer.text === "Не подтверждено" ? 0 : answer.text.length,
     rawSha256: answer.sha256, redactions: answer.redactions, sourceTruncated: answer.truncated,
+    analysis: observedAnswerAnalysis(answer.text, answer.truncated),
     progress, delta: progress !== null && previous !== null && input.samePlan === true ? progress - previous : null,
     issues, tests: current ? {pass: r.pass ?? null, fail: r.fail ?? null, total: r.total ?? null} : null,
     next, independentlyVerified: false, delivery: clean(input.delivery),
@@ -107,6 +109,7 @@ export function reportLines(report){
     {key: "verification", label: "Проверка привязки", value: verificationText(report.verification)},
     {key: "independentlyVerified", label: "Независимая приёмка", value: report.independentlyVerified === true ? "подтверждена" : "не подтверждена"},
   );
+  if (report.analysis?.text) lines.push({key:"analysis",label:"Локальный анализ ответа",value:report.analysis.text});
   if (report.answerScope) lines.push({key: "answerScope", label: "Охват ответа", value: report.answerScope});
   lines.push({key: "raw", label: "Ответ разработчика", value: report.raw});
   return lines;

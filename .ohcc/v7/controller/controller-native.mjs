@@ -97,6 +97,9 @@ try{
    const text=sent.map(x=>x.text.replace(/^Отчёт \d+\/\d+\n/,'')).join('');
    assert.ok(text.includes('КОНЕЦ_ОТВЕТА'));assert.doesNotMatch(text,/synthetic-tail-secret/);
    assert.ok(sent.length>1);const before=sent.length;await request('monitor_scan',{approved:true});assert.equal(sent.length,before);
+   assert.equal(r.analysis.mode,'OFFLINE');assert.equal(r.analysis.limited,true);assert.ok(r.analysis.analysedChars<=12000);
+   assert.ok(text.includes(r.analysis.text));assert.deepEqual((await records('ohcc_v7_stop_reports'))[0].report.analysis,r.analysis);
+   console.log('PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler');
  });
  await check('E07 native Deno direct panel has full answer and exact parity',async()=>{
   const x=await request('v7_stop_report');assert.ok(x.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.equal(x.report.sourceTruncated,false);
@@ -106,6 +109,22 @@ try{
   developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
   const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.text,/synthetic-tail-secret/);
   developerAnswer='Начало '+'Ж'.repeat(22000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
+ });
+ await check('I10 native Deno analysis runs without external AI and never changes readiness',async()=>{
+   const before=await request('v7_stop_report');
+   Deno.env.set('OHCC_AI_KIND','openai-compatible');
+   Deno.env.set('OHCC_AI_URL','https://invalid-provider.example');
+   Deno.env.delete('OHCC_AI_KEY');
+   developerAnswer='Всё готово на 100%. Сборка готова. Сборка не готова. Блокер: GitHub отклонил публикацию. token: synthetic-tail-secret';
+   const x=await request('v7_stop_report');
+   assert.equal(x.status,200);assert.equal(x.report.analysis.mode,'OFFLINE');assert.equal(x.report.analysis.state,'REVIEW');
+   assert.ok(x.report.analysis.counts.unsupported>0);assert.ok(x.report.analysis.counts.contradictions>0);assert.ok(x.report.analysis.counts.blockers>0);
+   assert.ok(x.report.analysis.text.includes('Приёмка не изменена'));assert.doesNotMatch(JSON.stringify(x.report.analysis),/synthetic-tail-secret/);
+   assert.equal(x.report.progress,before.report.progress);assert.equal(x.report.independentlyVerified,false);assert.deepEqual(x.report.verification,before.report.verification);
+   assert.equal(x.panel.find(p=>p.key==='analysis').value,x.report.analysis.text);assert.ok(x.text.includes(x.report.analysis.text));
+   const structured=await request('structured_report');assert.equal(structured.report.analysis.mode,'OFFLINE');assert.ok(structured.report.analysis.counts.contradictions>0);
+   Deno.env.delete('OHCC_AI_KIND');Deno.env.delete('OHCC_AI_URL');
+   developerAnswer='Начало '+'Ж'.repeat(22000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
  });
  report.plan_hash=planHash;
  const approve=async()=>{const x=await request('v7_approve_plan',{approved:true,head,planHash});assert.equal(x.planApproved,true,JSON.stringify(x));};
