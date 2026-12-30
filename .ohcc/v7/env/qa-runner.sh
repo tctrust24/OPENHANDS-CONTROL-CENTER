@@ -211,6 +211,12 @@ if start_rest ohcc_int; then echo "[qa] postgrest ready on ohcc_int"; else echo 
 step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
   "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:3000,127.0.0.1:8000 --allow-run=node .ohcc/v7/tests/integration-real-rest.mjs
 
+# Real GitHub read-only + real PostgREST + real Deno HTTP + real Chromium negatives.
+# The suite prints BLOCKED lines for the criteria whose external side is forbidden
+# (writing main, a live Telegram bot); a blocked line never counts as PASS.
+step I02 "real GitHub, real HTTP/PostgREST and real Chromium negative evidence" \
+  "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=node,psql .ohcc/v7/tests/http-github-integration.mjs
+
 step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
 step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
 

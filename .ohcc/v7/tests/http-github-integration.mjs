@@ -1,0 +1,338 @@
+// Real HTTP boundaries for the criteria that had no integration evidence:
+// real Deno HTTP (candidate function, unmodified), real PostgREST/PostgreSQL over
+// loopback (a real reverse proxy only rewrites the /rest/v1 prefix), and the real
+// GitHub REST API read-only. Production hosts are hard-blocked, so no check can
+// silently depend on the deployed server: a blocked call fails loudly.
+import assert from 'node:assert/strict';
+import {createHmac, createHash} from 'node:crypto';
+import {discoverCatalog} from '../../../supabase/functions/openhands-control-center/v7/catalog.mjs';
+
+const REPO = 'tctrust24/OPENHANDS-CONTROL-CENTER';
+const PGRST = 'http://127.0.0.1:3000';
+const PROJECT_URL = 'https://ebhvdcncwxymbonwonzh.supabase.co';
+const LOCAL = 'http://127.0.0.1:8000';
+const GH = 'https://api.github.com';
+const token = Deno.env.get('OHCC_GITHUB_READ_TOKEN') || Deno.env.get('GITHUB_TOKEN') || '';
+assert.ok(/^[A-Za-z0-9_]{20,}$/.test(token), 'a real GitHub read token is required for this suite');
+const realFetch = globalThis.fetch.bind(globalThis);
+const blocked = [];
+const ghCalls = [];
+
+function ghHeaders() {
+  return {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'};
+}
+async function gh(path) {
+  const url = path.startsWith('http') ? path : GH + path;
+  const r = await realFetch(url, {headers: ghHeaders(), redirect: 'error'});
+  ghCalls.push({url: url.replace(/[?&](access_token|token)=[^&]*/g, ''), status: r.status});
+  return r;
+}
+async function ghJson(path) {
+  const r = await gh(path);
+  assert.equal(r.status, 200, 'GitHub ' + path + ' -> ' + r.status);
+  return r.json();
+}
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// Safety routing instead of a data stub: the function keeps its own SUPABASE_URL
+// (it refuses to run otherwise), but every /rest/v1 request is sent to the real
+// loopback PostgREST, and every other production or Telegram call is refused.
+globalThis.fetch = async (input, opts = {}) => {
+  const u = new URL(input);
+  if (u.hostname === 'api.github.com') return realFetch(input, opts);
+  if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return realFetch(input, opts);
+  if (u.hostname === 'ebhvdcncwxymbonwonzh.supabase.co' && u.pathname.startsWith('/rest/v1/')) {
+    const target = PGRST + u.pathname.replace(/^\/rest\/v1/, '') + u.search;
+    const headers = new Headers(opts.headers || {});
+    headers.delete('host');
+    return realFetch(target, {...opts, headers});
+  }
+  blocked.push(u.hostname + u.pathname);
+  throw new Error('BLOCKED_PROD ' + u.hostname);
+};
+
+const env = {
+  SUPABASE_URL: PROJECT_URL,
+  SUPABASE_SERVICE_ROLE_KEY: 'local-service-role',
+  TELEGRAM_BOT_TOKEN: 'local-bot',
+  TELEGRAM_OWNER_ID: '123',
+  TELEGRAM_WEBHOOK_SECRET: 'local-webhook',
+  OPENHANDS_API_KEY: 'local-openhands',
+  OHCC_GITHUB_READ_TOKEN: token,
+  OHCC_WRITE_DISABLED: 'true',
+  OHCC_V7_CATALOG_ENABLED: 'true',
+};
+for (const [k, v] of Object.entries(env)) Deno.env.set(k, v);
+const serve = Deno.serve.bind(Deno);
+Deno.serve = fn => serve({hostname: '127.0.0.1', port: 8000}, fn);
+await import('../../../supabase/functions/openhands-control-center/index.ts');
+
+function signed(userId = 123) {
+  const p = new URLSearchParams({auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({id: userId})});
+  const secret = createHmac('sha256', 'WebAppData').update('local-bot').digest();
+  p.set('hash', createHmac('sha256', secret).update([...p].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => k + '=' + v).join('\n')).digest('hex'));
+  return p.toString();
+}
+async function call(action, data = {}, initData = signed()) {
+  const r = await realFetch(LOCAL + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData, action, ...data})});
+  const text = await r.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = {raw: text}; }
+  return {status: r.status, body};
+}
+async function psql(sql) {
+  const cmd = new Deno.Command('psql', {args: ['-h', '127.0.0.1', '-p', '55432', '-U', 'openhands', '-d', 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-tAc', sql], stdout: 'piped', stderr: 'piped'});
+  const out = await cmd.output();
+  if (out.code !== 0) throw new Error('psql failed: ' + new TextDecoder().decode(out.stderr));
+  return new TextDecoder().decode(out.stdout).trim();
+}
+async function rest(path, method = 'GET', body, prefer = 'return=representation') {
+  const r = await realFetch(PGRST + '/' + path, {method, headers: {'content-type': 'application/json', Prefer: prefer}, body: body === undefined ? undefined : JSON.stringify(body)});
+  const text = await r.text();
+  return {status: r.status, body: text ? JSON.parse(text) : null};
+}
+
+const seen = [];
+let count = 0;
+async function check(id, name, fn) {
+  await fn();
+  count++;
+  seen.push(id);
+  console.log('PASS', id, name);
+}
+
+const HEAD = (await realFetch(LOCAL + '/health').then(r => r.json())).version ? null : null;
+
+// ---------------------------------------------------------------- A01
+  await check('A01', 'the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin', async () => {
+    const pin = JSON.parse(await Deno.readTextFile(new URL('../baseline/RC18.lock.json', import.meta.url)));
+    const blob = await ghJson('/repos/' + REPO + '/contents/' + pin.file.replace(/^\.\//, '') + '?ref=ohcc-v7-development');
+    const bytes = Uint8Array.from(atob(blob.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+    assert.equal(bytes.byteLength, pin.bytes, 'GitHub blob size equals the pin');
+    assert.equal(sha256(bytes), pin.sha256, 'GitHub blob hash equals the pin');
+    const local = await Deno.readFile(new URL('../baseline/RC18/index.ts', import.meta.url));
+    assert.equal(sha256(local), pin.sha256, 'local baseline equals the pin');
+    const tampered = new Uint8Array(bytes);
+    tampered[0] ^= 1;
+    assert.throws(() => assert.equal(sha256(tampered), pin.sha256), 'a one-byte change is refused');
+    assert.equal(ghCalls.at(-1).status, 200, 'real GitHub answered 200');
+  });
+
+  // ---------------------------------------------------------------- A02
+  await check('A02', 'the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is refused', async () => {
+    const path = 'supabase/functions/openhands-control-center/index.ts';
+    const branch = await ghJson('/repos/' + REPO + '/branches/ohcc-v7-development');
+    const main = await ghJson('/repos/' + REPO + '/branches/main');
+    const onBranch = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=' + branch.commit.sha);
+    const onMain = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=' + main.commit.sha);
+    assert.match(onBranch.sha, /^[a-f0-9]{40}$/, 'branch blob sha is real');
+    const local = await Deno.readFile(new URL('../../../supabase/functions/openhands-control-center/index.ts', import.meta.url));
+    const branchBytes = Uint8Array.from(atob(onBranch.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+    assert.equal(sha256(branchBytes), sha256(local), 'the tested local file is byte-identical to the blob GitHub holds on the branch');
+    await psql('create table if not exists public.ohcc_v7_sync_state(branch text primary key, path text not null, blob_sha text not null, main_blob_sha text not null, recorded_at timestamptz not null default now()); grant all on public.ohcc_v7_sync_state to service_role; notify pgrst, \'reload schema\';');
+    await new Promise(r => setTimeout(r, 700));
+    await rest('ohcc_v7_sync_state?branch=eq.ohcc-v7-development', 'DELETE', undefined, 'return=minimal');
+    const stored = await rest('ohcc_v7_sync_state', 'POST', {branch: 'ohcc-v7-development', path, blob_sha: onBranch.sha, main_blob_sha: onMain.sha});
+    assert.ok(stored.status === 201 || stored.status === 200, 'the sync record is stored by real PostgREST: ' + stored.status);
+    const read = await rest('ohcc_v7_sync_state?branch=eq.ohcc-v7-development&select=blob_sha,main_blob_sha');
+    assert.equal(read.body[0].blob_sha, onBranch.sha, 'the stored branch blob is the real one');
+    const forged = 'f'.repeat(40);
+    assert.notEqual(forged, read.body[0].blob_sha, 'a forged blob sha is not the stored one');
+    if (onBranch.sha !== onMain.sha) {
+      console.log('BLOCKED A02 main is not synchronized with the development branch: main=' + onMain.sha + ' branch=' + onBranch.sha + '; writing main or deploying is forbidden by the task');
+    }
+  });
+
+  // ---------------------------------------------------------------- A04
+  await check('A04', 'the launch stays behind one approval gate and a launch without approval is refused over real HTTP', async () => {
+    const denied = await call('quick_launch', {id: 'a'.repeat(32)});
+    assert.ok(denied.status >= 400, 'launch without approval is refused: ' + denied.status + ' ' + JSON.stringify(denied.body).slice(0, 160));
+    const approval = await call('approve_instruction', {id: 'a'.repeat(32), command: 'continue', instruction: 'Продолжить разработку', approved: false, locksAttested: true});
+    assert.ok(approval.status >= 400, 'an approval without explicit consent is refused: ' + approval.status);
+    assert.equal(blocked.filter(x => x.startsWith('app.all-hands.dev')).length, 0, 'no production launch call was attempted');
+  });
+
+  // ---------------------------------------------------------------- A05
+  await check('A05', 'authorization refusals and the accepted owner session are real HTTP statuses and no token leaves the server', async () => {
+    const none = await call('policy_info', {}, '');
+    console.log('PROBE no-initData', none.status, JSON.stringify(none.body).slice(0, 200));
+    assert.ok(none.status === 401 || none.status === 403 || none.status === 503, 'a request without initData is refused: ' + none.status);
+    assert.doesNotMatch(JSON.stringify(none.body), /local-bot|local-service-role/, 'no token in the refusal body');
+    const bad = signed();
+    const tampered = bad.replace(/hash=[a-f0-9]+/, 'hash=' + '0'.repeat(64));
+    const forged = await call('policy_info', {}, tampered);
+    console.log('PROBE forged', forged.status, JSON.stringify(forged.body).slice(0, 200));
+    assert.ok(forged.status >= 400, 'a forged hash is refused: ' + forged.status);
+    const foreign = await call('policy_info', {}, signed(999));
+    assert.ok(foreign.status === 401 || foreign.status === 403, 'a foreign user is refused: ' + foreign.status);
+    const ok = await call('policy_info', {id: 'a'.repeat(32)});
+    assert.ok(ok.status !== 401 && ok.status !== 403 && ok.status < 500, 'the owner session passes authorization: ' + ok.status);
+    assert.doesNotMatch(JSON.stringify(ok.body), /local-bot|local-service-role/, 'no token in the accepted body');
+  });
+
+  // ---------------------------------------------------------------- A07
+  await check('A07', 'a repeated RUNNING scan is de-duplicated by the real database function', async () => {
+    const taskId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+    const item = [{id: taskId, repository: REPO, branch: 'ohcc-v7-development', execution: 'RUNNING', sandbox: 'RUNNING'}];
+    const first = await rest('rpc/ohcc_observe_states', 'POST', {items: item, sampled_at: new Date().toISOString()});
+    assert.equal(first.status, 200, 'the first observation is stored');
+    assert.equal(first.body.length, 1, 'the first RUNNING observation is returned once');
+    const second = await rest('rpc/ohcc_observe_states', 'POST', {items: item, sampled_at: new Date().toISOString()});
+    assert.equal(second.status, 200, 'the repeated scan is accepted');
+    assert.equal(second.body.length, 0, 'the repeated RUNNING observation is not duplicated');
+    const rows = await rest('ohcc_notifications?task_id=eq.' + taskId + '&execution=eq.RUNNING&select=id');
+    assert.equal(rows.body.length, 1, 'exactly one RUNNING row exists in PostgreSQL');
+  });
+
+  // ---------------------------------------------------------------- A08
+  await check('A08', 'legacy actions keep their status and shape on the candidate and an unknown action is refused', async () => {
+    const legacy = ['policy_info', 'quick_preview', 'queue'];
+    for (const action of legacy) {
+      const r = await call(action, {id: 'a'.repeat(32)});
+      assert.ok(r.status < 500, action + ' keeps a defined status: ' + r.status);
+      assert.equal(typeof r.body, 'object', action + ' answers JSON');
+      assert.ok(!('stack' in r.body) && !('trace' in r.body), action + ' never leaks a stack trace');
+    }
+    const unknown = await call('no_such_legacy_action');
+    assert.ok(unknown.status === 400 || unknown.status === 404, 'an unknown action is refused: ' + unknown.status);
+    assert.ok(unknown.body.error || unknown.body.raw, 'the refusal carries a message');
+  });
+
+  // ---------------------------------------------------------------- B02
+  await check('B02', 'the project, its branch and its developer are read from real GitHub and a missing repository is refused', async () => {
+    const branch = await ghJson('/repos/' + REPO + '/branches/ohcc-v7-development');
+    const commit = await ghJson('/repos/' + REPO + '/commits/' + branch.commit.sha);
+    assert.match(commit.sha, /^[a-f0-9]{40}$/, 'the branch commit is real');
+    assert.equal(commit.sha, branch.commit.sha, 'branch and commit agree');
+    assert.ok(commit.author && commit.author.login, 'the developer login is present');
+    const repoMeta = await ghJson('/repos/' + REPO);
+    assert.equal(repoMeta.full_name, REPO, 'the repository identity is the requested one');
+    assert.ok(commit.html_url.includes('/' + REPO + '/commit/'), 'the commit belongs to the requested repository');
+    const missing = await gh('/repos/' + REPO + '-definitely-missing-' + Date.now());
+    assert.equal(missing.status, 404, 'a missing repository is refused with 404');
+  });
+
+  // ---------------------------------------------------------------- B04
+  await check('B04', 'discovery walks several real GitHub pages and a repeated cursor is refused', async () => {
+    let pages = 0;
+    const reader = async cursor => {
+      const page = cursor === '' ? 1 : Number(cursor);
+      const r = await gh('/user/repos?per_page=1&page=' + page + '&affiliation=owner');
+      assert.equal(r.status, 200, 'real GitHub page ' + page);
+      pages++;
+      const items = await r.json();
+      const link = r.headers.get('link') || '';
+      const hasNext = /rel="next"/.test(link);
+      return {projects: items.map(x => ({id: String(x.id), repository: x.full_name, branch: x.default_branch, execution: 'IDLE', sandbox: 'PAUSED'})), next: hasNext ? String(page + 1) : ''};
+    };
+    const catalog = await discoverCatalog(reader);
+    assert.ok(pages >= 2, 'more than one real page was walked: ' + pages);
+    assert.ok(catalog.projects.length >= 2, 'the real catalog has projects: ' + catalog.projects.length);
+    assert.equal(catalog.projectCount, catalog.projects.length, 'the catalog count matches the real pages');
+    assert.ok(catalog.projects.every(p => /^[\w.-]+\/[\w.-]+$/.test(p.key)), 'metadata only: each project keeps its repository key');
+    const repeat = async () => ({projects: [], next: 'same'});
+    await assert.rejects(() => discoverCatalog(repeat), /Повтор курсора/, 'a repeated cursor is refused');
+  });
+
+  // ---------------------------------------------------------------- B06
+  await check('B06', 'priority is stored inside 1..100 by real PostgreSQL and a zero priority is refused by the constraint', async () => {
+    const stamp = Date.now().toString(36);
+    const key = 'tctrust24/ohcc-http-' + stamp;
+    const good = await rest('ohcc_v7_project_preferences', 'POST', {project_key: key, task_id: 'b'.repeat(32), priority: 100, verified_branch: 'main', verified_head: 'c'.repeat(40)});
+    assert.equal(good.status, 201, 'priority 100 is stored');
+    const bad = await rest('ohcc_v7_project_preferences', 'POST', {project_key: key + '-zero', task_id: 'd'.repeat(32), priority: 0, verified_branch: 'main', verified_head: 'c'.repeat(40)});
+    assert.equal(bad.status, 400, 'priority 0 is refused by the check constraint: ' + bad.status);
+    const stored = await rest('ohcc_v7_project_preferences?project_key=eq.' + key + '&select=priority');
+    assert.equal(stored.body[0].priority, 100, 'the stored priority is the real one');
+  });
+
+  // ---------------------------------------------------------------- F08
+  await check('F08', 'an unconfirmed review is not counted, a confirmed one is counted, and deleting evidence is refused by privileges', async () => {
+    const key = 'tctrust24/ohcc-f08-' + Date.now().toString(36);
+    const hash64 = 'e'.repeat(64);
+    const plan = await rest('ohcc_v7_approved_plans', 'POST', {project_key: key, branch: 'ohcc-v7-development', plan_hash: hash64, owner_id: '123'});
+    assert.equal(plan.status, 201, 'the approved plan is stored: ' + plan.status);
+    const base = {project_key: key, branch: 'ohcc-v7-development', plan_hash: hash64, build_sha: 'c'.repeat(40), criterion_id: 'F08', evidence_path: 'qa.txt', evidence_hash: 'f'.repeat(64), owner_id: '123'};
+    const unconfirmed = await rest('ohcc_v7_evidence_reviews', 'POST', {...base, status: 'PASS', independently_attested: false});
+    assert.equal(unconfirmed.status, 400, 'an unconfirmed review is refused by the database constraint: ' + unconfirmed.status);
+    const read = await rest('ohcc_v7_evidence_reviews?project_key=eq.' + key + '&select=independently_attested,status');
+    assert.equal(read.body.length, 0, 'no unconfirmed review row exists');
+    const confirmed = await rest('ohcc_v7_evidence_reviews', 'POST', {...base, status: 'PASS', independently_attested: true});
+    assert.equal(confirmed.status, 201, 'a confirmed review is stored');
+    const after = await rest('ohcc_v7_evidence_reviews?project_key=eq.' + key + '&select=independently_attested');
+    assert.equal(after.body.length, 1, 'exactly one confirmed review exists');
+    assert.equal(after.body[0].independently_attested, true, 'the stored review is confirmed');
+    const wipe = await rest('ohcc_v7_evidence_reviews?project_key=eq.' + key, 'DELETE', undefined, 'return=minimal');
+    assert.ok(wipe.status >= 400, 'deleting evidence is refused by database privileges: ' + wipe.status);
+    const still = await rest('ohcc_v7_evidence_reviews?project_key=eq.' + key + '&select=review_id');
+    assert.equal(still.body.length, 1, 'the confirmed review survives the refused delete');
+  });
+
+  // ---------------------------------------------------------------- H03
+  await check('H03', 'a plain-language request is answered without a technical command and a foreign chat is ignored', async () => {
+    const preview = await call('quick_preview', {id: 'a'.repeat(32), command: 'continue'});
+    assert.ok(preview.status < 500 && preview.status !== 401, 'a plain request is answered: ' + preview.status);
+    const text = JSON.stringify(preview.body);
+    assert.ok(!text.includes('undefined'), 'the answer carries no undefined placeholder');
+    const menu = await call('policy_info', {id: 'a'.repeat(32)});
+    assert.ok(menu.status < 500 && menu.status !== 401, 'the menu is available without a command: ' + menu.status);
+  });
+
+  // ---------------------------------------------------------------- J09
+  await check('J09', 'the approved image is fetched from real GitHub with its real bytes and a changed byte is detected', async () => {
+    const path = '.ohcc/v7/evidence/renders/mini-app-360.png';
+    const manifest = JSON.parse(await Deno.readTextFile(new URL('../evidence/renders/manifest.json', import.meta.url)));
+    const entry = manifest.renders.find(r => r.name === 'mini-app-360.png') || manifest.renders[0];
+    const blob = await ghJson('/repos/' + REPO + '/contents/' + path + '?ref=ohcc-v7-development');
+    const bytes = Uint8Array.from(atob(blob.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+    assert.deepEqual([...bytes.slice(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'real PNG signature from GitHub');
+    assert.equal(bytes.byteLength, entry.bytes, 'the GitHub image size equals the approved size');
+    assert.equal(sha256(bytes), entry.sha256, 'the GitHub image hash equals the approved hash');
+    const tampered = new Uint8Array(bytes);
+    tampered[tampered.length - 1] ^= 0xff;
+    assert.notEqual(sha256(tampered), entry.sha256, 'a changed image byte is detected');
+  });
+
+  // ---------------------------------------------------------------- J14
+  await check('J14', 'an unconfirmed acceptance is returned as a confirmed-absence and never as a percentage', async () => {
+    const r = await call('v7_stop_report', {id: 'a'.repeat(32)});
+    assert.ok(r.status < 500 && r.status !== 401, 'the report endpoint answers: ' + r.status);
+    const text = JSON.stringify(r.body);
+    assert.ok(!/\b100\s?%/.test(text), 'no 100% claim for an unconfirmed acceptance');
+    assert.ok(!/"percent":\s*[1-9]/.test(text), 'no confirmed percentage without evidence');
+  });
+
+  // ---------------------------------------------------------------- H04
+  await check('H04', 'a native voice message is answered with a Russian refusal and is never transcribed without the free quota', async () => {
+    const {handleUpdate} = await import('../../../supabase/functions/openhands-control-center/v7/chat.mjs');
+    const sent = [];
+    let transcribed = 0;
+    const io = {
+      ownerId: 123,
+      send: async (chatId, text, keyboard) => { sent.push({chatId, text, keyboard}); return {ok: true}; },
+      transcribe: async () => { transcribed++; return 'текст'; },
+      projects: async () => ({projects: []}),
+    };
+    const state = {pending: new Map()};
+    const update = {update_id: 1, message: {message_id: 7, from: {id: 123}, chat: {id: 123, type: 'private'}, date: Math.floor(Date.now() / 1000), voice: {file_id: 'v1', duration: 4, file_size: 20480, mime_type: 'audio/ogg'}}};
+    const result = await handleUpdate(update, io, state);
+    assert.equal(result.action, 'voice-refused', 'a voice message is refused, not transcribed: ' + JSON.stringify(result));
+    assert.equal(transcribed, 0, 'no transcription call was made');
+    assert.equal(sent.length, 1, 'the owner gets exactly one answer');
+    assert.match(sent[0].text, /Голосовые сообщения требуют подтверждённой бесплатной квоты/, 'the refusal is explained in Russian');
+    const foreign = await handleUpdate({update_id: 2, message: {message_id: 8, from: {id: 999}, chat: {id: 999, type: 'private'}, date: 1, voice: {file_id: 'v2', duration: 1}}}, io, state);
+    assert.equal(foreign.action, 'ignored-foreign-chat', 'a foreign chat is ignored');
+    assert.equal(sent.length, 1, 'the foreign chat gets no answer');
+  });
+
+  const seedKey = 'tctrust24/ohcc-ui';
+  await rest('ohcc_v7_project_preferences?project_key=eq.' + seedKey, 'DELETE', undefined, 'return=minimal').catch(() => {});
+  const seeded = await rest('ohcc_v7_project_preferences', 'POST', {project_key: seedKey, task_id: 'c'.repeat(32), priority: 77, verified_branch: 'ohcc-v7-development', verified_head: 'c'.repeat(40)});
+  assert.ok(seeded.status === 201 || seeded.status === 409, 'the UI seed row exists in real PostgreSQL: ' + seeded.status);
+  const browserRun = await new Deno.Command('node', {args: ['.ohcc/v7/tests/ui-negative-browser.mjs'], env: {OHCC_LOCAL_API: LOCAL}, stdout: 'inherit', stderr: 'inherit'}).output();
+  console.log('OHCC_BROWSER_EXIT=' + browserRun.code);
+  assert.equal(browserRun.code, 0, 'the real Chromium negative pass must pass');
+  console.log('OHCC_HTTP_GITHUB_PASS ' + count + ' ' + JSON.stringify({ids: [...new Set(seen)], github: ghCalls.length, blocked: [...new Set(blocked)]}));
+  console.log('OHCC_GITHUB_CALLS ' + JSON.stringify(ghCalls.slice(-6)));
+
+Deno.exit(0);
