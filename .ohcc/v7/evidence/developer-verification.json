@@ -7,21 +7,21 @@
   "VERIFIED_LOCALLY": 95
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "4b3c80d5578e801805214066c306f9afb9c54949",
+ "testedCommit": "5968017b2d4cfa30e83a246e9db4da5fec5ad185",
  "testedBranch": "cc7-independent-engineering",
- "testedTree": "d4ecbb5c44959c60a1ac5c627332a9ddc28c213f",
+ "testedTree": "8a4a5ca1e9a0731407388007f2a5e03943eb491e",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-30T02:02:43Z",
+ "generatedAt": "2026-12-30T02:17:26Z",
  "matrix": {
-  "evidence": ".ohcc/v7/evidence/env-qa-20261230T015955Z.json",
-  "stamp": "20261230T015955Z",
-  "commit": "4b3c80d5578e801805214066c306f9afb9c54949",
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T021416Z.json",
+  "stamp": "20261230T021416Z",
+  "commit": "5968017b2d4cfa30e83a246e9db4da5fec5ad185",
   "worktreeDirty": false,
   "steps": 49,
   "failedSteps": 0,
-  "assertions": 687,
+  "assertions": 688,
   "result": "PASS"
  },
  "environment": {
@@ -266,10 +266,11 @@
     "QA-020",
     "QA-010",
     "QA-011",
-    "QA-018"
+    "QA-018",
+    "QA-019"
    ],
    "log": ".ohcc/v7/evidence/verify-nine-fixed-defects-with-real-ZIP-ancestry-and-branch-identity.log",
-   "logSha256": "bb3f3016a5002874f9678cda136cbdc802a0f1b8837dacc8f322b1134948f8c1"
+   "logSha256": "9f50650f929c6791e2c2b54f6c5c3518c537b64c4315e7067d5f197d4acc5351"
   },
   {
    "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
