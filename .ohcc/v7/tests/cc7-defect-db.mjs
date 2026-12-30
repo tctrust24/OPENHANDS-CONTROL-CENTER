@@ -150,6 +150,21 @@ await psql('grant all on ohcc_v7_defects to service_role');
 await psql("notify pgrst, 'reload schema'");
 await psql('delete from ohcc_v7_defects');
 
+// PostgREST needs a schema reload after the table appears; wait until it really serves the table
+// instead of racing the cache, so a 404 here means the environment, not the handler.
+const PGRST = Deno.env.get('OHCC_PGRST') || 'http://127.0.0.1:3000';
+const probe = () => fetch(PGRST + '/ohcc_v7_defects', {method: 'POST', headers: {'content-type': 'application/json', prefer: 'return=minimal'},
+  body: JSON.stringify({project_id: 'probe/probe', number: '0000', payload: {state: 'OPEN'}, state: 'OPEN'})});
+let rested = false;
+for (let i = 0; i < 40 && !rested; i++) {
+  let code = 0;
+  try { code = (await probe()).status; } catch { code = 0; }
+  rested = code > 0 && code < 300;
+  if (!rested) { await psql("notify pgrst, 'reload schema'"); await new Promise(r => setTimeout(r, 500)); }
+}
+if (!rested) throw Error('PostgREST не отдаёт ohcc_v7_defects после перезагрузки схемы');
+await psql("delete from ohcc_v7_defects where project_id='probe/probe'");
+
 try {
   await check('G02', 'the defect registry answers over real HTTP for one project only', async () => {
     const empty = await call('v7_defects', {projectKey: repo, op: 'list'});
