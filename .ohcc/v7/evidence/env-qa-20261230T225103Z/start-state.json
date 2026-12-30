@@ -1,8 +1,8 @@
 {
-  "commit": "4c80dd0870dd30037d098903d8bcb3c4a5ed38a0",
+  "commit": "eae8be89cc78b5a0921b124de87b90cb22b30e76",
   "branch": "cc7-88",
   "worktree_dirty": true,
-  "worktree_fingerprint": "0211a4072ca7cd74078548a8ac6ac9e1e9e831478257e012f8df00ab10016d53",
+  "worktree_fingerprint": "3ca6a583e1f9739d0e2cc8c4357cfd3e35fb064ba30d2514f774aa62ce30acfa",
   "tested_blobs": {
     ".ohcc/v7/VERSION": "66ce77b7ead5c03f8d614495285190635c0889d9",
     ".ohcc/v7/baseline/P01-auth-logic-results.json": "387713027f7a160865265571e495bfbeacc6b1ea",
@@ -36,7 +36,7 @@
     ".ohcc/v7/env/package-lock.json": "ddfcbc0a2634cb3ae3492d376c102ade0a73853b",
     ".ohcc/v7/env/package.json": "6b40154f92f2aff70a2b9c4f89768316fd0723fb",
     ".ohcc/v7/env/qa-matrix-summary.mjs": "21bf3ebc27f8b42e78a69fefdbcc64e5c852f304",
-    ".ohcc/v7/env/qa-runner.sh": "5d017f913b705ab2083872d837ce336221d28661",
+    ".ohcc/v7/env/qa-runner.sh": "def9797a3f3d8020a98f7697874f63b04fc656e6",
     ".ohcc/v7/env/readonly-verify.py": "751870e83556f88c1a95ebf33ad8b4bd610ea6ad",
     ".ohcc/v7/env/rollback-manifest.py": "5a0b599ef0fbe9006092ee2612e2a921303ebf2c",
     ".ohcc/v7/env/targeted-checks.sh": "60e1e1e0aedee359c98f152845220cb83303b171",
