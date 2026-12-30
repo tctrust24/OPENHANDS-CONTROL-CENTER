@@ -1,0 +1,113 @@
+# Очередь CC7: 109 критериев
+
+Итог по классам: EXTERNAL_BLOCKED=3, MODULE_ONLY=29, OWNER_PASS=21, SERVER_PROVEN=56
+
+- **A04** (OPEN, MODULE_ONLY) Сохранить механизм запуска — write a real HTTP/PostgREST/PostgreSQL test
+- **A05** (OPEN, MODULE_ONLY) Сохранить авторизацию и токены — write a real HTTP/PostgREST/PostgreSQL test
+- **A08** (OPEN, MODULE_ONLY) Обратная совместимость — write a real HTTP/PostgREST/PostgreSQL test
+- **B02** (OPEN, MODULE_ONLY) Проверять проект, репозиторий и разработчика — write a real HTTP/PostgREST/PostgreSQL test
+- **B04** (OPEN, MODULE_ONLY) Автообнаружение проектов — write a real HTTP/PostgREST/PostgreSQL test
+- **B07** (OPEN, MODULE_ONLY) Общий обзор — write a real HTTP/PostgREST/PostgreSQL test
+- **G04** (OPEN, MODULE_ONLY) Сохранение в GitHub — write a real HTTP/PostgREST/PostgreSQL test
+- **G05** (OPEN, MODULE_ONLY) Скриншоты и файлы — write a real HTTP/PostgREST/PostgreSQL test
+- **G06** (OPEN, MODULE_ONLY) Голосовые дефекты — write a real HTTP/PostgREST/PostgreSQL test
+- **G07** (OPEN, MODULE_ONLY) Передача выбранных дефектов существующему разработчику — write a real HTTP/PostgREST/PostgreSQL test
+- **G08** (OPEN, MODULE_ONLY) Исправление и повторное QA — write a real HTTP/PostgREST/PostgreSQL test
+- **H01** (OPEN, MODULE_ONLY) Кнопочное меню — write a real HTTP/PostgREST/PostgreSQL test
+- **H02** (OPEN, MODULE_ONLY) Выбор проекта в чате — write a real HTTP/PostgREST/PostgreSQL test
+- **H03** (OPEN, MODULE_ONLY) Запуск без технических команд — write a real HTTP/PostgREST/PostgreSQL test
+- **H05** (OPEN, MODULE_ONLY) Изображения и документы — write a real HTTP/PostgREST/PostgreSQL test
+- **H07** (OPEN, MODULE_ONLY) Подтверждение и редактирование — write a real HTTP/PostgREST/PostgreSQL test
+- **H08** (OPEN, MODULE_ONLY) Отчёты и сборки в чате — write a real HTTP/PostgREST/PostgreSQL test
+- **J01** (OPEN, MODULE_ONLY) Функциональные проверки — write a real HTTP/PostgREST/PostgreSQL test
+- **J04** (OPEN, MODULE_ONLY) Логика управления и навигация — write a real HTTP/PostgREST/PostgreSQL test
+- **J05** (OPEN, MODULE_ONLY) Кнопки и сценарии — write a real HTTP/PostgREST/PostgreSQL test
+- **J11** (OPEN, MODULE_ONLY) Безопасность и производительность — write a real HTTP/PostgREST/PostgreSQL test
+- **J12** (OPEN, MODULE_ONLY) Адаптивность, языки, темы — write a real HTTP/PostgREST/PostgreSQL test
+- **J13** (OPEN, MODULE_ONLY) Регрессия — write a real HTTP/PostgREST/PostgreSQL test
+- **K01** (OPEN, MODULE_ONLY) Раздел сборок — write a real HTTP/PostgREST/PostgreSQL test
+- **K02** (OPEN, MODULE_ONLY) Актуальные архивы — write a real HTTP/PostgREST/PostgreSQL test
+- **K05** (OPEN, MODULE_ONLY) TEST и STORE — write a real HTTP/PostgREST/PostgreSQL test
+- **K06** (OPEN, MODULE_ONLY) История версий — write a real HTTP/PostgREST/PostgreSQL test
+- **K07** (OPEN, MODULE_ONLY) Скачивание из панели — write a real HTTP/PostgREST/PostgreSQL test
+- **K08** (OPEN, MODULE_ONLY) Файлы или защищённые ссылки в Telegram — write a real HTTP/PostgREST/PostgreSQL test
+- **A02** (OPEN, EXTERNAL_BLOCKED) Синхронизировать действующий сервер с GitHub — production Supabase project sync: needs owner write access, no paid change allowed
+- **H04** (OPEN, EXTERNAL_BLOCKED) Нативные голосовые сообщения — native voice messages: needs the paid STT provider or the owner quota
+- **I02** (OPEN, EXTERNAL_BLOCKED) Выбор команды по состоянию — real GitHub write: no write credential in the sandbox
+- **A03** (OPEN, SERVER_PROVEN) Резервирование и откат — keep in the matrix; independent acceptance pending
+- **A06** (OPEN, SERVER_PROVEN) Сохранить выбранную модель — keep in the matrix; independent acceptance pending
+- **B01** (OPEN, SERVER_PROVEN) Разделить проекты и активные/исторические среды — keep in the matrix; independent acceptance pending
+- **B03** (OPEN, SERVER_PROVEN) Разрешать привязки по доказательствам — keep in the matrix; independent acceptance pending
+- **C01** (OPEN, SERVER_PROVEN) Четыре комплексные команды ChatGPT — keep in the matrix; independent acceptance pending
+- **C02** (OPEN, SERVER_PROVEN) 38 инженерных направлений — keep in the matrix; independent acceptance pending
+- **C03** (OPEN, SERVER_PROVEN) Стандарт GitHub — keep in the matrix; independent acceptance pending
+- **C04** (OPEN, SERVER_PROVEN) Логика управления до дизайна — keep in the matrix; independent acceptance pending
+- **C05** (OPEN, SERVER_PROVEN) Интерактивный прототип и утверждение — keep in the matrix; independent acceptance pending
+- **C06** (OPEN, SERVER_PROVEN) Полный пакет рендеров — keep in the matrix; independent acceptance pending
+- **C07** (OPEN, SERVER_PROVEN) Сохранение визуальных материалов в GitHub — keep in the matrix; independent acceptance pending
+- **C08** (OPEN, SERVER_PROVEN) Индивидуальные этапы и задачи — keep in the matrix; independent acceptance pending
+- **C09** (OPEN, SERVER_PROVEN) Специализированные критерии — keep in the matrix; independent acceptance pending
+- **C10** (OPEN, SERVER_PROVEN) Допуск инженерного пакета — keep in the matrix; independent acceptance pending
+- **D01** (OPEN, SERVER_PROVEN) Содержательные ответы OpenHands — keep in the matrix; independent acceptance pending
+- **D02** (OPEN, SERVER_PROVEN) Результат последней сессии — keep in the matrix; independent acceptance pending
+- **D03** (OPEN, SERVER_PROVEN) Причина остановки — keep in the matrix; independent acceptance pending
+- **D04** (OPEN, SERVER_PROVEN) Ошибки и блокеры — keep in the matrix; independent acceptance pending
+- **D05** (OPEN, SERVER_PROVEN) История всех сессий — keep in the matrix; independent acceptance pending
+- **D08** (OPEN, SERVER_PROVEN) Привязка результата к этапу и версии — keep in the matrix; independent acceptance pending
+- **E01** (OPEN, SERVER_PROVEN) Автоотчёт после остановки — keep in the matrix; independent acceptance pending
+- **E02** (OPEN, SERVER_PROVEN) Понятный русский язык — keep in the matrix; independent acceptance pending
+- **E04** (OPEN, SERVER_PROVEN) Ошибки и оставшиеся задачи — keep in the matrix; independent acceptance pending
+- **E05** (OPEN, SERVER_PROVEN) Изменение готовности — keep in the matrix; independent acceptance pending
+- **E06** (OPEN, SERVER_PROVEN) Следующее действие — keep in the matrix; independent acceptance pending
+- **E07** (OPEN, SERVER_PROVEN) Полный исходный ответ — keep in the matrix; independent acceptance pending
+- **F01** (OPEN, SERVER_PROVEN) Фазы и этапы — keep in the matrix; independent acceptance pending
+- **F02** (OPEN, SERVER_PROVEN) Выполненные и оставшиеся задачи — keep in the matrix; independent acceptance pending
+- **F03** (OPEN, SERVER_PROVEN) Готовность функций — keep in the matrix; independent acceptance pending
+- **F04** (OPEN, SERVER_PROVEN) Функциональное QA — keep in the matrix; independent acceptance pending
+- **F05** (OPEN, SERVER_PROVEN) Визуальное QA — keep in the matrix; independent acceptance pending
+- **F06** (OPEN, SERVER_PROVEN) Независимая приёмка — keep in the matrix; independent acceptance pending
+- **F10** (OPEN, SERVER_PROVEN) Готовность публикации отдельно — keep in the matrix; independent acceptance pending
+- **H06** (OPEN, SERVER_PROVEN) Распознавание в бесплатной квоте — keep in the matrix; independent acceptance pending
+- **I01** (OPEN, SERVER_PROVEN) Программные переходы этапов — keep in the matrix; independent acceptance pending
+- **I03** (OPEN, SERVER_PROVEN) Адресные поручения по критериям — keep in the matrix; independent acceptance pending
+- **I04** (OPEN, SERVER_PROVEN) Бесплатный ИИ после проверки квоты — keep in the matrix; independent acceptance pending
+- **I05** (OPEN, SERVER_PROVEN) Анализ ответов — keep in the matrix; independent acceptance pending
+- **I06** (OPEN, SERVER_PROVEN) Противоречия и недостоверность — keep in the matrix; independent acceptance pending
+- **I07** (OPEN, SERVER_PROVEN) Ручной и AUTO режимы — keep in the matrix; independent acceptance pending
+- **I08** (OPEN, SERVER_PROVEN) LOCKS и STOP-GATE — keep in the matrix; independent acceptance pending
+- **I09** (OPEN, SERVER_PROVEN) Предотвращение бессмысленных повторов — keep in the matrix; independent acceptance pending
+- **J02** (OPEN, SERVER_PROVEN) Визуальные проверки — keep in the matrix; independent acceptance pending
+- **J03** (OPEN, SERVER_PROVEN) Сравнение с рендерами — keep in the matrix; independent acceptance pending
+- **J07** (OPEN, SERVER_PROVEN) Звук и голос — keep in the matrix; independent acceptance pending
+- **J08** (OPEN, SERVER_PROVEN) Видео — keep in the matrix; independent acceptance pending
+- **J09** (OPEN, SERVER_PROVEN) Изображения — keep in the matrix; independent acceptance pending
+- **J10** (OPEN, SERVER_PROVEN) Интеграции — keep in the matrix; independent acceptance pending
+- **J14** (OPEN, SERVER_PROVEN) Независимая приёмка — keep in the matrix; independent acceptance pending
+- **L01** (OPEN, SERVER_PROVEN) Журнал ошибок — keep in the matrix; independent acceptance pending
+- **L02** (OPEN, SERVER_PROVEN) Ошибки авторизации моделей — keep in the matrix; independent acceptance pending
+- **L03** (OPEN, SERVER_PROVEN) Квоты и ресурсы — keep in the matrix; independent acceptance pending
+- **L04** (OPEN, SERVER_PROVEN) Подключения OpenHands/GitHub — keep in the matrix; independent acceptance pending
+- **L05** (OPEN, SERVER_PROVEN) Расходы по подтверждённому API — keep in the matrix; independent acceptance pending
+- **L06** (OPEN, SERVER_PROVEN) Квота анализатора — keep in the matrix; independent acceptance pending
+- **L08** (OPEN, SERVER_PROVEN) Рекомендуемые действия при ошибках — keep in the matrix; independent acceptance pending
+- **A01** (PASS, OWNER_PASS) Зафиксировать RC18 — regression only; never re-close
+- **A07** (PASS, OWNER_PASS) Защита RUNNING — regression only; never re-close
+- **B05** (PASS, OWNER_PASS) Выбор основного разработчика — regression only; never re-close
+- **B06** (PASS, OWNER_PASS) Приоритеты — regression only; never re-close
+- **D06** (PASS, OWNER_PASS) Восстановление пропущенных событий — regression only; never re-close
+- **D07** (PASS, OWNER_PASS) Различать доставку и выполнение — regression only; never re-close
+- **E03** (PASS, OWNER_PASS) Результаты тестирования — regression only; never re-close
+- **E08** (PASS, OWNER_PASS) Та же информация в панели — regression only; never re-close
+- **F07** (PASS, OWNER_PASS) История готовности — regression only; never re-close
+- **F08** (PASS, OWNER_PASS) Не засчитывать неподтверждённое — regression only; never re-close
+- **F09** (PASS, OWNER_PASS) Возврат при регрессии — regression only; never re-close
+- **G01** (PASS, OWNER_PASS) Общий раздел дефектов — regression only; never re-close
+- **G02** (PASS, OWNER_PASS) Реестр проекта — regression only; never re-close
+- **G03** (PASS, OWNER_PASS) Уникальные номера — regression only; never re-close
+- **G09** (PASS, OWNER_PASS) Подтверждение включения в сборку — regression only; never re-close
+- **G10** (PASS, OWNER_PASS) История закрытия и повторного открытия — regression only; never re-close
+- **I10** (PASS, OWNER_PASS) Работа без внешнего ИИ — regression only; never re-close
+- **J06** (PASS, OWNER_PASS) Реальный браузер — regression only; never re-close
+- **K03** (PASS, OWNER_PASS) Связь с протестированной версией — regression only; never re-close
+- **K04** (PASS, OWNER_PASS) SHA256, CRC и распаковка — regression only; never re-close
+- **L07** (PASS, OWNER_PASS) Запрет платного fallback — regression only; never re-close

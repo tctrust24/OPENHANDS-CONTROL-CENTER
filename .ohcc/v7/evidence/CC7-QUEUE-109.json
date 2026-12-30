@@ -1,0 +1,1226 @@
+{
+  "schema": "ohcc.cc7.queue.v1",
+  "total": 109,
+  "summary": {
+    "MODULE_ONLY": 29,
+    "EXTERNAL_BLOCKED": 3,
+    "SERVER_PROVEN": 56,
+    "OWNER_PASS": 21
+  },
+  "criteria": [
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-handler.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-handler.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-handler.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/defects-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/defects-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/defects-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/defects-criteria.test.mjs",
+        "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/defects-criteria.test.mjs",
+        "node .ohcc/v7/tests/defects-panel-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/chat-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "MODULE_ONLY",
+      "commands": [
+        "node .ohcc/v7/tests/builds-criteria.test.mjs"
+      ],
+      "next": "write a real HTTP/PostgREST/PostgreSQL test"
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "acceptance": "OPEN",
+      "verdict": "BLOCKED",
+      "class": "EXTERNAL_BLOCKED",
+      "commands": [],
+      "next": "production Supabase project sync: needs owner write access, no paid change allowed"
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "acceptance": "OPEN",
+      "verdict": "BLOCKED",
+      "class": "EXTERNAL_BLOCKED",
+      "commands": [],
+      "next": "native voice messages: needs the paid STT provider or the owner quota"
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "EXTERNAL_BLOCKED",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "real GitHub write: no write credential in the sandbox"
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/visual-package.test.mjs",
+        "node .ohcc/v7/tests/renders-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/visual-package.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/teams-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/criteria-logic.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/ai-adapter.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/ai-adapter.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/ai-adapter.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/controller-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+        "node .ohcc/v7/tests/renders-browser.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/renders-browser.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/ai-adapter.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "acceptance": "OPEN",
+      "verdict": "VERIFIED_LOCALLY",
+      "class": "SERVER_PROVEN",
+      "commands": [
+        "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+        "node .ohcc/v7/tests/criteria-kinds.test.mjs"
+      ],
+      "next": "keep in the matrix; independent acceptance pending"
+    },
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "acceptance": "PASS",
+      "verdict": "ACCEPTED_BY_OWNER",
+      "class": "OWNER_PASS",
+      "commands": [],
+      "next": "regression only; never re-close"
+    }
+  ]
+}
