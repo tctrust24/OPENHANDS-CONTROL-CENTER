@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-30T16:17:27Z",
+  "task_id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+  "status": "finished",
+  "sandbox_status": "RUNNING",
+  "heads": {
+    "development": "eef37e16825e22fd1ec3781c96f19a6b55f6d7f8",
+    "owner": "cc524baafac32292447905a28cb13e873a3dfc6d",
+    "engineering": "749d4eeada60fa122fd1f4bf7bab25bde1f67085"
+  },
+  "counts": {
+    "owner": {
+      "PASS": 11,
+      "OPEN": 98
+    },
+    "development": {
+      "PASS": 12,
+      "OPEN": 97
+    }
+  },
+  "ids_verified": 109,
+  "evidence": {
+    "published_tested_sha": "b1b8dde06c84eba133904fda0e4eff717e4a1f0c",
+    "reported_local_head": "807e8d0",
+    "reported_local_tested": "dc376cf",
+    "reported_assertions": 809,
+    "independent_new_pass": 0
+  },
+  "reason": "Developer reports git push invalid username or token and gh auth status 401; local commits and artifact unavailable for independent verification. A02/H04 remain external blockers.",
+  "action": "No dispatch: explicit auth blocker; no ledger changes.",
+  "send_response": null,
+  "readback": {
+    "status": "finished",
+    "sandbox_status": "RUNNING"
+  },
+  "limitations": "Latest local source and ZIP not accessible; tests not independently executed. K04 present only in development ledger."
+}
