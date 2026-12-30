@@ -2,11 +2,11 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `94d53aa0a188319f5d9cd6f7655d12bb7aca66f4` (tree `5873e525dae9`) on `cc7-independent-engineering`, source worktree dirty before the run: False, generated 2026-12-29T21:56:17Z.
+Tested commit `4b3c80d5578e801805214066c306f9afb9c54949` (tree `d4ecbb5c4495`) on `cc7-independent-engineering`, source worktree dirty before the run: False, generated 2026-12-30T02:02:43Z.
 
-Bound matrix run `.ohcc/v7/evidence/env-qa-20261229T213811Z.json` (40 steps, 546 assertions, 0 failed, commit `697d26a07b6a8753746e7df3f5807813f9be56b7`).
+Bound matrix run `.ohcc/v7/evidence/env-qa-20261230T015955Z.json` (49 steps, 687 assertions, 0 failed, commit `4b3c80d5578e801805214066c306f9afb9c54949`).
 
-Counts: ACCEPTED_BY_OWNER=11, BLOCKED=2, VERIFIED_LOCALLY=96
+Counts: ACCEPTED_BY_OWNER=12, BLOCKED=2, VERIFIED_LOCALLY=95
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Counts: ACCEPTED_BY_OWNER=11, BLOCKED=2, VERIFIED_LOCALLY=96
 | K01 | Раздел сборок | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K02 | Актуальные архивы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K03 | Связь с протестированной версией | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs, node .ohcc/v7/tests/builds-persistence.test.mjs |
-| K04 | SHA256, CRC и распаковка | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
+| K04 | SHA256, CRC и распаковка | PASS | ACCEPTED_BY_OWNER |  |
 | K05 | TEST и STORE | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K06 | История версий | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |
 | K07 | Скачивание из панели | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/builds-criteria.test.mjs |

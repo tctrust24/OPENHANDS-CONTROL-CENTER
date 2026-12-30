@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-30T01:56:12Z",
+  "generated": "2026-12-30T02:00:31Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-independent-engineering",
-  "commit": "26945ebbd3fdf8064438e75fd4dee570bb48a1dd",
+  "commit": "4b3c80d5578e801805214066c306f9afb9c54949",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -30,9 +30,9 @@
   "components": [
     {
       "path": "index.html",
-      "sha256": "a9c91f49dd546bd65ba34ef5b625b9dd29747cbb5402b033d285edb936a9013a",
-      "bytes": 65712,
-      "git_blob": "9a01fd175ada6c0b913249f593e719f7c0085f0f"
+      "sha256": "2a27a35e2832427de35d25942597b77ae987a2ebbbf17c8dea0aa879ca19b11e",
+      "bytes": 65842,
+      "git_blob": "622f7d4c7cdab8ecfae99ba184dc209c8bf76d6b"
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
@@ -60,9 +60,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
-      "sha256": "746a871cf44c30f73ea8d65c92309b2f26ad3a208903a55c411ca4c3862061b2",
-      "bytes": 3853,
-      "git_blob": "175fd396e2434aeafb1849e75f9ad2a44c3b8654"
+      "sha256": "9a7f06a12d1594810730131c824eced3b108d33658de656e3976119aa307aa6b",
+      "bytes": 3883,
+      "git_blob": "dceabe753ffabe22b593f33cf87d3ea499701ad1"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/chat.mjs",

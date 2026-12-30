@@ -1,0 +1,8 @@
+PASS I04 the offline analyser needs no key, no network and is deterministic
+PASS I05 an answer is analysed for contradictions, unsupported claims and blockers
+PASS I06 a claim with a real log is accepted and an empty claim is not
+PASS I10 the product works with no external AI at all
+PASS L06 a missing key, a missing model and a paid configuration are refused
+PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out
+{"live":"NOT_RUN","reason":"no external endpoint configured; offline analyser is the product default"}
+{"criteria":6,"ids":["I04","I05","I06","I10","L06","L07"],"checks":["I04","I05","I06","I10","L06","L07"]}

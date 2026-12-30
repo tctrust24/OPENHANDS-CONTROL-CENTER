@@ -2,26 +2,26 @@
  "schema": "ohcc.developer-verification.v2",
  "total": 109,
  "counts": {
-  "ACCEPTED_BY_OWNER": 11,
+  "ACCEPTED_BY_OWNER": 12,
   "BLOCKED": 2,
-  "VERIFIED_LOCALLY": 96
+  "VERIFIED_LOCALLY": 95
  },
  "note": "Developer record only. No acceptance.json status was changed; independent acceptance is the controller's.",
- "testedCommit": "94d53aa0a188319f5d9cd6f7655d12bb7aca66f4",
+ "testedCommit": "4b3c80d5578e801805214066c306f9afb9c54949",
  "testedBranch": "cc7-independent-engineering",
- "testedTree": "5873e525dae994af2b146355b788be3b0a9ec59d",
+ "testedTree": "d4ecbb5c44959c60a1ac5c627332a9ddc28c213f",
  "worktreeDirty": false,
  "worktreeDirtyScope": "tracked source outside .ohcc/v7/evidence",
  "worktreeDirtyAfterEvidence": false,
- "generatedAt": "2026-12-29T21:56:17Z",
+ "generatedAt": "2026-12-30T02:02:43Z",
  "matrix": {
-  "evidence": ".ohcc/v7/evidence/env-qa-20261229T213811Z.json",
-  "stamp": "20261229T213811Z",
-  "commit": "697d26a07b6a8753746e7df3f5807813f9be56b7",
+  "evidence": ".ohcc/v7/evidence/env-qa-20261230T015955Z.json",
+  "stamp": "20261230T015955Z",
+  "commit": "4b3c80d5578e801805214066c306f9afb9c54949",
   "worktreeDirty": false,
-  "steps": 40,
+  "steps": 49,
   "failedSteps": 0,
-  "assertions": 546,
+  "assertions": 687,
   "result": "PASS"
  },
  "environment": {
@@ -266,11 +266,10 @@
     "QA-020",
     "QA-010",
     "QA-011",
-    "QA-018",
-    "QA-019"
+    "QA-018"
    ],
    "log": ".ohcc/v7/evidence/verify-nine-fixed-defects-with-real-ZIP-ancestry-and-branch-identity.log",
-   "logSha256": "9f50650f929c6791e2c2b54f6c5c3518c537b64c4315e7067d5f197d4acc5351"
+   "logSha256": "bb3f3016a5002874f9678cda136cbdc802a0f1b8837dacc8f322b1134948f8c1"
   },
   {
    "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
@@ -1612,15 +1611,12 @@
   {
    "id": "K04",
    "requirement": "SHA256, CRC и распаковка",
-   "acceptanceStatus": "OPEN",
-   "verdict": "VERIFIED_LOCALLY",
-   "commands": [
-    "node .ohcc/v7/tests/builds-criteria.test.mjs"
-   ],
+   "acceptanceStatus": "PASS",
+   "verdict": "ACCEPTED_BY_OWNER",
+   "commands": [],
    "evidence": [
-    ".ohcc/v7/evidence/verify-P08-builds.log"
-   ],
-   "limit": "Local sandbox evidence only; independent acceptance stays with the controller/owner."
+    ".ohcc/v7/evidence/controller-6e4a845-acceptance.json: independent actual published TEST ZIP SHA256/CRC32, 45/45 member hashes, successful extraction; negative corruption test PASS. Narrow K04 acceptance only; archive must be regenerated and rechecked for changed source; no phase activation or release approval."
+   ]
   },
   {
    "id": "K05",
