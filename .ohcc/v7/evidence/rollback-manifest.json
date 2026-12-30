@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-30T06:55:18Z",
+  "generated": "2026-12-30T12:43:57Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "ohcc-v7-development",
-  "commit": "aba10e8a7b32e39e281735826400f9017e064481",
+  "commit": "f115e18121d5f9d80ea3846143275a813fd9ad5a",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {

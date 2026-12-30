@@ -59,6 +59,18 @@ def kinds_of(body):
     return kinds
 
 
+def suite_calls():
+    """Literal check('id', 'name', ...) calls from every suite on disk, keyed by id."""
+    out = {}
+    tests = os.path.join(ROOT, ".ohcc/v7/tests")
+    for name in sorted(os.listdir(tests)):
+        if not name.endswith(".mjs"):
+            continue
+        for call in check_calls(".ohcc/v7/tests/" + name):
+            out.setdefault(call["id"], []).append(call)
+    return out
+
+
 def criterion_of(check_id, ids):
     if check_id in ids:
         return check_id
@@ -72,6 +84,7 @@ def collect():
     table = json.load(open(TABLE))
     ids = [c["id"] for c in json.load(open(ACC))["criteria"]]
     records = {cid: {k: [] for k in ("positive", "negative", "integration")} for cid in ids}
+    suites = suite_calls()
     for run in table["runs"]:
         if run["exitCode"] != 0:
             continue
@@ -81,15 +94,14 @@ def collect():
         except OSError:
             continue
         suite = run["command"].split()[-1]
-        for call in check_calls(suite):
-            cid = criterion_of(call["id"], ids)
+        for pid in sorted({p.split(" ")[0] for p in printed}):
+            cid = criterion_of(pid, ids)
             if cid is None:
                 continue
-            if not any(p.startswith(call["id"] + " ") for p in printed):
-                continue
-            for kind in kinds_of(call["body"]):
-                records[cid][kind].append({"log": run["log"], "check": call["id"] + " " + call["name"],
-                                           "suite": suite})
+            for call in suites.get(pid, []):
+                for kind in kinds_of(call["body"]):
+                    records[cid][kind].append({"log": run["log"], "check": call["id"] + " " + call["name"],
+                                               "suite": call["suite"]})
     return table, records
 
 

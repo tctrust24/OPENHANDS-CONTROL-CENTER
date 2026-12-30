@@ -74,6 +74,9 @@ PY
 start_rest() { # database
   local db="$1"
   if [ -n "$REST_PID" ]; then kill "$REST_PID" 2>/dev/null; wait "$REST_PID" 2>/dev/null; REST_PID=""; fi
+  # A stale PostgREST (for example from an interrupted run) keeps port 3000 and would
+  # serve the wrong database: wait until the port is really free before starting.
+  for _ in $(seq 1 40); do curl -fsS --max-time 1 http://127.0.0.1:3000/ >/dev/null 2>&1 || break; sleep 0.25; done
   PGRST_DB_URI="postgresql://openhands@127.0.0.1:$PGPORT/$db" PGRST_DB_SCHEMAS=public \
   PGRST_DB_ANON_ROLE=service_role PGRST_SERVER_HOST=127.0.0.1 PGRST_SERVER_PORT=3000 \
     "$PREFIX/bin/postgrest" >"$LOG_DIR/postgrest-$db.log" 2>&1 &
