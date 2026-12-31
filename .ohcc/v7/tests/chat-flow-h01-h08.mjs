@@ -124,5 +124,28 @@ await check('H08-report-file', 'H08 the report file button answers explicitly in
   assert.ok(!/^\s*$/.test(text), 'the answer is not empty');
 });
 
+await check('H03-answered', 'H03 the task command always answers: a launch preview or an explicit refusal, never silence', async () => {
+  catalogStub = true;
+  const before = sends();
+  const r = await webhook(textUpdate('/task tctrust24/test-project', 45));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(sends(), before + 1, 'exactly one answer');
+  const text = String(await lastSend());
+  const buttons = flatButtons(lastKeyboard());
+  const confirm = buttons.some(b => String(b.callback_data ?? '').startsWith('c:ln:'));
+  const refused = /Запуск недоступен|План запуска не подтверждён|Проверка не пройдена|MODEL_UNVERIFIED|APPROVAL|уже работает|web_app|OpenHands Control Center/i
+    .test(text + JSON.stringify(buttons));
+  assert.ok(confirm || refused, 'either a confirm button or an explicit refusal: ' + text.slice(0, 160));
+  catalogStub = false;
+});
+
+await check('H03-stale', 'H03 a stale confirm token is refused instead of launching something', async () => {
+  const before = sends();
+  const r = await webhook(callback('c:ln:0000-0000-0000-0000', 46));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(sends(), before + 1, 'exactly one answer');
+  assert.ok(/устарел/i.test(String(await lastSend())), 'stale token refused');
+});
+
 console.log(JSON.stringify({ids, checks: count, telegramCalls: calls.length, blockedHosts: external.length}));
 Deno.exit(0);
