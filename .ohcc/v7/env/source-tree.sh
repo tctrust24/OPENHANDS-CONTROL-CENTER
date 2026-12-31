@@ -10,7 +10,7 @@ trap 'rm -f "$idx"' EXIT
 GIT_INDEX_FILE=$idx git read-tree "$commit"
 while IFS= read -r path; do
   case "$path" in ''|'#'*) continue ;; esac
-  GIT_INDEX_FILE=$idx git rm -r -q -f --cached --ignore-unmatch -- "$path"
+  GIT_INDEX_FILE=$idx git rm -r -q -f --cached --ignore-unmatch -- "$path" </dev/null
 done < "$list"
 tree=$(GIT_INDEX_FILE=$idx git write-tree)
 files=$(GIT_INDEX_FILE=$idx git ls-files | wc -l)
