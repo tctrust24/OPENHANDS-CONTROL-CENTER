@@ -2,11 +2,11 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `4353e503c16a6cbfe33e75747bfa65f2aff4f37f` (tree `bcb26ed4b2ec`) on `cc7-88`, source worktree dirty before the run: False, generated 2026-12-31T12:12:20Z.
+Tested commit `4d08b95b270c28a065deb9891bdc31b748ae7c58` (tree `341e5cf540f6`) on `cc7-integration`, source worktree dirty before the run: False, generated 2026-12-31T14:42:48Z.
 
-Bound matrix run `.ohcc/v7/evidence/env-qa-20261231T120339Z.json` (65 steps, 905 assertions, 0 failed, commit `4353e503c16a6cbfe33e75747bfa65f2aff4f37f`).
+Bound matrix run `.ohcc/v7/evidence/env-qa-20261231T143345Z.json` (68 steps, 931 assertions, 0 failed, commit `1318d688bf43e0fb83692429bbaa7d13dd3d40dc`).
 
-Counts: ACCEPTED_BY_OWNER=21, BLOCKED=2, VERIFIED_LOCALLY=86
+Counts: ACCEPTED_BY_OWNER=25, BLOCKED=2, VERIFIED_LOCALLY=82
 
 | Criterion | Requirement | Acceptance | Developer verdict | Evidence / reason |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Counts: ACCEPTED_BY_OWNER=21, BLOCKED=2, VERIFIED_LOCALLY=86
 | E04 | Ошибки и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-panel-browser.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | E05 | Изменение готовности | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | E06 | Следующее действие | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-panel-browser.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
-| E07 | Полный исходный ответ | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
+| E07 | Полный исходный ответ | PASS | ACCEPTED_BY_OWNER |  |
 | E08 | Та же информация в панели | PASS | ACCEPTED_BY_OWNER |  |
 | F01 | Фазы и этапы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
 | F02 | Выполненные и оставшиеся задачи | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/criteria-logic.test.mjs, node .ohcc/v7/tests/criteria-kinds.test.mjs |
@@ -68,12 +68,12 @@ Counts: ACCEPTED_BY_OWNER=21, BLOCKED=2, VERIFIED_LOCALLY=86
 | G05 | Скриншоты и файлы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G06 | Голосовые дефекты | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs |
 | G07 | Передача выбранных дефектов существующему разработчику | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
-| G08 | Исправление и повторное QA | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/defects-criteria.test.mjs, node .ohcc/v7/tests/defects-panel-browser.test.mjs |
+| G08 | Исправление и повторное QA | PASS | ACCEPTED_BY_OWNER |  |
 | G09 | Подтверждение включения в сборку | PASS | ACCEPTED_BY_OWNER |  |
 | G10 | История закрытия и повторного открытия | PASS | ACCEPTED_BY_OWNER |  |
-| H01 | Кнопочное меню | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
+| H01 | Кнопочное меню | PASS | ACCEPTED_BY_OWNER |  |
 | H02 | Выбор проекта в чате | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
-| H03 | Запуск без технических команд | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
+| H03 | Запуск без технических команд | PASS | ACCEPTED_BY_OWNER |  |
 | H04 | Нативные голосовые сообщения | OPEN | BLOCKED | A native Telegram voice message needs a real bot with an authorised test destination; the intake path is proven. |
 | H05 | Изображения и документы | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/chat-criteria.test.mjs |
 | H06 | Распознавание в бесплатной квоте | OPEN | VERIFIED_LOCALLY | node .ohcc/v7/tests/cc7-gap-criteria.test.mjs |

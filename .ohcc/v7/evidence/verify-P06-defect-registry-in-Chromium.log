@@ -6,6 +6,9 @@ PASS G09 a closed defect shows the build it was included in
 PASS G07 a defect is handed to the named developer, not to a new one
 PASS G08 an assigned defect offers no build inclusion before QA
 PASS G07b an open defect is assigned through the existing developer field
+PASS G08-ui-before-proof FIXED cannot enter build
+PASS G08-ui-cancel cancel does not submit
+PASS G08-ui-pins explicit review submits report commit, path and SHA256
 PASS G09-ui-locked inclusion is disabled before archive verification
 PASS G09-ui-negative a rejected archive cannot be included
 PASS G09-ui-preview successful preview makes inclusion possible
