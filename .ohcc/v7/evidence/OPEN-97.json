@@ -29,13 +29,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N26.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N26.log",
      "assertions": 12,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -60,7 +60,7 @@
      "passLines": 3
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N11.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N11.log",
      "assertions": 3,
      "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
      "passLines": 3
@@ -91,7 +91,7 @@
      "passLines": 3
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N11.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N11.log",
      "assertions": 3,
      "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
      "passLines": 3
@@ -152,13 +152,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -182,7 +182,7 @@
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
@@ -214,13 +214,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -251,7 +251,7 @@
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
@@ -281,7 +281,7 @@
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -319,19 +319,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -369,19 +369,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -419,19 +419,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -469,19 +469,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -513,13 +513,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -563,25 +563,25 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/CN1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/CN1.log",
      "assertions": 14,
      "first": "PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -612,13 +612,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -649,13 +649,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -686,13 +686,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -730,19 +730,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -780,19 +780,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/PANEL1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/PANEL1.log",
      "assertions": 14,
      "first": "PASS B07 the overview counts repositories, environments and states",
      "passLines": 14
@@ -824,25 +824,25 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/CN1.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/CN1.log",
      "assertions": 14,
      "first": "PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N33.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N33.log",
      "assertions": 4,
      "first": "PASS E07-http-full E07 a 250k answer travels in parts and is stored whole: not capped, credential removed, SHA256 pinned",
      "passLines": 4
@@ -879,13 +879,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -916,13 +916,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -953,13 +953,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -983,7 +983,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -1007,7 +1007,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -1038,13 +1038,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N26.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N26.log",
      "assertions": 12,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1068,7 +1068,7 @@
      "passLines": 3
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N11.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N11.log",
      "assertions": 3,
      "first": "PASS A08 every legacy request keeps its status and shape on the candidate",
      "passLines": 3
@@ -1099,13 +1099,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1136,13 +1136,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1173,13 +1173,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1210,13 +1210,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1247,13 +1247,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1284,13 +1284,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N26.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N26.log",
      "assertions": 12,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1328,19 +1328,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N20.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N20.log",
      "assertions": 3,
      "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
      "passLines": 3
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N25.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N25.log",
      "assertions": 12,
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1371,13 +1371,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N20.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N20.log",
      "assertions": 3,
      "first": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
      "passLines": 3
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1408,13 +1408,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1445,13 +1445,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1482,13 +1482,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N17.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N17.log",
      "assertions": 7,
      "first": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
      "passLines": 7
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1519,13 +1519,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N10.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N10.log",
      "assertions": 26,
      "first": "PASS B01 catalog separates active, paused and archived sessions per project",
      "passLines": 26
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -1549,19 +1549,19 @@
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N15.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N15.log",
      "assertions": 14,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N34.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N34.log",
      "assertions": 4,
      "first": "PASS G06-server-refuse G06 the server refuses a voice defect that has no recording and writes nothing",
      "passLines": 4
@@ -1585,25 +1585,25 @@
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N15.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N15.log",
      "assertions": 14,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N29.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N29.log",
      "assertions": 11,
      "first": "PASS G02 the defect registry answers over real HTTP for one project only",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N36.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N36.log",
      "assertions": 4,
      "first": "PASS G05-server-attachment G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list",
      "passLines": 4
@@ -1627,19 +1627,19 @@
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N15.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N15.log",
      "assertions": 14,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N34.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N34.log",
      "assertions": 4,
      "first": "PASS G06-server-refuse G06 the server refuses a voice defect that has no recording and writes nothing",
      "passLines": 4
@@ -1670,31 +1670,31 @@
      "passLines": 13
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N15.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N15.log",
      "assertions": 14,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N16.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N16.log",
      "assertions": 13,
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 13
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N29.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N29.log",
      "assertions": 11,
      "first": "PASS G02 the defect registry answers over real HTTP for one project only",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N36.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N36.log",
      "assertions": 4,
      "first": "PASS G05-server-attachment G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list",
      "passLines": 4
@@ -1725,31 +1725,31 @@
      "passLines": 13
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/C08.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/C08.log",
      "assertions": 19,
      "first": "PASS G01/G02 creates defect from panel without caller reporter; authenticated owner persisted",
      "passLines": 19
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N15.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N15.log",
      "assertions": 14,
      "first": "PASS G01 one shared defect section groups every project without mixing them",
      "passLines": 14
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N16.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N16.log",
      "assertions": 13,
      "first": "PASS G01 one shared section offers every project and keeps registries apart",
      "passLines": 13
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N29.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N29.log",
      "assertions": 11,
      "first": "PASS G02 the defect registry answers over real HTTP for one project only",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N36.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N36.log",
      "assertions": 4,
      "first": "PASS G05-server-attachment G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list",
      "passLines": 4
@@ -1773,19 +1773,19 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N37.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N37.log",
      "assertions": 7,
      "first": "PASS H01-menu H01 the start command answers with a button menu, no command needed to move on",
      "passLines": 7
@@ -1809,19 +1809,19 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N37.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N37.log",
      "assertions": 7,
      "first": "PASS H01-menu H01 the start command answers with a button menu, no command needed to move on",
      "passLines": 7
@@ -1845,22 +1845,28 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N32.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N32.log",
      "assertions": 4,
      "first": "PASS H03-http H03 a plain-language request and the menu are answered by the real handler over HTTP, with no technical command and no outbound call",
      "passLines": 4
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N37.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N37.log",
      "assertions": 7,
      "first": "PASS H01-menu H01 the start command answers with a button menu, no command needed to move on",
      "passLines": 7
+    },
+    {
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N38.log",
+     "assertions": 3,
+     "first": "PASS H03-preview-positive H03 a verified project gives a launch preview with one confirm token",
+     "passLines": 3
     }
    ]
   },
@@ -1899,19 +1905,19 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N35.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N35.log",
      "assertions": 4,
      "first": "PASS H05-oversized H05 an oversized file is refused before any download",
      "passLines": 4
@@ -1935,7 +1941,7 @@
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N26.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N26.log",
      "assertions": 12,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 12
@@ -1959,19 +1965,19 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N37.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N37.log",
      "assertions": 7,
      "first": "PASS H01-menu H01 the start command answers with a button menu, no command needed to move on",
      "passLines": 7
@@ -1995,19 +2001,19 @@
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N22.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N22.log",
      "assertions": 11,
      "first": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
      "passLines": 11
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N37.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N37.log",
      "assertions": 7,
      "first": "PASS H01-menu H01 the start command answers with a button menu, no command needed to move on",
      "passLines": 7
@@ -2038,13 +2044,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2075,13 +2081,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2112,13 +2118,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2156,19 +2162,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N23.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N23.log",
      "assertions": 6,
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2199,13 +2205,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N23.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N23.log",
      "assertions": 6,
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2243,19 +2249,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N23.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N23.log",
      "assertions": 6,
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2286,13 +2292,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2323,13 +2329,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2360,13 +2366,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N12.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N12.log",
      "assertions": 9,
      "first": "PASS I01 a finished phase advances to the next one without waiting an hour",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2390,7 +2396,7 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
@@ -2421,13 +2427,13 @@
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N25.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N25.log",
      "assertions": 12,
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
@@ -2451,7 +2457,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -2475,7 +2481,7 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
@@ -2499,7 +2505,7 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
@@ -2523,7 +2529,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -2547,7 +2553,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -2571,7 +2577,7 @@
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N25.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N25.log",
      "assertions": 12,
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
@@ -2595,7 +2601,7 @@
      "passLines": 12
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N26.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N26.log",
      "assertions": 12,
      "first": "PASS A01 the RC18 baseline is pinned by hash and any change is refused",
      "passLines": 12
@@ -2619,7 +2625,7 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
@@ -2643,13 +2649,13 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N25.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N25.log",
      "assertions": 12,
      "first": "PASS C06 a real Chromium render at 360px has a PNG hash",
      "passLines": 12
@@ -2673,7 +2679,7 @@
      "passLines": 9
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N18.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N18.log",
      "assertions": 9,
      "first": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
      "passLines": 9
@@ -2697,7 +2703,7 @@
      "passLines": 16
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N27.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N27.log",
      "assertions": 16,
      "first": "PASS F04 the home screen shows the overview counters",
      "passLines": 16
@@ -2721,13 +2727,13 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2751,13 +2757,13 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N30.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N30.log",
      "assertions": 6,
      "first": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS",
      "passLines": 6
@@ -2781,13 +2787,13 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N30.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N30.log",
      "assertions": 6,
      "first": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS",
      "passLines": 6
@@ -2811,19 +2817,19 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N30.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N30.log",
      "assertions": 6,
      "first": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS",
      "passLines": 6
@@ -2847,19 +2853,19 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N30.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N30.log",
      "assertions": 6,
      "first": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS",
      "passLines": 6
@@ -2883,7 +2889,7 @@
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N14.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N14.log",
      "assertions": 8,
      "first": "PASS K01 a build section entry is produced from a real archive",
      "passLines": 8
@@ -2914,13 +2920,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2951,13 +2957,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -2988,13 +2994,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -3025,13 +3031,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -3062,13 +3068,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -3106,19 +3112,19 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N23.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N23.log",
      "assertions": 6,
      "first": "PASS I04 the offline analyser needs no key, no network and is deterministic",
      "passLines": 6
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
@@ -3149,13 +3155,13 @@
      "passLines": 72
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N13.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N13.log",
      "assertions": 8,
      "first": "PASS L01 every failure lands in one bounded redacted journal entry",
      "passLines": 8
     },
     {
-     "path": ".ohcc/v7/evidence/env-qa-20261231T103642Z/N28.log",
+     "path": ".ohcc/v7/evidence/env-qa-20261231T110610Z/N28.log",
      "assertions": 72,
      "first": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
      "passLines": 72
