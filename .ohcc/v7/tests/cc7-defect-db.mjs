@@ -210,8 +210,11 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'FIXED');
     const noEvidence = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'PASS'});
     assert.equal(noEvidence.status, 400);
+    assert.equal((await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'FAIL', evidence: '   '})).status,400);
     const failed = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'FAIL', evidence: 'qa.log'});
     assert.equal(failed.defect.state, 'REOPENED');
+    assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'qa.log');
+    assert.equal(await psql("select payload->'qaAttempts'->0->>'fixCommit' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),fixCommit);
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'REOPENED');
     assert.equal(await psql("select payload->>'fixCommit' from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), '');
     const reassigned = await call('v7_defects', {projectKey: repo, number: '0001', op: 'assign', developer: 'owner-777'});
@@ -219,6 +222,9 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     await call('v7_defects', {projectKey: repo, number: '0001', op: 'fix', commit: fixCommit});
     const verified = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'PASS', evidence: 'qa.log'});
     assert.equal(verified.defect.state, 'VERIFIED');
+    assert.equal(await psql("select jsonb_array_length(payload->'qaAttempts') from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'2');
+    assert.equal(await psql("select payload->'qaAttempts'->0->>'result' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'FAIL');
+    assert.equal(await psql("select payload->'qaAttempts'->1->>'result' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'PASS');
   });
 
   await check('G09', 'inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL', async () => {

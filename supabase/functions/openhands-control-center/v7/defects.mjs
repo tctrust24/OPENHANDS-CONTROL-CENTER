@@ -70,11 +70,13 @@ export function markFixed(defect, {commit, at} = {}) {
 export function verifyDefect(defect, {result, evidence, at} = {}) {
   if (defect.state !== "FIXED") fail("DEFECT_STATE_INVALID:" + defect.state);
   if (!["PASS", "FAIL"].includes(result)) fail("DEFECT_QA_RESULT_INVALID");
-  if (!evidence) fail("DEFECT_QA_EVIDENCE_REQUIRED");
+  const proof = typeof evidence === "string" ? evidence.trim() : "";
+  if (!proof) fail("DEFECT_QA_EVIDENCE_REQUIRED");
+  const qaAttempts = [...(defect.qaAttempts ?? []), {fixCommit: defect.fixCommit, result, evidence: proof, at: at ?? null}];
   if (result === "FAIL") {
-    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, reopenedReason: "Повторное QA не прошло"}, at);
+    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, qaFailedEvidence: proof, qaResult: "FAIL", qaAttempts, reopenedReason: "Повторное QA не прошло"}, at, "Повторное QA не прошло: " + proof);
   }
-  return move(defect, "VERIFIED", {qaEvidence: evidence}, at);
+  return move(defect, "VERIFIED", {qaEvidence: proof, qaResult: "PASS", qaAttempts}, at);
 }
 
 /**
@@ -175,6 +177,7 @@ export function exportForGitHub(defects, projectId) {
   const rows = projectRegistry(defects, projectId).map(d => ({
     number: d.number, title: d.title, severity: d.severity, kind: d.kind, state: d.state,
     developer: d.developer, fixCommit: d.fixCommit, build: d.build,
+    qaEvidence: d.qaEvidence ?? null, qaFailedEvidence: d.qaFailedEvidence ?? null, qaResult: d.qaResult ?? null, qaAttempts: d.qaAttempts ?? [],
     attachments: d.attachments.map(f => f.name), history: d.history,
   }));
   const body = JSON.stringify({schema: "ohcc.defects.v1", projectId, defects: rows}, null, 2) + "\n";

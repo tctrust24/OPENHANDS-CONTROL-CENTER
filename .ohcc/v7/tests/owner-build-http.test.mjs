@@ -117,6 +117,27 @@ if(worker){
   await check('G03 counter unavailable fails closed without allocating a row',async()=>{await mode('counter_unavailable');const r=await request('create',{title:'Counter refused',severity:'MAJOR',kind:'TEXT'});assert.equal(r.ok,false);await mode('normal');assert.deepEqual((await request('list')).defects.map(x=>x.number),['0001']);});
   await check('G09 cannot include OPEN or unauthorized owner',async()=>{assert.equal((await request('build',set)).status,400);assert.equal((await request('list',{},'124')).status,401);assert.equal((await read('0001')).state,'OPEN')});
   await check('G08 durable assigned/fixed/verified transitions',async()=>{for(const [op,data,state] of [['assign',{developer:task},'ASSIGNED'],['fix',{commit:fixture.source},'FIXED'],['verify',{result:'PASS',evidence:'independent:actual-published-archive'},'VERIFIED']]){const r=await request(op,{number:'0001',...data});assert.equal(r.status,200,JSON.stringify(r));assert.equal((await read('0001')).state,state)}});
+  await check('G08 failed QA evidence survives restart and later successful re-QA',async()=>{
+    const created=await request('create',{title:'Repeat QA failure',severity:'MAJOR',kind:'TEXT'});assert.equal(created.status,200);
+    const number=created.defect.number;
+    assert.equal((await request('fix',{number,commit:fixture.source})).status,400);
+    assert.equal((await request('assign',{number,developer:task})).status,200);
+    assert.equal((await request('fix',{number,commit:'not-a-sha'})).status,400);
+    assert.equal((await request('fix',{number,commit:fixture.source})).status,200);
+    assert.equal((await request('verify',{number,result:'FAIL',evidence:'   '})).status,400);
+    assert.equal((await request('verify',{number,result:'FAIL',evidence:'first-failed.log'})).status,200);
+    let d=await read(number);assert.equal(d.state,'REOPENED');assert.equal(d.qaFailedEvidence,'first-failed.log');assert.equal(d.qaResult,'FAIL');
+    assert.equal(d.qaAttempts[0].fixCommit,fixture.source);assert.equal(d.qaAttempts[0].evidence,'first-failed.log');
+    assert.equal((await request('close',{number,reason:'early'})).status,400);
+    await stop();await start();d=await read(number);assert.equal(d.qaAttempts[0].evidence,'first-failed.log');
+    assert.equal((await request('assign',{number,developer:task})).status,200);
+    assert.equal((await request('fix',{number,commit:fixture.source})).status,200);
+    assert.equal((await request('verify',{number,result:'PASS',evidence:'second-pass.log'})).status,200);
+    d=await read(number);assert.equal(d.state,'VERIFIED');assert.equal(d.qaEvidence,'second-pass.log');assert.equal(d.qaResult,'PASS');
+    assert.deepEqual(d.qaAttempts.map(x=>[x.result,x.evidence]),[['FAIL','first-failed.log'],['PASS','second-pass.log']]);
+    assert.equal((await request('verify',{number,result:'PASS',evidence:'overwrite'})).status,400);
+    assert.equal((await read(number)).qaAttempts.length,2);
+  });
   await check('K03 actual published bytes and source pins preview via real handler HTTP',async()=>{const r=await request('build_preview',{number:'0001',taskId:task});assert.equal(r.status,200,JSON.stringify(r));assert.equal(r.build.testedCommit,fixture.source);assert.equal(r.build.artifactCommit,fixture.artifact);assert.equal(r.build.artifactSha256,manifest.sha256);assert.equal(r.build.crc32,manifest.crc32);assert.equal(r.build.files,manifest.files);assert.equal((await read('0001')).state,'VERIFIED')});
   await deny('G09 no separate artifact commit',{artifactCommit:''});
   await deny('K03 wrong source SHA',{buildSha:'c'.repeat(40)});
