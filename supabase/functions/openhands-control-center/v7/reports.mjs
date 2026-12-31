@@ -129,6 +129,7 @@ export function renderStopReport(report){
 }
 
 // One document for long reports, avoiding hundreds of Telegram messages and partial delivery.
+/** @returns {{kind:"document", name:string, text:string}|{kind:"message", text:string}} */
 export function stopReportDelivery(report) {
   const text = renderStopReport(report);
   return text.length > 3700
