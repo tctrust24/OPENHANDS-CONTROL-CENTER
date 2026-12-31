@@ -79,3 +79,11 @@ export function redactText(value, options) {
 export function sourceDigest(text) {
   return createHash("sha256").update(String(text ?? ""), "utf8").digest("hex");
 }
+
+// E07: complete developer replies are sanitized as one string, never staged raw.
+// The separate bound is explicit; oversized answers are marked incomplete, not called full.
+export const MAX_ANSWER_CHARS = 4_000_000;
+export function redactAnswer(value) {
+  const clean = redact(value, {maxChars: MAX_ANSWER_CHARS});
+  return {...clean, sha256: sourceDigest(clean.text)};
+}

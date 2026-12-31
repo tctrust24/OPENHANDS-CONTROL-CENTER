@@ -1,0 +1,36 @@
+Observed independent native run (free CPU, disposable database; output excerpt)
+TESTED=d449d0a622c2e905cc9836bcb25f13d9d1bcc4c1
+PostgreSQL 16.16; Deno 2.9.10; PostgREST 12.2.3
+deno check: PASS
+PASS H03 preview preserves exact branch/profile/model; no dispatch before confirm
+PASS H03 foreign owner and invalid webhook cannot confirm
+PASS H03 confirm makes one actual handler POST to isolated runtime recorder and durable ACCEPTED
+PASS H03 replay and RUNNING block duplicate event
+PASS H03 mismatched router rejects without runtime message
+PASS H03 changed GitHub HEAD invalidates pending confirmation
+{"criterion":"H03","checks":6,"recordedDispatches":1,"externalWrites":0,"scope":"native Deno webhook, disposable PostgreSQL + PostgREST, Telegram/GitHub/OpenHands runtime recorders"}
+PASS RUNNING quick preview never starts
+PASS RUNNING approved quick launch never sends
+PASS STARTING quick preview never starts
+PASS STARTING approved quick launch never sends
+PASS WAITING_FOR_CONFIRMATION quick preview never starts
+PASS WAITING_FOR_CONFIRMATION approved quick launch never sends
+PASS AWAITING_CONFIRMATION quick preview never starts
+PASS AWAITING_CONFIRMATION approved quick launch never sends
+PASS double click with pending journal returns duplicate, not new operation
+PASS foreign signed owner cannot preview/launch
+PASS absence of explicit owner confirmation never sends
+{"passed":11,"scope":"exact latest candidate handler, native Deno loopback HTTP, synthetic read-only upstreams, zero external writes even with write flag enabled"}
+PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit
+PASS H02-projects H02 the project picker is a real keyboard built from the catalog
+PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked
+PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation
+PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button
+PASS H03c-launch-expired H03 an expired confirmation token cannot launch
+PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed
+PASS H05b-attachment-limits H05 an oversized or empty document is refused before download
+PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message
+PASS H08-report-file H08 the report is shown in chat and can be sent as a document
+PASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely
+H03_NATIVE_DONE
+Exit 0. Initial PostgREST readiness 503 recovered. External dispatch is to isolated recorder, not a production launch. Other criteria not accepted by this test alone.

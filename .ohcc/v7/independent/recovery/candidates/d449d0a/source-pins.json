@@ -1,0 +1,1601 @@
+{
+  "testedCommit": "d449d0a622c2e905cc9836bcb25f13d9d1bcc4c1",
+  "entries": [
+    {
+      "path": ".github/workflows/ohcc-runner-smoke.yml",
+      "sha": "bcaca7fc79429b163a24f27eccbd2fb6dd6e035f",
+      "size": 300,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/ohcc-v7-p01.yml",
+      "sha": "df32a7c63e5706a0dcc92c5a4b7f3ee7b337c719",
+      "size": 4322,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "2cd1aa7e1269fbe3550ad7938eff300fdd13cea6",
+      "size": 31,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/CONTROL.md",
+      "sha": "3dc723c70916728604271d5dfa18e785db3b0b48",
+      "size": 7098,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/OPENHANDS-HANDOFF.md",
+      "sha": "e45b93db6db85cda748c767aecdac92b65f90cf2",
+      "size": 1894,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/STATUS.md",
+      "sha": "8d0389a9bce1a863cb298a62a2b4b072549bbec9",
+      "size": 66162,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/VERSION",
+      "sha": "66ce77b7ead5c03f8d614495285190635c0889d9",
+      "size": 6,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/VERSION-MANIFEST-OPTIONS.md",
+      "sha": "4d5bd41fd075f5390a869ded4c2f0ed82d058005",
+      "size": 2599,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/acceptance.json",
+      "sha": "65885f9335f8f17b461bd20099d8861df23646fc",
+      "size": 34775,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-auth-logic-results.json",
+      "sha": "387713027f7a160865265571e495bfbeacc6b1ea",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-db-results.json",
+      "sha": "603a3085021bdd8ee109bbb1729cc7fa57a3efec",
+      "size": 612,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-dispatch-results.json",
+      "sha": "a7df8aa4da4098e71558be51abf62aafd4b441b5",
+      "size": 1486,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-guard-results.json",
+      "sha": "8a3c0649f70000fa446e78f69bd020030a1166b1",
+      "size": 1716,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-hmac-results.json",
+      "sha": "7b66c85e5c33c86fcd7d93d3f3bcfcfc48822f2a",
+      "size": 401,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-static-checks.json",
+      "sha": "ef54fdab7edd663d46270279452458c8632eeda7",
+      "size": 942,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P01-unit-results.json",
+      "sha": "ce6a67599ea857931a22bfeeb31cf7204afc1788",
+      "size": 1628,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-catalog-results.json",
+      "sha": "4bbc8b381bc0625d1670cbaaa2627f0b5f6330b7",
+      "size": 421,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P02-regression.json",
+      "sha": "037aac7c6442a1ae9b367be1a2b4f73f3a5d08bf",
+      "size": 1064,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/P03-events-results.json",
+      "sha": "05623557f5787a635ec4f7c9fc2c825536948129",
+      "size": 324,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18.lock.json",
+      "sha": "e9e031d54f5db579d7937399122c68f7373bdba5",
+      "size": 282,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/RC18/index.ts",
+      "sha": "bc420c3ef84e94e7057ead99f6aae77c127f5082",
+      "size": 114258,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/ROLLBACK.md",
+      "sha": "709cdba257063660e364d926646d88e7f8a73552",
+      "size": 1093,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/baseline/VERIFICATION.json",
+      "sha": "b771e47128095610aa2d6759359dfd718dc0bc86",
+      "size": 382,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/AI-ERROR-REPORT-CONTRACT.md",
+      "sha": "685f1a8d35646ab1db2084b084025f93cf5495c2",
+      "size": 1941,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/AI-QA-matrix.json",
+      "sha": "fd5c4a4dc3df0a16ffd098689264cd915d824cba",
+      "size": 4299,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/D08-independent-reproduction.json",
+      "sha": "4946f690b5aeb92ddc555c0653b80437bee3e0fb",
+      "size": 1090,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/D08-recheck.json",
+      "sha": "f3f1cc68be1ef5c4bd12e3c62e0c5f7b9df0df82",
+      "size": 450,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/F05-F10-candidate-execution.json",
+      "sha": "181ca21cd79c53fe61cade4802105806f38b8ebc",
+      "size": 668,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/F05-F10-gate-proposal.json",
+      "sha": "2de6038f22575b2fb1305cefef1f15314e502017",
+      "size": 1384,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/F05-F10-owner-approval.json",
+      "sha": "c024c817a4e67dce87cb53e676f1cd5889077457",
+      "size": 900,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/F05-F10-transition-review.json",
+      "sha": "909178c23373053e31be251fa6e1829c42831f0f",
+      "size": 449,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/P01-P04-open-review.json",
+      "sha": "0c09316e9f9c9f93ccd3b5d73ca92afd42cd0ff3",
+      "size": 11355,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/P05-P09-design-qa.md",
+      "sha": "cd6f4aaa2552a2604c836baae5a719126f834bf2",
+      "size": 2111,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/backup-completeness-results.json",
+      "sha": "9b84f7bb2b6986b6d989ca39ae597bb6c93d9e50",
+      "size": 736,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/backup-completeness.mjs",
+      "sha": "0be68f7d7bc83dfd177de7835103a9a101aea252",
+      "size": 593,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/backup-schema-extended.json",
+      "sha": "9ef836b8a8c6b4fbacb286e046ed899083723388",
+      "size": 15798,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/binding-candidate-fix-results.json",
+      "sha": "03de4af6491cc7c183b7e240aaab873488cdad6b",
+      "size": 600,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/binding-candidate-fix.mjs",
+      "sha": "75e635b61e2224b7b7c22af0e46e6f0e20814131",
+      "size": 10444,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/catalog-error-guard.patch",
+      "sha": "4c07421141551da11422d5aa87f08d8258dba6db",
+      "size": 5641,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/catalog-error-guard.test.mjs",
+      "sha": "ca3a3b472e0a6f4d96d3434721fb83d420de9c2c",
+      "size": 2879,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-active-guard-results.json",
+      "sha": "35eaccece522a3f53e9d8973f29f00d3f8d62391",
+      "size": 1655,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-active-guard.ipynb",
+      "sha": "d517b8d1738844a2060fc1d59b82773f633aa2c4",
+      "size": 2038,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-active-guard.test.mjs",
+      "sha": "aee8feb76ddc7cef4a84f8337f9f414ab9cc3ff0",
+      "size": 4123,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-browser.mjs",
+      "sha": "4b22e52694d6d37bbb72eda9c92a8b51c1e26f8c",
+      "size": 4135,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-integration-results.json",
+      "sha": "9b3706c3236f6dc5182ba15a179141ecda127ce6",
+      "size": 3197,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-integration.ipynb",
+      "sha": "d9ecffa6333898dc507d120ed6e8adeed00d24be",
+      "size": 4786,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-native.mjs",
+      "sha": "b3b71430830cd376dc4bbb3393ec028b624af16a",
+      "size": 13838,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-ninth-native-results.json",
+      "sha": "8b39861d36fa4c5ee221eaad99068c771744483b",
+      "size": 3565,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-ninth-native.ipynb",
+      "sha": "be3bfd0b02317c2c1d6fbf3bf96e41eed5bb1e09",
+      "size": 6001,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/controller-ninth-results.json",
+      "sha": "277ce7d5df8861397e09aaf0a9ea331bd9d7c394",
+      "size": 1679,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/evidence-binding.mjs",
+      "sha": "09faf7c95a94799445ef2113899d09cd095da16b",
+      "size": 424,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/history-secret-projection.patch",
+      "sha": "fcc584e47249ede36a9c179c3c49c346295de371",
+      "size": 1499,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/history-secret-projection.test.mjs",
+      "sha": "e9fa3d03d1e453865286e6a05db86b48957a0f46",
+      "size": 23380,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/independent-audit-01.json",
+      "sha": "71f588a4da35355e44a7f408bb2d8dc0b8a4549c",
+      "size": 2707,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/independent-audit-02.json",
+      "sha": "efedd17539a4a947575a9d5d5433efdd11055ab4",
+      "size": 850,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/independent-audit-03.json",
+      "sha": "867a2d1b17bcfc41284247260c4e9b64f747d874",
+      "size": 814,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/matrix-integrity.mjs",
+      "sha": "0fb65478a85387218b42a7d38684e4517317d476",
+      "size": 353,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ninth-developer-acceptance.json",
+      "sha": "77a8da411cf63846ffe54c69f789edad5166ae5c",
+      "size": 5810,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-credential-redaction-evidence.json",
+      "sha": "73abd0dcda667c00697e86c3a1f8826420cb60af",
+      "size": 1626,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-credential-redaction-fix.patch",
+      "sha": "fc934c40a52007543c0ecf7fb0fbd9d0760b5cfa",
+      "size": 7883,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-plan-candidate.json",
+      "sha": "86b1631eb78e33c81a9896f35b1d8ddbe74d1aa5",
+      "size": 23376,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-report-qa-evidence.json",
+      "sha": "ceb3ef8195669d15f9ea6be0fc907f5e8741f043",
+      "size": 3073,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-report-qa-fix.patch",
+      "sha": "3b8eeed9318c8c435eb2012386c402865b5030f9",
+      "size": 23220,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-version-fallback.patch",
+      "sha": "0d417412e34fd172182075178563dbd7b7a4557f",
+      "size": 1316,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/ohcc-version-fallback.test.mjs",
+      "sha": "f9ceec56d84303f621e870695d9d9dd6e7e12143",
+      "size": 24012,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/phase-eligibility-results.json",
+      "sha": "e2b8e0358bc9487e3257edb422a58507bcc67f39",
+      "size": 779,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/production-schema-constraints.json",
+      "sha": "b4d46440814308af9b9bfd475b8f36f8959bc1bb",
+      "size": 6701,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/production-schema-inventory.json",
+      "sha": "c2f2da64375b60ae82eaca8cb7f88fe6a345cb59",
+      "size": 12238,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/qa-controller-results.json",
+      "sha": "4b03efe3c0c533ddf47aa5ccfabe1d5b8a648cdc",
+      "size": 933,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/qa-controller.mjs",
+      "sha": "9f72439d5ac599634415c9f5bced9df40813496c",
+      "size": 1557,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/queue-recovery-independent.json",
+      "sha": "7f61ec50102e79b2205b624f942827a0a5eb172c",
+      "size": 655,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/queue-sql-review.json",
+      "sha": "be02be8c6c32441ffe2bf814ae50f6f50a3ceb91",
+      "size": 546,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/readiness-phase-browser.test.mjs",
+      "sha": "b50dbcf388c4f5cf49c23a65e9615205e3f76657",
+      "size": 5710,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/readiness-phase-results.json",
+      "sha": "53512bd4220737991495ee4cf71ee26d5bf99627",
+      "size": 1125,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/readiness-phase.patch",
+      "sha": "a97410abf3b2a3fa73ca4d236b544b4d400f6e92",
+      "size": 8654,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/readiness-phase.test.mjs",
+      "sha": "449982d8c75798b8a0f400c4e15f3d3cd83dc153",
+      "size": 2339,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/report-coverage-regression.json",
+      "sha": "f33fa489f7af12aa21377d1730a72b6653bd857d",
+      "size": 480,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/report-trust-hardening-results.json",
+      "sha": "6e992eeeade7076a96129249c19220a18da2c13e",
+      "size": 345,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/report-trust-results.json",
+      "sha": "de6708f70082648595d4354e71818a0565d2dc46",
+      "size": 405,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/report-trust.mjs",
+      "sha": "a64dc5d1f2944d15a29daf534a76c4b11f0d0481",
+      "size": 1397,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/rollback-queue-verification.json",
+      "sha": "c96bdbebaacc975c486b023f3eb3f66a6c5c35ae",
+      "size": 9770,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-delivery-independent.json",
+      "sha": "cc269fec2677f30158a124bf2b6c40fd51496995",
+      "size": 331,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-native-results.json",
+      "sha": "e9893cc07fa299a9baa8b9ac415bdad88a12269b",
+      "size": 1796,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-native.ipynb",
+      "sha": "64e259a0294b73d4f7ea9c22b54bfb4bcb1f606c",
+      "size": 6191,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-resume-native.mjs",
+      "sha": "ee2c6de48c95a058f982850802a625477cbbe0df",
+      "size": 8218,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-resume.patch",
+      "sha": "cd91712144ada95e69b6e99da57c676d1c1b395a",
+      "size": 12231,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-resume.sql",
+      "sha": "c812b841cedba37557952b612ab18a53d6e2b9b7",
+      "size": 4931,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/stop-scan-resume.test.mjs",
+      "sha": "6b132abbea25cbf059c2d4c59bcdc01c25b8d747",
+      "size": 4214,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/controller/version-history-independent-results.json",
+      "sha": "2f9bd0efab4d0b925c4328139e0c6141a6c387aa",
+      "size": 1557,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/ENGINEERING-ENVIRONMENT.md",
+      "sha": "35175da30a36c2250a8f8c475ee397fce4398d76",
+      "size": 20831,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/adapter-check.mjs",
+      "sha": "e8675f0ba593e7087bcdc86c9e249033a0b41276",
+      "size": 3801,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/bootstrap.sh",
+      "sha": "92bc51d95ab07e7c5f39cf40f06ed2e1e96c6019",
+      "size": 13950,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/criteria-kinds.py",
+      "sha": "acb54233955e9d63d09e2afd75fe9cb7d3e6fd3c",
+      "size": 6994,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/environment-lock.json",
+      "sha": "b43e988840666b5e402b61f56fb0b9bbefad4ccd",
+      "size": 3861,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/make-checkpoint.sh",
+      "sha": "b9fe9526c9a47615ede508ace1c60ccc104b2603",
+      "size": 3675,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/make-criteria-evidence.py",
+      "sha": "49ca7d3dffc1aedabb663ae8026b9b4d8b6eb1e0",
+      "size": 11950,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/make-open-evidence.py",
+      "sha": "46aeec6023cb82a8cba47af0472735863bf03b74",
+      "size": 9664,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/make-registry.py",
+      "sha": "5f802109a379acdc7797f84da45e7f52f6c4db4e",
+      "size": 8786,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/make-test-zip.mjs",
+      "sha": "6716e38d786fd0d8fbf69d72e3fef71622b8ee2a",
+      "size": 11287,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/make-verification.py",
+      "sha": "8d9b2e545e5b0c8f8fc145112832015200c9a0b4",
+      "size": 18228,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/make-visuals.mjs",
+      "sha": "98904396813c5354d5767fbbfb7ed9a13d8c3322",
+      "size": 6162,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/package-lock.json",
+      "sha": "ddfcbc0a2634cb3ae3492d376c102ade0a73853b",
+      "size": 1100,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/package.json",
+      "sha": "6b40154f92f2aff70a2b9c4f89768316fd0723fb",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/qa-matrix-summary.mjs",
+      "sha": "21bf3ebc27f8b42e78a69fefdbcc64e5c852f304",
+      "size": 3590,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/qa-runner.sh",
+      "sha": "669630bbdda36cbb12b65951ac6d08ef3615ad48",
+      "size": 22613,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/readonly-verify.py",
+      "sha": "751870e83556f88c1a95ebf33ad8b4bd610ea6ad",
+      "size": 16872,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/restore-env.sh",
+      "sha": "e680ece99fc302561874559f8ff957e895ba36ee",
+      "size": 2248,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/rollback-manifest.py",
+      "sha": "5a0b599ef0fbe9006092ee2612e2a921303ebf2c",
+      "size": 3008,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/env/targeted-checks.sh",
+      "sha": "60e1e1e0aedee359c98f152845220cb83303b171",
+      "size": 2950,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/env/worktree-state.py",
+      "sha": "ee020798cede39a0aba63a6fc8ebfcfe34ccb44b",
+      "size": 1305,
+      "mode": "100755"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s22-owner/g08-after.log",
+      "sha": "365011a9533ae845ca6c907589bd05e9d1efd490",
+      "size": 1204,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s22-owner/g08-before.log",
+      "sha": "b5bd51fa8f139e39d517b2277877c3e5534be16e",
+      "size": 993,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s22-owner/report.json",
+      "sha": "3437808526ea51be70293c100aed7c5ae7d931ac",
+      "size": 696,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/developer-manifest.json",
+      "sha": "a59075e6ac008c0474e683679ff0d12dd3efccca",
+      "size": 6527,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/e07-handler.log",
+      "sha": "73e790cc66623e24b5a43046724bdaff29d6d769",
+      "size": 2366,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/e07-module.log",
+      "sha": "509c28026da334f091a18698383e438961b3c083",
+      "size": 174,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/e07-native-final.log",
+      "sha": "6bebfe2c5d2e3debb609972af7ec25d22b5af541",
+      "size": 4045,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/g08-native.log",
+      "sha": "445129a22d4adb39aa1295dfcb0279a4c5fc81a9",
+      "size": 1767,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/g09-regression.log",
+      "sha": "365011a9533ae845ca6c907589bd05e9d1efd490",
+      "size": 1204,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/h01-module.log",
+      "sha": "1e42b74e44985c22904b4ee8658e180900025502",
+      "size": 1271,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/redaction-regression.log",
+      "sha": "68dd8144bf19f303964f0700d3b0117d47da57dc",
+      "size": 349,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/reports-regression.log",
+      "sha": "334a83e52b8dc6ea3e4fc9b166f0b89bce8e599e",
+      "size": 233,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s23-owner/review.json",
+      "sha": "428486661d10c98f60a43e8d22e15f2aa0579044",
+      "size": 667,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/G08-QA-PROTOCOL.md",
+      "sha": "6820c370c5ed012a956d687e41e884e72f1d1f78",
+      "size": 1305,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/H03-probe.md",
+      "sha": "093321f7bddbf545b6bd474f963efe41eb69a8fd",
+      "size": 934,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/developer-manifest.json",
+      "sha": "22a29d141debb58d24031bfed774587083fe293b",
+      "size": 6527,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/g08-browser-s24.log",
+      "sha": "a7f2ffda6e3473c9afb0d8d67cfc0f0c3a812831",
+      "size": 2233,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/g08-http-sqlite.log",
+      "sha": "365011a9533ae845ca6c907589bd05e9d1efd490",
+      "size": 1204,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/g08-module.log",
+      "sha": "f798dade13deca72f44e4b7c65da2440a96dd3ca",
+      "size": 313,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/g08-native.log",
+      "sha": "406e28d852b89c214c224b1a96aa0b49a085baea",
+      "size": 1896,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/independent/recovery/s24-owner/transfer.json",
+      "sha": "f53e4746216d566ce7d14ae5afec2a8c22f262dc",
+      "size": 688,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/qa-run-request",
+      "sha": "76da7cb9d9811dab692804604880a48ebeda20f7",
+      "size": 122,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/staging/P02-preferences.sql",
+      "sha": "6abbf0cd04864d8afcaade8bea1e815ef6f93dd9",
+      "size": 778,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history-rpc.sql",
+      "sha": "d56573b850a7abccfd7ab69fefa6874fa161698a",
+      "size": 12064,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/staging/P03-history.sql",
+      "sha": "84c32004d8987c0740be9c0d41f87ed2627ee6da",
+      "size": 1225,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/staging/P04-progress.sql",
+      "sha": "17178fee069435803f4b0843ddb1ba571c006e8d",
+      "size": 2202,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/ai-adapter.test.mjs",
+      "sha": "4c7d312c7914543a7a4164f0f0b1c4ecc6c731ae",
+      "size": 6073,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/builds-criteria.test.mjs",
+      "sha": "fb57cda8d1944e42e5867b2e21917703ea7f85ad",
+      "size": 5547,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/builds-persistence.test.mjs",
+      "sha": "39b174518e3829ee84c52ca2902550979991d35b",
+      "size": 7126,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/call-graph.test.mjs",
+      "sha": "2616f8266d73641221c8c6e67cf7e4a5d7095c2e",
+      "size": 2616,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/catalog-browser.test.mjs",
+      "sha": "9384bd838e2a94d8b6d53a2bd0e1a03805a6dcb0",
+      "size": 5330,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/catalog.test.mjs",
+      "sha": "3e8366c224ebf1314cf21b030704fb8697fdab57",
+      "size": 3005,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-defect-db.mjs",
+      "sha": "d4d19d201ffb7c369b6e49f8c72d3b012f39855d",
+      "size": 28045,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+      "sha": "2752a22a762db769b85374a369cdfbe6c9ea494c",
+      "size": 16427,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-nine-fixes.test.mjs",
+      "sha": "d9859c97e0f5bfe92afa8f110f33e0d7b9c86c20",
+      "size": 22068,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-testzip-download.mjs",
+      "sha": "36b33820627caee44d711a39afc4cf6408f5e007",
+      "size": 7772,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+      "sha": "e04f3d6fc429455ef9e8883f847f2409d6b8912b",
+      "size": 12823,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/chat-criteria.test.mjs",
+      "sha": "d5a3dd93396e85044512b9dcc5afb0f86271e3cc",
+      "size": 13901,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/chat-flow-h01-h08.mjs",
+      "sha": "3877ed3b229d2e036654a6765b9a47da1e0a25ff",
+      "size": 8902,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/chat-http-integration.mjs",
+      "sha": "d4bc555002c06a7c48299e227dc76dbec6ed2b9c",
+      "size": 8467,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/controller-active-guard.test.mjs",
+      "sha": "b742e6ca3715de49fbb1d363cccdffd6702c3a01",
+      "size": 4978,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/controller-criteria.test.mjs",
+      "sha": "c9eb86c5e8b3ec803e210ce69650df9911590577",
+      "size": 5589,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-handler.test.mjs",
+      "sha": "c410112b0c80949bdb13094819c7a288089e1534",
+      "size": 8525,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-kinds.test.mjs",
+      "sha": "623d03cc039745ec673d7fe635c31ce38e432251",
+      "size": 63823,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-logic.test.mjs",
+      "sha": "ca60c68e434619a587c22504c4a2d447809e3650",
+      "size": 23235,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/criteria-panel-browser.test.mjs",
+      "sha": "3d64a52e2432ccafd2711713fdfbea143c83f96e",
+      "size": 7611,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-criteria.test.mjs",
+      "sha": "59a1c74533b0126750f05a6177458990e05d5acc",
+      "size": 15736,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-g05-g08.mjs",
+      "sha": "7fd68ab890ae005b28268ba2c2d8b8588fc349f6",
+      "size": 14970,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-panel-browser.test.mjs",
+      "sha": "49206659e25b023a0dee4675d478ceb6da792aef",
+      "size": 12669,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/defects-registry-browser.test.mjs",
+      "sha": "6ef5e53c5c16e5f902877fc38075daf213b9a865",
+      "size": 10478,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/deno-recheck.ipynb",
+      "sha": "6a268aaa14d20d3577b2b2db8348604a54bbaf10",
+      "size": 2150,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/diagnostics-criteria.test.mjs",
+      "sha": "aac5b7c2cd0bfda2fa64b8d4c101f4360efd02df",
+      "size": 4156,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/cc7-published-build-pins.json",
+      "sha": "d874d38927972c509515466edd6afe7f2e346197",
+      "size": 22684,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/defect-qa-fixture.mjs",
+      "sha": "81fcd472b6e32db038e46077977bf07124c2cb11",
+      "size": 1335,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/provider-shape.json",
+      "sha": "9d54750163d44040ae52b0504b8663bc883c50cc",
+      "size": 1182,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/fixtures/report-ru.json",
+      "sha": "57ba6bd449094dd64b18f757cf4da17e9072b161",
+      "size": 1830,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/github-read.mjs",
+      "sha": "1ca7d247b5d670d2536949434f8b5673ba588143",
+      "size": 803,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/handler-isolated.test.mjs",
+      "sha": "7037095ae25fb122f13e83e92ce810ab3f698e3f",
+      "size": 10080,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/history-secret-projection.test.mjs",
+      "sha": "be1428ebbd82f37af18045d99145601a9161aac1",
+      "size": 23966,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/history.test.mjs",
+      "sha": "a3017a0c2e33f77e249abfee5bd5b044dffa6b31",
+      "size": 1425,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/http-github-integration.mjs",
+      "sha": "ebe5e4bdb27a5017eb740e6a3890de2b300feffe",
+      "size": 29986,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/independent-nine-regressions.test.mjs",
+      "sha": "a421262a60eaa74ac9d928f45baaf8b158362e73",
+      "size": 2083,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-browser.test.mjs",
+      "sha": "b65c35bd00ab914fe97650de60e2267bfef66d62",
+      "size": 5080,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-db.sql",
+      "sha": "96f9953d4c48294a1cab0e2e06d0ed9c54665a10",
+      "size": 1744,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-qa.ipynb",
+      "sha": "55bbff230d4e1465feda31eaf450eac0029e097e",
+      "size": 4044,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/integration-real-rest.mjs",
+      "sha": "fb4a78d779e49d9fbbf7099a8542049d9c599c8d",
+      "size": 18362,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/isolated-qa.ipynb",
+      "sha": "57108c1d4867ec649d2f8e535684ae12051c7789",
+      "size": 6360,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/isolated-sql.sql",
+      "sha": "20fd5580e23a4bef909b124e3b454da89e102a98",
+      "size": 4443,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/monitor-readiness-api.test.mjs",
+      "sha": "05b35c71ed8e7ee9be7aef86dd1191b3d4c58cdb",
+      "size": 23310,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/monitor.test.mjs",
+      "sha": "59ce0bea3aa983c233517cf0fb812c2b73bfe22d",
+      "size": 1201,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/ohcc-version-fallback.test.mjs",
+      "sha": "f9ceec56d84303f621e870695d9d9dd6e7e12143",
+      "size": 24012,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-build-http.test.mjs",
+      "sha": "95f38cc56db88cf32804e64b8fb34bcac611a207",
+      "size": 17290,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-e07-full-answer.test.mjs",
+      "sha": "8af4515174aed3be4fc3e3f00c6e4a8f57777992",
+      "size": 2112,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-g08-proof.test.mjs",
+      "sha": "500000dcd52f189231db31c95982484fe3f9cfd9",
+      "size": 2346,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-h03-launch-native.mjs",
+      "sha": "cf6196e17f0c7c859c18f02a04a016838a6ab988",
+      "size": 7365,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-h03-launch.sql",
+      "sha": "193c832b5ab805b1919a4177ee3c7b668bbe8eb2",
+      "size": 2090,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/owner-zip-integrity.test.mjs",
+      "sha": "8ca2c55e5753830d25cd47eac030de63de7d4ac0",
+      "size": 3387,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/panel-parity.test.mjs",
+      "sha": "09f2fcff5609d52cf4c580d65db1778c9d33f95e",
+      "size": 3119,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/preparation.test.mjs",
+      "sha": "50c380585bbad048fcba521535fe03e1f2e85caa",
+      "size": 1116,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/product-qa-browser.test.mjs",
+      "sha": "05eea21d9c58bea404f2e550910eef1ac7811775",
+      "size": 9503,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/provider-mapping.test.mjs",
+      "sha": "8bcaa1ad22d5c877edc3ca7318dc59882a25b920",
+      "size": 2306,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue-reconcile.sql",
+      "sha": "ac9100d4e9fb8b945c69a7dbc9c456ae38cc1ad0",
+      "size": 15877,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue-ui-browser.test.mjs",
+      "sha": "8212a979eb00e9641dd24d987d4f93ff8029fed2",
+      "size": 5461,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/queue.test.mjs",
+      "sha": "e613dac8e587dc8073aff3624fad82bd71257723",
+      "size": 4408,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/rc18-unit.cjs",
+      "sha": "989f9cb6dd227b3997890bb8385e1c847ebd18ee",
+      "size": 4099,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness-phase-browser.test.mjs",
+      "sha": "b50dbcf388c4f5cf49c23a65e9615205e3f76657",
+      "size": 5710,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness-phase.test.mjs",
+      "sha": "449982d8c75798b8a0f400c4e15f3d3cd83dc153",
+      "size": 2339,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/readiness.test.mjs",
+      "sha": "9d97f43884b8d81f9e2b97b3aba933ab14063d58",
+      "size": 3309,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/redaction.test.mjs",
+      "sha": "46d2c216ad948ff6048f63e6e8c84e9f7a30dde4",
+      "size": 4344,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/renders-browser.test.mjs",
+      "sha": "53794fa39a663c816dea349c389b8fb4f2ee7e77",
+      "size": 6232,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/report-binding.test.mjs",
+      "sha": "5400c9b863aa3a86e1a28d915abf2c0906c9057e",
+      "size": 7203,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/reports.test.mjs",
+      "sha": "b803654647dc4c8a66350c4b7df47b03ac2bfa32",
+      "size": 1064,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-browser.test.mjs",
+      "sha": "f8fef471a4c082b07318e55d8f859aa770382e1b",
+      "size": 2621,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-native.mjs",
+      "sha": "eb7f96cdaa6e438177f22e8d179f6e118fcaabd4",
+      "size": 6835,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/rollback-qa.ipynb",
+      "sha": "a3c427f9813402b5568a11bbc542bc003f71cae9",
+      "size": 6375,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-concurrent.sh",
+      "sha": "4a63aa6d0b6ccdf2fc431f68b2273cd78dcec654",
+      "size": 3217,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-resume.sql",
+      "sha": "c812b841cedba37557952b612ab18a53d6e2b9b7",
+      "size": 4931,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/stop-scan-resume.test.mjs",
+      "sha": "6b132abbea25cbf059c2d4c59bcdc01c25b8d747",
+      "size": 4214,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/teams-criteria.test.mjs",
+      "sha": "f56bbe01e221b2ecba9b7d3bdc64ebe001585ed1",
+      "size": 5450,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/ui-negative-browser.mjs",
+      "sha": "15669a6d1e25acf7845b7832df95cd854be88857",
+      "size": 18255,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/version-manifest.test.mjs",
+      "sha": "fbc249d73a80cda02a538cb3fae16b6d5df82ec8",
+      "size": 2098,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/visual-package.test.mjs",
+      "sha": "91b3203e2896e2423b1da2450af8dfa7fca5fef8",
+      "size": 2563,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/v7/tests/zip-matrix-binding.test.mjs",
+      "sha": "bc31222fcdc40abbded48104ac7305512ca1d2a4",
+      "size": 2961,
+      "mode": "100644"
+    },
+    {
+      "path": ".ohcc/version.json",
+      "sha": "39e1ad3d45b5b1bdac638ad873927ac3968cbb92",
+      "size": 290,
+      "mode": "100644"
+    },
+    {
+      "path": "OHCC-RC3-identity.sql",
+      "sha": "1cf034672b56820d5a8b67976cc58293807209e2",
+      "size": 1115,
+      "mode": "100644"
+    },
+    {
+      "path": "QA-6.0-RC2.md",
+      "sha": "08593cefa0a0ffa09b37c1eb05f603d3a949571f",
+      "size": 2072,
+      "mode": "100644"
+    },
+    {
+      "path": "QA-6.0-RC3.md",
+      "sha": "a1278f48ea20b52a2bc38f28d916cc5549d68060",
+      "size": 2346,
+      "mode": "100644"
+    },
+    {
+      "path": "RELEASE-3.2-EVIDENCE.md",
+      "sha": "97e787268da873ecdc5bb4e6097e6a30841ebf26",
+      "size": 4230,
+      "mode": "100644"
+    },
+    {
+      "path": "RELEASE-3.3-EVIDENCE.md",
+      "sha": "9f568ab16cbf4d2d52c0d5b64f1f07e0104fc159",
+      "size": 5325,
+      "mode": "100644"
+    },
+    {
+      "path": "RELEASE-3.5-EVIDENCE.md",
+      "sha": "ec1505cd38bae5d56c0e8dab9fc44ba5fec47bb0",
+      "size": 1368,
+      "mode": "100644"
+    },
+    {
+      "path": "RELEASE-3.7-EVIDENCE.md",
+      "sha": "38a121040425d8cbc67cfab5da55ac8e63230e01",
+      "size": 1048,
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "sha": "efc2d99d430c00270e6f52372ebfc81d95f187dd",
+      "size": 70921,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/index.ts",
+      "sha": "ded14eadf2417ec632a59ea42d616103c928cc9f",
+      "size": 160121,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
+      "sha": "c73fc3b5fd1d400e6c5f04e58ceb222ab0ae7c94",
+      "size": 8386,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/binding.mjs",
+      "sha": "8a4cafbc1ec2657955efa01c1919c133d8653fae",
+      "size": 10431,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/build-proof.mjs",
+      "sha": "c52538c85a57a0d28763819576899f4b9d6713b6",
+      "size": 6489,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/builds.mjs",
+      "sha": "e57cdafad88dd7d789b70e1867c272c5f0d3a0c1",
+      "size": 12980,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/catalog.mjs",
+      "sha": "dceabe753ffabe22b593f33cf87d3ea499701ad1",
+      "size": 3883,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/chat.mjs",
+      "sha": "be2b45d9b9ca01d649d8ca98dac8a700df85cbfc",
+      "size": 12010,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.mjs",
+      "sha": "e6932ad3a0213e4a1663f7878ddbe120077f5b18",
+      "size": 384,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/confirmed-branch.test.mjs",
+      "sha": "6747304455d2204255033eb5e4db8b34ca12c90b",
+      "size": 524,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/controller.mjs",
+      "sha": "d24d33d016873332ec382aefc690c07b2142c649",
+      "size": 6145,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/defect-qa.mjs",
+      "sha": "1ecef6e1e5ea41f3e14aa3c536a1dbf90f4e62ae",
+      "size": 3185,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
+      "sha": "4f576492de78a53958982fd0ad7381232dfeed88",
+      "size": 10285,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
+      "sha": "bfd5fd617a53d749fcee975d9587e4d320ef2200",
+      "size": 6174,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs",
+      "sha": "5c26a9ca3067ff8943d10d2376eaf3a699537c47",
+      "size": 702,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs",
+      "sha": "1c5ace796cc2471f6f130eeb71b9c95d9a08fc03",
+      "size": 2441,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs",
+      "sha": "ecd74561967931b0be64536ed71bd823775117f0",
+      "size": 1277,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/events.mjs",
+      "sha": "f9623eab471a1083ae15309e8647f2b92d97b415",
+      "size": 879,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/history.mjs",
+      "sha": "8f8bba454fd419575fc0d95b9db736115f4ad5fe",
+      "size": 1918,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/monitor.mjs",
+      "sha": "e972459ae3e81ef6c5f539c6c05165d23c0a1393",
+      "size": 1361,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/preparation.mjs",
+      "sha": "63775727453215d5603324893937d16c2cc186fb",
+      "size": 811,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/provider-map.mjs",
+      "sha": "13d96da5fafcdf00a2e49386b443f752aa635efe",
+      "size": 1980,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/queue.mjs",
+      "sha": "1dc6a084336e525945249bac43654dfc0b0e2c24",
+      "size": 2418,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs",
+      "sha": "18312e911dce607f5d990a5fede051472956a449",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/readiness.mjs",
+      "sha": "51c7686dcf21c27c78e1b4cfd92c94f8f8c1d462",
+      "size": 5300,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
+      "sha": "a99783d243436a59189169714e1eed72f1e33e75",
+      "size": 4416,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/report-pipeline.mjs",
+      "sha": "0f846d2b7895921faeb93030c3dc3e086ec55527",
+      "size": 970,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
+      "sha": "45f9411743b10252b3a8f63b2f45d4eb40e09ab8",
+      "size": 10313,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",
+      "sha": "08af35076243085c3d2af69178f1cfbb601eeb4f",
+      "size": 7386,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/teams.mjs",
+      "sha": "0cd3fb6a326314eb98460c3c7436f6f1fc4566a7",
+      "size": 6311,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/verify.mjs",
+      "sha": "fb641a8ce6ad10520a396d7ac023e67ad3d4cc75",
+      "size": 2123,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/functions/openhands-control-center/v7/version-manifest.mjs",
+      "sha": "70925bdbeb49c8b1c49ed89d0149477cfbf84029",
+      "size": 2179,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/migrations/20261227204000_ohcc_quick_launch_dependency.sql",
+      "sha": "951e92243de5d68b42f6fe6ec71528b859bc743d",
+      "size": 198,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/ohcc-owner-intents-3.7.sql",
+      "sha": "8aeebc1a6972c50e08997d98ecd70e8b7daf86f1",
+      "size": 9290,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/ohcc-stop-notifications.sql",
+      "sha": "7cf6148e373a74fe445296c5db0058a184abf66b",
+      "size": 3982,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/ohcc-v7-builds.sql",
+      "sha": "2988e7920df1e7fa6208c7f36d23e4965252471b",
+      "size": 1068,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/ohcc-v7-defects.sql",
+      "sha": "daaaf7818838328d5964c25faa4bd0d3a7df3001",
+      "size": 4191,
+      "mode": "100644"
+    },
+    {
+      "path": "supabase/ohcc_owner_approval_registry_33.sql",
+      "sha": "b1702002f8bc12f0e5b612b2500f068e9629b18f",
+      "size": 1263,
+      "mode": "100644"
+    },
+    {
+      "path": "test_client.mjs",
+      "sha": "406a77fcecac246826ca8620baeb063f3431764a",
+      "size": 10957,
+      "mode": "100644"
+    },
+    {
+      "path": "test_identity.mjs",
+      "sha": "a64c189ae9a911e20087e842912c38f071e7cd46",
+      "size": 4440,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/commands-test.mjs",
+      "sha": "b87a34481fdd5452a93505be6b3ca217526d8646",
+      "size": 4605,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/monitor.mjs",
+      "sha": "3e63872d227583ec4e09e22c046474f28485ca43",
+      "size": 2601,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/owner-intents.mjs",
+      "sha": "a780fc2c108f4752fc2ac543ce98782cdd38f1e2",
+      "size": 4861,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/regression.mjs",
+      "sha": "c0f2026634a5d7a3a018bd7f9073fa3815378fd9",
+      "size": 5353,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/write-gates.mjs",
+      "sha": "522f719009532ceb9c7402ce7e9e52cb65135a2a",
+      "size": 7143,
+      "mode": "100644"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "developerHead": "13abef75ed2c7405aed4e71234c8ccaaeeb57732",
+  "developerTestedCommit": "f89902dfa8f8a184bae48039de34cca467522d67",
+  "transfer": {
+    "CC7-DELTA-S22.patch": "43aa3611b1ecd7146f7946e664c9df5e6c707bacb422865acb47dd019a2b6712",
+    "CC7-DELTA-S22.bundle": "d495744ce0066857843bc1a29c025bc19c174ef126b2302357182a06b0ebba4f"
+  },
+  "evidenceTgzSha256": "631450188ffcb2bdf0a7b9b6722905bd5de9516e431f7cb8c254a57d221d8fc4",
+  "developerZipVerified": true,
+  "developerZipFiles": 47,
+  "developerZipCrc32": 1261618258,
+  "g08": "developer fix incorporated by stronger owner code ea653a4; N36 native test source integrated, independent HTTP 20/20",
+  "e07": "not activated; raw staged chunks are stored before redaction; need protected upload generation binding and UI integration",
+  "g05": "attachment metadata only; bytes not demonstrated",
+  "g07": "assignment and export only; actual handoff not demonstrated",
+  "acceptance": {
+    "pass": 21,
+    "open": 88
+  }
+}

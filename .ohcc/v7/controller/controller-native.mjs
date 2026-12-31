@@ -13,7 +13,7 @@ let report={schema:'ohcc.report.v1',tested_commit:head,stage:'one',summary:'От
 const artifact=(s)=>({type:'file',encoding:'base64',size:Buffer.byteLength(s),content:Buffer.from(s).toString('base64')});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 let planHash=hash(JSON.stringify(plan));
-let developerAnswer='Начало '+'Ж'.repeat(22000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
+let developerAnswer='Начало '+'Ж'.repeat(330000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
 let commitKnown=true,compareOk=false;
 let cloudDown=false, poison=false, sent=[], writes=[];
 const root='http://127.0.0.1:3000', local='http://127.0.0.1:8000';
@@ -22,7 +22,7 @@ const env={SUPABASE_URL:target,TELEGRAM_BOT_TOKEN:token,TELEGRAM_OWNER_ID:'123',
 for(const [k,v] of Object.entries(env))Deno.env.set(k,v);
 const response=x=>Response.json(x);
 globalThis.fetch=async (input,opts={})=>{
- const u=new URL(input),method=opts.method??'GET',body=opts.body?JSON.parse(opts.body):null;
+ const u=new URL(input),method=opts.method??'GET',body=opts.body&&typeof opts.body==='string'?JSON.parse(opts.body):null;
  if(u.origin===local)return upstreamFetch(input,opts);
  if(u.hostname==='app.all-hands.dev'&&method==='GET'){
   if(u.pathname.endsWith('/app-conversations/search'))return response({items:[task]});
@@ -42,6 +42,12 @@ globalThis.fetch=async (input,opts={})=>{
   if(/\/commits\/[0-9a-f]{40}$/.test(u.pathname)){const sha=u.pathname.split('/').pop();if(commitKnown&&(sha===head||sha===head2))return response({sha});return Response.json({}, {status:404});}
   if(u.pathname.includes('/compare/'))return compareOk?response({status:'ahead',total_commits:1,files:[{filename:'.ohcc/report.json'}]}):Response.json({}, {status:404});
   return Response.json({}, {status:404});
+ }
+ if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendDocument')){
+  assert.ok(opts.body instanceof FormData);assert.equal(opts.body.get('chat_id'),'123');
+  const doc=opts.body.get('document');assert.ok(doc instanceof Blob);assert.ok(doc.size>0);
+  sent.push({text:await doc.text(),document:true});if(poison)throw Error('synthetic timeout');
+  return response({ok:true,result:{message_id:sent.length,document:{file_id:'synthetic-report-file'}}});
  }
  if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendMessage')){
   sent.push(body);if(poison)throw Error('synthetic timeout');return response({ok:true,result:{message_id:sent.length}});
@@ -89,14 +95,14 @@ try{
    const x=await request('monitor_scan',{approved:true});
    assert.equal(x.delivered,1,JSON.stringify(x));
    const h=await request('v7_report_history'),r=h.reports[0].report;
-   assert.ok(r.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(r.raw.length>22000);assert.equal(r.rawSha256,hash(r.raw));
+   assert.ok(r.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(r.raw.length>330000);assert.equal(r.rawSha256,hash(r.raw));
    assert.ok(r.redactions.some(e=>e.name==='assignment'));assert.doesNotMatch(r.raw,/synthetic-tail-secret/);
    assert.deepEqual((await records('ohcc_v7_events?event_id=eq.e1'))[0].payload,legacy);
    assert.equal((await records('ohcc_v7_stop_queue')).length,0);
    assert.equal(h.reports[0].delivery,'SENT');
    const text=sent.map(x=>x.text.replace(/^Отчёт \d+\/\d+\n/,'')).join('');
    assert.ok(text.includes('КОНЕЦ_ОТВЕТА'));assert.doesNotMatch(text,/synthetic-tail-secret/);
-   assert.ok(sent.length>1);const before=sent.length;await request('monitor_scan',{approved:true});assert.equal(sent.length,before);
+   assert.equal(sent.length,1);assert.equal(sent[0].document,true);const before=sent.length;await request('monitor_scan',{approved:true});assert.equal(sent.length,before);
    assert.equal(r.analysis.mode,'OFFLINE');assert.equal(r.analysis.limited,true);assert.ok(r.analysis.analysedChars<=12000);
    assert.ok(text.includes(r.analysis.text));assert.deepEqual((await records('ohcc_v7_stop_reports'))[0].report.analysis,r.analysis);
    console.log('PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler');
@@ -106,9 +112,9 @@ try{
   assert.equal(x.text,['Отчёт разработчика',...x.panel.map(p=>p.label+': '+p.value)].join('\n'));
  });
  await check('E07 source cap explicit in actual HTTP',async()=>{
-  developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
-  const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.text,/synthetic-tail-secret/);
-  developerAnswer='Начало '+'Ж'.repeat(22000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
+  developerAnswer='Я'.repeat(4000100)+' token: synthetic-tail-secret';
+  const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=4000000);assert.doesNotMatch(x.text,/synthetic-tail-secret/);
+  developerAnswer='Начало '+'Ж'.repeat(330000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
  });
  await check('I10 native Deno analysis runs without external AI and never changes readiness',async()=>{
    const before=await request('v7_stop_report');
@@ -124,7 +130,7 @@ try{
    assert.equal(x.panel.find(p=>p.key==='analysis').value,x.report.analysis.text);assert.ok(x.text.includes(x.report.analysis.text));
    const structured=await request('structured_report');assert.equal(structured.report.analysis.mode,'OFFLINE');assert.ok(structured.report.analysis.counts.contradictions>0);
    Deno.env.delete('OHCC_AI_KIND');Deno.env.delete('OHCC_AI_URL');
-   developerAnswer='Начало '+'Ж'.repeat(22000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
+   developerAnswer='Начало '+'Ж'.repeat(330000)+' token: synthetic-tail-secret КОНЕЦ_ОТВЕТА';
  });
  report.plan_hash=planHash;
  const approve=async()=>{const x=await request('v7_approve_plan',{approved:true,head,planHash});assert.equal(x.planApproved,true,JSON.stringify(x));};

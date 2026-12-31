@@ -5,15 +5,16 @@ import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
-import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+import { renderStopReport, panelProjection, stopReportDelivery } from "./v7/reports.mjs";
 import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } from "./v7/answer-artifact.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
-import { redact } from "./v7/redact.mjs";
+import { redact, redactAnswer } from "./v7/redact.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
+import { verifyDefectQA } from "./v7/defect-qa.mjs";
 import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect, registrySummary, byNumberDesc, formatNumber } from "./v7/defects.mjs";
 import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
@@ -630,7 +631,7 @@ async function previewQuick(id:string,cmd:string){
  const firstInstruction=presetInstruction(p,first,route);
  // Same state/cost validation as actual dispatch; synthetic record is not stored.
  await checkWrite(raw,first,"preview",{route,approvals:[{id:"preview"}]});
- const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
+ const binding={project:p.id,repository:p.repository,branch:p.branch,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
  const failure=await latestFailure(p);
  return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:failure?"Последняя ошибка OpenHands. "+failure.reason:first!==cmd?"Активный профиль: "+route.profile.name+". Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
 }
@@ -1309,8 +1310,8 @@ function lastDeveloperMessage(items:any[],full=true){
    const value=e.message?.content??e.content??e.message;
    const content=typeof value==="string"?value:Array.isArray(value)?value.filter(x=>x?.type==="text"&&typeof x.text==="string").map(x=>x.text).join("\n"):"";
    if(!full)return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
-   const clean=redact(content);
-   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions};
+   const clean=redactAnswer(content);
+   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions,sha256:clean.sha256,originalChars:clean.originalChars};
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
@@ -1422,12 +1423,15 @@ function v7StopIO(){
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
   async send(report:any){
-   const text=renderStopReport(report);
-   // Each chunk carries explicit sequence; never retry the entire report after a partial send.
-   const chunks:string[]=[];let offset=0;
-   while(offset<text.length){let end=Math.min(offset+3700,text.length);if(end<text.length&&/[\uD800-\uDBFF]/.test(text[end-1]))end--;chunks.push(text.slice(offset,end));offset=end;}
-   for(let i=0;i<chunks.length;i++){const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:"Отчёт "+(i+1)+"/"+chunks.length+"\n"+chunks[i]});if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");}
-   return {ok:chunks.length>0};
+   const delivery=stopReportDelivery(report);
+   if(delivery.kind==="document"){
+    const sent=await sendDocument(OWNER_ID,delivery.name,new TextEncoder().encode(delivery.text),"Отчёт разработчика — "+(report.sourceTruncated===true?"неполный исходный ответ":"полный очищенный текст"));
+    if(!Number.isSafeInteger(sent?.message_id)||!sent?.document?.file_id)throw Error("Telegram не подтвердил доставку документа");
+    return {ok:true};
+   }
+   const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:delivery.text});
+   if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");
+   return {ok:true};
   },
   async mark(key:any,state:string,attempt?:string|null,detail?:string|null){
    const r=await db("rpc/ohcc_v7_finish_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_state:state,p_attempt:attempt??null,p_error:detail??null});
@@ -1758,7 +1762,7 @@ Deno.serve(async (req: Request) => {
       const at=new Date(Math.max(Date.now(),Date.parse(row.updated_at)+1)).toISOString();
       const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
-        :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
+        :op==="verify"?await verifyDefectWithProof(current,projectKey,body,at)
         :op==="build"?await includeBuildWithAncestry(current,projectKey,body,at)
         :op==="close"?closeDefect(current,{reason:safeText(body.reason,500),at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
@@ -1767,6 +1771,7 @@ Deno.serve(async (req: Request) => {
       // Compare-and-swap prevents a concurrent stale build/close/reopen overwriting a newer state.
       const saved=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+current.number,state:"eq."+current.state,updated_at:"eq."+row.updated_at},"PATCH",{payload:next,state:next.state,updated_at:at},"return=representation");
       if(!Array.isArray(saved)||saved.length!==1||saved[0]?.number!==current.number||saved[0]?.state!==next.state||saved[0]?.payload?.state!==next.state)return fail("Дефект изменён или не сохранён. Обновите реестр.",409);
+      if(op==="verify"&&Object.entries(next.qaAttempts.at(-1).proof).some(([k,v])=>saved[0].payload?.qaAttempts?.at(-1)?.proof?.[k]!==v))return fail("Привязка QA не сохранена",409);
       if(op==="build"&&(saved[0].payload?.build?.artifactSha256!==next.build.artifactSha256||saved[0].payload?.build?.artifactCommit!==next.build.artifactCommit))return fail("Привязка архива не сохранена",409);
       return json({ok:true,defect:saved[0].payload});
     }
@@ -1940,13 +1945,22 @@ Deno.serve(async (req: Request) => {
 
 
 
+async function verifyDefectWithProof(current:any,repository:string,body:any,at:string){
+ const result=String(body.result||"");
+ const proof=await verifyDefectQA({defect:current,repository,result,claim:body.qaProof,reviewer:OWNER_ID,
+  safePath:safeDocPath,readArtifact:(path:string,head:string)=>v7Artifact({repository},path,head),
+  ancestor:(base:string,head:string)=>verifyAncestry(repository,base,head,(r:string,path:string)=>githubJson({repository:r},path,true))});
+ const next=verifyDefect(current,{result,evidence:proof.reportPath,at});
+ const qaAttempts=next.qaAttempts.map((attempt:any,i:number)=>i===next.qaAttempts.length-1?{...attempt,proof}:attempt);
+ return {...next,qaAttempts,qaProof:result==="PASS"?proof:null};
+}
 async function defectBuildHead(repository:string,taskId:string){
  const p=v7Session(await rawProject(normalizeId(taskId)));
  if(p.identityConflict||!p.repository||p.repository.toLowerCase()!==repository.toLowerCase()||!p.branch)throw Error("G09: проект/ветка среды не подтверждены");
  return await githubHead(p);
 }
 async function defectBuildProof(current:any,repository:string,artifactCommit:string,expected?:any){
- if(current?.state!=="VERIFIED"||!current.qaEvidence||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
+ if(current?.state!=="VERIFIED"||!current.qaEvidence||current.qaProof?.testedCommit!==current.fixCommit||current.qaProof?.result!=="PASS"||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
  const p={repository};
  return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit:current.fixCommit,
   expectedSource:expected?.buildSha,expectedVersion:expected?.version,expectedArtifactSha256:expected?.artifactSha256,

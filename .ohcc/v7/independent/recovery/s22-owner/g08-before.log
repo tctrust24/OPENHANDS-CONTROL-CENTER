@@ -1,0 +1,25 @@
+PASS G01/G02 creates defect from panel without caller reporter; authenticated owner persisted
+PASS G03 counter unavailable fails closed without allocating a row
+PASS G09 cannot include OPEN or unauthorized owner
+PASS G08 durable assigned/fixed/verified transitions
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+200 !== 400
+
+    at file:///workspace/scratch/71307068f6c4/cc7-recovery/.ohcc/v7/tests/owner-build-http.test.mjs:127:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async check (file:///workspace/scratch/71307068f6c4/cc7-recovery/.ohcc/v7/tests/owner-build-http.test.mjs:108:29)
+    at async file:///workspace/scratch/71307068f6c4/cc7-recovery/.ohcc/v7/tests/owner-build-http.test.mjs:120:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 200,
+  expected: 400,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

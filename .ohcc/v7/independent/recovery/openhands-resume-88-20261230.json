@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-30",
+  "timeZone": "Europe/Madrid",
+  "sourceCommit": "c35727efa98480fa43cdba6bf2f9c78ceb42cfa8",
+  "acceptedCommit": "18f587002f5557132f697ca9afe44983e89f7cfa",
+  "acceptance": {
+    "pass": 21,
+    "open": 88,
+    "total": 109
+  },
+  "before": {
+    "status": "finished",
+    "sandbox": "RUNNING"
+  },
+  "followup": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "status": "accepted"
+  },
+  "observedAfter": {
+    "status": "running",
+    "sandbox": "RUNNING",
+    "task": "077da792-f29e-4bf6-ad84-15964c8fb4d5"
+  },
+  "instructions": "Continue only remaining 88, preserve 21 PASS, actual tests and incremental source delta, read public repository without changing credentials, no new sandbox or production writes, RC18 STOP-GATE, ZERO COST."
+}

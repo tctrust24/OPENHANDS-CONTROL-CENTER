@@ -289,8 +289,13 @@
     {
       "id": "E07",
       "requirement": "Полный исходный ответ",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/s23-owner/e07-native-final.log",
+        ".ohcc/v7/independent/recovery/s23-owner/e07-handler.log",
+        ".ohcc/v7/independent/recovery/s23-owner/e07-module.log",
+        "commit 37468231e02e083402be8dc4babb58ea4917c952: real Deno/PostgreSQL/PostgREST, Chromium mobile exact 330036-character sanitized reply and single-document delivery; synthetic external services; explicit incomplete marker above 4M characters."
+      ]
     },
     {
       "id": "E08",
@@ -440,10 +445,16 @@
     {
       "id": "G08",
       "requirement": "Исправление и повторное QA",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
         ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
-        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS.",
+        ".ohcc/v7/independent/recovery/s23-owner/g08-native.log: native Deno/PostgREST/PostgreSQL 11/11 confirms persistence, retry and FAIL rejection; immutable independent QA proof binding still OPEN.",
+        ".ohcc/v7/independent/recovery/s24-owner/g08-native.log",
+        ".ohcc/v7/independent/recovery/s24-owner/g08-browser-s24.log",
+        ".ohcc/v7/independent/recovery/s24-owner/g08-http-sqlite.log",
+        ".ohcc/v7/independent/recovery/s24-owner/G08-QA-PROTOCOL.md",
+        "commit c069a445ff69cc511e7a90944ec74361093242ee: authenticated owner approval, immutable QA report+log hashes, exact fix SHA, ancestry, checked results, run replay rejection, SQL persistence; external test runner trust remains owner-reviewed. Chromium exact inputs and cancellation at 36f3d398ba1bfe4dad106fcc7e79146e57729ea1."
       ]
     },
     {
@@ -468,8 +479,12 @@
     {
       "id": "H01",
       "requirement": "Кнопочное меню",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/s23-owner/e07-native-final.log",
+        ".ohcc/v7/independent/recovery/s23-owner/h01-module.log",
+        "commit 37468231e02e083402be8dc4babb58ea4917c952: native webhook /start exact keyboard, module four callbacks and foreign-user/unknown-button refusal; synthetic Telegram transport."
+      ]
     },
     {
       "id": "H02",
@@ -480,8 +495,12 @@
     {
       "id": "H03",
       "requirement": "Запуск без технических команд",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/s24-owner/g08-browser-s24.log: actual native webhook refusal/stale confirmation PASS; positive launch proof still OPEN.",
+        ".ohcc/v7/independent/recovery/s25-owner/h03-native.log: exact code d449d0a622c2e905cc9836bcb25f13d9d1bcc4c1, native Deno webhook, actual PostgreSQL/PostgREST, isolated external runtime recorder; positive dispatch and durable ACCEPTED, negative foreign owner, duplicate, stale HEAD and mismatched router checks; production launch excluded under STOP-GATE.",
+        ".ohcc/v7/tests/owner-h03-launch-native.mjs + owner-h03-launch.sql: 6 native checks; 11 controller guards and 11 chat regression checks."
+      ]
     },
     {
       "id": "H04",
