@@ -31,7 +31,9 @@ const blocked = [];
 const ghCalls = [];
 
 function ghHeaders() {
-  return {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'};
+  const base = {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'};
+  // An empty bearer is a rejected credential, not an anonymous read.
+  return token ? {...base, Authorization: 'Bearer ' + token} : base;
 }
 // One fetch per distinct URL per run: the anonymous allowance is 60 requests per hour per IP,
 // so a repeated read must come from the cache, not from a second request.

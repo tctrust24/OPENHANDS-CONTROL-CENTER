@@ -23,6 +23,7 @@ const verified = table.criteria.filter((c) => c.verdict === 'VERIFIED_LOCALLY');
 const suites = [...new Set(verified.flatMap((c) => c.commands || []))].sort();
 const head = git('rev-parse', 'HEAD');
 const tree = git('rev-parse', 'HEAD^{tree}');
+const codeTree = execFileSync('bash', [join(root, '.ohcc/v7/env/code-tree.sh'), head], { cwd: root, encoding: 'utf8' }).trim().split('code_tree=')[1].split(' ')[0];
 mkdirSync(outDir, { recursive: true });
 
 const runs = new Map();
@@ -52,6 +53,7 @@ for (const cmd of suites) {
       finishedAt: new Date().toISOString(),
       head,
       tree,
+      codeTree,
       log: `${name}.log`,
       logSha256: sha256(body),
     };
@@ -63,6 +65,7 @@ for (const cmd of suites) {
   if (meta.rc !== 0) problems.push(`suite exited ${meta.rc}`);
   if (meta.logSha256 !== sha256(body)) problems.push('log sha256 mismatch');
   if (meta.tree !== tree) problems.push(`tested tree ${meta.tree} is not ${tree}`);
+  if (meta.codeTree !== codeTree) problems.push(`tested code tree ${meta.codeTree} is not ${codeTree}`);
   if (problems.length) invalid.push({ suite: name, reason: problems.join('; ') });
   runs.set(name, { body, meta, valid: problems.length === 0, log: logFile, metaFile });
 }
@@ -78,7 +81,7 @@ for (const c of verified) {
     if (!lines.length) continue;
     if (!run.valid) { rejected.push({ suite: suiteName(cmd), reason: 'unproven run: PASS line ignored' }); continue; }
     for (const line of lines) {
-      hits.push({ suite: suiteName(cmd), line: line.trim(), rc: run.meta.rc, log: run.log, logSha256: run.meta.logSha256, tree: run.meta.tree });
+      hits.push({ suite: suiteName(cmd), line: line.trim(), rc: run.meta.rc, log: run.log, logSha256: run.meta.logSha256, tree: run.meta.tree, codeTree: run.meta.codeTree });
     }
   }
   rows.push({ id: c.id, requirement: c.requirement, direct: hits.length, hits, rejected });
@@ -89,7 +92,7 @@ const summary = {
   schema: 'ohcc.direct-matrix.v2',
   generatedAt: new Date().toISOString(),
   mode: fromLogs ? 'from-logs' : 'execute',
-  head, tree, suites: suites.length, criteria: rows.length,
+  head, tree, codeTree, suites: suites.length, criteria: rows.length,
   withDirectPass: rows.filter((r) => r.direct > 0).length,
   invalid, missing, rows,
 };
