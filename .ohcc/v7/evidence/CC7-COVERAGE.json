@@ -1,0 +1,837 @@
+{
+  "schema": "ohcc.cc7.coverage.v1",
+  "matrix": ".ohcc/v7/evidence/env-qa-20261230T231049Z.json",
+  "commit": "da255d78af4c9dcba228192a284560299ed0c5e0",
+  "steps": 62,
+  "assertions": 891,
+  "summary": {
+    "OWNER_PASS": 21,
+    "NO_SERVER_STEP": 80,
+    "SERVER_STEP": 8
+  },
+  "criteria": [
+    {
+      "id": "A01",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A07",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "A08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B05",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B06",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "B07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C06",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N20",
+          "state": "PASS",
+          "assertions": 3
+        }
+      ],
+      "assertions": 3
+    },
+    {
+      "id": "C07",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N20",
+          "state": "PASS",
+          "assertions": 3
+        }
+      ],
+      "assertions": 3
+    },
+    {
+      "id": "C08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C09",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "C10",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D06",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D07",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "D08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E03",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "E07",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N33",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "E08",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F05",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N05",
+          "state": "PASS",
+          "assertions": 20
+        }
+      ],
+      "assertions": 20
+    },
+    {
+      "id": "F06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F07",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F08",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F09",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "F10",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N05",
+          "state": "PASS",
+          "assertions": 20
+        }
+      ],
+      "assertions": 20
+    },
+    {
+      "id": "G01",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G02",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G03",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G04",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N34",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "G05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G06",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N34",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "G07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "G09",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [
+        {
+          "step": "N24",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "G10",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H05",
+      "acceptance": "OPEN",
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N35",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "H06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "H08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I09",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "I10",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J06",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J09",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J10",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J11",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J12",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J13",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "J14",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K03",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [
+        {
+          "step": "N24",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
+    },
+    {
+      "id": "K04",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K07",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "K08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L01",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L02",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L03",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L04",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L05",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L06",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L07",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [],
+      "assertions": 0
+    },
+    {
+      "id": "L08",
+      "acceptance": "OPEN",
+      "bucket": "NO_SERVER_STEP",
+      "steps": [],
+      "assertions": 0
+    }
+  ]
+}
