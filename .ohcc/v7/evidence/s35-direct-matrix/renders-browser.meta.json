@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/renders-browser.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T20:13:31.514Z",
+ "finishedAt": "2026-12-31T20:13:33.860Z",
+ "head": "f0426ffc9390170db571fbcfe4f9b5a1cad7be63",
+ "tree": "226e8360c30f8fa940efe047c64df7dedb10f1db",
+ "codeTree": "8f1c3db4d7c9b5e522f3401ad0e921975216b4af",
+ "sourceTree": "705e24a208593d343dc7999c6858155e363fd46f",
+ "log": "renders-browser.log",
+ "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190"
+}
