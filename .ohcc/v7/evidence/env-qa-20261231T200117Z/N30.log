@@ -1,0 +1,7 @@
+PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS
+PASS K04 SHA256 and CRC32 are recomputed from the downloaded bytes
+PASS K05 the downloaded archive is a real TEST build that unpacks to the manifest
+PASS K06 the archive is bound to the tested commit and that commit is proven by git
+PASS K07 the panel link downloads the exact archive over HTTP
+PASS K07-negative a swapped archive and a broken byte are refused
+{"ids":["K02","K04","K05","K06","K07","K07-negative"],"assertions":6}

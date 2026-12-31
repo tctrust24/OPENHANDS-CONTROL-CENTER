@@ -1,0 +1,11 @@
+[0m[1m[31merror[0m: Uncaught (in promise) AssertionError: the Opus encoder wrote a real voice file: Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import soundfile as sf, numpy as np, json
+ModuleNotFoundError: No module named 'soundfile'
+
+
+1 !== 0
+
+assert.equal(gen.code, 0, 'the Opus encoder wrote a real voice file: ' + new TextDecoder().decode(gen.stderr));
+[0m[31m       ^[0m
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/voice-native-h04.test.mjs[0m:[0m[33m28[0m:[0m[33m8[0m

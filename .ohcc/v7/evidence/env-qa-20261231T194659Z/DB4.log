@@ -1,0 +1,2 @@
+.ohcc/v7/tests/stop-scan-concurrent.sh: line 17: psql: command not found
+FAIL fixture insert

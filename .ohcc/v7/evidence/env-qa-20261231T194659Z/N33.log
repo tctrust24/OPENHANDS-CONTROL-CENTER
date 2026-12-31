@@ -1,0 +1,6 @@
+[0m[38;5;245mInfo[0m Failed to resolve 'psql' for allow-run: cannot find binary path
+[0m[1m[31merror[0m: Uncaught (in promise) Error: command not found: psql
+  throw Error('command not found: ' + name);
+[0m[31m        ^[0m
+    at [0m[1m[3mwhich[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/answer-artifact-http.test.mjs[0m:[0m[33m57[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/answer-artifact-http.test.mjs[0m:[0m[33m74[0m:[0m[33m40[0m
