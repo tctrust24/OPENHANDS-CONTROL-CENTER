@@ -1,0 +1,12 @@
+31/Dec/2026:10:59:01 +0000: Starting PostgREST 12.2.3...
+31/Dec/2026:10:59:01 +0000: Listening on port 3000
+31/Dec/2026:10:59:01 +0000: Listening for notifications on the "pgrst" channel
+31/Dec/2026:10:59:01 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+127.0.0.1 - service_role [31/Dec/2026:10:59:01 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+31/Dec/2026:10:59:01 +0000: Config reloaded
+31/Dec/2026:10:59:01 +0000: Schema cache queried in 2.4 milliseconds
+31/Dec/2026:10:59:01 +0000: Schema cache loaded 11 Relations, 2 Relationships, 10 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones
+31/Dec/2026:10:59:01 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:10:59:01 +0000: Config reloaded
+31/Dec/2026:10:59:01 +0000: Schema cache queried in 2.0 milliseconds
+31/Dec/2026:10:59:01 +0000: Schema cache loaded 11 Relations, 2 Relationships, 10 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones

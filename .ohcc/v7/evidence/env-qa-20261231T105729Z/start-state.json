@@ -1,8 +1,8 @@
 {
-  "commit": "0befad0d0140fda0464e67a05057376b972e2539",
+  "commit": "b9e1ee3bb5de597c2cbe2891d3a54b091fb613ac",
   "branch": "cc7-88",
-  "worktree_dirty": false,
-  "worktree_fingerprint": "3bc42c35bbf658db4133eb887de44e5512991645386c87eb71c8beaec972c5a4",
+  "worktree_dirty": true,
+  "worktree_fingerprint": "9c8545ec4ed653dc0c63b0c38ced74f327b09ca859b8c1be1ae8a2e34dfe5dd8",
   "tested_blobs": {
     ".ohcc/v7/VERSION": "66ce77b7ead5c03f8d614495285190635c0889d9",
     ".ohcc/v7/baseline/P01-auth-logic-results.json": "387713027f7a160865265571e495bfbeacc6b1ea",
@@ -132,7 +132,7 @@
     ".ohcc/v7/tests/chat-criteria.test.mjs": "d5a3dd93396e85044512b9dcc5afb0f86271e3cc",
     ".ohcc/v7/tests/chat-flow-h01-h08.mjs": "3877ed3b229d2e036654a6765b9a47da1e0a25ff",
     ".ohcc/v7/tests/chat-http-integration.mjs": "d4bc555002c06a7c48299e227dc76dbec6ed2b9c",
-    ".ohcc/v7/tests/chat-launch-h03.mjs": "67fa2dc7b8da3f2212f35507dc2a93d45e692eaa",
+    ".ohcc/v7/tests/chat-launch-h03.mjs": "404c74384032dfc929b743e8af4a01859b6c638a",
     ".ohcc/v7/tests/controller-active-guard.test.mjs": "b742e6ca3715de49fbb1d363cccdffd6702c3a01",
     ".ohcc/v7/tests/controller-criteria.test.mjs": "c9eb86c5e8b3ec803e210ce69650df9911590577",
     ".ohcc/v7/tests/criteria-handler.test.mjs": "c410112b0c80949bdb13094819c7a288089e1534",

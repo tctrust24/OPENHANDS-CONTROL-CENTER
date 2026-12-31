@@ -1,11 +1,11 @@
 {
   "schema": "ohcc.env.qa.v1",
-  "stamp": "20261231T104913Z",
+  "stamp": "20261231T105729Z",
   "branch": "cc7-88",
-  "commit": "0befad0d0140fda0464e67a05057376b972e2539",
-  "base_commit": "0befad0d0140fda0464e67a05057376b972e2539",
-  "worktree_dirty": false,
-  "worktree_fingerprint": "3bc42c35bbf658db4133eb887de44e5512991645386c87eb71c8beaec972c5a4",
+  "commit": "b9e1ee3bb5de597c2cbe2891d3a54b091fb613ac",
+  "base_commit": "b9e1ee3bb5de597c2cbe2891d3a54b091fb613ac",
+  "worktree_dirty": true,
+  "worktree_fingerprint": "9c8545ec4ed653dc0c63b0c38ced74f327b09ca859b8c1be1ae8a2e34dfe5dd8",
   "tested_blobs": {
     ".ohcc/v7/VERSION": "66ce77b7ead5c03f8d614495285190635c0889d9",
     ".ohcc/v7/baseline/P01-auth-logic-results.json": "387713027f7a160865265571e495bfbeacc6b1ea",
@@ -135,7 +135,7 @@
     ".ohcc/v7/tests/chat-criteria.test.mjs": "d5a3dd93396e85044512b9dcc5afb0f86271e3cc",
     ".ohcc/v7/tests/chat-flow-h01-h08.mjs": "3877ed3b229d2e036654a6765b9a47da1e0a25ff",
     ".ohcc/v7/tests/chat-http-integration.mjs": "d4bc555002c06a7c48299e227dc76dbec6ed2b9c",
-    ".ohcc/v7/tests/chat-launch-h03.mjs": "67fa2dc7b8da3f2212f35507dc2a93d45e692eaa",
+    ".ohcc/v7/tests/chat-launch-h03.mjs": "404c74384032dfc929b743e8af4a01859b6c638a",
     ".ohcc/v7/tests/controller-active-guard.test.mjs": "b742e6ca3715de49fbb1d363cccdffd6702c3a01",
     ".ohcc/v7/tests/controller-criteria.test.mjs": "c9eb86c5e8b3ec803e210ce69650df9911590577",
     ".ohcc/v7/tests/criteria-handler.test.mjs": "c410112b0c80949bdb13094819c7a288089e1534",
@@ -237,13 +237,13 @@
   "steps": [
     {
       "id": "ENV",
-      "command": "bash /tmp/ohcc-qa.8ZIEg1/env.sh",
+      "command": "bash /tmp/ohcc-qa.PXZHsT/env.sh",
       "description": "pinned versions and source blob hashes",
       "exit_code": 0,
       "state": "PASS",
       "assertions": 12,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/ENV.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/ENV.log"
     },
     {
       "id": "N01",
@@ -253,7 +253,7 @@
       "state": "PASS",
       "assertions": 11,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N01.log"
     },
     {
       "id": "N02",
@@ -263,7 +263,7 @@
       "state": "PASS",
       "assertions": 48,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N02.log"
     },
     {
       "id": "N03",
@@ -273,7 +273,7 @@
       "state": "PASS",
       "assertions": 25,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N03.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N03.log"
     },
     {
       "id": "N04",
@@ -283,7 +283,7 @@
       "state": "PASS",
       "assertions": 35,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N04.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N04.log"
     },
     {
       "id": "N05",
@@ -293,7 +293,7 @@
       "state": "PASS",
       "assertions": 20,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N05.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N05.log"
     },
     {
       "id": "N06",
@@ -303,7 +303,7 @@
       "state": "PASS",
       "assertions": 58,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N06.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N06.log"
     },
     {
       "id": "N07",
@@ -313,7 +313,7 @@
       "state": "PASS",
       "assertions": 22,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N07.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N07.log"
     },
     {
       "id": "N08",
@@ -323,7 +323,7 @@
       "state": "PASS",
       "assertions": 22,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N08.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N08.log"
     },
     {
       "id": "N09",
@@ -333,7 +333,7 @@
       "state": "PASS",
       "assertions": 12,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N09.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N09.log"
     },
     {
       "id": "N10",
@@ -343,7 +343,7 @@
       "state": "PASS",
       "assertions": 26,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N10.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N10.log"
     },
     {
       "id": "N11",
@@ -353,7 +353,7 @@
       "state": "PASS",
       "assertions": 3,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N11.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N11.log"
     },
     {
       "id": "N12",
@@ -363,7 +363,7 @@
       "state": "PASS",
       "assertions": 9,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N12.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N12.log"
     },
     {
       "id": "N13",
@@ -373,7 +373,7 @@
       "state": "PASS",
       "assertions": 8,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N13.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N13.log"
     },
     {
       "id": "N14",
@@ -383,17 +383,17 @@
       "state": "PASS",
       "assertions": 8,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N14.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N14.log"
     },
     {
       "id": "DB1",
-      "command": "bash /tmp/ohcc-qa.8ZIEg1/db.sh",
+      "command": "bash /tmp/ohcc-qa.PXZHsT/db.sh",
       "description": "real PostgreSQL 17 schema fixtures for P02-P04",
       "exit_code": 0,
       "state": "PASS",
       "assertions": 3,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/DB1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/DB1.log"
     },
     {
       "id": "DB3",
@@ -403,7 +403,7 @@
       "state": "PASS",
       "assertions": 7,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/DB3.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/DB3.log"
     },
     {
       "id": "DB4",
@@ -413,7 +413,7 @@
       "state": "PASS",
       "assertions": 6,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/DB4.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/DB4.log"
     },
     {
       "id": "C01",
@@ -422,8 +422,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 14,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C01.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C01.log"
     },
     {
       "id": "C02",
@@ -433,7 +433,7 @@
       "state": "PASS",
       "assertions": 34,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C02.log"
     },
     {
       "id": "C03",
@@ -443,7 +443,7 @@
       "state": "PASS",
       "assertions": 34,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C03.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C03.log"
     },
     {
       "id": "C04",
@@ -453,7 +453,7 @@
       "state": "PASS",
       "assertions": 8,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C04.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C04.log"
     },
     {
       "id": "C05",
@@ -462,8 +462,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 8,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C05.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C05.log"
     },
     {
       "id": "C06",
@@ -472,8 +472,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 22,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C06.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C06.log"
     },
     {
       "id": "C07",
@@ -483,7 +483,7 @@
       "state": "PASS",
       "assertions": 7,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C07.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C07.log"
     },
     {
       "id": "C08",
@@ -493,7 +493,7 @@
       "state": "PASS",
       "assertions": 19,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C08.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C08.log"
     },
     {
       "id": "C09",
@@ -503,7 +503,7 @@
       "state": "PASS",
       "assertions": 13,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C09.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C09.log"
     },
     {
       "id": "C10",
@@ -513,7 +513,7 @@
       "state": "PASS",
       "assertions": 25,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/C10.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/C10.log"
     },
     {
       "id": "D01",
@@ -523,7 +523,7 @@
       "state": "PASS",
       "assertions": 0,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/D01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/D01.log"
     },
     {
       "id": "I01",
@@ -533,7 +533,7 @@
       "state": "PASS",
       "assertions": 37,
       "seconds": 32,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/I01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/I01.log"
     },
     {
       "id": "I02",
@@ -543,7 +543,7 @@
       "state": "BLOCKED",
       "assertions": 8,
       "seconds": 2,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/I02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/I02.log"
     },
     {
       "id": "RM1",
@@ -553,7 +553,7 @@
       "state": "PASS",
       "assertions": 3,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/RM1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/RM1.log"
     },
     {
       "id": "DB2",
@@ -563,7 +563,7 @@
       "state": "PASS",
       "assertions": 19,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/DB2.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/DB2.log"
     },
     {
       "id": "B01",
@@ -573,7 +573,7 @@
       "state": "PASS",
       "assertions": 10,
       "seconds": 2,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/B01.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/B01.log"
     },
     {
       "id": "B02",
@@ -583,7 +583,7 @@
       "state": "PASS",
       "assertions": 9,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/B02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/B02.log"
     },
     {
       "id": "B03",
@@ -593,7 +593,7 @@
       "state": "PASS",
       "assertions": 8,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/B03.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/B03.log"
     },
     {
       "id": "PANEL1",
@@ -603,7 +603,7 @@
       "state": "PASS",
       "assertions": 14,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/PANEL1.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/PANEL1.log"
     },
     {
       "id": "N15",
@@ -612,8 +612,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 14,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N15.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N15.log"
     },
     {
       "id": "N16",
@@ -623,7 +623,7 @@
       "state": "PASS",
       "assertions": 13,
       "seconds": 2,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N16.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N16.log"
     },
     {
       "id": "N31",
@@ -632,8 +632,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 9,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N31.log"
+      "seconds": 2,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N31.log"
     },
     {
       "id": "N17",
@@ -643,7 +643,7 @@
       "state": "PASS",
       "assertions": 7,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N17.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N17.log"
     },
     {
       "id": "N18",
@@ -653,7 +653,7 @@
       "state": "PASS",
       "assertions": 9,
       "seconds": 3,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N18.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N18.log"
     },
     {
       "id": "N19",
@@ -663,7 +663,7 @@
       "state": "PASS",
       "assertions": 0,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N19.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N19.log"
     },
     {
       "id": "N20",
@@ -673,7 +673,7 @@
       "state": "PASS",
       "assertions": 3,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N20.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N20.log"
     },
     {
       "id": "N21",
@@ -683,7 +683,7 @@
       "state": "PASS",
       "assertions": 16,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N21.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N21.log"
     },
     {
       "id": "N22",
@@ -693,7 +693,7 @@
       "state": "PASS",
       "assertions": 11,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N22.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N22.log"
     },
     {
       "id": "N32",
@@ -703,7 +703,7 @@
       "state": "PASS",
       "assertions": 4,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N32.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N32.log"
     },
     {
       "id": "N33",
@@ -713,7 +713,7 @@
       "state": "PASS",
       "assertions": 4,
       "seconds": 22,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N33.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N33.log"
     },
     {
       "id": "N34",
@@ -722,8 +722,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 4,
-      "seconds": 2,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N34.log"
+      "seconds": 3,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N34.log"
     },
     {
       "id": "N35",
@@ -733,7 +733,7 @@
       "state": "PASS",
       "assertions": 4,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N35.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N35.log"
     },
     {
       "id": "N36",
@@ -742,8 +742,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 4,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N36.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N36.log"
     },
     {
       "id": "N37",
@@ -752,8 +752,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 7,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N37.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N37.log"
     },
     {
       "id": "N38",
@@ -763,7 +763,7 @@
       "state": "PASS",
       "assertions": 3,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N38.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N38.log"
     },
     {
       "id": "N23",
@@ -773,7 +773,7 @@
       "state": "PASS",
       "assertions": 6,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N23.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N23.log"
     },
     {
       "id": "N24",
@@ -782,8 +782,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 4,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N24.log"
+      "seconds": 0,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N24.log"
     },
     {
       "id": "N29",
@@ -792,8 +792,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 11,
-      "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N29.log"
+      "seconds": 2,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N29.log"
     },
     {
       "id": "N30",
@@ -803,7 +803,7 @@
       "state": "PASS",
       "assertions": 6,
       "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N30.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N30.log"
     },
     {
       "id": "N25",
@@ -812,8 +812,8 @@
       "exit_code": 0,
       "state": "PASS",
       "assertions": 12,
-      "seconds": 3,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N25.log"
+      "seconds": 2,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N25.log"
     },
     {
       "id": "N26",
@@ -823,7 +823,7 @@
       "state": "PASS",
       "assertions": 12,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N26.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N26.log"
     },
     {
       "id": "N27",
@@ -833,7 +833,7 @@
       "state": "PASS",
       "assertions": 16,
       "seconds": 3,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N27.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N27.log"
     },
     {
       "id": "N28",
@@ -843,51 +843,51 @@
       "state": "PASS",
       "assertions": 72,
       "seconds": 3,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/N28.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/N28.log"
     },
     {
       "id": "R01",
-      "command": "bash /tmp/ohcc-qa.8ZIEg1/rollback.sh",
+      "command": "bash /tmp/ohcc-qa.PXZHsT/rollback.sh",
       "description": "legacy monitoring backup and restore on real PostgreSQL",
       "exit_code": 0,
       "state": "PASS",
       "assertions": 5,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/R01.log"
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/R01.log"
     },
     {
       "id": "R02",
-      "command": "bash /tmp/ohcc-qa.8ZIEg1/rollback-native.sh",
+      "command": "bash /tmp/ohcc-qa.PXZHsT/rollback-native.sh",
       "description": "native Deno candidate lifecycle then exact RC18/RC8 restore",
       "exit_code": 0,
       "state": "PASS",
       "assertions": 7,
       "seconds": 1,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/R02.log"
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/R02.log"
     },
     {
       "id": "CN0",
-      "command": "bash /tmp/ohcc-qa.8ZIEg1/ctrl-db.sh",
+      "command": "bash /tmp/ohcc-qa.PXZHsT/ctrl-db.sh",
       "description": "isolated controller database for independent acceptance",
-      "exit_code": 1,
-      "state": "FAIL",
-      "assertions": 0,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/CN0.log"
+      "exit_code": 0,
+      "state": "PASS",
+      "assertions": 1,
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/CN0.log"
     },
     {
       "id": "CN1",
       "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-all .ohcc/v7/controller/controller-native.mjs",
       "description": "independent controller native REST (7) and Chromium (5) acceptance",
-      "exit_code": 1,
-      "state": "FAIL",
-      "assertions": 0,
-      "seconds": 0,
-      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T104913Z/CN1.log"
+      "exit_code": 0,
+      "state": "PASS",
+      "assertions": 14,
+      "seconds": 1,
+      "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/env-qa-20261231T105729Z/CN1.log"
     }
   ],
-  "failed_steps": 2,
+  "failed_steps": 0,
   "blocked_steps": 1,
-  "total_assertions": 890,
-  "result": "FAIL"
+  "total_assertions": 905,
+  "result": "PASS"
 }
