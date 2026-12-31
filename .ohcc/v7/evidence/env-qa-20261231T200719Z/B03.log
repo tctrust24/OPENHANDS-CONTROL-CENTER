@@ -1,0 +1,9 @@
+PASS phase grouping visible
+PASS unknown phase not guessed
+PASS all three tasks visible
+PASS remaining includes FAIL and OPEN, excludes PASS
+PASS accepted filter
+PASS failed filter
+PASS mobile dialog has no horizontal overflow
+PASS no page errors, writes or escaped requests
+{"passed":8,"scope":"actual Chromium UI; intercepted synthetic Telegram and REST; no production"}

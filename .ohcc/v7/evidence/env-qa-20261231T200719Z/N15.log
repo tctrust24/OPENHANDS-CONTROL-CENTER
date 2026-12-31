@@ -1,0 +1,15 @@
+PASS G01 one shared defect section groups every project without mixing them
+PASS G02 each project keeps its own registry, newest first
+PASS G03 numbers are unique and monotonic per project
+PASS G04 the GitHub document is byte stable and survives a real git commit
+PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised
+PASS G06 a voice defect cannot exist without its attachment
+PASS G07 a selected defect is handed to the existing developer and nobody else
+PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect
+PASS G09 inclusion in a build needs a verified fix, a commit and a version
+PASS G10 closing and reopening keep the whole history with reasons
+PASS G02-pages every project gets its own registry page with its own counts and history reasons
+PASS G03-big numbering stays unique and readable after 9999 and refuses a taken number
+PASS G10-reasons closing and reopening each keep their own reason in the stored history
+PASS G11 the shipped install script survives real PostgreSQL 17 with a unique number and a state check
+{"criteria":10,"ids":["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10"]}
