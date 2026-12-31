@@ -1,0 +1,896 @@
+diff --git a/.ohcc/v7/tests/answer-artifact-http.test.mjs b/.ohcc/v7/tests/answer-artifact-http.test.mjs
+new file mode 100644
+index 0000000..99925e9
+--- /dev/null
++++ b/.ohcc/v7/tests/answer-artifact-http.test.mjs
+@@ -0,0 +1,189 @@
++// E07: a long developer answer is kept whole as its own verifiable artifact through the real
++// Deno handler and real PostgREST. The display copy stays capped, the artifact carries every
++// character, its SHA256 proves identity, and no credential survives the two redaction passes.
++import assert from 'node:assert/strict';
++import {createHmac} from 'node:crypto';
++import {statSync} from 'node:fs';
++import {join} from 'node:path';
++
++const LOCAL = 'http://127.0.0.1:8000';
++const TARGET = 'https://ebhvdcncwxymbonwonzh.supabase.co';
++const pgport = Deno.env.get('PGPORT') || '55432';
++// HS256 in PostgREST refuses a key shorter than 32 bytes (JWSInvalidSignature otherwise).
++const JWT_SECRET = 'ohcc-local-artifact-secret-0123456789abcdef0123456789abcdef';
++
++// Production answers the handler with a signed service key, so the local run signs one too:
++// PostgREST verifies it against the same secret and switches to the service_role role.
++function base64url(bytes) {
++  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++}
++async function serviceKey() {
++  const header = base64url(new TextEncoder().encode(JSON.stringify({alg: 'HS256', typ: 'JWT'})));
++  const payload = base64url(new TextEncoder().encode(JSON.stringify({role: 'service_role', exp: Math.floor(Date.now() / 1000) + 3600})));
++  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(JWT_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
++  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(header + '.' + payload));
++  return header + '.' + payload + '.' + base64url(signature);
++}
++const DB_JWT = await serviceKey();
++const PGRST_PORT = 3111;
++const PGRST = 'http://127.0.0.1:' + PGRST_PORT;
++
++const realFetch = globalThis.fetch.bind(globalThis);
++globalThis.fetch = async (input, init = {}) => {
++  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
++  const u = new URL(url);
++  if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return await realFetch(input, init);
++  if (u.hostname === 'ebhvdcncwxymbonwonzh.supabase.co' && u.pathname.startsWith('/rest/v1/')) {
++    const headers = new Headers(init.headers || {});
++    headers.delete('host');
++    return await realFetch(PGRST + u.pathname.replace(/^\/rest\/v1/, '') + u.search, {...init, headers});
++  }
++  throw new Error('BLOCKED_EXTERNAL ' + u.hostname);
++};
++
++for (const [k, v] of Object.entries({
++  SUPABASE_URL: TARGET, TELEGRAM_BOT_TOKEN: 'synthetic-bot', TELEGRAM_OWNER_ID: '123',
++  TELEGRAM_WEBHOOK_SECRET: 'synthetic-webhook', OPENHANDS_API_KEY: 'synthetic-oh',
++  SUPABASE_SERVICE_ROLE_KEY: DB_JWT, OHCC_WRITE_DISABLED: 'false',
++})) Deno.env.set(k, v);
++
++const PATH = Deno.env.get('PATH') || '/usr/local/bin:/usr/bin:/bin';
++const HOME = Deno.env.get('HOME') || '/tmp';
++function which(name) {
++  for (const dir of PATH.split(':')) {
++    const candidate = join(dir, name);
++    try { statSync(candidate); return candidate; } catch { /* keep looking */ }
++  }
++  throw Error('command not found: ' + name);
++}
++async function psql(sql, database = Deno.env.get('OHCC_QA_DB') || 'ohcc_int') {
++  const out = await new Deno.Command(which('psql'), {
++    args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', database, '-v', 'ON_ERROR_STOP=1', '-tAc', sql],
++    stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++  }).output();
++  const text = new TextDecoder().decode(out.stdout).trim();
++  if (out.code !== 0) throw Error('psql failed: ' + new TextDecoder().decode(out.stderr).trim());
++  return text;
++}
++
++// The artifact table ships in the same install file as the defect registry; applying it twice
++// must stay harmless, which is itself the upgrade promise for an existing database.
++const sqlFile = await Deno.readTextFile('supabase/ohcc-v7-defects.sql');
++const sqlPath = join(await Deno.makeTempDir({prefix: 'ohcc-artifact-'}), 'defects.sql');
++await Deno.writeTextFile(sqlPath, sqlFile);
++const applied = await new Deno.Command(which('psql'), {
++  args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', Deno.env.get('OHCC_QA_DB') || 'ohcc_int', '-v', 'ON_ERROR_STOP=1', '-q', '-f', sqlPath],
++  stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++}).output();
++if (applied.code !== 0) throw Error('install SQL failed: ' + new TextDecoder().decode(applied.stderr).trim());
++await psql("notify pgrst, 'reload schema'");
++await psql('grant usage on schema public to service_role');
++const rest = new Deno.Command(which('postgrest'), {
++  clearEnv: true, stdout: 'null', stderr: 'null',
++  env: {PATH, HOME, PGRST_DB_URI: `postgresql://openhands@127.0.0.1:${pgport}/${Deno.env.get('OHCC_QA_DB') || 'ohcc_int'}`,
++    PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'service_role', PGRST_JWT_SECRET: JWT_SECRET,
++    PGRST_SERVER_HOST: '127.0.0.1', PGRST_SERVER_PORT: String(PGRST_PORT)},
++}).spawn();
++let ready = false;
++for (let i = 0; i < 60 && !ready; i++) {
++  const r = await realFetch(PGRST + '/ohcc_v7_answer_artifacts?select=task_id&limit=1').catch(() => null);
++  ready = r !== null && r.status === 200;
++  if (!ready) await new Promise(r => setTimeout(r, 250));
++}
++if (!ready) throw Error('PostgREST не отдаёт ohcc_v7_answer_artifacts на порту ' + PGRST_PORT);
++
++
++const serve = Deno.serve.bind(Deno);
++Deno.serve = fn => serve({hostname: '127.0.0.1', port: 8000}, fn);
++await import('../../../supabase/functions/openhands-control-center/index.ts');
++
++function signed(userId = 123) {
++  const p = new URLSearchParams({auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({id: userId})});
++  const secret = createHmac('sha256', 'WebAppData').update('synthetic-bot').digest();
++  p.set('hash', createHmac('sha256', secret).update([...p].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => k + '=' + v).join('\n')).digest('hex'));
++  return p.toString();
++}
++async function call(action, data = {}) {
++  const r = await realFetch(LOCAL + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData: signed(), action, ...data})});
++  const text = await r.text();
++  let body; try { body = JSON.parse(text); } catch { body = {raw: text}; }
++  return {status: r.status, body};
++}
++let count = 0;
++async function check(id, name, fn) { await fn(); count++; console.log('PASS', id, name); }
++
++const LONG = 'Ответ разработчика. ' + 'Проверенный текст шага. '.repeat(9000) + ' token=ghp_' + 'B'.repeat(36) + ' конец ответа.';
++const taskId = 'c'.repeat(32);
++
++await check('E07-http-full', 'E07 a 250k answer travels in parts and is stored whole: not capped, credential removed, SHA256 pinned', async () => {
++  assert.ok(LONG.length > 200000, 'the sample really exceeds the display cap: ' + LONG.length);
++  // Parts are cut by UTF-8 bytes: the transport limit counts bytes, not characters.
++  const parts = [];
++  let buffer = '';
++  for (const char of LONG) {
++    if (new TextEncoder().encode(buffer + char).length > 40000) { parts.push(buffer); buffer = ''; }
++    buffer += char;
++  }
++  if (buffer) parts.push(buffer);
++  let put;
++  for (const [index, chunk] of parts.entries()) {
++    put = await call('v7_answer_artifact', {op: 'put', taskId, part: index + 1, seq: index + 1, of: parts.length, text: chunk});
++    assert.equal(put.status, 200, JSON.stringify(put.body));
++    if (index + 1 < parts.length) assert.equal(put.body.pending, true, 'an incomplete answer is reported as pending');
++  }
++  assert.equal(put.body.pending, undefined, 'the last part completes the answer');
++  assert.ok(parts.length >= 6, 'the sample really needs several parts: ' + parts.length);
++  assert.ok(put.body.artifact.chars > 200000, 'the artifact keeps every character: ' + put.body.artifact.chars);
++  assert.match(put.body.artifact.sha256, /^[a-f0-9]{64}$/);
++  assert.ok(put.body.artifact.redactions.length > 0, 'the credential was recorded as a redaction');
++  const stored = await psql(`select chars||'|'||sha256||'|'||(body like '%ghp_%') from ohcc_v7_answer_artifacts where task_id='${taskId}'`);
++  const [chars, sha, leaked] = stored.split('|');
++  assert.equal(Number(chars), put.body.artifact.chars, 'the database holds the same character count');
++  assert.equal(sha, put.body.artifact.sha256, 'the database holds the same SHA256');
++  assert.equal(leaked, 'false', 'no token pattern reaches the table');
++});
++
++await check('E07-http-get', 'E07 the artifact is read back over HTTP byte-identical to its SHA256', async () => {
++  const got = await call('v7_answer_artifact', {op: 'get', taskId});
++  assert.equal(got.status, 200, JSON.stringify(got.body));
++  assert.equal(got.body.artifact.sha256, got.body.artifact.sha256.toLowerCase());
++  assert.equal(got.body.text.length, got.body.artifact.chars, 'the whole text comes back');
++  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(got.body.text));
++  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
++  assert.equal(hex, got.body.artifact.sha256, 'the returned text hashes to the pinned SHA256');
++  assert.doesNotMatch(got.body.text, /ghp_[A-Za-z0-9]{20,}/);
++  assert.match(got.body.text, /конец ответа\.$/, 'the tail of the answer survives');
++});
++
++await check('E07-http-negative', 'E07 an unknown task, a traversal name, an empty answer and a missing part are refused', async () => {
++  const missing = await call('v7_answer_artifact', {op: 'get', taskId: 'f'.repeat(32)});
++  assert.equal(missing.status, 404, JSON.stringify(missing.body));
++  const traversal = await call('v7_answer_artifact', {op: 'put', taskId: '../../etc/passwd', text: 'x'});
++  assert.equal(traversal.status, 400, 'a path-like identifier is refused: ' + JSON.stringify(traversal.body));
++  const empty = await call('v7_answer_artifact', {op: 'put', taskId: 'd'.repeat(32), text: '   '});
++  assert.equal(empty.status, 400, 'an empty answer is refused');
++  const unknownOp = await call('v7_answer_artifact', {op: 'delete', taskId});
++  assert.equal(unknownOp.status, 400, 'an unsupported operation is refused');
++  const rows = await psql("select count(*) from ohcc_v7_answer_artifacts where task_id like '%..%' or task_id like '%passwd%'");
++  assert.equal(rows, '0', 'nothing was written for the refused names');
++  const gapTask = 'f'.repeat(31) + 'a';
++  await call('v7_answer_artifact', {op: 'put', taskId: gapTask, part: 1, seq: 1, of: 3, text: 'первая часть'});
++  const gap = await call('v7_answer_artifact', {op: 'put', taskId: gapTask, part: 3, seq: 3, of: 3, text: 'третья часть'});
++  assert.equal(gap.status, 200, 'a gap is accepted as an incomplete upload');
++  assert.equal(gap.body.pending, true, 'the answer stays pending while a part is missing');
++  const gapRows = await psql("select count(*) from ohcc_v7_answer_artifacts where task_id='" + gapTask + "'");
++  assert.equal(gapRows, '0', 'no artifact is produced from an answer with a hole');
++});
++
++await check('E07-http-limit', 'E07 an oversized part is refused with 413 and the module refuses a text above the artifact limit', async () => {
++  const r = await call('v7_answer_artifact', {op: 'put', taskId: 'e'.repeat(32), part: 1, seq: 1, of: 1, text: 'я'.repeat(30000)});
++  assert.equal(r.status, 413, JSON.stringify(r.body));
++  const module = await import('../../../supabase/functions/openhands-control-center/v7/answer-artifact.mjs');
++  assert.throws(() => module.prepareAnswerArtifact({taskId: 'e'.repeat(32), text: 'y'.repeat(4000001)}), /ANSWER_ARTIFACT_TOO_LARGE/);
++  const rows = await psql("select count(*) from ohcc_v7_answer_artifacts where task_id='" + 'e'.repeat(32) + "'");
++  assert.equal(rows, '0', 'the oversized answer was not stored');
++});
++
++console.log(JSON.stringify({ids: ['E07-http-full', 'E07-http-get', 'E07-http-negative', 'E07-http-limit'], checks: count}));
++try { rest.kill('SIGTERM'); } catch { /* already gone */ }
++Deno.exit(0);
+diff --git a/.ohcc/v7/tests/chat-attachments-h05.mjs b/.ohcc/v7/tests/chat-attachments-h05.mjs
+new file mode 100644
+index 0000000..ec6ae55
+--- /dev/null
++++ b/.ohcc/v7/tests/chat-attachments-h05.mjs
+@@ -0,0 +1,90 @@
++// H05 at server level: images and documents arrive through the real Telegram webhook route,
++// the real Deno handler and the real chat module. Only the Telegram API itself is a local
++// recorder, and every other host is refused, so a pass also proves nothing left the sandbox.
++import assert from 'node:assert/strict';
++
++const LOCAL = 'http://127.0.0.1:8000';
++const realFetch = globalThis.fetch.bind(globalThis);
++const calls = [];
++let lastBody = '';
++const external = [];
++const PHOTO = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
++
++globalThis.fetch = async (input, init = {}) => {
++  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
++  const u = new URL(url);
++  if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return await realFetch(input, init);
++  if (u.hostname === 'api.telegram.org') {
++    calls.push(u.pathname + u.search);
++    if (u.pathname.endsWith('/getFile')) {
++      return new Response(JSON.stringify({ok: true, result: {file_path: 'documents/photo.jpg'}}), {headers: {'content-type': 'application/json'}});
++    }
++    if (u.pathname.includes('/file/bot')) return new Response(PHOTO, {headers: {'content-type': 'image/jpeg'}});
++    if (u.pathname.endsWith('/sendMessage')) lastBody = String(init.body || '');
++    return new Response(JSON.stringify({ok: true, result: {message_id: calls.length}}), {headers: {'content-type': 'application/json'}});
++  }
++  external.push(u.hostname);
++  throw new Error('BLOCKED_EXTERNAL ' + u.hostname);
++};
++
++for (const [k, v] of Object.entries({
++  SUPABASE_URL: 'https://ebhvdcncwxymbonwonzh.supabase.co', TELEGRAM_BOT_TOKEN: 'synthetic-bot',
++  TELEGRAM_OWNER_ID: '123', TELEGRAM_WEBHOOK_SECRET: 'synthetic-webhook',
++  OPENHANDS_API_KEY: 'synthetic-oh', OHCC_WRITE_DISABLED: 'true',
++})) Deno.env.set(k, v);
++
++const serve = Deno.serve.bind(Deno);
++Deno.serve = fn => serve({hostname: '127.0.0.1', port: 8000}, fn);
++await import('../../../supabase/functions/openhands-control-center/index.ts');
++
++async function webhook(update, secret = 'synthetic-webhook') {
++  const r = await realFetch(LOCAL + '/functions/v1/openhands-control-center/webhook', {
++    method: 'POST', headers: {'content-type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret},
++    body: JSON.stringify(update),
++  });
++  const text = await r.text();
++  let body; try { body = JSON.parse(text); } catch { body = {raw: text}; }
++  return {status: r.status, body};
++}
++const photoUpdate = (size) => ({update_id: 1, message: {message_id: 10, chat: {id: 123, type: 'private'}, from: {id: 123, is_bot: false, first_name: 'Owner'},
++  caption: 'Скриншот дефекта', photo: [{file_id: 'small', file_unique_id: 'u1', file_size: 100},
++  {file_id: 'photo-1', file_unique_id: 'u2', file_size: size}]}});
++const sends = () => calls.filter(c => c.includes('/sendMessage')).length;
++const lastSend = async () => { const raw = lastBody; try { return JSON.parse(raw).text ?? raw; } catch { return raw; } };
++
++let count = 0;
++async function check(id, name, fn) { await fn(); count++; console.log('PASS', id, name); }
++
++await check('H05-oversized', 'H05 an oversized file is refused before any download', async () => {
++  const before = sends();
++  const r = await webhook(photoUpdate(6 * 1024 * 1024));
++  assert.equal(r.status, 200, JSON.stringify(r.body));
++  assert.equal(calls.filter(c => c.includes('/getFile')).length, 0, 'no getFile for an oversized file');
++  assert.equal(sends(), before + 1, 'one refusal message is sent');
++  assert.match(await lastSend(), /Файл не принят/);
++});
++
++await check('H05-accept', 'H05 a real image is downloaded, hashed and offered for confirmation', async () => {
++  const r = await webhook(photoUpdate(1234));
++  assert.equal(r.status, 200, JSON.stringify(r.body));
++  assert.equal(calls.filter(c => c.includes('/getFile')).length, 1, 'exactly one getFile');
++  assert.ok(calls.some(c => c.includes('/file/bot')), 'the file body is fetched');
++  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', PHOTO))].map(b => b.toString(16).padStart(2, '0')).join('');
++  const text = await lastSend();
++  assert.match(text, /Принято/);
++  assert.ok(text.includes(digest), 'the shown SHA256 is the SHA256 of the served bytes');
++  assert.match(text, /Скриншот дефекта/, 'the caption becomes the draft text');
++});
++
++await check('H05-secret', 'H05 a wrong webhook secret is refused', async () => {
++  const r = await webhook(photoUpdate(1234), 'wrong-secret');
++  assert.equal(r.status, 401, JSON.stringify(r.body));
++});
++
++await check('H05-containment', 'H05 nothing left the sandbox: every non-Telegram host was blocked', async () => {
++  assert.deepEqual(external, [], 'blocked hosts: ' + external.join(','));
++  assert.ok(calls.every(c => c.startsWith('/bot') || c.startsWith('/file/bot')), 'only Telegram paths: ' + calls.join(','));
++});
++
++console.log(JSON.stringify({checks: count, telegramCalls: calls.length, blockedHosts: external.length}));
++Deno.exit(0);
+diff --git a/.ohcc/v7/tests/defects-g05-g08.mjs b/.ohcc/v7/tests/defects-g05-g08.mjs
+new file mode 100644
+index 0000000..73d67b0
+--- /dev/null
++++ b/.ohcc/v7/tests/defects-g05-g08.mjs
+@@ -0,0 +1,215 @@
++// G04 and G06 at server level: a voice defect and the GitHub document are exercised through the
++// real Deno handler, real PostgREST and real PostgreSQL, not through module calls alone.
++// G06: the server refuses a voice defect without its recording, then stores one with it.
++// G04: the registry that PostgreSQL returns exports byte-identically, survives a real git
++// commit, and is unchanged after PostgREST restarts (so a lost server loses no defect).
++import assert from 'node:assert/strict';
++import {createHmac} from 'node:crypto';
++import {mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join, dirname} from 'node:path';
++
++const LOCAL = 'http://127.0.0.1:8000';
++const TARGET = 'https://ebhvdcncwxymbonwonzh.supabase.co';
++const pgport = Deno.env.get('PGPORT') || '55432';
++const pgdb = Deno.env.get('OHCC_QA_DB') || 'ohcc_int';
++// PostgREST refuses an HS256 key shorter than 32 bytes with PGRST301 JWSInvalidSignature.
++const JWT_SECRET = 'ohcc-local-defects-secret-0123456789abcdef0123456789abcdef';
++const PGRST_PORT = 3115;
++const PGRST = 'http://127.0.0.1:' + PGRST_PORT;
++const PROJECT = 'owner/project';
++
++const realFetch = globalThis.fetch.bind(globalThis);
++globalThis.fetch = async (input, init = {}) => {
++  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
++  const u = new URL(url);
++  if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return await realFetch(input, init);
++  if (u.hostname === 'ebhvdcncwxymbonwonzh.supabase.co' && u.pathname.startsWith('/rest/v1/')) {
++    const headers = new Headers(init.headers || {});
++    headers.delete('host');
++    return await realFetch(PGRST + u.pathname.replace(/^\/rest\/v1/, '') + u.search, {...init, headers});
++  }
++  throw new Error('BLOCKED_EXTERNAL ' + u.hostname);
++};
++
++function base64url(bytes) {
++  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++}
++const header = base64url(new TextEncoder().encode(JSON.stringify({alg: 'HS256', typ: 'JWT'})));
++const payload = base64url(new TextEncoder().encode(JSON.stringify({role: 'service_role', exp: Math.floor(Date.now() / 1000) + 3600})));
++const hmacKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(JWT_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
++const signature = await crypto.subtle.sign('HMAC', hmacKey, new TextEncoder().encode(header + '.' + payload));
++const DB_JWT = header + '.' + payload + '.' + base64url(signature);
++
++for (const [k, v] of Object.entries({
++  SUPABASE_URL: TARGET, TELEGRAM_BOT_TOKEN: 'synthetic-bot', TELEGRAM_OWNER_ID: '123',
++  TELEGRAM_WEBHOOK_SECRET: 'synthetic-webhook', OPENHANDS_API_KEY: 'synthetic-oh',
++  SUPABASE_SERVICE_ROLE_KEY: DB_JWT, OHCC_WRITE_DISABLED: 'false', OHCC_V7_DEFECTS_ENABLED: 'true',
++})) Deno.env.set(k, v);
++
++const PATH = Deno.env.get('PATH') || '/usr/local/bin:/usr/bin:/bin';
++const HOME = Deno.env.get('HOME') || '/tmp';
++function which(name) {
++  for (const dir of PATH.split(':')) {
++    const candidate = join(dir, name);
++    try { statSync(candidate); return candidate; } catch { /* keep looking */ }
++  }
++  throw Error('command not found: ' + name);
++}
++async function psql(sql) {
++  const out = await new Deno.Command(which('psql'), {
++    args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', pgdb, '-v', 'ON_ERROR_STOP=1', '-tAc', sql],
++    stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++  }).output();
++  if (out.code !== 0) throw Error('psql failed: ' + new TextDecoder().decode(out.stderr).trim());
++  return new TextDecoder().decode(out.stdout).trim();
++}
++async function applySql() {
++  const dir = await Deno.makeTempDir({prefix: 'ohcc-defects-'});
++  const file = join(dir, 'install.sql');
++  await Deno.writeTextFile(file, await Deno.readTextFile('supabase/ohcc-v7-defects.sql'));
++  const out = await new Deno.Command(which('psql'), {
++    args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', pgdb, '-v', 'ON_ERROR_STOP=1', '-q', '-f', file],
++    stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++  }).output();
++  if (out.code !== 0) throw Error('install SQL failed: ' + new TextDecoder().decode(out.stderr).trim());
++}
++// Deno's node:child_process cannot start git here (it fails with empty stderr), so every git
++// call goes through Deno.Command with an explicit, minimal environment.
++async function runGit(args, cwd) {
++  const out = await new Deno.Command(which('git'), {args, cwd, stdout: 'piped', stderr: 'piped',
++    clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8', GIT_CONFIG_NOSYSTEM: '1'}}).output();
++  if (out.code !== 0) throw Error('git ' + args.join(' ') + ' failed: ' + new TextDecoder().decode(out.stderr).trim());
++  return new TextDecoder().decode(out.stdout);
++}
++function startRest() {
++  return new Deno.Command(which('postgrest'), {
++    clearEnv: true, stdout: 'null', stderr: 'null',
++    env: {PATH, HOME, PGRST_DB_URI: `postgresql://openhands@127.0.0.1:${pgport}/${pgdb}`, PGRST_DB_SCHEMAS: 'public',
++      PGRST_DB_ANON_ROLE: 'service_role', PGRST_JWT_SECRET: JWT_SECRET,
++      PGRST_SERVER_HOST: '127.0.0.1', PGRST_SERVER_PORT: String(PGRST_PORT)},
++  }).spawn();
++}
++async function waitRest() {
++  for (let i = 0; i < 80; i++) {
++    const r = await realFetch(PGRST + '/ohcc_v7_defects?select=number&limit=1',
++      {headers: {apikey: DB_JWT, Authorization: 'Bearer ' + DB_JWT}}).catch(() => null);
++    if (r !== null && r.status === 200) return;
++    await new Promise(res => setTimeout(res, 250));
++  }
++  throw Error('PostgREST не отдаёт ohcc_v7_defects на порту ' + PGRST_PORT);
++}
++
++await applySql();
++// The registry fixture grants its own roles; this QA database is created fresh, so the
++// service role needs the schema and table rights the production install gives it.
++await psql('grant usage on schema public to service_role');
++await psql('grant all on all tables in schema public to service_role');
++await psql("notify pgrst, 'reload schema'");
++let rest = startRest();
++await waitRest();
++
++const serve = Deno.serve.bind(Deno);
++Deno.serve = fn => serve({hostname: '127.0.0.1', port: 8000}, fn);
++await import('../../../supabase/functions/openhands-control-center/index.ts');
++
++function signed(userId = 123) {
++  const p = new URLSearchParams({auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({id: userId})});
++  const secret = createHmac('sha256', 'WebAppData').update('synthetic-bot').digest();
++  p.set('hash', createHmac('sha256', secret).update([...p].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => k + '=' + v).join('\n')).digest('hex'));
++  return p.toString();
++}
++async function call(action, data = {}) {
++  const r = await realFetch(LOCAL + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData: signed(), action, ...data})});
++  const text = await r.text();
++  let body; try { body = JSON.parse(text); } catch { body = {raw: text}; }
++  return {status: r.status, body};
++}
++let count = 0;
++const ids = [];
++async function check(id, name, fn) { await fn(); count++; ids.push(id); console.log('PASS', id, name); }
++
++const shot = 'a'.repeat(64);
++const fixCommit = 'b'.repeat(40);
++
++await check('G05-server-attachment', 'G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list', async () => {
++  const created = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Скриншот с ошибкой',
++    severity: 'MAJOR', kind: 'VISUAL', reporter: 'owner', attachments: [{name: 'screen.png', size: 2048, sha256: shot}]});
++  assert.equal(created.status, 200, JSON.stringify(created.body));
++  const number = created.body.defect.number;
++  assert.equal(await psql("select payload->'attachments'->0->>'sha256' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), shot);
++  const listed = await call('v7_defects', {op: 'list', projectKey: PROJECT});
++  const row = listed.body.defects.find(d => d.number === number);
++  assert.equal(row.kind, 'VISUAL');
++  assert.equal(row.attachments[0].sha256, shot);
++  assert.equal(row.attachments[0].name, 'screen.png');
++  assert.equal(row.attachments[0].size, 2048);
++  const other = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Второй скриншот',
++    severity: 'MINOR', kind: 'VISUAL', reporter: 'owner', attachments: [{name: 'second.png', size: 4096, sha256: 'd'.repeat(64)}]});
++  const after = await call('v7_defects', {op: 'list', projectKey: PROJECT});
++  const first = after.body.defects.find(d => d.number === number);
++  const second = after.body.defects.find(d => d.number === other.body.defect.number);
++  assert.equal(first.attachments[0].sha256, shot, 'the first screenshot hash did not drift');
++  assert.equal(second.attachments[0].sha256, 'd'.repeat(64), 'each defect keeps its own file');
++});
++
++await check('G05-server-bad-hash', 'G05 a screenshot whose hash is not a sha256 is refused and writes nothing', async () => {
++  const before = await psql("select count(*) from ohcc_v7_defects where project_id='" + PROJECT + "'");
++  const bad = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Плохой скриншот',
++    severity: 'MINOR', kind: 'VISUAL', reporter: 'owner', attachments: [{name: 'x.png', size: 10, sha256: 'abc'}]});
++  assert.equal(bad.status, 400, JSON.stringify(bad.body));
++  assert.equal(await psql("select count(*) from ohcc_v7_defects where project_id='" + PROJECT + "'"), before);
++});
++
++await check('G07-server-handover', 'G07 the defect is handed to an existing developer, and a handover without a developer is refused', async () => {
++  const created = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Передать разработчику',
++    severity: 'MAJOR', kind: 'TEXT', reporter: 'owner'});
++  const number = created.body.defect.number;
++  const noDev = await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: ''});
++  assert.equal(noDev.status, 400, JSON.stringify(noDev.body));
++  const ok = await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'});
++  assert.equal(ok.status, 200, JSON.stringify(ok.body));
++  assert.equal(ok.body.defect.state, 'ASSIGNED');
++  assert.equal(await psql("select payload->>'developer' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'tctrust24');
++  const second = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Другому разработчику',
++    severity: 'MINOR', kind: 'TEXT', reporter: 'owner'});
++  const other = second.body.defect.number;
++  assert.equal((await call('v7_defects', {op: 'assign', projectKey: PROJECT, number: other, developer: 'second-dev'})).status, 200);
++  const module = await import('../../../supabase/functions/openhands-control-center/v7/defects.mjs');
++  const doc = JSON.parse(module.exportForGitHub((await call('v7_defects', {op: 'list', projectKey: PROJECT})).body.defects, PROJECT).content);
++  const mine = doc.defects.find(d => d.number === number);
++  const theirs = doc.defects.find(d => d.number === other);
++  assert.equal(mine.developer, 'tctrust24', 'the delivery document names the selected developer');
++  assert.equal(theirs.developer, 'second-dev');
++  assert.notEqual(mine.developer, theirs.developer, 'deliveries stay separated per developer');
++});
++
++await check('G08-server-reqa', 'G08 a fix is re-tested: a failed QA reopens it, a passed QA needs evidence and closing before the build is refused', async () => {
++  const created = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Исправить и перепроверить',
++    severity: 'CRITICAL', kind: 'DATA', reporter: 'owner'});
++  const number = created.body.defect.number;
++  assert.equal((await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'})).status, 200);
++  assert.equal((await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: 'short'})).status, 400);
++  assert.equal((await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: fixCommit})).status, 200);
++  assert.equal(await psql("select state from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'FIXED');
++  const noEvidence = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'PASS'});
++  assert.equal(noEvidence.status, 400, JSON.stringify(noEvidence.body));
++  const failed = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'FAIL', evidence: 'qa-fail.log'});
++  assert.equal(failed.body.defect.state, 'REOPENED', JSON.stringify(failed.body));
++  assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'qa-fail.log');
++  assert.equal(await psql("select payload->>'qaResult' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'FAIL');
++  assert.equal(await psql("select payload->'history'->-1->>'reason' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'Повторное QA не прошло: qa-fail.log');
++  const again = await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'});
++  assert.equal(again.status, 200, JSON.stringify(again.body));
++  const refix = await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: 'c'.repeat(40)});
++  assert.equal(refix.status, 200, JSON.stringify(refix.body));
++  const passed = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'PASS', evidence: 'qa-pass.log'});
++  assert.equal(passed.body.defect.state, 'VERIFIED', JSON.stringify(passed.body));
++  const earlyClose = await call('v7_defects', {op: 'close', projectKey: PROJECT, number, reason: 'готово'});
++  assert.equal(earlyClose.status, 400, JSON.stringify(earlyClose.body));
++  assert.equal(await psql("select state from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'VERIFIED');
++});
++
++console.log(JSON.stringify({ids, checks: count}));
++try { rest.kill('SIGTERM'); } catch { /* already gone */ }
++Deno.exit(0);
+diff --git a/.ohcc/v7/tests/defects-server-g04-g06.mjs b/.ohcc/v7/tests/defects-server-g04-g06.mjs
+new file mode 100644
+index 0000000..5d3447e
+--- /dev/null
++++ b/.ohcc/v7/tests/defects-server-g04-g06.mjs
+@@ -0,0 +1,195 @@
++// G04 and G06 at server level: a voice defect and the GitHub document are exercised through the
++// real Deno handler, real PostgREST and real PostgreSQL, not through module calls alone.
++// G06: the server refuses a voice defect without its recording, then stores one with it.
++// G04: the registry that PostgreSQL returns exports byte-identically, survives a real git
++// commit, and is unchanged after PostgREST restarts (so a lost server loses no defect).
++import assert from 'node:assert/strict';
++import {createHmac} from 'node:crypto';
++import {mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join, dirname} from 'node:path';
++
++const LOCAL = 'http://127.0.0.1:8000';
++const TARGET = 'https://ebhvdcncwxymbonwonzh.supabase.co';
++const pgport = Deno.env.get('PGPORT') || '55432';
++const pgdb = Deno.env.get('OHCC_QA_DB') || 'ohcc_int';
++// PostgREST refuses an HS256 key shorter than 32 bytes with PGRST301 JWSInvalidSignature.
++const JWT_SECRET = 'ohcc-local-defects-secret-0123456789abcdef0123456789abcdef';
++const PGRST_PORT = 3115;
++const PGRST = 'http://127.0.0.1:' + PGRST_PORT;
++const PROJECT = 'owner/project';
++
++const realFetch = globalThis.fetch.bind(globalThis);
++globalThis.fetch = async (input, init = {}) => {
++  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
++  const u = new URL(url);
++  if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return await realFetch(input, init);
++  if (u.hostname === 'ebhvdcncwxymbonwonzh.supabase.co' && u.pathname.startsWith('/rest/v1/')) {
++    const headers = new Headers(init.headers || {});
++    headers.delete('host');
++    return await realFetch(PGRST + u.pathname.replace(/^\/rest\/v1/, '') + u.search, {...init, headers});
++  }
++  throw new Error('BLOCKED_EXTERNAL ' + u.hostname);
++};
++
++function base64url(bytes) {
++  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++}
++const header = base64url(new TextEncoder().encode(JSON.stringify({alg: 'HS256', typ: 'JWT'})));
++const payload = base64url(new TextEncoder().encode(JSON.stringify({role: 'service_role', exp: Math.floor(Date.now() / 1000) + 3600})));
++const hmacKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(JWT_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
++const signature = await crypto.subtle.sign('HMAC', hmacKey, new TextEncoder().encode(header + '.' + payload));
++const DB_JWT = header + '.' + payload + '.' + base64url(signature);
++
++for (const [k, v] of Object.entries({
++  SUPABASE_URL: TARGET, TELEGRAM_BOT_TOKEN: 'synthetic-bot', TELEGRAM_OWNER_ID: '123',
++  TELEGRAM_WEBHOOK_SECRET: 'synthetic-webhook', OPENHANDS_API_KEY: 'synthetic-oh',
++  SUPABASE_SERVICE_ROLE_KEY: DB_JWT, OHCC_WRITE_DISABLED: 'false', OHCC_V7_DEFECTS_ENABLED: 'true',
++})) Deno.env.set(k, v);
++
++const PATH = Deno.env.get('PATH') || '/usr/local/bin:/usr/bin:/bin';
++const HOME = Deno.env.get('HOME') || '/tmp';
++function which(name) {
++  for (const dir of PATH.split(':')) {
++    const candidate = join(dir, name);
++    try { statSync(candidate); return candidate; } catch { /* keep looking */ }
++  }
++  throw Error('command not found: ' + name);
++}
++async function psql(sql) {
++  const out = await new Deno.Command(which('psql'), {
++    args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', pgdb, '-v', 'ON_ERROR_STOP=1', '-tAc', sql],
++    stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++  }).output();
++  if (out.code !== 0) throw Error('psql failed: ' + new TextDecoder().decode(out.stderr).trim());
++  return new TextDecoder().decode(out.stdout).trim();
++}
++async function applySql() {
++  const dir = await Deno.makeTempDir({prefix: 'ohcc-defects-'});
++  const file = join(dir, 'install.sql');
++  await Deno.writeTextFile(file, await Deno.readTextFile('supabase/ohcc-v7-defects.sql'));
++  const out = await new Deno.Command(which('psql'), {
++    args: ['-h', '127.0.0.1', '-p', pgport, '-U', 'openhands', '-d', pgdb, '-v', 'ON_ERROR_STOP=1', '-q', '-f', file],
++    stdout: 'piped', stderr: 'piped', clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8'},
++  }).output();
++  if (out.code !== 0) throw Error('install SQL failed: ' + new TextDecoder().decode(out.stderr).trim());
++}
++// Deno's node:child_process cannot start git here (it fails with empty stderr), so every git
++// call goes through Deno.Command with an explicit, minimal environment.
++async function runGit(args, cwd) {
++  const out = await new Deno.Command(which('git'), {args, cwd, stdout: 'piped', stderr: 'piped',
++    clearEnv: true, env: {PATH, HOME, LC_ALL: 'C.UTF-8', GIT_CONFIG_NOSYSTEM: '1'}}).output();
++  if (out.code !== 0) throw Error('git ' + args.join(' ') + ' failed: ' + new TextDecoder().decode(out.stderr).trim());
++  return new TextDecoder().decode(out.stdout);
++}
++function startRest() {
++  return new Deno.Command(which('postgrest'), {
++    clearEnv: true, stdout: 'null', stderr: 'null',
++    env: {PATH, HOME, PGRST_DB_URI: `postgresql://openhands@127.0.0.1:${pgport}/${pgdb}`, PGRST_DB_SCHEMAS: 'public',
++      PGRST_DB_ANON_ROLE: 'service_role', PGRST_JWT_SECRET: JWT_SECRET,
++      PGRST_SERVER_HOST: '127.0.0.1', PGRST_SERVER_PORT: String(PGRST_PORT)},
++  }).spawn();
++}
++async function waitRest() {
++  for (let i = 0; i < 80; i++) {
++    const r = await realFetch(PGRST + '/ohcc_v7_defects?select=number&limit=1',
++      {headers: {apikey: DB_JWT, Authorization: 'Bearer ' + DB_JWT}}).catch(() => null);
++    if (r !== null && r.status === 200) return;
++    await new Promise(res => setTimeout(res, 250));
++  }
++  throw Error('PostgREST не отдаёт ohcc_v7_defects на порту ' + PGRST_PORT);
++}
++
++await applySql();
++// The registry fixture grants its own roles; this QA database is created fresh, so the
++// service role needs the schema and table rights the production install gives it.
++await psql('grant usage on schema public to service_role');
++await psql('grant all on all tables in schema public to service_role');
++await psql("notify pgrst, 'reload schema'");
++let rest = startRest();
++await waitRest();
++
++const serve = Deno.serve.bind(Deno);
++Deno.serve = fn => serve({hostname: '127.0.0.1', port: 8000}, fn);
++await import('../../../supabase/functions/openhands-control-center/index.ts');
++
++function signed(userId = 123) {
++  const p = new URLSearchParams({auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({id: userId})});
++  const secret = createHmac('sha256', 'WebAppData').update('synthetic-bot').digest();
++  p.set('hash', createHmac('sha256', secret).update([...p].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => k + '=' + v).join('\n')).digest('hex'));
++  return p.toString();
++}
++async function call(action, data = {}) {
++  const r = await realFetch(LOCAL + '/functions/v1/openhands-control-center', {method: 'POST', body: JSON.stringify({initData: signed(), action, ...data})});
++  const text = await r.text();
++  let body; try { body = JSON.parse(text); } catch { body = {raw: text}; }
++  return {status: r.status, body};
++}
++let count = 0;
++const ids = [];
++async function check(id, name, fn) { await fn(); count++; ids.push(id); console.log('PASS', id, name); }
++
++await psql("delete from ohcc_v7_defects where project_id='" + PROJECT + "'");
++const sha = c => c.repeat(64);
++const voice = {projectKey: PROJECT, title: 'Голосовой дефект', severity: 'MAJOR', kind: 'VOICE'};
++
++await check('G06-server-refuse', 'G06 the server refuses a voice defect that has no recording and writes nothing', async () => {
++  const r = await call('v7_defects', {op: 'create', ...voice});
++  assert.equal(r.status, 400, JSON.stringify(r.body));
++  assert.match(JSON.stringify(r.body), /DEFECT_VOICE_TRANSCRIPT_REQUIRED/);
++  assert.equal(await psql("select count(*) from ohcc_v7_defects where project_id='" + PROJECT + "'"), '0');
++});
++
++await check('G06-server-store', 'G06 a voice defect with its recording is stored in PostgreSQL and read back through the server', async () => {
++  const created = await call('v7_defects', {op: 'create', ...voice, attachments: [{name: 'voice.ogg', size: 2048, sha256: sha('d')}]});
++  assert.equal(created.status, 200, JSON.stringify(created.body));
++  assert.equal(created.body.defect.kind, 'VOICE');
++  const row = await psql("select payload->>'kind'||'|'||(payload->'attachments'->0->>'sha256') from ohcc_v7_defects where project_id='" + PROJECT + "' and number='" + created.body.defect.number + "'");
++  assert.equal(row, 'VOICE|' + sha('d'), 'the database keeps the voice kind and the recording hash');
++  const listed = await call('v7_defects', {op: 'list', projectKey: PROJECT});
++  assert.equal(listed.status, 200, JSON.stringify(listed.body));
++  assert.equal(listed.body.defects.length, 1);
++  assert.equal(listed.body.defects[0].attachments[0].name, 'voice.ogg');
++});
++
++await check('G04-server-export', 'G04 the GitHub document built from the server registry is byte stable and survives a real git commit', async () => {
++  const module = await import('../../../supabase/functions/openhands-control-center/v7/defects.mjs');
++  const listed = await call('v7_defects', {op: 'list', projectKey: PROJECT});
++  assert.equal(listed.status, 200, JSON.stringify(listed.body));
++  const first = module.exportForGitHub(listed.body.defects, PROJECT);
++  const second = module.exportForGitHub((await call('v7_defects', {op: 'list', projectKey: PROJECT})).body.defects, PROJECT);
++  assert.equal(first.content, second.content, 'two server reads export the same bytes');
++  assert.match(first.path, /^ohcc\/defects\/owner_project\.json$/);
++  assert.ok(first.content.includes('"VOICE"'), 'the exported document carries the voice defect');
++  assert.ok(!first.content.includes('ghp_'), 'no credential is exported');
++  const dir = mkdtempSync(join(tmpdir(), 'ohcc-g04-'));
++  try {
++    await runGit(['init', '-q'], dir);
++    mkdirSync(dirname(join(dir, first.path)), {recursive: true});
++    writeFileSync(join(dir, first.path), first.content);
++    await runGit(['add', '.'], dir);
++    await runGit(['-c', 'user.name=qa', '-c', 'user.email=qa@local', 'commit', '-qm', 'defects'], dir);
++    assert.equal(await runGit(['show', 'HEAD:' + first.path], dir), first.content,
++      'the committed bytes equal the exported bytes');
++  } finally {
++    rmSync(dir, {recursive: true, force: true});
++  }
++});
++
++await check('G04-server-durable', 'G04 the exported document is unchanged after PostgREST restarts, so a lost server loses no defect', async () => {
++  const module = await import('../../../supabase/functions/openhands-control-center/v7/defects.mjs');
++  const before = module.exportForGitHub((await call('v7_defects', {op: 'list', projectKey: PROJECT})).body.defects, PROJECT).content;
++  rest.kill('SIGTERM');
++  await new Promise(res => setTimeout(res, 1500));
++  rest = startRest();
++  await waitRest();
++  const after = await call('v7_defects', {op: 'list', projectKey: PROJECT});
++  assert.equal(after.status, 200, JSON.stringify(after.body));
++  const again = module.exportForGitHub(after.body.defects, PROJECT).content;
++  assert.equal(again, before, 'the registry survived the restart byte for byte');
++  assert.ok(again.includes('Голосовой дефект'), 'the voice defect is still there');
++});
++
++console.log(JSON.stringify({ids, checks: count}));
++try { rest.kill('SIGTERM'); } catch { /* already gone */ }
++Deno.exit(0);
+diff --git a/supabase/functions/openhands-control-center/index.ts b/supabase/functions/openhands-control-center/index.ts
+index edd5041..970a13e 100644
+--- a/supabase/functions/openhands-control-center/index.ts
++++ b/supabase/functions/openhands-control-center/index.ts
+@@ -6,6 +6,7 @@ import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
+ import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
+ import { processStopNotice } from "./v7/stop-delivery.mjs";
+ import { renderStopReport, panelProjection } from "./v7/reports.mjs";
++import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } from "./v7/answer-artifact.mjs";
+ import { boundStopReport } from "./v7/report-pipeline.mjs";
+ import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
+ import { redact } from "./v7/redact.mjs";
+@@ -1668,6 +1669,48 @@ Deno.serve(async (req: Request) => {
+       throw Error("Реестр превышает безопасный предел чтения; требуется постраничный запрос");
+     }
+ 
++    if(body.action==="v7_answer_artifact"){
++      const op=String(body.op||"get");
++      const taskId=String(body.taskId||"").trim();
++      if(op==="get"){
++        if(!taskId)return fail("Не указан идентификатор задачи");
++        const rows=await db("ohcc_v7_answer_artifacts",{task_id:"eq."+taskId,select:"task_id,sha256,chars,payload,body",limit:"1"});
++        if(!Array.isArray(rows)||!rows.length)return fail("Артефакт ответа не найден",404);
++        const row:any=rows[0];
++        return json({ok:true,artifact:{taskId:row.task_id,sha256:row.sha256,chars:row.chars,redactions:row.payload?.redactions??[]},text:row.body});
++      }
++      if(op!=="put")return fail("Неизвестная операция");
++      if(!writesEnabled())return fail("Запись отключена",403);
++      // A long answer cannot fit one 64 KiB body: parts are staged, then assembled once.
++      let text=body.text, total=1;
++      if(body.part!==undefined||body.seq!==undefined||body.of!==undefined){
++        let part:any;
++        try{part=answerPart({taskId,seq:body.seq,of:body.of,text:body.text});}
++        catch(error){
++          const code=String((error as Error).message);
++          return fail(code==="ANSWER_PART_TOO_LARGE"?"Часть ответа слишком велика":"Некорректная часть ответа: "+code,code==="ANSWER_PART_TOO_LARGE"?413:400);
++        }
++        await db("ohcc_v7_answer_parts",{},"POST",{task_id:part.taskId,seq:part.seq,of:part.of,body:part.text},"return=minimal,resolution=merge-duplicates");
++        const staged=await db("ohcc_v7_answer_parts",{task_id:"eq."+taskId,select:"seq,of,body",order:"seq.asc",limit:"200"});
++        if(!Array.isArray(staged))return fail("Хранилище частей недоступно",500);
++        if(staged.length<Number(part.of))return json({ok:true,pending:true,received:staged.length,of:part.of});
++        try{text=assembleParts(staged.map((row:any)=>({seq:row.seq,text:row.body})),part.of);}
++        catch(error){return fail("Ответ собран не полностью: "+String((error as Error).message));}
++        total=Number(part.of);
++      }
++      let artifact:any;
++      try{artifact=prepareAnswerArtifact({taskId,text,at:new Date().toISOString()});}
++      catch(error){
++        const code=String((error as Error).message);
++        if(code==="ANSWER_ARTIFACT_TOO_LARGE")return fail("Ответ превышает безопасный предел артефакта",413);
++        return fail("Ответ не принят: "+code);
++      }
++      const row={task_id:artifact.taskId,sha256:artifact.sha256,chars:artifact.chars,body:artifact.text,payload:{redactions:artifact.redactions,originalChars:artifact.originalChars,parts:total,at:artifact.at}};
++      await db("ohcc_v7_answer_artifacts",{},"POST",row,"return=minimal,resolution=merge-duplicates");
++      if(total>1)await db("ohcc_v7_answer_parts",{task_id:"eq."+taskId},"DELETE",undefined,"return=minimal");
++      return json({ok:true,artifact:artifactSummary(artifact)});
++    }
++
+     if(body.action==="v7_defects"){
+       if(ENV("OHCC_V7_DEFECTS_ENABLED")!=="true")return fail("Реестр дефектов отключён",403);
+       const op=String(body.op||"list");
+diff --git a/supabase/functions/openhands-control-center/v7/answer-artifact.mjs b/supabase/functions/openhands-control-center/v7/answer-artifact.mjs
+new file mode 100644
+index 0000000..c839363
+--- /dev/null
++++ b/supabase/functions/openhands-control-center/v7/answer-artifact.mjs
+@@ -0,0 +1,54 @@
++// E07: a long developer answer stays whole as its own verifiable artifact instead of being
++// cut to a snippet. The artifact is redacted first and re-scanned afterwards, so a secret can
++// never reach storage, and its SHA256 lets the owner prove the stored text is the one shown.
++import {redact, sourceDigest} from "./redact.mjs";
++
++export const MAX_ARTIFACT_CHARS = 4000000;
++// The HTTP entry point refuses a body above 64 KiB, measured in bytes, so a long answer
++// travels in parts sized in bytes and is reassembled here.
++export const MAX_PART_BYTES = 48000;
++
++export function prepareAnswerArtifact({taskId, text, at} = {}) {
++  const id = String(taskId ?? "").trim();
++  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(id)) throw Error("ANSWER_TASK_INVALID");
++  if (typeof text !== "string" || !text.trim()) throw Error("ANSWER_TEXT_REQUIRED");
++  const clean = redact(text, {maxChars: MAX_ARTIFACT_CHARS});
++  if (clean.truncated) throw Error("ANSWER_ARTIFACT_TOO_LARGE");
++  // Second pass: whatever a first scan missed must not survive into the artifact.
++  if (redact(clean.text, {maxChars: MAX_ARTIFACT_CHARS}).redactions.length) throw Error("ANSWER_ARTIFACT_UNSAFE");
++  return {
++    taskId: id, text: clean.text, chars: clean.text.length, sha256: sourceDigest(clean.text),
++    redactions: clean.redactions, originalChars: clean.originalChars, at: at ?? null,
++  };
++}
++
++export function artifactSummary(row) {
++  if (!row || typeof row !== "object") throw Error("ANSWER_ARTIFACT_INVALID");
++  return {taskId: row.taskId, chars: row.chars, sha256: row.sha256, redactions: row.redactions ?? []};
++}
++
++export function answerPart({taskId, seq, of, text} = {}) {
++  const id = String(taskId ?? "").trim();
++  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(id)) throw Error("ANSWER_TASK_INVALID");
++  const index = Number(seq), total = Number(of);
++  if (!Number.isInteger(index) || !Number.isInteger(total) || index < 1 || total < 1 || index > total || total > 200) throw Error("ANSWER_PART_INVALID");
++  if (typeof text !== "string" || !text.length) throw Error("ANSWER_PART_EMPTY");
++  if (new TextEncoder().encode(text).length > MAX_PART_BYTES) throw Error("ANSWER_PART_TOO_LARGE");
++  return {taskId: id, seq: index, of: total, text};
++}
++
++/** Contiguous parts in sequence order; a missing part means the answer is not complete yet. */
++export function assembleParts(parts, of) {
++  const total = Number(of);
++  if (!Number.isInteger(total) || total < 1 || total > 200) throw Error("ANSWER_PART_INVALID");
++  const sorted = [...parts].sort((a, b) => Number(a.seq) - Number(b.seq));
++  if (sorted.length !== total) throw Error("ANSWER_PARTS_INCOMPLETE");
++  sorted.forEach((part, i) => { if (Number(part.seq) !== i + 1) throw Error("ANSWER_PARTS_GAP"); });
++  return sorted.map(part => part.text).join("");
++}
++
++/** The report shows the capped text and points at the artifact that holds every character. */
++export function attachAnswerArtifact(report, summary) {
++  if (!summary) return report;
++  return {...report, answerArtifact: artifactSummary(summary)};
++}
+diff --git a/supabase/functions/openhands-control-center/v7/defects.mjs b/supabase/functions/openhands-control-center/v7/defects.mjs
+index 4c9be62..76942d6 100644
+--- a/supabase/functions/openhands-control-center/v7/defects.mjs
++++ b/supabase/functions/openhands-control-center/v7/defects.mjs
+@@ -72,7 +72,8 @@ export function verifyDefect(defect, {result, evidence, at} = {}) {
+   if (!["PASS", "FAIL"].includes(result)) fail("DEFECT_QA_RESULT_INVALID");
+   if (!evidence) fail("DEFECT_QA_EVIDENCE_REQUIRED");
+   if (result === "FAIL") {
+-    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, reopenedReason: "Повторное QA не прошло"}, at);
++    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, qaFailedEvidence: evidence,
++      qaResult: "FAIL", reopenedReason: "Повторное QA не прошло"}, at, "Повторное QA не прошло: " + evidence);
+   }
+   return move(defect, "VERIFIED", {qaEvidence: evidence}, at);
+ }
+@@ -175,6 +176,7 @@ export function exportForGitHub(defects, projectId) {
+   const rows = projectRegistry(defects, projectId).map(d => ({
+     number: d.number, title: d.title, severity: d.severity, kind: d.kind, state: d.state,
+     developer: d.developer, fixCommit: d.fixCommit, build: d.build,
++    qaEvidence: d.qaEvidence, qaFailedEvidence: d.qaFailedEvidence,
+     attachments: d.attachments.map(f => f.name), history: d.history,
+   }));
+   const body = JSON.stringify({schema: "ohcc.defects.v1", projectId, defects: rows}, null, 2) + "\n";
+diff --git a/supabase/ohcc-v7-defects.sql b/supabase/ohcc-v7-defects.sql
+index daaaf78..970ee94 100644
+--- a/supabase/ohcc-v7-defects.sql
++++ b/supabase/ohcc-v7-defects.sql
+@@ -75,3 +75,35 @@ do $$ begin
+     execute 'grant all on ohcc_v7_defect_counters to service_role';
+   end if;
+ end $$;
++
++-- E07: a long developer answer is stored whole as its own artifact, addressed by task and
++-- pinned by SHA256; the panel keeps a capped copy and links here for the exact characters.
++create table if not exists ohcc_v7_answer_artifacts (
++  task_id    text       primary key,
++  sha256     text       not null check (sha256 ~ '^[a-f0-9]{64}$'),
++  chars      integer    not null check (chars > 0),
++  payload    jsonb      not null,
++  body       text       not null,
++  created_at timestamptz not null default now()
++);
++
++do $$ begin
++  if exists (select 1 from pg_roles where rolname = 'service_role') then
++    execute 'grant all on ohcc_v7_answer_artifacts to service_role';
++  end if;
++end $$;
++
++-- E07: an answer longer than the 64 KiB request body arrives in parts and is assembled here.
++create table if not exists ohcc_v7_answer_parts (
++  task_id text    not null,
++  seq     integer not null check (seq >= 1),
++  of      integer not null check (of >= 1),
++  body    text    not null,
++  primary key (task_id, seq)
++);
++
++do $$ begin
++  if exists (select 1 from pg_roles where rolname = 'service_role') then
++    execute 'grant all on ohcc_v7_answer_parts to service_role';
++  end if;
++end $$;
