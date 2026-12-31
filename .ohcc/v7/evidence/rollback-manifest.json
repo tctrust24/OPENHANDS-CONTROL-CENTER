@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-31T13:52:41Z",
+  "generated": "2026-12-31T14:07:47Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-integration",
-  "commit": "58287e95d7de1945fd522e50820e646c6dfc69bb",
+  "commit": "298cc9c519144d3f847d8850e366b2cda1843f0d",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -36,9 +36,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "2d05cff93fd769f547b69af244fdeef943e56d064c1c2b698cf7a2c34cd443d6",
-      "bytes": 163768,
-      "git_blob": "9a076a7fd754792781d8fad2b7094bd13f1d911f"
+      "sha256": "8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef",
+      "bytes": 163689,
+      "git_blob": "3b43b2724fc8f963e3a692f5c7de6d460a445911"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
@@ -186,9 +186,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/redact.mjs",
-      "sha256": "6ef10d1ad0378f6fdfd588752317c9c86fd0fcd7f47b702eefddc37ef121f71d",
-      "bytes": 4470,
-      "git_blob": "bef1a19e9ec3978fd8d50f94f2b72659a418b8bf"
+      "sha256": "653e5ed174b7f96a79a8313b57612f5edc60fbf58b26de74166be2becaf5e71e",
+      "bytes": 5114,
+      "git_blob": "8a52a2f2269bb0cb21a2be0b2678aa08a139ca50"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/report-pipeline.mjs",
@@ -198,9 +198,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
-      "sha256": "01b051b71fa9a4f463ee54f67da62c7dab1637390ae7be941c429feb7454ccd6",
-      "bytes": 11586,
-      "git_blob": "b2e32812c05ec8bb15c3be7ea3c93fe462a43721"
+      "sha256": "6e4660a61e42f132109785f7c0eb3b9bcbc4168c9e895c4f249e08cd7bcc8d83",
+      "bytes": 11248,
+      "git_blob": "41a51a8af28eb91f7c006c997a40e18f360d1863"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",

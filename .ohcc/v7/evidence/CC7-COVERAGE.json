@@ -1,13 +1,13 @@
 {
   "schema": "ohcc.cc7.coverage.v1",
-  "matrix": ".ohcc/v7/evidence/env-qa-20261230T231049Z.json",
-  "commit": "da255d78af4c9dcba228192a284560299ed0c5e0",
-  "steps": 62,
-  "assertions": 891,
+  "matrix": ".ohcc/v7/evidence/env-qa-20261231T140703Z.json",
+  "commit": "298cc9c519144d3f847d8850e366b2cda1843f0d",
+  "steps": 67,
+  "assertions": 925,
   "summary": {
-    "OWNER_PASS": 21,
-    "NO_SERVER_STEP": 80,
-    "SERVER_STEP": 8
+    "OWNER_PASS": 25,
+    "NO_SERVER_STEP": 72,
+    "SERVER_STEP": 12
   },
   "criteria": [
     {
@@ -297,8 +297,8 @@
     },
     {
       "id": "E07",
-      "acceptance": "OPEN",
-      "bucket": "SERVER_STEP",
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
       "steps": [
         {
           "step": "N33",
@@ -434,9 +434,20 @@
     {
       "id": "G05",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N36",
+          "state": "PASS",
+          "assertions": 4
+        },
+        {
+          "step": "N39",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 8
     },
     {
       "id": "G06",
@@ -454,16 +465,33 @@
     {
       "id": "G07",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N36",
+          "state": "PASS",
+          "assertions": 4
+        }
+      ],
+      "assertions": 4
     },
     {
       "id": "G08",
-      "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [
+        {
+          "step": "N36",
+          "state": "PASS",
+          "assertions": 4
+        },
+        {
+          "step": "N40",
+          "state": "PASS",
+          "assertions": 13
+        }
+      ],
+      "assertions": 17
     },
     {
       "id": "G09",
@@ -487,24 +515,42 @@
     },
     {
       "id": "H01",
-      "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [
+        {
+          "step": "N37",
+          "state": "PASS",
+          "assertions": 7
+        }
+      ],
+      "assertions": 7
     },
     {
       "id": "H02",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N37",
+          "state": "PASS",
+          "assertions": 7
+        }
+      ],
+      "assertions": 7
     },
     {
       "id": "H03",
-      "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "acceptance": "PASS",
+      "bucket": "OWNER_PASS",
+      "steps": [
+        {
+          "step": "N38",
+          "state": "PASS",
+          "assertions": 3
+        }
+      ],
+      "assertions": 3
     },
     {
       "id": "H04",
@@ -536,16 +582,28 @@
     {
       "id": "H07",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N37",
+          "state": "PASS",
+          "assertions": 7
+        }
+      ],
+      "assertions": 7
     },
     {
       "id": "H08",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
-      "assertions": 0
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N37",
+          "state": "PASS",
+          "assertions": 7
+        }
+      ],
+      "assertions": 7
     },
     {
       "id": "I01",
