@@ -1,0 +1,2315 @@
+{
+  "schema": "ohcc.independent.integration.v1",
+  "stage": "S35",
+  "date": "2026-12-31T23:54:05.358684+00:00",
+  "head": "bf92b44967314429df4cdb901b41f7ee05bb0d54",
+  "sourceTree": "705e24a208593d343dc7999c6858155e363fd46f",
+  "priorPublishedOwnerHead": "50cafe80966aba6a9129fbafa3b32441d573e8e5",
+  "developer": {
+    "status": "finished",
+    "sandbox": "PAUSED",
+    "qaSteps": 69,
+    "assertions": 956,
+    "directRows": 82
+  },
+  "transfer": {
+    "verified": {
+      "CC7-S35-DELTA.patch": {
+        "sha256": "b43ec67f03e9fa1ffc19264f9d6411a3e19d8b5171fae990f156dd3e3efd82ce",
+        "crc32": 3119585596,
+        "size": 1187211
+      },
+      "CC7-S35-EVIDENCE.tgz": {
+        "sha256": "432cb04ef88400943cfe7748c77e3dc00fc891feb25570bcd894f316526964d2",
+        "crc32": 1539412221,
+        "size": 614646
+      },
+      "CC7-S35-SOURCE-bf92b44.tar.gz": {
+        "sha256": "e840ed3d4022b1327335b449501e691baaf1b4a261c28fcde938ec56d69e45e5",
+        "crc32": 1370640006,
+        "size": 54922177
+      },
+      "CC7-S35-TEST-ZIP.zip": {
+        "sha256": "347e5d21512b1033b470d5e8be67eda8f033cd60e87596f5f5bdc8be478c064d",
+        "crc32": 1071257011,
+        "size": 214048
+      },
+      "CC7-S35.bundle": {
+        "sha256": "c9ecab47cf9d0e1877aaa17f4fce78bce179e8d9f2ad07b97b9aba72d01b2b02",
+        "crc32": 71036581,
+        "size": 261196
+      },
+      "SOURCE-MANIFEST.json": {
+        "sha256": "a1a8f40b5cd72919ffff0790a8dac17b29d7212d2909b1036ab4ea1ba5dbc5d2",
+        "crc32": 2072367248,
+        "size": 54322
+      }
+    },
+    "sourceManifestMatched": 421,
+    "nativeZipEntries": 48,
+    "zipMatrixChecks": 22,
+    "provenanceNegativeChecks": 11,
+    "directMatrixNegativeChecks": 15,
+    "gitCommitObjectsRecovered": true,
+    "exactSourceTreeVerified": true,
+    "fullSourcePublish": "BLOCKED: GitHub create_tree rejected missing legacy 42,549,193-byte CC7-OH-BUNDLE.bundle blob 5b789cdca26509b850f046c943ff5b3e562e2319; connector upload capacity insufficient",
+    "deploymentPayload": {
+      "tree": "1a7ea09762398eaa9038e5eee8a7aed424a5d7cd",
+      "files": 44,
+      "githubTreeCreated": true,
+      "localTreeExactMatch": true,
+      "branchUpdated": false,
+      "scope": "index.html, supabase/, .ohcc/v7/staging/, .ohcc/v7/controller/stop-scan-resume.sql"
+    }
+  },
+  "independent": {
+    "previousNativeSuitesRerun": 16,
+    "additionalTargetedLocalTests": "H06 and J10 extracted from exact candidate test, exit 0",
+    "githubReadOnly": {
+      "repo": "tctrust24/OPENHANDS-CONTROL-CENTER",
+      "archived": false,
+      "visibility": "public",
+      "passed": true
+    },
+    "logs": {
+      "ai-adapter.log": {
+        "sha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+        "bytes": 668,
+        "pass_lines": [
+          "PASS I04 the offline analyser needs no key, no network and is deterministic",
+          "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers",
+          "PASS I06 a claim with a real log is accepted and an empty claim is not",
+          "PASS I10 the product works with no external AI at all",
+          "PASS L06 a missing key, a missing model and a paid configuration are refused",
+          "PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out"
+        ]
+      },
+      "builds-criteria.log": {
+        "sha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+        "bytes": 653,
+        "pass_lines": [
+          "PASS K01 a build section entry is produced from a real archive",
+          "PASS K02 the archive is current: it carries the tested commit and a version",
+          "PASS K03 the build is bound to the tested version, its exact revision and its report",
+          "PASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught",
+          "PASS K05 TEST and STORE are separate channels and an unknown channel is refused",
+          "PASS K06 the version history is newest first without duplicates",
+          "PASS K07 the panel download link is stable and channel specific",
+          "PASS K08 Telegram delivery is blocked without an authorised recipient"
+        ]
+      },
+      "cc7-ui-evidence.log": {
+        "sha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+        "bytes": 1153,
+        "pass_lines": [
+          "PASS F04 the home screen shows the overview counters",
+          "PASS F04 the project tab lists the real project",
+          "PASS F04 opening the project shows the execution card with the developer",
+          "PASS F04 the QA tab shows the confirmed report with the tested SHA",
+          "PASS F04 the back navigation returns to the overview",
+          "PASS F05 the primary button text keeps a contrast of at least 4.5",
+          "PASS F05 the body font is readable and no visible text is below 10px",
+          "PASS F05 every button has a real touch height",
+          "PASS J03 every approved render matches its recorded hash",
+          "PASS J03 a fresh render is comparable and a visual change is detected",
+          "PASS J03 an injected visual change produces a different hash",
+          "PASS J07 a real audio stream plays in the page",
+          "PASS J08 a real webm plays: it decodes to pixels and its clock advances",
+          "PASS J14 an unconfirmed acceptance is shown as a dash, never as a percentage",
+          "PASS J14 the report counters keep the developer claim at zero PASS",
+          "PASS F04 no page or console error occurred in the whole pass"
+        ]
+      },
+      "chat-criteria.log": {
+        "sha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+        "bytes": 1271,
+        "pass_lines": [
+          "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+          "PASS H02-projects H02 the project picker is a real keyboard built from the catalog",
+          "PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked",
+          "PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation",
+          "PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button",
+          "PASS H03c-launch-expired H03 an expired confirmation token cannot launch",
+          "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
+          "PASS H05b-attachment-limits H05 an oversized or empty document is refused before download",
+          "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message",
+          "PASS H08-report-file H08 the report is shown in chat and can be sent as a document",
+          "PASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely"
+        ]
+      },
+      "controller-criteria.log": {
+        "sha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+        "bytes": 701,
+        "pass_lines": [
+          "PASS I01 a finished phase advances to the next one without waiting an hour",
+          "PASS I02 the team is chosen from the criterion block, not from a person",
+          "PASS I03 an instruction can be addressed to a single criterion",
+          "PASS I06 contradicting claims for one commit are detected deterministically",
+          "PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan",
+          "PASS I08 LOCKS and STOP-GATE stop every production action",
+          "PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated",
+          "PASS I10 the controller runs without any external AI",
+          "PASS I04 a free-AI step is refused until the quota is confirmed"
+        ]
+      },
+      "criteria-handler.log": {
+        "sha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+        "bytes": 435,
+        "pass_lines": [
+          "PASS A08 every legacy request keeps its status and shape on the candidate",
+          "PASS A05 authorisation contract is unchanged and no credential literal is embedded",
+          "PASS A04 launch stays a single owner-approved path and no new write route appeared"
+        ]
+      },
+      "criteria-kinds.log": {
+        "sha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+        "bytes": 6770,
+        "pass_lines": [
+          "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
+          "PASS A06 the preserved model is reported and a paid model configuration is refused",
+          "PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip",
+          "PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL",
+          "PASS B05 a project without a chosen developer has no primary developer and the choice is persisted",
+          "PASS C01 an incomplete team set is not admitted and the four teams are real objects",
+          "PASS C02 a duplicated direction is refused and all 38 directions are unique",
+          "PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked",
+          "PASS C04 control logic is required before design and its absence blocks admission",
+          "PASS C05 a prototype without owner approval is refused and an approved prototype is not refused",
+          "PASS C06 a render set with a missing viewport is not complete",
+          "PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier",
+          "PASS C08 a stage without its own task is not addressable",
+          "PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused",
+          "PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL",
+          "PASS D01 a report without a developer answer is refused and the answer reaches a real database column",
+          "PASS D02 a result without a session is refused and the stored summary is read back",
+          "PASS D03 an unknown stop reason is not invented and the reason column keeps the real text",
+          "PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL",
+          "PASS D05 a history page for another session is refused and the page count is persisted",
+          "PASS D06 an already persisted event is not duplicated and the checkpoint is read from the real store",
+          "PASS D07 a failed delivery is not reported as SENT and the delivery column stays separate from execution",
+          "PASS D08 an unverified version yields no percentage and the stage binding is stored with the report",
+          "PASS E01 a report is queued exactly once and a second claim of the same stop is refused",
+          "PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored",
+          "PASS E03 unverified tests are not shown as numbers and the verified numbers are stored",
+          "PASS E04 an empty issue list is not reported as a blocker and real issues are stored",
+          "PASS E05 a delta across different plans is refused and a same-plan delta is stored",
+          "PASS E06 a next action is always present and never empty for an unknown state",
+          "PASS E07 the full developer answer is not truncated and the whole text round-trips through PostgreSQL",
+          "PASS E08 the panel shows the same report values as the message and the projection is served from the store",
+          "PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness",
+          "PASS F02 evidence for another commit does not count and the remaining items are listed",
+          "PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL",
+          "PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded",
+          "PASS F07 a readiness history keeps both points and the delta is computed on the same plan only",
+          "PASS F09 a regression turns PASS into FAIL and publication is blocked",
+          "PASS F10 publication readiness is separate from execution and is denied without an owner approval",
+          "PASS I01 an unknown phase never advances and a known phase yields a real transition",
+          "PASS I02 a phase with a failed criterion does not advance",
+          "PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase",
+          "PASS I04 the analyser works with no key and refuses a paid configuration",
+          "PASS I05 a contradiction between two reports is detected and the detection is stored",
+          "PASS I06 an unsupported claim is refused and a claim with a log is accepted",
+          "PASS I07 AUTO never advances without an approved plan and MANUAL advances only on owner acceptance",
+          "PASS I08 a RUNNING session blocks a duplicate launch and the STOP-GATE blocks production writes",
+          "PASS I09 the same work is not repeated twice and a different head is allowed",
+          "PASS I10 the analysis works with no external AI and the offline result is stored",
+          "PASS L01 an error is classified and the journal entry lands in a real table",
+          "PASS L02 an authorisation error recommends a real action and a secret is not journalled",
+          "PASS L03 an unobserved quota is not reported as zero and the observed value is stored",
+          "PASS L04 an unconfigured connection is reported as unknown, not as connected, and is stored",
+          "PASS L05 an unmeasured cost is not invented and a measured cost is stored",
+          "PASS L06 a missing analyser quota is refused, never assumed free",
+          "PASS L07 a paid fallback does not exist and the refusal is stored",
+          "PASS L08 every error code has a recommended action and the recommendation is stored",
+          "PASS G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored",
+          "PASS G02 a defect without a project, repository or reporter is refused, and the missing field is named",
+          "PASS G03 the number is per project, monotonic and gap free, and both projects keep their own series",
+          "PASS G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit",
+          "PASS G05 verification needs evidence and a QA result, and the verified state is stored",
+          "PASS G06 a defect cannot enter a build without a verified ancestry and the build row is real",
+          "PASS G07 a defect cannot be closed out of order and a reopen needs a reason",
+          "PASS G10 the GitHub export is deterministic and carries no secret, and the export row is stored",
+          "PASS H01 a message from a foreign chat is refused and an owner message is answered",
+          "PASS H02 a callback for an unknown project is answered as unavailable and never launches",
+          "PASS H05 an oversized attachment is refused with a size message and nothing is downloaded",
+          "PASS H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once",
+          "PASS H08 the report document payload is built without a credential and stored",
+          "PASS K01 an archive over the limits is refused and the real archive within limits is accepted",
+          "PASS K06 a substituted file inside a verified archive is refused and the real file list is stored",
+          "PASS K07 the version history refuses a downgrade and keeps the real order"
+        ]
+      },
+      "criteria-logic.log": {
+        "sha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+        "bytes": 2047,
+        "pass_lines": [
+          "PASS B01 catalog separates active, paused and archived sessions per project",
+          "PASS B02 conflicting repository identity and missing branch are not accepted",
+          "PASS B03 a report without plan hash, build and QA evidence is never bound",
+          "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects",
+          "PASS D01 the report carries the developer answer itself, not only a status",
+          "PASS D02 the last session result and its summary are shown",
+          "PASS D03 the stop reason is carried and the next action follows the state",
+          "PASS D04 errors and blockers survive into the report and a build failure degrades honestly",
+          "PASS D05 every session page is read and persisted before the next cursor is used",
+          "PASS D06 recovery resumes from the durable checkpoint instead of restarting",
+          "PASS D07 delivery state is separate from execution state",
+          "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted",
+          "PASS E02 every report label and next action is Russian",
+          "PASS E03 test results are shown, and unverified results are not invented",
+          "PASS E05 readiness change is reported as a delta on the same plan only",
+          "PASS E06 the next action is derived from the actual state",
+          "PASS E07 the full source answer is preserved while credentials are removed",
+          "PASS E08 panel and message use one field table",
+          "PASS F01 the five preparation stages are ordered and the first incomplete one is next",
+          "PASS F02 completed and remaining tasks are separated per stage",
+          "PASS F03 function readiness is grouped by kind and stage",
+          "PASS F08 unverified claims never count as readiness",
+          "PASS F10 publication readiness is a separate state and fails closed",
+          "PASS E01 a stop produces the report and the delivery attempt without a manual step",
+          "PASS B02 the developer of every session is read from the provider and conflicts are flagged",
+          "PASS A06 the model of every session is preserved read-only and never defaulted"
+        ]
+      },
+      "criteria-panel-browser.log": {
+        "sha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+        "bytes": 871,
+        "pass_lines": [
+          "PASS B07 the overview counts repositories, environments and states",
+          "PASS D02 the developer and the preserved model are shown for the session",
+          "PASS D01 the developer answer is shown in the panel",
+          "PASS D03 the stop reason is shown",
+          "PASS D04 errors and blockers are shown",
+          "PASS D07 delivery state is shown separately",
+          "PASS D08 stage and tested version are shown",
+          "PASS E03 test results are shown",
+          "PASS E04 open issues and the remaining work are shown together",
+          "PASS E05 readiness change is shown",
+          "PASS E06 the next action is shown",
+          "PASS E08 the panel shows the same fields as the message",
+          "PASS I10-history the stored offline analysis is rendered without altering reported readiness",
+          "PASS I10-panel the live report panel renders the same offline analysis"
+        ]
+      },
+      "defects-criteria.log": {
+        "sha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4",
+        "bytes": 1165,
+        "pass_lines": [
+          "PASS G01 one shared defect section groups every project without mixing them",
+          "PASS G02 each project keeps its own registry, newest first",
+          "PASS G03 numbers are unique and monotonic per project",
+          "PASS G04 the GitHub document is byte stable and survives a real git commit",
+          "PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised",
+          "PASS G06 a voice defect cannot exist without its attachment",
+          "PASS G07 a selected defect is handed to the existing developer and nobody else",
+          "PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect",
+          "PASS G09 inclusion in a build needs a verified fix, a commit and a version",
+          "PASS G10 closing and reopening keep the whole history with reasons",
+          "PASS G02-pages every project gets its own registry page with its own counts and history reasons",
+          "PASS G03-big numbering stays unique and readable after 9999 and refuses a taken number",
+          "PASS G10-reasons closing and reopening each keep their own reason in the stored history",
+          "PASS G11 the shipped install script survives real PostgreSQL 17 with a unique number and a state check"
+        ]
+      },
+      "defects-panel-browser.log": {
+        "sha256": "cd2bf1ced86e8a6e96ea556134b1ef9d69b93b0e5ad4678533c880ed18186005",
+        "bytes": 1131,
+        "pass_lines": [
+          "PASS G01 one shared section offers every project and keeps registries apart",
+          "PASS G02 the project registry shows its own defects newest first with numbers",
+          "PASS G02b opening another project opens another registry",
+          "PASS G10 the dialog shows the whole closing history and offers a reopen with a reason",
+          "PASS G09 a closed defect shows the build it was included in",
+          "PASS G07 a defect is handed to the named developer, not to a new one",
+          "PASS G08 an assigned defect offers no build inclusion before QA",
+          "PASS G07b an open defect is assigned through the existing developer field",
+          "PASS G08-ui-before-proof FIXED cannot enter build",
+          "PASS G08-ui-cancel cancel does not submit",
+          "PASS G08-ui-pins explicit review submits report commit, path and SHA256",
+          "PASS G09-ui-locked inclusion is disabled before archive verification",
+          "PASS G09-ui-negative a rejected archive cannot be included",
+          "PASS G09-ui-preview successful preview makes inclusion possible",
+          "PASS G09-ui-selection changing sessions invalidates proof",
+          "PASS G09-ui-pins the real button submits immutable preview pins and selected existing session"
+        ]
+      },
+      "diagnostics-criteria.log": {
+        "sha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+        "bytes": 652,
+        "pass_lines": [
+          "PASS L01 every failure lands in one bounded redacted journal entry",
+          "PASS L02 model authorisation failures are separated from owner authorisation",
+          "PASS L03 quota and resource limits are classified and never invented",
+          "PASS L04 connection health distinguishes failure from an unchecked connection",
+          "PASS L05 cost is not observable without a confirmed API and is never zero-filled",
+          "PASS L06 the analyzer stays closed until a free quota is confirmed",
+          "PASS L07 a single confirmed profile is required and any fallback is refused",
+          "PASS L08 every diagnostic code carries one Russian recommendation"
+        ]
+      },
+      "direct-matrix.log": {
+        "sha256": "1ac2cfe9b51458fa4be70a955d7250e9b431e5399e33099599ce9fc3b189f897",
+        "bytes": 769,
+        "pass_lines": [
+          "PASS direct-matrix honest run counts the line",
+          "PASS direct-matrix honest run records rc 0 and tree",
+          "PASS direct-matrix ignores PASS from a suite that exited 1",
+          "PASS direct-matrix lists the failing suite as invalid",
+          "PASS direct-matrix reports a missing criterion",
+          "PASS direct-matrix rejects a log whose bytes changed",
+          "PASS direct-matrix names the sha mismatch",
+          "PASS direct-matrix rejects meta with rc 1",
+          "PASS direct-matrix rejects a foreign tree",
+          "PASS direct-matrix rejects a swapped command",
+          "PASS direct-matrix rejects logs without meta",
+          "PASS honest run can be replayed from its own meta",
+          "PASS evidence-only commit keeps the tested code tree valid",
+          "PASS forged commit is rejected even with a matching log",
+          "PASS a later code change invalidates the earlier run"
+        ]
+      },
+      "h06-j10-local.log": {
+        "sha256": "c4ebabcf7d9ba511bbc58a9d113ad50a7fd33e37692547c4e562b944e49eb8ea",
+        "bytes": 192,
+        "pass_lines": [
+          "PASS J10 an unconfigured Telegram is reported, not faked",
+          "PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched"
+        ]
+      },
+      "product-qa-browser.log": {
+        "sha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+        "bytes": 792,
+        "pass_lines": [
+          "PASS J06 the product runs in a real Chromium engine, not a simulated DOM",
+          "PASS J01 every section loads and shows its own functional screen",
+          "PASS J02 text contrast, layout width and heading boxes are measured, not assumed",
+          "PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked",
+          "PASS J05 every button is wired and the defect scenario opens and cancels without leftovers",
+          "PASS J01b the refresh control really asks the server again",
+          "PASS J11 server text stays text, no storage secrets, and the first paint is measured",
+          "PASS J12 the layout fits three widths, the language is Russian and the dark theme is real",
+          "PASS J13 a recorded matrix run is green with at least 450 assertions"
+        ]
+      },
+      "renders-browser.log": {
+        "sha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+        "bytes": 705,
+        "pass_lines": [
+          "PASS C06 a real Chromium render at 360px has a PNG hash",
+          "PASS J12 no horizontal overflow at 360px",
+          "PASS C06 a real Chromium render at 768px has a PNG hash",
+          "PASS J12 no horizontal overflow at 768px",
+          "PASS C06 a real Chromium render at 1024px has a PNG hash",
+          "PASS J12 no horizontal overflow at 1024px",
+          "PASS C06 a real Chromium render at 1440px has a PNG hash",
+          "PASS J12 no horizontal overflow at 1440px",
+          "PASS J02 the dark theme renders and differs from the light one",
+          "PASS J12 the page declares its language",
+          "PASS J09 every image on the page decodes or there is none",
+          "PASS J02 the whole render pass produced no page or console error"
+        ]
+      },
+      "source-tree.log": {
+        "sha256": "5602295e7f66ee670278995d884ba8767dc0e1bf16a70d7fffb0b259e1a805d1",
+        "bytes": 615,
+        "pass_lines": [
+          "PASS base source tree excludes evidence and dist",
+          "PASS evidence-only commit keeps the source tree",
+          "PASS evidence-only commit keeps the code tree",
+          "PASS dist-only commit keeps the source tree",
+          "PASS dist-only commit does move the code tree",
+          "PASS a real source change moves the source tree",
+          "PASS a widened exclusion list changes the source tree (so it cannot hide code)",
+          "PASS restoring the reviewed list restores the source tree",
+          "PASS every reviewed exclusion path exists in the tree it filters",
+          "PASS the reviewed list is exactly evidence and dist",
+          "PASS an unavailable commit cannot produce a source tree"
+        ]
+      },
+      "teams-criteria.log": {
+        "sha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+        "bytes": 591,
+        "pass_lines": [
+          "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+          "PASS C02 38 engineering directions are present, unique and owned",
+          "PASS C03 the GitHub standard accepts a good change and refuses a bad one",
+          "PASS C04 control logic exists before design and does not depend on it",
+          "PASS C08 each stage and each criterion carries its own task and team",
+          "PASS C09 specialised criteria are routed to specialised teams, never to one generic owner",
+          "PASS C10 the admission gate admits only a complete package and names every gap"
+        ]
+      },
+      "visual-package.log": {
+        "sha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
+        "bytes": 296,
+        "pass_lines": [
+          "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+          "PASS C07 the materials live in the repository and every byte matches the published hash",
+          "PASS C07b the published checksum file is the same set, not a stale copy"
+        ]
+      },
+      "zip-matrix.log": {
+        "sha256": "a3128a28fbeb4eb64c4f0f71a705e44fbe7f47a6d50b8df3503a85202b54c9a5",
+        "bytes": 8,
+        "pass_lines": []
+      },
+      "zip.log": {
+        "sha256": "fcb5272bf89a8c3515d0e31e90066945df7acfb577179940a82852fba7613ceb",
+        "bytes": 338,
+        "pass_lines": [
+          "PASS K04 real complete manifest and archive",
+          "PASS K04 corrupt archive refused",
+          "PASS K04/G09 omitted file with recomputed source digest refused",
+          "PASS K04 wrong manifest count refused",
+          "PASS K04 incomplete manifest refused",
+          "PASS K04 Unix symbolic link refused",
+          "PASS K04 inflate stops at forged output size",
+          "PASS K04 real published archive verifies"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "A01",
+        "requirement": "Зафиксировать RC18",
+        "official": "PASS",
+        "independentLocal": "NOT_REPEATED_OR_LIVE",
+        "hits": []
+      },
+      {
+        "id": "A02",
+        "requirement": "Синхронизировать действующий сервер с GitHub",
+        "official": "OPEN",
+        "independentLocal": "NOT_REPEATED_OR_LIVE",
+        "hits": []
+      },
+      {
+        "id": "A03",
+        "requirement": "Резервирование и откат",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan"
+          }
+        ]
+      },
+      {
+        "id": "A04",
+        "requirement": "Сохранить механизм запуска",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-handler.log",
+            "line": "PASS A04 launch stays a single owner-approved path and no new write route appeared"
+          }
+        ]
+      },
+      {
+        "id": "A05",
+        "requirement": "Сохранить авторизацию и токены",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-handler.log",
+            "line": "PASS A05 authorisation contract is unchanged and no credential literal is embedded"
+          }
+        ]
+      },
+      {
+        "id": "A06",
+        "requirement": "Сохранить выбранную модель",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS A06 the preserved model is reported and a paid model configuration is refused"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS A06 the model of every session is preserved read-only and never defaulted"
+          }
+        ]
+      },
+      {
+        "id": "A07",
+        "requirement": "Защита RUNNING",
+        "official": "PASS",
+        "independentLocal": "NOT_REPEATED_OR_LIVE",
+        "hits": []
+      },
+      {
+        "id": "A08",
+        "requirement": "Обратная совместимость",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-handler.log",
+            "line": "PASS A08 every legacy request keeps its status and shape on the candidate"
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "requirement": "Разделить проекты и активные/исторические среды",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS B01 catalog separates active, paused and archived sessions per project"
+          }
+        ]
+      },
+      {
+        "id": "B02",
+        "requirement": "Проверять проект, репозиторий и разработчика",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS B02 conflicting repository identity and missing branch are not accepted"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS B02 the developer of every session is read from the provider and conflicts are flagged"
+          }
+        ]
+      },
+      {
+        "id": "B03",
+        "requirement": "Разрешать привязки по доказательствам",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS B03 a report without plan hash, build and QA evidence is never bound"
+          }
+        ]
+      },
+      {
+        "id": "B04",
+        "requirement": "Автообнаружение проектов",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects"
+          }
+        ]
+      },
+      {
+        "id": "B05",
+        "requirement": "Выбор основного разработчика",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS B05 a project without a chosen developer has no primary developer and the choice is persisted"
+          }
+        ]
+      },
+      {
+        "id": "B06",
+        "requirement": "Приоритеты",
+        "official": "PASS",
+        "independentLocal": "NOT_REPEATED_OR_LIVE",
+        "hits": []
+      },
+      {
+        "id": "B07",
+        "requirement": "Общий обзор",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS B07 the overview counts repositories, environments and states"
+          }
+        ]
+      },
+      {
+        "id": "C01",
+        "requirement": "Четыре комплексные команды ChatGPT",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C01 an incomplete team set is not admitted and the four teams are real objects"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria"
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "requirement": "38 инженерных направлений",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C02 a duplicated direction is refused and all 38 directions are unique"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C02 38 engineering directions are present, unique and owned"
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "requirement": "Стандарт GitHub",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C03 the GitHub standard accepts a good change and refuses a bad one"
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "requirement": "Логика управления до дизайна",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C04 control logic is required before design and its absence blocks admission"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C04 control logic exists before design and does not depend on it"
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "requirement": "Интерактивный прототип и утверждение",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C05 a prototype without owner approval is refused and an approved prototype is not refused"
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "requirement": "Полный пакет рендеров",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C06 a render set with a missing viewport is not complete"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS C06 a real Chromium render at 360px has a PNG hash"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS C06 a real Chromium render at 768px has a PNG hash"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS C06 a real Chromium render at 1024px has a PNG hash"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS C06 a real Chromium render at 1440px has a PNG hash"
+          },
+          {
+            "log": "visual-package.log",
+            "line": "PASS C06 the render package covers every screen and dialog at both widths and both themes"
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "requirement": "Сохранение визуальных материалов в GitHub",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier"
+          },
+          {
+            "log": "visual-package.log",
+            "line": "PASS C07 the materials live in the repository and every byte matches the published hash"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "requirement": "Индивидуальные этапы и задачи",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C08 a stage without its own task is not addressable"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C08 each stage and each criterion carries its own task and team"
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "requirement": "Специализированные критерии",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C09 specialised criteria are routed to specialised teams, never to one generic owner"
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "requirement": "Допуск инженерного пакета",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL"
+          },
+          {
+            "log": "teams-criteria.log",
+            "line": "PASS C10 the admission gate admits only a complete package and names every gap"
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "requirement": "Содержательные ответы OpenHands",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D01 a report without a developer answer is refused and the answer reaches a real database column"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D01 the report carries the developer answer itself, not only a status"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D01 the developer answer is shown in the panel"
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "requirement": "Результат последней сессии",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D02 a result without a session is refused and the stored summary is read back"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D02 the last session result and its summary are shown"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D02 the developer and the preserved model are shown for the session"
+          }
+        ]
+      },
+      {
+        "id": "D03",
+        "requirement": "Причина остановки",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D03 an unknown stop reason is not invented and the reason column keeps the real text"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D03 the stop reason is carried and the next action follows the state"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D03 the stop reason is shown"
+          }
+        ]
+      },
+      {
+        "id": "D04",
+        "requirement": "Ошибки и блокеры",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D04 errors and blockers survive into the report and a build failure degrades honestly"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D04 errors and blockers are shown"
+          }
+        ]
+      },
+      {
+        "id": "D05",
+        "requirement": "История всех сессий",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D05 a history page for another session is refused and the page count is persisted"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D05 every session page is read and persisted before the next cursor is used"
+          }
+        ]
+      },
+      {
+        "id": "D06",
+        "requirement": "Восстановление пропущенных событий",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D06 an already persisted event is not duplicated and the checkpoint is read from the real store"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D06 recovery resumes from the durable checkpoint instead of restarting"
+          }
+        ]
+      },
+      {
+        "id": "D07",
+        "requirement": "Различать доставку и выполнение",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D07 a failed delivery is not reported as SENT and the delivery column stays separate from execution"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D07 delivery state is separate from execution state"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D07 delivery state is shown separately"
+          }
+        ]
+      },
+      {
+        "id": "D08",
+        "requirement": "Привязка результата к этапу и версии",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS D08 an unverified version yields no percentage and the stage binding is stored with the report"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS D08 stage and tested version are shown"
+          }
+        ]
+      },
+      {
+        "id": "E01",
+        "requirement": "Автоотчёт после остановки",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E01 a report is queued exactly once and a second claim of the same stop is refused"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E01 a stop produces the report and the delivery attempt without a manual step"
+          }
+        ]
+      },
+      {
+        "id": "E02",
+        "requirement": "Понятный русский язык",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E02 every report label and next action is Russian"
+          }
+        ]
+      },
+      {
+        "id": "E03",
+        "requirement": "Результаты тестирования",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E03 unverified tests are not shown as numbers and the verified numbers are stored"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E03 test results are shown, and unverified results are not invented"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS E03 test results are shown"
+          }
+        ]
+      },
+      {
+        "id": "E04",
+        "requirement": "Ошибки и оставшиеся задачи",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E04 an empty issue list is not reported as a blocker and real issues are stored"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS E04 open issues and the remaining work are shown together"
+          }
+        ]
+      },
+      {
+        "id": "E05",
+        "requirement": "Изменение готовности",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E05 a delta across different plans is refused and a same-plan delta is stored"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E05 readiness change is reported as a delta on the same plan only"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS E05 readiness change is shown"
+          }
+        ]
+      },
+      {
+        "id": "E06",
+        "requirement": "Следующее действие",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E06 a next action is always present and never empty for an unknown state"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E06 the next action is derived from the actual state"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS E06 the next action is shown"
+          }
+        ]
+      },
+      {
+        "id": "E07",
+        "requirement": "Полный исходный ответ",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E07 the full developer answer is not truncated and the whole text round-trips through PostgreSQL"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E07 the full source answer is preserved while credentials are removed"
+          }
+        ]
+      },
+      {
+        "id": "E08",
+        "requirement": "Та же информация в панели",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS E08 the panel shows the same report values as the message and the projection is served from the store"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS E08 panel and message use one field table"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS E08 the panel shows the same fields as the message"
+          }
+        ]
+      },
+      {
+        "id": "F01",
+        "requirement": "Фазы и этапы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS F01 the five preparation stages are ordered and the first incomplete one is next"
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "requirement": "Выполненные и оставшиеся задачи",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F02 evidence for another commit does not count and the remaining items are listed"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS F02 completed and remaining tasks are separated per stage"
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "requirement": "Готовность функций",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS F03 function readiness is grouped by kind and stage"
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "requirement": "Функциональное QA",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 the home screen shows the overview counters"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 the project tab lists the real project"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 opening the project shows the execution card with the developer"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 the QA tab shows the confirmed report with the tested SHA"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 the back navigation returns to the overview"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F04 no page or console error occurred in the whole pass"
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "requirement": "Визуальное QA",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F05 the primary button text keeps a contrast of at least 4.5"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F05 the body font is readable and no visible text is below 10px"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS F05 every button has a real touch height"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "requirement": "Независимая приёмка",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded"
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "requirement": "История готовности",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F07 a readiness history keeps both points and the delta is computed on the same plan only"
+          }
+        ]
+      },
+      {
+        "id": "F08",
+        "requirement": "Не засчитывать неподтверждённое",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS F08 unverified claims never count as readiness"
+          }
+        ]
+      },
+      {
+        "id": "F09",
+        "requirement": "Возврат при регрессии",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F09 a regression turns PASS into FAIL and publication is blocked"
+          }
+        ]
+      },
+      {
+        "id": "F10",
+        "requirement": "Готовность публикации отдельно",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS F10 publication readiness is separate from execution and is denied without an owner approval"
+          },
+          {
+            "log": "criteria-logic.log",
+            "line": "PASS F10 publication readiness is a separate state and fails closed"
+          }
+        ]
+      },
+      {
+        "id": "G01",
+        "requirement": "Общий раздел дефектов",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G01 a defect without a title or with an unknown severity is refused, and a valid defect is stored"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G01 one shared defect section groups every project without mixing them"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G01 one shared section offers every project and keeps registries apart"
+          }
+        ]
+      },
+      {
+        "id": "G02",
+        "requirement": "Реестр проекта",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G02 a defect without a project, repository or reporter is refused, and the missing field is named"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G02 each project keeps its own registry, newest first"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G02-pages every project gets its own registry page with its own counts and history reasons"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G02 the project registry shows its own defects newest first with numbers"
+          }
+        ]
+      },
+      {
+        "id": "G03",
+        "requirement": "Уникальные номера",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G03 the number is per project, monotonic and gap free, and both projects keep their own series"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G03 numbers are unique and monotonic per project"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G03-big numbering stays unique and readable after 9999 and refuses a taken number"
+          }
+        ]
+      },
+      {
+        "id": "G04",
+        "requirement": "Сохранение в GitHub",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G04 a transition out of order is refused, and a fixed defect needs a real 40-hex commit"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G04 the GitHub document is byte stable and survives a real git commit"
+          }
+        ]
+      },
+      {
+        "id": "G05",
+        "requirement": "Скриншоты и файлы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G05 verification needs evidence and a QA result, and the verified state is stored"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised"
+          }
+        ]
+      },
+      {
+        "id": "G06",
+        "requirement": "Голосовые дефекты",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G06 a defect cannot enter a build without a verified ancestry and the build row is real"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G06 a voice defect cannot exist without its attachment"
+          }
+        ]
+      },
+      {
+        "id": "G07",
+        "requirement": "Передача выбранных дефектов существующему разработчику",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G07 a defect cannot be closed out of order and a reopen needs a reason"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G07 a selected defect is handed to the existing developer and nobody else"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G07 a defect is handed to the named developer, not to a new one"
+          }
+        ]
+      },
+      {
+        "id": "G08",
+        "requirement": "Исправление и повторное QA",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G08 an assigned defect offers no build inclusion before QA"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G08-ui-before-proof FIXED cannot enter build"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G08-ui-cancel cancel does not submit"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G08-ui-pins explicit review submits report commit, path and SHA256"
+          }
+        ]
+      },
+      {
+        "id": "G09",
+        "requirement": "Подтверждение включения в сборку",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G09 inclusion in a build needs a verified fix, a commit and a version"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09 a closed defect shows the build it was included in"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09-ui-locked inclusion is disabled before archive verification"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09-ui-negative a rejected archive cannot be included"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09-ui-preview successful preview makes inclusion possible"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09-ui-selection changing sessions invalidates proof"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G09-ui-pins the real button submits immutable preview pins and selected existing session"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04/G09 omitted file with recomputed source digest refused"
+          }
+        ]
+      },
+      {
+        "id": "G10",
+        "requirement": "История закрытия и повторного открытия",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS G10 the GitHub export is deterministic and carries no secret, and the export row is stored"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G10 closing and reopening keep the whole history with reasons"
+          },
+          {
+            "log": "defects-criteria.log",
+            "line": "PASS G10-reasons closing and reopening each keep their own reason in the stored history"
+          },
+          {
+            "log": "defects-panel-browser.log",
+            "line": "PASS G10 the dialog shows the whole closing history and offers a reopen with a reason"
+          }
+        ]
+      },
+      {
+        "id": "H01",
+        "requirement": "Кнопочное меню",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS H01 a message from a foreign chat is refused and an owner message is answered"
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "requirement": "Выбор проекта в чате",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H02-projects H02 the project picker is a real keyboard built from the catalog"
+          },
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS H02 a callback for an unknown project is answered as unavailable and never launches"
+          }
+        ]
+      },
+      {
+        "id": "H03",
+        "requirement": "Запуск без технических команд",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation"
+          },
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button"
+          },
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H03c-launch-expired H03 an expired confirmation token cannot launch"
+          }
+        ]
+      },
+      {
+        "id": "H04",
+        "requirement": "Нативные голосовые сообщения",
+        "official": "OPEN",
+        "independentLocal": "NOT_REPEATED_OR_LIVE",
+        "hits": []
+      },
+      {
+        "id": "H05",
+        "requirement": "Изображения и документы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed"
+          },
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H05b-attachment-limits H05 an oversized or empty document is refused before download"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS H05 an oversized attachment is refused with a size message and nothing is downloaded"
+          }
+        ]
+      },
+      {
+        "id": "H06",
+        "requirement": "Распознавание в бесплатной квоте",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "h06-j10-local.log",
+            "line": "PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched"
+          }
+        ]
+      },
+      {
+        "id": "H07",
+        "requirement": "Подтверждение и редактирование",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS H07 a confirmation for an expired draft is refused and a fresh draft is confirmed once"
+          }
+        ]
+      },
+      {
+        "id": "H08",
+        "requirement": "Отчёты и сборки в чате",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "chat-criteria.log",
+            "line": "PASS H08-report-file H08 the report is shown in chat and can be sent as a document"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS H08 the report document payload is built without a credential and stored"
+          }
+        ]
+      },
+      {
+        "id": "I01",
+        "requirement": "Программные переходы этапов",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I01 a finished phase advances to the next one without waiting an hour"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I01 an unknown phase never advances and a known phase yields a real transition"
+          }
+        ]
+      },
+      {
+        "id": "I02",
+        "requirement": "Выбор команды по состоянию",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I02 the team is chosen from the criterion block, not from a person"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I02 a phase with a failed criterion does not advance"
+          }
+        ]
+      },
+      {
+        "id": "I03",
+        "requirement": "Адресные поручения по критериям",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I03 an instruction can be addressed to a single criterion"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase"
+          }
+        ]
+      },
+      {
+        "id": "I04",
+        "requirement": "Бесплатный ИИ после проверки квоты",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS I04 the offline analyser needs no key, no network and is deterministic"
+          },
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I04 a free-AI step is refused until the quota is confirmed"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I04 the analyser works with no key and refuses a paid configuration"
+          }
+        ]
+      },
+      {
+        "id": "I05",
+        "requirement": "Анализ ответов",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I05 a contradiction between two reports is detected and the detection is stored"
+          }
+        ]
+      },
+      {
+        "id": "I06",
+        "requirement": "Противоречия и недостоверность",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS I06 a claim with a real log is accepted and an empty claim is not"
+          },
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I06 contradicting claims for one commit are detected deterministically"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I06 an unsupported claim is refused and a claim with a log is accepted"
+          }
+        ]
+      },
+      {
+        "id": "I07",
+        "requirement": "Ручной и AUTO режимы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I07 AUTO never advances without an approved plan and MANUAL advances only on owner acceptance"
+          }
+        ]
+      },
+      {
+        "id": "I08",
+        "requirement": "LOCKS и STOP-GATE",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I08 LOCKS and STOP-GATE stop every production action"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I08 a RUNNING session blocks a duplicate launch and the STOP-GATE blocks production writes"
+          }
+        ]
+      },
+      {
+        "id": "I09",
+        "requirement": "Предотвращение бессмысленных повторов",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I09 the same work is not repeated twice and a different head is allowed"
+          }
+        ]
+      },
+      {
+        "id": "I10",
+        "requirement": "Работа без внешнего ИИ",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS I10 the product works with no external AI at all"
+          },
+          {
+            "log": "controller-criteria.log",
+            "line": "PASS I10 the controller runs without any external AI"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS I10 the analysis works with no external AI and the offline result is stored"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS I10-history the stored offline analysis is rendered without altering reported readiness"
+          },
+          {
+            "log": "criteria-panel-browser.log",
+            "line": "PASS I10-panel the live report panel renders the same offline analysis"
+          }
+        ]
+      },
+      {
+        "id": "J01",
+        "requirement": "Функциональные проверки",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J01 every section loads and shows its own functional screen"
+          }
+        ]
+      },
+      {
+        "id": "J02",
+        "requirement": "Визуальные проверки",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J02 text contrast, layout width and heading boxes are measured, not assumed"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J02 the dark theme renders and differs from the light one"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J02 the whole render pass produced no page or console error"
+          }
+        ]
+      },
+      {
+        "id": "J03",
+        "requirement": "Сравнение с рендерами",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J03 every approved render matches its recorded hash"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J03 a fresh render is comparable and a visual change is detected"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J03 an injected visual change produces a different hash"
+          }
+        ]
+      },
+      {
+        "id": "J04",
+        "requirement": "Логика управления и навигация",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked"
+          }
+        ]
+      },
+      {
+        "id": "J05",
+        "requirement": "Кнопки и сценарии",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J05 every button is wired and the defect scenario opens and cancels without leftovers"
+          }
+        ]
+      },
+      {
+        "id": "J06",
+        "requirement": "Реальный браузер",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J06 the product runs in a real Chromium engine, not a simulated DOM"
+          }
+        ]
+      },
+      {
+        "id": "J07",
+        "requirement": "Звук и голос",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J07 a real audio stream plays in the page"
+          }
+        ]
+      },
+      {
+        "id": "J08",
+        "requirement": "Видео",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J08 a real webm plays: it decodes to pixels and its clock advances"
+          }
+        ]
+      },
+      {
+        "id": "J09",
+        "requirement": "Изображения",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J09 every image on the page decodes or there is none"
+          }
+        ]
+      },
+      {
+        "id": "J10",
+        "requirement": "Интеграции",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "h06-j10-local.log",
+            "line": "PASS J10 an unconfigured Telegram is reported, not faked"
+          }
+        ]
+      },
+      {
+        "id": "J11",
+        "requirement": "Безопасность и производительность",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J11 server text stays text, no storage secrets, and the first paint is measured"
+          }
+        ]
+      },
+      {
+        "id": "J12",
+        "requirement": "Адаптивность, языки, темы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J12 the layout fits three widths, the language is Russian and the dark theme is real"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J12 no horizontal overflow at 360px"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J12 no horizontal overflow at 768px"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J12 no horizontal overflow at 1024px"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J12 no horizontal overflow at 1440px"
+          },
+          {
+            "log": "renders-browser.log",
+            "line": "PASS J12 the page declares its language"
+          }
+        ]
+      },
+      {
+        "id": "J13",
+        "requirement": "Регрессия",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "product-qa-browser.log",
+            "line": "PASS J13 a recorded matrix run is green with at least 450 assertions"
+          }
+        ]
+      },
+      {
+        "id": "J14",
+        "requirement": "Независимая приёмка",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J14 an unconfirmed acceptance is shown as a dash, never as a percentage"
+          },
+          {
+            "log": "cc7-ui-evidence.log",
+            "line": "PASS J14 the report counters keep the developer claim at zero PASS"
+          }
+        ]
+      },
+      {
+        "id": "K01",
+        "requirement": "Раздел сборок",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K01 a build section entry is produced from a real archive"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS K01 an archive over the limits is refused and the real archive within limits is accepted"
+          }
+        ]
+      },
+      {
+        "id": "K02",
+        "requirement": "Актуальные архивы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K02 the archive is current: it carries the tested commit and a version"
+          }
+        ]
+      },
+      {
+        "id": "K03",
+        "requirement": "Связь с протестированной версией",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K03 the build is bound to the tested version, its exact revision and its report"
+          }
+        ]
+      },
+      {
+        "id": "K04",
+        "requirement": "SHA256, CRC и распаковка",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 real complete manifest and archive"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 corrupt archive refused"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04/G09 omitted file with recomputed source digest refused"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 wrong manifest count refused"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 incomplete manifest refused"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 Unix symbolic link refused"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 inflate stops at forged output size"
+          },
+          {
+            "log": "zip.log",
+            "line": "PASS K04 real published archive verifies"
+          }
+        ]
+      },
+      {
+        "id": "K05",
+        "requirement": "TEST и STORE",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K05 TEST and STORE are separate channels and an unknown channel is refused"
+          }
+        ]
+      },
+      {
+        "id": "K06",
+        "requirement": "История версий",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K06 the version history is newest first without duplicates"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS K06 a substituted file inside a verified archive is refused and the real file list is stored"
+          }
+        ]
+      },
+      {
+        "id": "K07",
+        "requirement": "Скачивание из панели",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K07 the panel download link is stable and channel specific"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS K07 the version history refuses a downgrade and keeps the real order"
+          }
+        ]
+      },
+      {
+        "id": "K08",
+        "requirement": "Файлы или защищённые ссылки в Telegram",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "builds-criteria.log",
+            "line": "PASS K08 Telegram delivery is blocked without an authorised recipient"
+          }
+        ]
+      },
+      {
+        "id": "L01",
+        "requirement": "Журнал ошибок",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L01 an error is classified and the journal entry lands in a real table"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L01 every failure lands in one bounded redacted journal entry"
+          }
+        ]
+      },
+      {
+        "id": "L02",
+        "requirement": "Ошибки авторизации моделей",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L02 an authorisation error recommends a real action and a secret is not journalled"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L02 model authorisation failures are separated from owner authorisation"
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "requirement": "Квоты и ресурсы",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L03 an unobserved quota is not reported as zero and the observed value is stored"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L03 quota and resource limits are classified and never invented"
+          }
+        ]
+      },
+      {
+        "id": "L04",
+        "requirement": "Подключения OpenHands/GitHub",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L04 an unconfigured connection is reported as unknown, not as connected, and is stored"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L04 connection health distinguishes failure from an unchecked connection"
+          }
+        ]
+      },
+      {
+        "id": "L05",
+        "requirement": "Расходы по подтверждённому API",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L05 an unmeasured cost is not invented and a measured cost is stored"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L05 cost is not observable without a confirmed API and is never zero-filled"
+          }
+        ]
+      },
+      {
+        "id": "L06",
+        "requirement": "Квота анализатора",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS L06 a missing key, a missing model and a paid configuration are refused"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L06 a missing analyser quota is refused, never assumed free"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L06 the analyzer stays closed until a free quota is confirmed"
+          }
+        ]
+      },
+      {
+        "id": "L07",
+        "requirement": "Запрет платного fallback",
+        "official": "PASS",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "ai-adapter.log",
+            "line": "PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out"
+          },
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L07 a paid fallback does not exist and the refusal is stored"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L07 a single confirmed profile is required and any fallback is refused"
+          }
+        ]
+      },
+      {
+        "id": "L08",
+        "requirement": "Рекомендуемые действия при ошибках",
+        "official": "OPEN",
+        "independentLocal": "PASS_LOCAL_COMPONENT",
+        "hits": [
+          {
+            "log": "criteria-kinds.log",
+            "line": "PASS L08 every error code has a recommended action and the recommendation is stored"
+          },
+          {
+            "log": "diagnostics-criteria.log",
+            "line": "PASS L08 every diagnostic code carries one Russian recommendation"
+          }
+        ]
+      }
+    ],
+    "localComponentPassOpenCriteria": 82,
+    "scope": "Local component evidence only; not owner acceptance or live deployment",
+    "officialPass": 25,
+    "officialOpen": 84,
+    "liveBlockers": [
+      "A02",
+      "H04"
+    ],
+    "otherUnclosedScope": "Official acceptance requires criterion-specific full semantics, published candidate, production inventory/backup/rollback identity and gate; local H06 refusal does not establish available free recognition; J10 local+GitHub read does not establish live Telegram delivery."
+  },
+  "implementationLock": {
+    "productionTouched": false,
+    "mainTouched": false,
+    "newEnvironment": false,
+    "paidResourcesInitiated": false,
+    "gate": "BLOCKED",
+    "phase": "I01/I04; I05 partial",
+    "next": "Publish exact full candidate without key changes by bounded transfer of legacy missing objects; preserve all branches and exact historical SHA; verify actual production inventory/backup read-only where authorized and resolve remaining scope without production writes."
+  }
+}
