@@ -259,6 +259,7 @@ step N20 "visual package: completeness, presence and byte hashes (C06/C07)" node
 step N21 "CC7 nine fixes: positive and negative, real ZIP unpack, server ancestry, branch identity (17)" node .ohcc/v7/tests/cc7-nine-fixes.test.mjs
 step N22 "chat surface: button menu, project picker, launch without commands, attachments, confirm/edit, report file (6)" node .ohcc/v7/tests/chat-criteria.test.mjs
 step N32 "chat over real local HTTP: plain request, foreign chat and voice refusal through the real webhook (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3000 --allow-read .ohcc/v7/tests/chat-http-integration.mjs
+step N37 "H01/H02/H07/H08 through the real webhook: button menu, project list with the provider answering and refusing, plain text needs no command, report file answered explicitly, task command always answered and stale confirm refused (7)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read .ohcc/v7/tests/chat-flow-h01-h08.mjs
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs
 step N29 "defect lifecycle through real HTTP, PostgREST and PostgreSQL: concurrency, 9999+, reasons (11)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write --allow-run=psql,python3,postgrest,git .ohcc/v7/tests/cc7-defect-db.mjs

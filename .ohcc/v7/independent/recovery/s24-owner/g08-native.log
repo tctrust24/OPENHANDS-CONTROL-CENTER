@@ -1,0 +1,31 @@
+Independent Colab free CPU, exact GitHub checkout:
+TESTED=c069a445ff69cc511e7a90944ec74361093242ee
+PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1), Deno 2.9.10, PostgREST 12.2.3; deno check PASS.
+PASS bound report and log
+PASS missing proof
+PASS unapproved
+PASS unrelated evidence commit
+PASS wrong report digest
+PASS wrong defect
+PASS wrong source
+PASS contradictory status
+PASS duplicate run
+PASS missing report
+PASS modified journal
+PASS path traversal
+PASS bound failed QA
+{"criterion":"G08","checks":13}
+PASS G02 the defect registry answers over real HTTP for one project only
+PASS G03 numbers are per project, monotonic and stored in PostgreSQL
+PASS G05 an attachment is kept with its hash and a voice defect without a transcript is refused
+PASS G07 the defect is handed to the named existing developer and a second assignment is refused
+PASS G08 a fix is a claim only: QA needs evidence and a FAIL reopens the stored defect
+PASS G09 inclusion in a build needs the real archive and the state is stored as IN_BUILD in PostgreSQL
+PASS G10 closing and reopening keep every state in the stored history
+PASS G03-concurrency twenty-four simultaneous defects get twenty-four different numbers
+PASS G03-big numbering passes 9999 without collisions and the registry keeps numeric order
+PASS G10-reasons closing and reopening store their own reasons in the database history
+PASS G09-db-guard the database itself refuses a row whose state disagrees with its payload
+{"ids":["G02","G03","G05","G07","G08","G09","G10","G03-concurrency","G03-big","G10-reasons","G09-db-guard"],"checks":11}
+G08_NATIVE_DONE
+Scope: actual isolated HTTP server, PostgreSQL and PostgREST; real prior published build bytes by Git, immutable proof fixtures replayed through GitHub adapter. Owner must review actual independent run; content integrity is enforced, no claim of external runner attestation. No production writes.

@@ -1,0 +1,18 @@
+{
+  "transfer": "S24",
+  "patchSHA256": "c578f93347428426887e9e5e2ca72dc3dfaf773190e79750527e621989d89701",
+  "evidenceSHA256": "12555e708676d58cae751b19d85a1753e1773db442625c3c7b4bd346be801058",
+  "zipSHA256": "b66c5d3285176ccb510ee22c9392d7ae7712a027240d35e80c643c5c55912937",
+  "crc32": 2618596050,
+  "size": 207737,
+  "files": 47,
+  "verifiedAllFileHashes": true,
+  "testedCommit": "07a11ac9de74374d4942e57769ae460ee4bb0a7f",
+  "integrated": [
+    ".ohcc/v7/tests/chat-flow-h01-h08.mjs"
+  ],
+  "omitted": [
+    "qa-runner.sh developer N33 (old rejected raw-staging pathway), unrelated developer evidence matrix"
+  ],
+  "H03": "OPEN: positive actual handler launch not demonstrated"
+}
