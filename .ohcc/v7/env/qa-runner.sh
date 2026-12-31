@@ -271,6 +271,7 @@ step N37 "H01/H02/H07/H08 through the real webhook: button menu, project list wi
 step N38 "H03 launch over the real webhook, local PostgREST and a local provider recorder: preview token, operation journal row with the exact reason, confirm replay refused (3)" "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=psql,postgrest .ohcc/v7/tests/chat-launch-h03.mjs
 step N39 "G05 real bytes over real HTTP, PostgREST and PostgreSQL: the server recomputes the screenshot SHA256, refuses a wrong digest or size and records whether bytes were kept (4)" "${DENO_ENV[@]}" deno run --allow-env --allow-net=127.0.0.1:8000,127.0.0.1:3115 --allow-read --allow-write --allow-run=psql,postgrest,git .ohcc/v7/tests/defects-g05-bytes.mjs
 step N40 "G08 strict proof: immutable QA report plus log, ancestry, replay and traversal refusal (13)" node .ohcc/v7/tests/owner-g08-proof.test.mjs
+step N41 "H06 and I01-I09 executed checks collected into one evidence file" node .ohcc/v7/env/make-i-series-evidence.mjs
 
 step N23 "free AI adapter: offline analysis, refusals, no paid fallback (6)" node .ohcc/v7/tests/ai-adapter.test.mjs
 step N24 "G09/K03: source and artifact identity, substitution refusal, real PostgreSQL manifest (2)" node .ohcc/v7/tests/builds-persistence.test.mjs

@@ -518,7 +518,9 @@
       "id": "H06",
       "requirement": "Распознавание в бесплатной квоте",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "H07",
@@ -536,55 +538,73 @@
       "id": "I01",
       "requirement": "Программные переходы этапов",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I02",
       "requirement": "Выбор команды по состоянию",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I03",
       "requirement": "Адресные поручения по критериям",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I04",
       "requirement": "Бесплатный ИИ после проверки квоты",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I05",
       "requirement": "Анализ ответов",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I06",
       "requirement": "Противоречия и недостоверность",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I07",
       "requirement": "Ручной и AUTO режимы",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I08",
       "requirement": "LOCKS и STOP-GATE",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I09",
       "requirement": "Предотвращение бессмысленных повторов",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [
+        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+      ]
     },
     {
       "id": "I10",

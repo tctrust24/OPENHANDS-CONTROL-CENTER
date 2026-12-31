@@ -1,0 +1,22 @@
+[
+  [ 'full verified owner approval', true ],
+  [ 'stale', true ],
+  [ 'unapproved denominator', true ],
+  [ 'self acceptance', true ],
+  [ 'no proof', true ],
+  [ 'unattested review', true ],
+  [ 'foreign reviewer', true ],
+  [ 'modified artifact', true ],
+  [ 'regression', true ],
+  [ 'duplicate evidence', true ],
+  [ 'stage counts', true ],
+  [ 'changed denominator', true ],
+  [ 'changed plan hash', true ],
+  [ 'failed review overrides claim', true ],
+  [ 'prototype-like stage safe', true ],
+  [ 'F05 visual evidence tracked separately', true ],
+  [ 'F05 missing visual evidence fails closed', true ],
+  [ 'F10 publication default deny', true ],
+  [ 'F10 missing release review blocks publication', true ],
+  [ 'F10 publication state is distinct', true ]
+]

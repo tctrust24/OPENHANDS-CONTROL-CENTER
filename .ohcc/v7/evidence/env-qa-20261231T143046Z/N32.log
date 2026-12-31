@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS H03-http H03 a plain-language request and the menu are answered by the real handler over HTTP, with no technical command and no outbound call
+PASS H03-foreign H03 a foreign chat is refused over the real webhook and receives no answer
+PASS H04-http H04 a native voice message is refused in Russian over the real webhook and is never downloaded or transcribed
+PASS H04-quota H04 a voice message stays refused while the free transcription quota is not confirmed
+{"ids":["H03-http","H03-foreign","H04-http","H04-quota"],"checks":4,"outbound":4,"blocked":["app.all-hands.dev/api/v1/app-conversations"]}
