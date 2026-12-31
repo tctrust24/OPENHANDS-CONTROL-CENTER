@@ -17,7 +17,7 @@ const env={SUPABASE_URL:target,TELEGRAM_BOT_TOKEN:token,TELEGRAM_OWNER_ID:'123',
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 const response=x=>Response.json(x);
 globalThis.fetch=async (input,opts={})=>{
- const u=new URL(input),method=opts.method??'GET',body=opts.body?JSON.parse(opts.body):null;
+ const u=new URL(input),method=opts.method??'GET',body=opts.body&&typeof opts.body==='string'?JSON.parse(opts.body):null;
  if(u.hostname==='app.all-hands.dev'&&method==='GET'){
   if(u.pathname.endsWith('/app-conversations/search'))return response({items:[task]});
   if(u.pathname.endsWith('/app-conversations'))return response([task]);
@@ -36,6 +36,12 @@ globalThis.fetch=async (input,opts={})=>{
   if(/\/commits\/[0-9a-f]{40}$/.test(u.pathname))return response({sha:u.pathname.split('/').pop()});
   if(u.pathname.includes('/compare/'))return response({status:'ahead',total_commits:1,files:[{filename:'.ohcc/report.json'}]});
   return Response.json({}, {status:404});
+ }
+ if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendDocument')){
+  assert.ok(opts.body instanceof FormData);assert.equal(opts.body.get('chat_id'),'123');
+  const doc=opts.body.get('document');assert.ok(doc instanceof Blob);assert.ok(doc.size>0);
+  sent.push({text:await doc.text(),document:true});if(poison)throw Error('synthetic timeout');
+  return response({ok:true,result:{message_id:sent.length,document:{file_id:'synthetic-report-file'}}});
  }
  if(u.hostname==='api.telegram.org'&&method==='POST'&&u.pathname.endsWith('/sendMessage')){
   sent.push(body);if(poison)throw Error('synthetic timeout');return response({ok:true,result:{message_id:sent.length}});
@@ -137,9 +143,9 @@ console.log(JSON.stringify({passed:count,scope:'actual handler; all upstreams an
 let controllerFailures=0,controllerPasses=0;
 async function controllerCase(name,fn){try{await fn();controllerPasses++;console.log('CONTROLLER PASS',name);}catch(e){controllerFailures++;console.log('CONTROLLER FAIL',name,String(e.message));}}
 await controllerCase('E07 long answer preserves tail and redacts credentials',async()=>{
- answerId='e3';developerAnswer='Начало '+ 'Ж'.repeat(22000)+' token: synthetic-tail-secret '+ 'КОНЕЦ_ОТВЕТА';
+ answerId='e3';developerAnswer='Начало '+ 'Ж'.repeat(330000)+' token: synthetic-tail-secret '+ 'КОНЕЦ_ОТВЕТА';
  const x=await request('v7_stop_report');
- assert.equal(x.status,200);assert.ok(x.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(x.report.raw.length>22000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+ assert.equal(x.status,200);assert.ok(x.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.ok(x.report.raw.length>330000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
  assert.equal(x.report.sourceTruncated,false);assert.equal(x.report.rawSha256,hash(x.report.raw));
  assert.ok(x.report.redactions.some(r=>r.name==='assignment'));
 });
@@ -149,14 +155,15 @@ await controllerCase('E07 monitor stores and sends full redacted answer with pan
  const latest=reports.find(r=>r.stop_event_id===third.id);
  assert.ok(latest?.report.raw.includes('КОНЕЦ_ОТВЕТА'));assert.equal(latest.report.rawSha256,hash(latest.report.raw));
  assert.ok(latest.report.redactions.some(r=>r.name==='assignment'));
+ assert.equal(sent.length-start,1);assert.equal(sent[start].document,true);
  const text=sent.slice(start).map(x=>x.text.replace(/^Отчёт \d+\/\d+\n/, '')).join('');
  assert.ok(text.includes('КОНЕЦ_ОТВЕТА'));assert.doesNotMatch(text,/synthetic-tail-secret/);
  const history=await request('v7_report_history');assert.ok(history.reports.some(r=>r.report.raw===latest.report.raw));
 });
 await controllerCase('E07 explicit cap and safe tail marker',async()=>{
- answerId='e4';developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
+ answerId='e4';developerAnswer='Я'.repeat(4000100)+' token: synthetic-tail-secret';
  const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);
- assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+ assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=4000000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
 });
 await controllerCase('F08 conflicting PASS/FAIL cannot be counted as accepted',async()=>{
  reviews.push({...reviews[0],review_id:'old-fail',status:'FAIL'});

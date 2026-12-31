@@ -1,0 +1,16 @@
+{
+  "base": "68b128c00c8bac4d391b8ac52b86ffbe6ddeeb6a",
+  "S23": {
+    "reportedHead": "dc83127",
+    "patchSha256": "65e5e341addbfbab66ca9108641debe8d518e7b097bbb5e8c594614523c894bb",
+    "evidenceSha256": "a675820c8cbb2b47f36ea59180356e66d3ef2e22051899866282b2bb951999fa",
+    "zipVerified": true,
+    "N37SourceIntegrated": true
+  },
+  "G08": "native 11/11; QA artifact provenance not yet verified by product",
+  "E07": "server-side full text redaction with explicit 4M safety ceiling; no raw staging; long report as single Telegram document; Node handler and module tests pass; native updated test pending",
+  "acceptance": {
+    "pass": 21,
+    "open": 88
+  }
+}

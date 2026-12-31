@@ -5,10 +5,10 @@ import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
-import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+import { renderStopReport, panelProjection, stopReportDelivery } from "./v7/reports.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
-import { redact } from "./v7/redact.mjs";
+import { redact, redactAnswer } from "./v7/redact.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
@@ -1308,8 +1308,8 @@ function lastDeveloperMessage(items:any[],full=true){
    const value=e.message?.content??e.content??e.message;
    const content=typeof value==="string"?value:Array.isArray(value)?value.filter(x=>x?.type==="text"&&typeof x.text==="string").map(x=>x.text).join("\n"):"";
    if(!full)return {timestamp:safeText(e.timestamp,50),text:redactDeveloperText(content)};
-   const clean=redact(content);
-   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions};
+   const clean=redactAnswer(content);
+   return {timestamp:safeText(e.timestamp,50),text:clean.text,sourceTruncated:clean.truncated,redactions:clean.redactions,sha256:clean.sha256,originalChars:clean.originalChars};
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
@@ -1421,12 +1421,15 @@ function v7StopIO(){
   async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
   async send(report:any){
-   const text=renderStopReport(report);
-   // Each chunk carries explicit sequence; never retry the entire report after a partial send.
-   const chunks:string[]=[];let offset=0;
-   while(offset<text.length){let end=Math.min(offset+3700,text.length);if(end<text.length&&/[\uD800-\uDBFF]/.test(text[end-1]))end--;chunks.push(text.slice(offset,end));offset=end;}
-   for(let i=0;i<chunks.length;i++){const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:"Отчёт "+(i+1)+"/"+chunks.length+"\n"+chunks[i]});if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");}
-   return {ok:chunks.length>0};
+   const delivery=stopReportDelivery(report);
+   if(delivery.kind==="document"){
+    const sent=await sendDocument(OWNER_ID,delivery.name,new TextEncoder().encode(delivery.text),"Отчёт разработчика — "+(report.sourceTruncated===true?"неполный исходный ответ":"полный очищенный текст"));
+    if(!Number.isSafeInteger(sent?.message_id)||!sent?.document?.file_id)throw Error("Telegram не подтвердил доставку документа");
+    return {ok:true};
+   }
+   const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:delivery.text});
+   if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку");
+   return {ok:true};
   },
   async mark(key:any,state:string,attempt?:string|null,detail?:string|null){
    const r=await db("rpc/ohcc_v7_finish_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId,p_state:state,p_attempt:attempt??null,p_error:detail??null});

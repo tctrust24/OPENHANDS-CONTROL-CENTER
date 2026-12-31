@@ -1,0 +1,1 @@
+{"cases":27,"redactions":[{"name":"assignment","count":2},{"name":"bearer","count":1},{"name":"github_token","count":1},{"name":"openai_key","count":1},{"name":"slack_token","count":1},{"name":"aws_key","count":1},{"name":"jwt","count":1},{"name":"telegram_bot","count":1},{"name":"dsn","count":1},{"name":"url_credentials","count":1}],"chars":406}
