@@ -1,0 +1,12 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T18:27:34.184Z",
+ "finishedAt": "2026-12-31T18:27:36.810Z",
+ "head": "63ce8c37fc92fe6b2553512dd8551e5039f1fb55",
+ "tree": "a1ed641d9521d64e2289c4e477bdfd3e62532117",
+ "codeTree": "ecfa09fdfb0caf4f8bfcd3dd91bb7ba233154f89",
+ "log": "product-qa-browser.log",
+ "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032"
+}
