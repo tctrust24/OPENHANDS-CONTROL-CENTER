@@ -630,7 +630,7 @@ async function previewQuick(id:string,cmd:string){
  const firstInstruction=presetInstruction(p,first,route);
  // Same state/cost validation as actual dispatch; synthetic record is not stored.
  await checkWrite(raw,first,"preview",{route,approvals:[{id:"preview"}]});
- const binding={project:p.id,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
+ const binding={project:p.id,repository:p.repository,branch:p.branch,head:route.head_sha,generation:route.generation,restriction:route.restriction,command:cmd,first,instruction,firstInstruction,modelBinding:route.model_name,profileName:route.profile.name,model:route.profile.model};
  const failure=await latestFailure(p);
  return {ok:true,project:p,binding,requestId:crypto.randomUUID(),message:failure?"Последняя ошибка OpenHands. "+failure.reason:first!==cmd?"Активный профиль: "+route.profile.name+". Сначала восстановить существующую среду, затем отправить поручение после подтверждённого восстановления.":instruction};
 }
