@@ -1,0 +1,3 @@
+NOTICE:  database "ohcc_ctrl" does not exist, skipping
+ERROR:  role "service_role" cannot be dropped because some objects depend on it
+DETAIL:  14 objects in database ohcc_launch

@@ -1,0 +1,7 @@
+Listening on http://127.0.0.1:8000/
+PASS H03-preview-positive H03 a verified project gives a launch preview with one confirm token
+ANSWER Запуск не выполнен: MODEL_SWITCH_FAILED: ответ маршрутизатора не подтверждён
+LEDGER 4fe08b13-97f2-4322-a3af-259f92c9643b|continue|REJECTED
+PASS H03-confirm-journal H03 confirming writes the operation to the local ledger and states the exact reason
+PASS H03-stale-negative H03 the same confirm token cannot be replayed
+{"ids":["H03-preview-positive","H03-confirm-journal","H03-stale-negative"],"checks":3}

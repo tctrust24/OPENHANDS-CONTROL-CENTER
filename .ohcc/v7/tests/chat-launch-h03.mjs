@@ -225,5 +225,6 @@ await check('H03-stale-negative', 'H03 the same confirm token cannot be replayed
   assert.ok(/устарел/i.test(String(lastSend().text ?? '')), 'replay refused');
 });
 
+await sqlRun('revoke all on all tables in schema public from service_role; revoke all on all sequences in schema public from service_role;');
 console.log(JSON.stringify({ids, checks}));
 Deno.exit(0);
