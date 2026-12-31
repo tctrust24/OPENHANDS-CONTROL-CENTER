@@ -1,0 +1,29 @@
+31/Dec/2026:03:23:01 +0000: Starting PostgREST 12.2.3...
+31/Dec/2026:03:23:01 +0000: Listening on port 3000
+31/Dec/2026:03:23:01 +0000: Listening for notifications on the "pgrst" channel
+31/Dec/2026:03:23:01 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:03:23:01 +0000: Config reloaded
+31/Dec/2026:03:23:01 +0000: Schema cache queried in 2.4 milliseconds
+31/Dec/2026:03:23:01 +0000: Schema cache loaded 9 Relations, 2 Relationships, 10 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones
+31/Dec/2026:03:23:36 +0000: Received a schema cache reload message on the "pgrst" channel
+31/Dec/2026:03:23:36 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:03:23:36 +0000: Config reloaded
+31/Dec/2026:03:23:36 +0000: Schema cache queried in 1.6 milliseconds
+31/Dec/2026:03:23:36 +0000: Schema cache loaded 10 Relations, 2 Relationships, 10 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones
+127.0.0.1 - - [31/Dec/2026:03:23:37 +0000] "GET /ohcc_approvals?enabled=eq.true&valid_until=gt.2026-12-31T03%3A23%3A37.064Z&select=id%2Ctask_id%2Ccommand%2Crepository%2Cbranch%2Cgeneration%2Chead_sha%2Cvalid_until%2Cowner_id%2Ccreated_at&limit=100 HTTP/1.1" 500 - "" "Deno/2.9.10"
+127.0.0.1 - - [31/Dec/2026:03:23:37 +0000] "GET /ohcc_approvals?enabled=eq.true&valid_until=gt.2026-12-31T03%3A23%3A37.068Z&select=id%2Ctask_id%2Ccommand%2Crepository%2Cbranch%2Cgeneration%2Chead_sha%2Cvalid_until%2Cowner_id%2Ccreated_at&limit=100 HTTP/1.1" 500 - "" "Deno/2.9.10"
+31/Dec/2026:03:23:50 +0000: Received a schema cache reload message on the "pgrst" channel
+31/Dec/2026:03:23:50 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:03:23:50 +0000: Config reloaded
+31/Dec/2026:03:23:50 +0000: Schema cache queried in 2.0 milliseconds
+31/Dec/2026:03:23:50 +0000: Schema cache loaded 14 Relations, 2 Relationships, 11 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones
+31/Dec/2026:03:24:12 +0000: Received a schema cache reload message on the "pgrst" channel
+31/Dec/2026:03:24:12 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:03:24:12 +0000: Config reloaded
+31/Dec/2026:03:24:12 +0000: Schema cache queried in 1.9 milliseconds
+31/Dec/2026:03:24:12 +0000: Schema cache loaded 14 Relations, 2 Relationships, 11 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones
+31/Dec/2026:03:24:14 +0000: Received a schema cache reload message on the "pgrst" channel
+31/Dec/2026:03:24:14 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+31/Dec/2026:03:24:14 +0000: Config reloaded
+31/Dec/2026:03:24:14 +0000: Schema cache queried in 2.4 milliseconds
+31/Dec/2026:03:24:14 +0000: Schema cache loaded 14 Relations, 2 Relationships, 11 Functions, 0 Domain Representations, 4 Media Type Handlers, 487 Timezones

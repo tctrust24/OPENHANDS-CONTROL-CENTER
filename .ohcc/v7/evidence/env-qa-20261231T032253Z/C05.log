@@ -1,0 +1,9 @@
+PASS 109 denominator and exact status counts
+PASS identical stage labels split by explicit phases
+PASS legacy criteria remain unclassified, not inferred
+PASS old plan signature is unchanged
+PASS phase changes invalidate historical comparison
+PASS bad phase types rejected
+PASS prototype-like phase and stage safe
+PASS unapproved claims never become accepted
+{"passed":8}
