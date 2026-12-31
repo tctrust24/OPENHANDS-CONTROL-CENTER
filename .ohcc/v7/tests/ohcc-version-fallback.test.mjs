@@ -157,8 +157,18 @@ await controllerCase('E07 monitor stores and sends full redacted answer with pan
 });
 await controllerCase('E07 explicit cap and safe tail marker',async()=>{
  answerId='e4';developerAnswer='Я'.repeat(200100)+' token: synthetic-tail-secret';
- const x=await request('v7_stop_report');assert.equal(x.report.sourceTruncated,true);
- assert.match(x.report.raw,/обрезано/);assert.ok(x.report.raw.length<=200000);assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+ const x=await request('v7_stop_report');
+ // Two contracts at once: the stored answer is complete, the bounded view is the 200k one.
+ assert.ok(x.report.raw.length>200000,'the stored answer keeps all received characters, not the 200k view');
+ assert.equal(x.report.raw.slice(0,199000),'Я'.repeat(199000),'the stored answer is not cut anywhere before the secret');
+ assert.equal(x.report.sourceTruncated,false,'the source itself was not truncated');
+ assert.equal(x.report.rawBounded.truncated,true);
+ assert.ok(x.report.rawBounded.text.length<=200000,'the bounded view honours the 200k limit');
+ assert.match(x.report.rawBounded.text,/сжатое представление/);
+ assert.equal(x.report.rawBounded.sha256,hash(x.report.rawBounded.text));
+ assert.ok(x.panel.some(p=>p.key==='rawBounded'&&p.value===x.report.rawBounded.text),'the panel shows the same bounded view');
+ assert.doesNotMatch(x.report.raw,/synthetic-tail-secret/);
+ assert.doesNotMatch(x.report.rawBounded.text,/synthetic-tail-secret/);
 });
 await controllerCase('F08 conflicting PASS/FAIL cannot be counted as accepted',async()=>{
  reviews.push({...reviews[0],review_id:'old-fail',status:'FAIL'});

@@ -84,6 +84,20 @@ export function sourceDigest(text) {
 // report keeps the explicit safety cap with a visible marker; the untouched full answer is
 // stored separately as the server answer artifact.
 export const MAX_ANSWER_CHARS = 4_000_000;
+
+// E07: the stored answer is never cut at 200k. Consumers with their own limit get a separate
+// bounded view: the head, a visible marker and the safe tail, so the end of the reply survives.
+export const ANSWER_VIEW_CAP = SAFETY_CAP;
+export function answerView(text, cap = ANSWER_VIEW_CAP) {
+  const value = typeof text === "string" ? text : "";
+  if (value.length <= cap) return {text: value, chars: value.length, sha256: sourceDigest(value), truncated: false};
+  const marker = `\n…[сжатое представление: показаны начало и последние ${Math.floor(cap / 5)} символов из ${value.length}]\n`;
+  const tail = Math.floor(cap / 5);
+  const head = cap - tail - marker.length;
+  const bounded = value.slice(0, head) + marker + value.slice(-tail);
+  return {text: bounded, chars: bounded.length, sha256: sourceDigest(bounded), truncated: true};
+}
+
 const CAP_MARKER = (n) => `\n…[обрезано: показаны начало и конец, лимит ${n} симв.]\n`;
 
 // E07: the owner reads the whole reply up to the explicit 4M limit; above it the head and the

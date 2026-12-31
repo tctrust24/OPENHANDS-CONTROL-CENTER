@@ -207,6 +207,11 @@ await check('E07', 'the full source answer is preserved while credentials are re
   assert.equal(r.sourceTruncated, true);
   assert.doesNotMatch(r.raw, /ghp_[A-Za-z0-9]{20,}/);
   assert.ok(Array.isArray(r.redactions) && r.redactions.length > 0);
+  const medium = stopReport({project, report: {...baseReport, lastDeveloperMessage: {text: 'Начало ' + 'я'.repeat(330000) + ' КОНЕЦ_ОТВЕТА'}}});
+  assert.equal(medium.sourceTruncated, false, 'a 330k answer is stored whole, only the bounded view is cut');
+  assert.ok(medium.raw.length > 330000);
+  assert.equal(medium.rawBounded.text.length <= 200000, true);
+  assert.ok(medium.rawBounded.text.endsWith('КОНЕЦ_ОТВЕТА'));
   const short = stopReport({project, report: {...baseReport, lastDeveloperMessage: {text: 'короткий ответ'}}});
   assert.equal(short.raw, 'короткий ответ');
   assert.equal(short.sourceTruncated, false);

@@ -1,7 +1,7 @@
 // P03 report projection: developer claims are not independent acceptance.
 // The developer's full answer is preserved after safe redaction; the panel and the
 // Telegram text are two renderings of one field table, so they cannot drift apart.
-import {redact, redactText, sourceDigest, redactAnswer} from "./redact.mjs";
+import {redact, redactText, sourceDigest, redactAnswer, answerView} from "./redact.mjs";
 import {observedAnswerAnalysis} from "./ai-adapter.mjs";
 
 /**
@@ -54,6 +54,7 @@ export function stopReport(input, redactFn){
     summary: clean(r.summary),
     raw: answer.text, rawChars: answer.text === "Не подтверждено" ? 0 : answer.text.length,
     rawSha256: answer.sha256, redactions: answer.redactions, sourceTruncated: answer.truncated,
+    rawBounded: boundedView(answer.text),
     analysis: observedAnswerAnalysis(answer.text, answer.truncated),
     progress, delta: progress !== null && previous !== null && input.samePlan === true ? progress - previous : null,
     issues, tests: current ? {pass: r.pass ?? null, fail: r.fail ?? null, total: r.total ?? null} : null,
@@ -63,6 +64,10 @@ export function stopReport(input, redactFn){
   };
 }
 
+const boundedView = text => {
+  const view = answerView(text);
+  return view.truncated ? view : null;
+};
 const branchStateText = v => v === "OK" ? "заявленная ветка подтверждена провайдером"
   : v === "NOT_EQUAL" ? "заявленная ветка не совпадает с доказанной"
   : v === "NO_CLAIM" ? "OpenHands ветку не заявил; доказанная ветка указана отдельно"
@@ -115,6 +120,7 @@ export function reportLines(report){
   if (report.analysis?.text) lines.push({key:"analysis",label:"Локальный анализ ответа",value:report.analysis.text});
   if (report.answerScope) lines.push({key: "answerScope", label: "Охват ответа", value: report.answerScope});
   if (report.sourceTruncated === true) lines.push({key:"rawLimit",label:"Полнота ответа",value:"Неполный ответ: превышен безопасный предел или источник ограничен"});
+  if (report.rawBounded?.truncated) lines.push({key:"rawBounded",label:"Ответ разработчика (сжатое представление)",value:report.rawBounded.text});
   if (report.rawSha256) lines.push({key:"rawSha256",label:"SHA256 очищенного ответа",value:report.rawSha256});
   lines.push({key: "raw", label: "Ответ разработчика", value: report.raw});
   return lines;
