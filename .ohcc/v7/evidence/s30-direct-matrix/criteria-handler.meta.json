@@ -1,0 +1,11 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T17:35:57.140Z",
+ "finishedAt": "2026-12-31T17:35:57.373Z",
+ "head": "ac8ef6cbbab091d730955f623358901a70a55c30",
+ "tree": "9eeecd200133030a3d9976a624a661363718d8a0",
+ "log": "criteria-handler.log",
+ "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
+}

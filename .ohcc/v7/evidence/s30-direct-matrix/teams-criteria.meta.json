@@ -1,0 +1,11 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T17:36:10.316Z",
+ "finishedAt": "2026-12-31T17:36:10.352Z",
+ "head": "ac8ef6cbbab091d730955f623358901a70a55c30",
+ "tree": "9eeecd200133030a3d9976a624a661363718d8a0",
+ "log": "teams-criteria.log",
+ "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T17:35:52.714Z",
+ "finishedAt": "2026-12-31T17:35:52.829Z",
+ "head": "ac8ef6cbbab091d730955f623358901a70a55c30",
+ "tree": "9eeecd200133030a3d9976a624a661363718d8a0",
+ "log": "builds-criteria.log",
+ "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
+}

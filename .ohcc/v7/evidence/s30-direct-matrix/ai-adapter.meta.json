@@ -1,0 +1,11 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T17:35:52.679Z",
+ "finishedAt": "2026-12-31T17:35:52.713Z",
+ "head": "ac8ef6cbbab091d730955f623358901a70a55c30",
+ "tree": "9eeecd200133030a3d9976a624a661363718d8a0",
+ "log": "ai-adapter.log",
+ "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
+}

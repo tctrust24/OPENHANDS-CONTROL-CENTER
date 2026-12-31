@@ -1,79 +1,104 @@
 #!/usr/bin/env node
-// Runs every suite recorded in developer-verification.json and maps each
-// VERIFIED_LOCALLY criterion to the exact PASS line that names it.
-import { execFileSync } from 'node:child_process';
+// Maps each VERIFIED_LOCALLY criterion to a PASS line that a suite really printed.
+// Fail-closed: a line counts only when the suite exited 0, the log bytes match the
+// recorded SHA256, the tested tree matches the current tree and the command matches.
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-const root = process.cwd();
-const table = JSON.parse(readFileSync(join(root, '.ohcc/v7/evidence/developer-verification.json'), 'utf8'));
+const root = process.env.OHCC_MATRIX_ROOT || process.cwd();
+const tablePath = process.env.OHCC_MATRIX_TABLE || join(root, '.ohcc/v7/evidence/developer-verification.json');
+const outDir = process.argv[2] && !process.argv[2].startsWith('--')
+  ? process.argv[2]
+  : join(root, '.ohcc/v7/evidence/s30-direct-matrix');
+const fromLogs = process.argv.includes('--from-logs');
+
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const suiteName = (cmd) => basename(cmd.split(' ').pop()).replace(/\.test\.mjs$/, '');
+
+const table = JSON.parse(readFileSync(tablePath, 'utf8'));
 const verified = table.criteria.filter((c) => c.verdict === 'VERIFIED_LOCALLY');
 const suites = [...new Set(verified.flatMap((c) => c.commands || []))].sort();
-
-const outDir = process.argv[2] || join(root, '.ohcc/v7/evidence/s29-direct-matrix');
-const fromLogs = process.argv[3] === '--from-logs';
+const head = git('rev-parse', 'HEAD');
+const tree = git('rev-parse', 'HEAD^{tree}');
 mkdirSync(outDir, { recursive: true });
 
-const logs = new Map();
+const runs = new Map();
+const invalid = [];
 for (const cmd of suites) {
-  const name = basename(cmd.split(' ').pop()).replace(/\.test\.mjs$/, '');
-  const file = join(outDir, `${name}.log`);
+  const name = suiteName(cmd);
+  const logFile = join(outDir, `${name}.log`);
+  const metaFile = join(outDir, `${name}.meta.json`);
   let body;
-  let rc = 0;
+  let meta;
   if (fromLogs) {
-    body = readFileSync(file, 'utf8');
-  } else {
-    try {
-      body = execFileSync('bash', ['-c', cmd], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 600000 });
-    } catch (err) {
-      body = `${err.stdout || ''}${err.stderr || ''}`;
-      rc = err.status ?? 1;
+    if (!existsSync(logFile) || !existsSync(metaFile)) {
+      invalid.push({ suite: name, reason: 'missing log or meta' });
+      continue;
     }
-    writeFileSync(file, body);
+    body = readFileSync(logFile, 'utf8');
+    meta = JSON.parse(readFileSync(metaFile, 'utf8'));
+  } else {
+    const started = new Date().toISOString();
+    const proc = spawnSync('bash', ['-c', cmd], { cwd: root, encoding: 'utf8', timeout: 600000 });
+    body = `${proc.stdout || ''}${proc.stderr || ''}`;
+    meta = {
+      schema: 'ohcc.suite-run.v1',
+      command: cmd,
+      rc: proc.status === null ? 124 : proc.status,
+      startedAt: started,
+      finishedAt: new Date().toISOString(),
+      head,
+      tree,
+      log: `${name}.log`,
+      logSha256: sha256(body),
+    };
+    writeFileSync(logFile, body);
+    writeFileSync(metaFile, `${JSON.stringify(meta, null, 1)}\n`);
   }
-  logs.set(name, { body, rc, file });
+  const problems = [];
+  if (meta.command !== cmd) problems.push(`command mismatch: ${meta.command}`);
+  if (meta.rc !== 0) problems.push(`suite exited ${meta.rc}`);
+  if (meta.logSha256 !== sha256(body)) problems.push('log sha256 mismatch');
+  if (meta.tree !== tree) problems.push(`tested tree ${meta.tree} is not ${tree}`);
+  if (problems.length) invalid.push({ suite: name, reason: problems.join('; ') });
+  runs.set(name, { body, meta, valid: problems.length === 0, log: logFile, metaFile });
 }
 
 const rows = [];
 for (const c of verified) {
   const hits = [];
+  const rejected = [];
   for (const cmd of c.commands || []) {
-    const name = basename(cmd.split(' ').pop()).replace(/\.test\.mjs$/, '');
-    const log = logs.get(name);
-    if (!log) continue;
-    for (const line of log.body.split('\n')) {
-      if (new RegExp(`^PASS\\s+${c.id}(?!\\d)`).test(line)) {
-        hits.push({
-          suite: name,
-          line: line.trim(),
-          log: log.file,
-          logSha256: createHash('sha256').update(log.body).digest('hex'),
-          rc: log.rc,
-        });
-      }
+    const run = runs.get(suiteName(cmd));
+    if (!run) { rejected.push({ suite: suiteName(cmd), reason: 'suite did not run' }); continue; }
+    const lines = run.body.split('\n').filter((l) => new RegExp(`^PASS\\s+${c.id}(?!\\d)`).test(l));
+    if (!lines.length) continue;
+    if (!run.valid) { rejected.push({ suite: suiteName(cmd), reason: 'unproven run: PASS line ignored' }); continue; }
+    for (const line of lines) {
+      hits.push({ suite: suiteName(cmd), line: line.trim(), rc: run.meta.rc, log: run.log, logSha256: run.meta.logSha256, tree: run.meta.tree });
     }
   }
-  rows.push({ id: c.id, requirement: c.requirement, direct: hits.length, hits });
+  rows.push({ id: c.id, requirement: c.requirement, direct: hits.length, hits, rejected });
 }
 
 const missing = rows.filter((r) => r.direct === 0).map((r) => r.id);
 const summary = {
-  schema: 'ohcc.direct-matrix.v1',
+  schema: 'ohcc.direct-matrix.v2',
   generatedAt: new Date().toISOString(),
-  head: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  suites: suites.length,
-  criteria: rows.length,
+  mode: fromLogs ? 'from-logs' : 'execute',
+  head, tree, suites: suites.length, criteria: rows.length,
   withDirectPass: rows.filter((r) => r.direct > 0).length,
-  missing,
-  rows,
+  invalid, missing, rows,
 };
-writeFileSync(join(outDir, 'S29-DIRECT-MATRIX.json'), JSON.stringify(summary, null, 1));
-const tsv = ['id\trequirement\tdirect\tsuite\tline\trc'];
+writeFileSync(join(outDir, 'S30-DIRECT-MATRIX.json'), `${JSON.stringify(summary, null, 1)}\n`);
+const tsv = ['id\trequirement\tdirect\tsuite\trc\ttree\tlogSha256\tline'];
 for (const r of rows) {
-  if (!r.hits.length) tsv.push(`${r.id}\t${r.requirement}\t0\t\t\t`);
-  for (const h of r.hits) tsv.push(`${r.id}\t${r.requirement}\t${r.direct}\t${h.suite}\t${h.line}\t${h.rc}`);
+  if (!r.hits.length) tsv.push(`${r.id}\t${r.requirement}\t0\t\t\t\t\t`);
+  for (const h of r.hits) tsv.push(`${r.id}\t${r.requirement}\t${r.direct}\t${h.suite}\t${h.rc}\t${h.tree}\t${h.logSha256}\t${h.line}`);
 }
-writeFileSync(join(outDir, 'S29-DIRECT-MATRIX.tsv'), `${tsv.join('\n')}\n`);
-console.log(JSON.stringify({ criteria: rows.length, withDirectPass: summary.withDirectPass, missing, out: outDir }));
-process.exit(missing.length === 0 ? 0 : 1);
+writeFileSync(join(outDir, 'S30-DIRECT-MATRIX.tsv'), `${tsv.join('\n')}\n`);
+console.log(JSON.stringify({ criteria: rows.length, withDirectPass: summary.withDirectPass, invalid: invalid.length, missing, out: outDir }));
+process.exit(missing.length === 0 && invalid.length === 0 ? 0 : 1);
