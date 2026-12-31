@@ -203,6 +203,7 @@ await check('E07', 'the full source answer is preserved while credentials are re
   const r = stopReport({project, report: {...baseReport, lastDeveloperMessage: {text: long}}});
   assert.ok(r.raw.length > 5000, 'the answer is not shortened to a snippet');
   assert.ok(r.raw.length <= 200000 + 300, 'the safety cap still applies');
+  assert.equal(r.sourceTruncated, true, 'the truncation is declared, not silent');
   assert.equal(r.sourceTruncated, true);
   assert.doesNotMatch(r.raw, /ghp_[A-Za-z0-9]{20,}/);
   assert.ok(Array.isArray(r.redactions) && r.redactions.length > 0);

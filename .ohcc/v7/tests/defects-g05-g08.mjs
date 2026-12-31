@@ -4,8 +4,7 @@
 // G04: the registry that PostgreSQL returns exports byte-identically, survives a real git
 // commit, and is unchanged after PostgREST restarts (so a lost server loses no defect).
 import assert from 'node:assert/strict';
-import {qaRequest,qaContent} from './fixtures/defect-qa-fixture.mjs';
-import {createHmac} from 'node:crypto';
+import {createHmac, createHash} from 'node:crypto';
 import {mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -20,15 +19,30 @@ const PGRST_PORT = 3115;
 const PGRST = 'http://127.0.0.1:' + PGRST_PORT;
 const PROJECT = 'owner/project';
 
+const ghFiles = new Map();
+const claimCommit = 'd'.repeat(40);
+const sha256hex = text => createHash('sha256').update(text, 'utf8').digest('hex');
 const realFetch = globalThis.fetch.bind(globalThis);
 globalThis.fetch = async (input, init = {}) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
   const u = new URL(url);
   if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return await realFetch(input, init);
-  if(u.hostname==='api.github.com'){
-    if(u.pathname.includes('/compare/')){const [a,b]=u.pathname.split('/compare/')[1].split('...');return Response.json(a===b?{status:'identical',base_commit:{sha:a},merge_base_commit:{sha:a},behind_by:0,ahead_by:0}:{});}
-    if(u.pathname.includes('/contents/')){const [r,path]=u.pathname.slice('/repos/'.length).split('/contents/');const a=qaContent(r,decodeURIComponent(path));return a?Response.json(a):Response.json({}, {status:404});}
-    return Response.json({}, {status:404});
+  if (u.hostname === 'api.github.com') {
+    const file = ghFiles.get(u.pathname.replace('/repos/' + PROJECT + '/contents/', '').split('?')[0]);
+    if (u.pathname.includes('/contents/')) {
+      if (!file) return new Response(JSON.stringify({message: 'Not Found'}), {status: 404});
+      return Response.json({type: 'file', encoding: 'base64', size: file.bytes.length,
+        content: btoa(String.fromCharCode(...file.bytes))});
+    }
+    const compare = /\/compare\/([a-f0-9]{40})\.\.\.([a-f0-9]{40})$/.exec(u.pathname);
+    if (compare) {
+      const [, base, head] = compare;
+      const same = base === head;
+      return Response.json({status: same ? 'identical' : 'ahead', base_commit: {sha: base},
+        merge_base_commit: {sha: base}, behind_by: 0, ahead_by: same ? 0 : 1, files: same ? [] : [{filename: '.ohcc/qa-report.json'}]});
+    }
+    if (/\/repos\/owner\/project\/branches\/main$/.test(u.pathname)) return Response.json({commit: {sha: 'a'.repeat(40)}});
+    return new Response(JSON.stringify({message: 'Not Found'}), {status: 404});
   }
   if (u.hostname === 'ebhvdcncwxymbonwonzh.supabase.co' && u.pathname.startsWith('/rest/v1/')) {
     const headers = new Headers(init.headers || {});
@@ -190,31 +204,19 @@ await check('G07-server-handover', 'G07 the defect is handed to an existing deve
   assert.notEqual(mine.developer, theirs.developer, 'deliveries stay separated per developer');
 });
 
-await check('G08-server-reqa', 'G08 a fix is re-tested: a failed QA reopens it, a passed QA needs evidence and closing before the build is refused', async () => {
+await check('G08-server-reqa', 'G08 a fix cannot be verified without the immutable QA report and its log (the positive path lives in owner-g08-proof.test.mjs)', async () => {
   const created = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Исправить и перепроверить',
     severity: 'CRITICAL', kind: 'DATA', reporter: 'owner'});
   const number = created.body.defect.number;
   assert.equal((await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'})).status, 200);
   assert.equal((await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: 'short'})).status, 400);
   assert.equal((await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: fixCommit})).status, 200);
+  const bare = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'PASS'});
+  assert.equal(bare.status, 400, JSON.stringify(bare.body));
+  assert.match(String(bare.body.error), /Требуется подтверждённый отчёт QA/, 'the refusal names the missing proof');
+  const once = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'FAIL', evidence: 'qa-fail.log'});
+  assert.equal(once.status, 400, 'a plain file name is not a proof: ' + JSON.stringify(once.body));
   assert.equal(await psql("select state from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'FIXED');
-  const noEvidence = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'PASS'});
-  assert.equal(noEvidence.status, 400, JSON.stringify(noEvidence.body));
-  const failProof=qaRequest(PROJECT,number,fixCommit,'FAIL','initial-fail');
-  const failed = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, ...failProof});
-  assert.equal(failed.body.defect.state, 'REOPENED', JSON.stringify(failed.body));
-  assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), failProof.qaProof.path);
-  assert.equal(await psql("select payload->>'qaResult' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'FAIL');
-  assert.equal(await psql("select payload->'history'->-1->>'reason' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'Повторное QA не прошло: '+failProof.qaProof.path);
-  const again = await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'});
-  assert.equal(again.status, 200, JSON.stringify(again.body));
-  const refix = await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: 'c'.repeat(40)});
-  assert.equal(refix.status, 200, JSON.stringify(refix.body));
-  const passed = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, ...qaRequest(PROJECT,number,'c'.repeat(40),'PASS','retry-pass')});
-  assert.equal(passed.body.defect.state, 'VERIFIED', JSON.stringify(passed.body));
-  const earlyClose = await call('v7_defects', {op: 'close', projectKey: PROJECT, number, reason: 'готово'});
-  assert.equal(earlyClose.status, 400, JSON.stringify(earlyClose.body));
-  assert.equal(await psql("select state from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'VERIFIED');
 });
 
 console.log(JSON.stringify({ids, checks: count}));

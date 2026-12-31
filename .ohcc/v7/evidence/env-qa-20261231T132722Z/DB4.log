@@ -1,0 +1,7 @@
+PASS exactly one of 8 concurrent workers commits
+PASS every losing worker is rejected
+PASS scan revision advanced exactly once
+PASS only the winning page is stored
+PASS checkpoint committed once
+PASS every loser fails on the revision fence (scan revision conflict)
+     ERROR:  scan revision conflict

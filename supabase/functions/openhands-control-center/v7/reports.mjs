@@ -16,6 +16,15 @@ export function branchIdentity({claimed = null, proven = []} = {}) {
   return list.includes(cl) ? {claimed: cl, proven: list, state: "OK"} : {claimed: cl, proven: list, state: "NOT_EQUAL"};
 }
 
+// The stored copy and the API response keep the explicit 200k safety cap with a visible marker;
+// delivery and the answer artifact keep the sanitized answer untouched.
+const REPORT_RAW_CAP = 200000;
+export function boundReport(report) {
+  const text = typeof report?.raw === "string" ? report.raw : "";
+  if (text.length <= REPORT_RAW_CAP) return report;
+  return {...report, raw: text.slice(0, REPORT_RAW_CAP) + ` …[обрезано: лимит ${REPORT_RAW_CAP} симв.]`, sourceTruncated: true};
+}
+
 export function stopReport(input, redactFn){
   const p = input.project ?? {}, r = input.report ?? {};
   const preserve = value => {
@@ -129,10 +138,27 @@ export function renderStopReport(report){
 }
 
 // One document for long reports, avoiding hundreds of Telegram messages and partial delivery.
-/** @returns {{kind:"document", name:string, text:string}|{kind:"message", text:string}} */
+/** @returns {{kind:"document", name:string, text:string}|{kind:"message", text:string}|{kind:"parts", parts:string[], text:string}} */
 export function stopReportDelivery(report) {
   const text = renderStopReport(report);
-  return text.length > 3700
-    ? {kind:"document", name:"ohcc-report.txt", text}
-    : {kind:"message", text};
+  if (text.length <= 3700) return {kind:"message", text};
+  // The owner copies the report in order: numbered parts keep the tail, while a reply too long
+  // for Telegram's whole-message limit is still delivered as one document.
+  const parts = splitReport(text, 3700);
+  return parts.length <= 50
+    ? {kind:"parts", parts, text}
+    : {kind:"document", name:"ohcc-report.txt", text};
+}
+
+function splitReport(text, size) {
+  const rows = text.split("\n");
+  const parts = [];
+  let current = "";
+  for (const row of rows) {
+    if (current && (current + "\n" + row).length > size) { parts.push(current); current = row; }
+    else current = current ? current + "\n" + row : row;
+  }
+  if (current) parts.push(current);
+  const total = parts.length;
+  return parts.map((part, index) => `Отчёт ${index + 1}/${total}\n${part}`);
 }

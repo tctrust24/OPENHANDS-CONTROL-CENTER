@@ -5,7 +5,8 @@ import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
-import { renderStopReport, panelProjection, stopReportDelivery } from "./v7/reports.mjs";
+import { renderStopReport, panelProjection, boundReport } from "./v7/reports.mjs";
+import { stopReportDelivery } from "./v7/reports.mjs";
 import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } from "./v7/answer-artifact.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
@@ -1420,10 +1421,18 @@ function v7StopIO(){
    const result=boundStopReport({project:p,reason,report:{...(current??{}),lastDeveloperMessage:last?(last.reportAnswer??{text:last.text}):null},plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(p.repository,current?.testedCommit)});
    return {...result,observedAt:n.detected_at,retrievedAt:new Date().toISOString(),reportScope:current?"Снимок GitHub после остановки; HEAD на момент остановки не установлен":"Только история остановки; версия и QA не подтверждены",eventCount:observedCount,answerScope:"Последний доступный ответ до остановки; принадлежность конкретному поручению не подтверждена"};
   },
-  async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report},"resolution=ignore-duplicates,return=representation");},
+  async ensureReport(key:any,report:any){await db("ohcc_v7_stop_reports",{on_conflict:"task_id,stop_event_id"},"POST",{task_id:key.taskId,stop_event_id:key.stopId,report:boundReport(report)},"resolution=ignore-duplicates,return=representation");},
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
   async send(report:any){
    const delivery=stopReportDelivery(report);
+   if(delivery.kind==="parts"){
+    let index=0;
+    for(const part of delivery.parts){
+     const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:part});
+     if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку части "+(++index));
+    }
+    return {ok:true};
+   }
    if(delivery.kind==="document"){
     const sent=await sendDocument(OWNER_ID,delivery.name,new TextEncoder().encode(delivery.text),"Отчёт разработчика — "+(report.sourceTruncated===true?"неполный исходный ответ":"полный очищенный текст"));
     if(!Number.isSafeInteger(sent?.message_id)||!sent?.document?.file_id)throw Error("Telegram не подтвердил доставку документа");
@@ -1905,7 +1914,7 @@ Deno.serve(async (req: Request) => {
       const data=await structuredReport(String(body.id||""));
       const evidence=await v7BindingEvidence(data.project,data.report);
       const report=boundStopReport({project:data.project,report:data.report,plan:evidence.plan??undefined,build:evidence.build??undefined,branchProven:await v7ProvenBranches(data.project?.repository,(data.report as any)?.testedCommit)});
-      return json({ok:true,report,panel:panelProjection(report),text:renderStopReport(report)});
+      return json({ok:true,report:boundReport(report),panel:panelProjection(boundReport(report)),text:renderStopReport(boundReport(report))});
     }
     if(body.action==="structured_report")return json(await structuredReport(String(body.id||"")));
     if(body.action==="project_followup")return json(await projectFollowup(String(body.id||"")));

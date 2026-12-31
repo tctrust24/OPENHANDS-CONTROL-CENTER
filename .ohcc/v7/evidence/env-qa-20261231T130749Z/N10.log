@@ -1,0 +1,33 @@
+PASS B01 catalog separates active, paused and archived sessions per project
+PASS B02 conflicting repository identity and missing branch are not accepted
+PASS B03 a report without plan hash, build and QA evidence is never bound
+PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects
+PASS D01 the report carries the developer answer itself, not only a status
+PASS D02 the last session result and its summary are shown
+PASS D03 the stop reason is carried and the next action follows the state
+PASS D04 errors and blockers survive into the report and a build failure degrades honestly
+PASS D05 every session page is read and persisted before the next cursor is used
+PASS D06 recovery resumes from the durable checkpoint instead of restarting
+PASS D07 delivery state is separate from execution state
+PASS D08 stage, plan hash and tested commit are kept and the version is not substituted
+PASS E02 every report label and next action is Russian
+PASS E03 test results are shown, and unverified results are not invented
+PASS E05 readiness change is reported as a delta on the same plan only
+PASS E06 the next action is derived from the actual state
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the safety cap still applies
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-logic.test.mjs:205:10
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-logic.test.mjs:15:47)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-logic.test.mjs:201:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

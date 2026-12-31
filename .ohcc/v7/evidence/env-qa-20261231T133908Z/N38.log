@@ -1,0 +1,9 @@
+Listening on http://127.0.0.1:8000/
+PASS H03-preview-positive H03 a verified project gives a launch preview with one confirm token
+ANSWER Команда: Принято сервером
+ID: 00b50de4-3bb2-4666-ae7b-673b346e2b40
+Запрос зарегистрирован. Выполняется сверка с OpenHands; повтор не требуется.
+LEDGER 00b50de4-3bb2-4666-ae7b-673b346e2b40|continue|ACCEPTED
+PASS H03-confirm-journal H03 confirming writes the operation to the local ledger and states the exact reason
+PASS H03-stale-negative H03 the same confirm token cannot be replayed
+{"ids":["H03-preview-positive","H03-confirm-journal","H03-stale-negative"],"checks":3}

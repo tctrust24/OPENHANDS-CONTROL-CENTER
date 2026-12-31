@@ -1,0 +1,14 @@
+[0m[32mCheck[0m supabase/functions/openhands-control-center/index.ts
+[0m[1mTS2367 [0m[ERROR]: This comparison appears to be unintentional because the types '"message" | "document"' and '"parts"' have no overlap.
+   if(delivery.kind==="parts"){
+[0m[31m      ~~~~~~~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/index.ts[0m:[0m[33m1428[0m:[0m[33m7[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'parts' does not exist on type 'never'.
+    for(const part of delivery.parts){
+[0m[31m                               ~~~~~[0m
+    at [0m[36mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/index.ts[0m:[0m[33m1430[0m:[0m[33m32[0m
+
+Found 2 errors.
+
+[0m[1m[31merror[0m: Type checking failed.

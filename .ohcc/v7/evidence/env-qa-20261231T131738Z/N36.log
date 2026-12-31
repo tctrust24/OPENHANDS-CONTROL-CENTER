@@ -1,0 +1,10 @@
+Listening on http://127.0.0.1:8000/
+PASS G05-server-attachment G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list
+PASS G05-server-bad-hash G05 a screenshot whose hash is not a sha256 is refused and writes nothing
+PASS G07-server-handover G07 the defect is handed to an existing developer, and a handover without a developer is refused
+[0m[1m[31merror[0m: Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'state')
+  assert.equal(failed.body.defect.state, 'REOPENED', JSON.stringify(failed.body));
+[0m[31m                                  ^[0m
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/defects-g05-g08.mjs[0m:[0m[33m205[0m:[0m[33m35[0m
+    at async [0m[1m[3mcheck[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/defects-g05-g08.mjs[0m:[0m[33m136[0m:[0m[33m38[0m)
+    at async [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/defects-g05-g08.mjs[0m:[0m[33m193[0m:[0m[33m1[0m

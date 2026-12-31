@@ -1,0 +1,8 @@
+file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/panel-parity.test.mjs:35
+if (failed.length) throw Error(JSON.stringify({failed, missing}));
+                         ^
+
+Error: {"failed":[["every reported value reaches the panel",false]],"missing":["rawFull"]}
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/panel-parity.test.mjs:35:26
+
+Node.js v24.22.3
