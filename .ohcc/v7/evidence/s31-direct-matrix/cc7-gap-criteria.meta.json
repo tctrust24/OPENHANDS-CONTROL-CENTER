@@ -1,0 +1,12 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T18:14:42.469Z",
+ "finishedAt": "2026-12-31T18:14:42.944Z",
+ "head": "7131556225d5e69331aecf8e819d5a0b132cdeee",
+ "tree": "5fbc1feb5b2f187cdffbd95299d36deba5a48899",
+ "codeTree": "7fbe2406e15ca1d542ec580624bfb5c0d92e047e",
+ "log": "cc7-gap-criteria.log",
+ "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98"
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T18:14:52.341Z",
+ "finishedAt": "2026-12-31T18:14:52.383Z",
+ "head": "7131556225d5e69331aecf8e819d5a0b132cdeee",
+ "tree": "5fbc1feb5b2f187cdffbd95299d36deba5a48899",
+ "codeTree": "7fbe2406e15ca1d542ec580624bfb5c0d92e047e",
+ "log": "diagnostics-criteria.log",
+ "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+}

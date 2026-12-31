@@ -1,0 +1,12 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T18:14:50.032Z",
+ "finishedAt": "2026-12-31T18:14:50.289Z",
+ "head": "7131556225d5e69331aecf8e819d5a0b132cdeee",
+ "tree": "5fbc1feb5b2f187cdffbd95299d36deba5a48899",
+ "codeTree": "7fbe2406e15ca1d542ec580624bfb5c0d92e047e",
+ "log": "defects-criteria.log",
+ "logSha256": "b89ae97c918f11bc697ef126cea801181f5b92ea4cec166fc051e444fda938b4"
+}
