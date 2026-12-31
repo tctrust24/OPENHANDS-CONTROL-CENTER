@@ -1,14 +1,14 @@
 {
   "channel": "TEST",
   "version": "7.0.0",
-  "testedCommit": "f89902dfa8f8a184bae48039de34cca467522d67",
+  "testedCommit": "a11fe2b213928e08a4e05d05ed95da36c7809f87",
   "builtAt": null,
   "ancestry": "SAME_COMMIT",
-  "sourceSha256": "2231c1b09ed8715c8ed97a584930fe3e88fae49714464ff508f7e970a1d84e18",
+  "sourceSha256": "5940662ebbbe330fac17cf4ebafe96b346029b3112099c85d5dd83a4d0687a89",
   "file": "ohcc-test.zip",
-  "size": 207169,
-  "sha256": "4e85b4e168b40efa569c903679802dc41d7ecd4f990caf65a573a221fd281b9b",
-  "crc32": 1261618258,
+  "size": 207577,
+  "sha256": "b5c8f0f7d32e7f1439107ef5e185222901348957acc6f0f636adc543e446754e",
+  "crc32": 1603079779,
   "files": 47,
   "fileHashes": {
     ".ohcc/v7/CONTROL.md": "8f3da65dbfacf6609df9396f97d2900277bfac402646f3ebe476a960d3f85b73",
@@ -17,9 +17,9 @@
     ".ohcc/v7/acceptance.json": "c7e99127ad5da3abaf32199c90cf80388babc8dd45a579dfd1fa5fe82ba72e5f",
     ".ohcc/v7/env/bootstrap.sh": "3d3acf01a97e30a0330e4bfd89ad69f01468d6eb0478fb1550544b4e1123c05c",
     ".ohcc/v7/env/environment-lock.json": "6bd9f79ce266a8e87103fce486d2a5597f98c6b2a092ebd3f3df638c1cb19f5c",
-    ".ohcc/v7/env/qa-runner.sh": "165ebe4401a77aa3e0a21fbe54f790d01dc9b7a27e39a72d6e009cbba42c9511",
-    ".ohcc/v7/evidence/developer-verification.json": "65bb8ebe816370bae5fb4672b80ae82dd2fe2889d1a1e4862db36bc2b87fd399",
-    ".ohcc/v7/evidence/developer-verification.md": "03f6c44481f98616f41c9cae27ac6f5e4cd191f10e78b8b13c86bce248e6e046",
+    ".ohcc/v7/env/qa-runner.sh": "0d0baf961cf82461c235831a043bd968becfb033bf76d49433924e8a4247e173",
+    ".ohcc/v7/evidence/developer-verification.json": "47b1e54765104f823c20fd9c97cdfab2919221a720bb5eb0f28bd1be5609fb56",
+    ".ohcc/v7/evidence/developer-verification.md": "20c79dd8624c5da0baabc68d601c5f106652dc06e16e17a480ee296dde08ab21",
     "index.html": "cc98fac9f93ba391193307bbfcd5984493de80a2817f921c40210c67670bfcb3",
     "supabase/functions/openhands-control-center/index.ts": "9d0e3b414c1fc9791a073a45f438f5689975c2fc9a851a856273a2ba116a9700",
     "supabase/functions/openhands-control-center/v7/ai-adapter.mjs": "f02265a1f980d3505f1001a09784861493beea1cb5c56cb3376c0b82055e90ed",
@@ -57,10 +57,10 @@
     "supabase/ohcc-v7-builds.sql": "9f6a241246cf64aba4b7d802ba033ed26dbebf597b0ee5edf7973475935c34c7",
     "supabase/ohcc-v7-defects.sql": "fb3c3882a29ba272a84d95b36a265a1227911cf9b7889f4bc862e15928bad867",
     "supabase/ohcc_owner_approval_registry_33.sql": "d804fe1572df012ec890350ceedabf7ca9bcb87abade003a3816fae4e583af0a",
-    "QA-REPORT.md": "a396237c1cb3fcc0a131bde95f0c608652ab2ad577ee090d161362f4bcc36c74"
+    "QA-REPORT.md": "7b61c13bd44a0ea8250d2120b2ff3f4716257eea78fb11edbffa05de974f8181"
   },
   "qaReport": "QA-REPORT.md",
   "download": "/builds/ohcc-test.zip",
-  "criteriaCommit": "f89902dfa8f8a184bae48039de34cca467522d67",
+  "criteriaCommit": "a11fe2b213928e08a4e05d05ed95da36c7809f87",
   "payloadCompared": 44
 }
