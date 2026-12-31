@@ -3,9 +3,9 @@
 Полное соответствие критерий→команда лежит в `OPEN-97.json`; этот файл только
 показывает шаги, где идентификатор критерия назван в описании.
 
-Матрица: `.ohcc/v7/evidence/env-qa-20261231T140703Z.json` (commit 298cc9c519144d3f847d8850e366b2cda1843f0d, шагов 67, assertions 925)
+Матрица: `.ohcc/v7/evidence/env-qa-20261231T143345Z.json` (commit 1318d688bf43e0fb83692429bbaa7d13dd3d40dc, шагов 68, assertions 931)
 
-Итог: NO_SERVER_STEP=72, OWNER_PASS=25, SERVER_STEP=12
+Итог: NO_SERVER_STEP=69, OWNER_PASS=25, SERVER_STEP=15
 
 - **A02** — нет серверного шага (acceptance OPEN)
 - **A03** — нет серверного шага (acceptance OPEN)
@@ -43,8 +43,6 @@
 - **F04** — нет серверного шага (acceptance OPEN)
 - **F06** — нет серверного шага (acceptance OPEN)
 - **H04** — нет серверного шага (acceptance OPEN)
-- **H06** — нет серверного шага (acceptance OPEN)
-- **I01** — нет серверного шага (acceptance OPEN)
 - **I02** — нет серверного шага (acceptance OPEN)
 - **I03** — нет серверного шага (acceptance OPEN)
 - **I04** — нет серверного шага (acceptance OPEN)
@@ -52,7 +50,6 @@
 - **I06** — нет серверного шага (acceptance OPEN)
 - **I07** — нет серверного шага (acceptance OPEN)
 - **I08** — нет серверного шага (acceptance OPEN)
-- **I09** — нет серверного шага (acceptance OPEN)
 - **J01** — нет серверного шага (acceptance OPEN)
 - **J02** — нет серверного шага (acceptance OPEN)
 - **J03** — нет серверного шага (acceptance OPEN)

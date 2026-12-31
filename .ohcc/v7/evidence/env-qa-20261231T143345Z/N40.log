@@ -1,0 +1,14 @@
+PASS bound report and log
+PASS missing proof
+PASS unapproved
+PASS unrelated evidence commit
+PASS wrong report digest
+PASS wrong defect
+PASS wrong source
+PASS contradictory status
+PASS duplicate run
+PASS missing report
+PASS modified journal
+PASS path traversal
+PASS bound failed QA
+{"criterion":"G08","checks":13}

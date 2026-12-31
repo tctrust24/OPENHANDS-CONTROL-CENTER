@@ -1,13 +1,13 @@
 {
   "schema": "ohcc.cc7.coverage.v1",
-  "matrix": ".ohcc/v7/evidence/env-qa-20261231T140703Z.json",
-  "commit": "298cc9c519144d3f847d8850e366b2cda1843f0d",
-  "steps": 67,
-  "assertions": 925,
+  "matrix": ".ohcc/v7/evidence/env-qa-20261231T143345Z.json",
+  "commit": "1318d688bf43e0fb83692429bbaa7d13dd3d40dc",
+  "steps": 68,
+  "assertions": 931,
   "summary": {
     "OWNER_PASS": 25,
-    "NO_SERVER_STEP": 72,
-    "SERVER_STEP": 12
+    "NO_SERVER_STEP": 69,
+    "SERVER_STEP": 15
   },
   "criteria": [
     {
@@ -575,8 +575,14 @@
     {
       "id": "H06",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N41",
+          "state": "PASS",
+          "assertions": 0
+        }
+      ],
       "assertions": 0
     },
     {
@@ -608,8 +614,14 @@
     {
       "id": "I01",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N41",
+          "state": "PASS",
+          "assertions": 0
+        }
+      ],
       "assertions": 0
     },
     {
@@ -664,8 +676,14 @@
     {
       "id": "I09",
       "acceptance": "OPEN",
-      "bucket": "NO_SERVER_STEP",
-      "steps": [],
+      "bucket": "SERVER_STEP",
+      "steps": [
+        {
+          "step": "N41",
+          "state": "PASS",
+          "assertions": 0
+        }
+      ],
       "assertions": 0
     },
     {
