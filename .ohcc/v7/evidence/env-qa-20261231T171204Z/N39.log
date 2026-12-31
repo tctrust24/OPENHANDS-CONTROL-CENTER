@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS G05-real-bytes G05 the server recomputes the SHA256 of the received screenshot and keeps the bytes
+PASS G05-real-bytes-hash G05 a screenshot whose bytes do not match the declared SHA256 is refused and writes nothing
+PASS G05-real-bytes-size G05 a declared size that the received bytes cannot meet is refused
+PASS G05-metadata-only G05 a digest-only attachment is stored as metadata and says plainly that no bytes were kept
+{"ids":["G05-real-bytes","G05-real-bytes-hash","G05-real-bytes-size","G05-metadata-only"],"checks":4}
