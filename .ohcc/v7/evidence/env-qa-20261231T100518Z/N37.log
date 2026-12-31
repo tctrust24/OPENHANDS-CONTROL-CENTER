@@ -1,0 +1,7 @@
+Listening on http://127.0.0.1:8000/
+PASS H01-menu H01 the start command answers with a button menu, no command needed to move on
+PASS H02-projects H02 the projects button either lists real projects or refuses explicitly, never silently
+PASS H02-catalog H02 with the provider answering, the projects button lists its projects as buttons
+PASS H07-draft H07 a plain text message is answered without a command and does not start anything
+PASS H08-report-file H08 the report file button answers explicitly instead of sending an empty document
+{"ids":["H01-menu","H02-projects","H02-catalog","H07-draft","H08-report-file"],"checks":5,"telegramCalls":8,"blockedHosts":1}
