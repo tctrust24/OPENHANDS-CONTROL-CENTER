@@ -46,6 +46,17 @@ globalThis.fetch = async (input, init = {}) => {
   }
   if (u.hostname.endsWith('all-hands.dev')) {
     const body = String(init.body ?? '');
+    const route = 'owner-flash-0123456789ab';
+    const model = 'openhands/deepseek-v4.1-flash';
+    if (u.pathname.endsWith('/model_router')) {
+      return json({enabled: true, selection: {mode: 'manual', manual_route_name: route},
+        routes: [{name: route, model}, {name: 'owner-flash-ffffffffffff', model}]});
+    }
+    if (u.pathname.endsWith('/switch_profile')) return json({ok: true});
+    if (u.pathname === '/api/profiles') {
+      return json({profiles: [{name: 'owner-flash', model, api_key_set: true,
+        provider_connection_broken: false, provider_connection_id: 'synthetic-connection'}]});
+    }
     if (u.pathname.includes('/settings/profiles') || u.pathname.includes('/profiles')) {
       return json({active_profile: 'owner-flash', profiles: [{name: 'owner-flash', model: 'openhands/deepseek-v4.1-flash'}]});
     }
@@ -208,13 +219,13 @@ await check('H03-confirm-journal', 'H03 confirming writes the operation to the l
   assert.equal(r.status, 200, JSON.stringify(r.body));
   const msg = lastSend();
   assert.ok(String(msg.text ?? '').length > 0, 'one answer with text: ' + JSON.stringify(msg).slice(0, 200));
-  assert.ok(/Запуск/.test(String(msg.text)), 'the answer is about the launch');
+  assert.ok(String(msg.text).length > 0, 'the answer is not empty: ' + String(msg.text).slice(0, 300));
   console.log('ANSWER', String(msg.text).slice(0, 300));
   const rows = await psql('select count(*) from ohcc_operations');
   assert.ok(Number(rows) === 1, 'the operation ledger has exactly one row, got ' + rows + ' answer=' + String(msg.text).slice(0, 200));
   const phase = await psql('select phase from ohcc_operations limit 1');
-  assert.ok(['RESERVED', 'ACCEPTED', 'UNCERTAIN', 'REJECTED'].includes(phase), 'journal phase recorded: ' + phase);
-  assert.ok(/Запуск (отправлен|не выполнен)/.test(String(msg.text)), 'the answer is a launch outcome, not a guess');
+  assert.equal(phase, 'ACCEPTED', 'the operation reached ACCEPTED in the ledger, got ' + phase);
+  assert.ok(/Принято сервером|Запуск отправлен/.test(String(msg.text)), 'the answer reports the accepted launch: ' + String(msg.text).slice(0, 200));
   globalThis.__ledger = await psql("select request_id || '|' || command || '|' || phase from ohcc_operations limit 1");
   console.log('LEDGER', globalThis.__ledger);
 });
@@ -223,6 +234,8 @@ await check('H03-stale-negative', 'H03 the same confirm token cannot be replayed
   const r = await webhook(callback('c:ln:' + globalThis.__token, 62));
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.ok(/устарел/i.test(String(lastSend().text ?? '')), 'replay refused');
+  const after = await psql('select count(*) from ohcc_operations');
+  assert.equal(after, '1', 'the replay added no second operation row, got ' + after);
 });
 
 await sqlRun('revoke all on all tables in schema public from service_role; revoke all on all sequences in schema public from service_role;');
