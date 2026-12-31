@@ -4,8 +4,9 @@
 set -eu
 commit=${1:-HEAD}
 idx=$(mktemp)
+trap 'rm -f "$idx"' EXIT
 GIT_INDEX_FILE=$idx git read-tree "$commit"
-GIT_INDEX_FILE=$idx git rm -r -q -f --cached .ohcc/v7/evidence
+GIT_INDEX_FILE=$idx git rm -r -q -f --cached --ignore-unmatch .ohcc/v7/evidence
 tree=$(GIT_INDEX_FILE=$idx git write-tree)
 files=$(GIT_INDEX_FILE=$idx git ls-files | wc -l)
 rm -f "$idx"

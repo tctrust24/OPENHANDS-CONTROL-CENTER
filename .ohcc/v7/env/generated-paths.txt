@@ -1,0 +1,4 @@
+# Generated paths excluded from the source tree. Every entry is produced by a run, never
+# edited by hand, and is reviewed here so the exclusion cannot be widened silently.
+.ohcc/v7/evidence
+dist

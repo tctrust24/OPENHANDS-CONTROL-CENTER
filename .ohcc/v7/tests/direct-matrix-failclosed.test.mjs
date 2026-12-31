@@ -4,7 +4,7 @@
 // command matches.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,6 +22,8 @@ function makeRoot({ suiteRc = 0, printPass = true } = {}) {
   execFileSync('git', ['init', '-q'], { cwd: root });
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'x'], { cwd: root });
   mkdirSync(join(root, '.ohcc/v7/evidence'), { recursive: true });
+  mkdirSync(join(root, '.ohcc/v7/env'), { recursive: true });
+  for (const f of ['code-tree.sh', 'source-tree.sh', 'generated-paths.txt']) copyFileSync(join(repo, '.ohcc/v7/env', f), join(root, '.ohcc/v7/env', f));
   writeFileSync(join(root, 'fake.test.mjs'), `console.log('${printPass ? 'PASS X01 synthetic criterion holds' : 'not ok'}'); process.exit(${suiteRc});\n`);
   writeFileSync(join(root, '.ohcc/v7/evidence/developer-verification.json'), JSON.stringify({
     criteria: [{ id: 'X01', requirement: 'synthetic', verdict: 'VERIFIED_LOCALLY', commands: ['node fake.test.mjs'] }],
@@ -30,7 +32,7 @@ function makeRoot({ suiteRc = 0, printPass = true } = {}) {
 }
 const run = (root, args = []) => {
   const r = spawnSync('node', [script, join(root, 'out'), ...args], { cwd: root, encoding: 'utf8' });
-  const out = join(root, 'out', 'S30-DIRECT-MATRIX.json');
+  const out = join(root, 'out', 'S33-DIRECT-MATRIX.json');
   let json = null;
   try { json = JSON.parse(readFileSync(out, 'utf8')); } catch { /* no summary written */ }
   return { rc: r.status, json, stdout: r.stdout, stderr: r.stderr };
@@ -124,5 +126,29 @@ const run = (root, args = []) => {
   check('direct-matrix rejects logs without meta', r.rc === 1 && r.json?.invalid?.[0]?.reason === 'missing log or meta');
 }
 
-console.log(JSON.stringify({ cases: 11, failed }));
+// 12-15. Provenance binding: an evidence-only commit must replay, and a forged or stale
+// commit must be refused even when the log bytes still match.
+{
+  const root = makeRoot();
+  const commit = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).trim();
+  const first = run(root);
+  check('honest run can be replayed from its own meta', first.rc === 0 && first.json?.withDirectPass === 1, JSON.stringify(first.json));
+  writeFileSync(join(root, '.ohcc/v7/evidence/extra.log'), 'evidence only');
+  commit('add', '.ohcc/v7/evidence/extra.log');
+  commit('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'evidence only');
+  const rerun = run(root, ['--from-logs']);
+  check('evidence-only commit keeps the tested code tree valid', rerun.rc === 0 && rerun.json?.withDirectPass === 1, JSON.stringify(rerun.json));
+  const metaPath = join(root, 'out', 'fake.meta.json');
+  const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+  writeFileSync(metaPath, JSON.stringify({ ...meta, head: 'f'.repeat(40) }));
+  const forged = run(root, ['--from-logs']);
+  check('forged commit is rejected even with a matching log', forged.rc === 1 && forged.json?.withDirectPass === 0, JSON.stringify(forged.json));
+  writeFileSync(metaPath, JSON.stringify(meta));
+  writeFileSync(join(root, 'code.txt'), 'changed program');
+  commit('add', 'code.txt');
+  commit('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'changed code');
+  const changed = run(root, ['--from-logs']);
+  check('a later code change invalidates the earlier run', changed.rc === 1 && changed.json?.withDirectPass === 0, JSON.stringify(changed.json));
+}
+console.log(JSON.stringify({ cases: 15, failed }));
 process.exit(failed === 0 ? 0 : 1);

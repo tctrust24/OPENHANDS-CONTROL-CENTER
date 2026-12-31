@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const root = process.env.OHCC_MATRIX_ROOT || process.cwd();
 const tablePath = process.env.OHCC_MATRIX_TABLE || join(root, '.ohcc/v7/evidence/developer-verification.json');
@@ -23,7 +24,12 @@ const verified = table.criteria.filter((c) => c.verdict === 'VERIFIED_LOCALLY');
 const suites = [...new Set(verified.flatMap((c) => c.commands || []))].sort();
 const head = git('rev-parse', 'HEAD');
 const tree = git('rev-parse', 'HEAD^{tree}');
-const codeTree = execFileSync('bash', [join(root, '.ohcc/v7/env/code-tree.sh'), head], { cwd: root, encoding: 'utf8' }).trim().split('code_tree=')[1].split(' ')[0];
+const scriptDir = fileURLToPath(new URL('.', import.meta.url));
+const treeOf = (script, commit, key) => execFileSync('bash', [join(scriptDir, script), commit], { cwd: root, encoding: 'utf8' }).trim().split(key + '=')[1].split(' ')[0];
+const codeTreeOf = (commit) => treeOf('code-tree.sh', commit, 'code_tree');
+const sourceTreeOf = (commit) => treeOf('source-tree.sh', commit, 'source_tree');
+const codeTree = codeTreeOf(head);
+const sourceTree = sourceTreeOf(head);
 mkdirSync(outDir, { recursive: true });
 
 const runs = new Map();
@@ -54,6 +60,7 @@ for (const cmd of suites) {
       head,
       tree,
       codeTree,
+      sourceTree: sourceTreeOf(head),
       log: `${name}.log`,
       logSha256: sha256(body),
     };
@@ -64,8 +71,14 @@ for (const cmd of suites) {
   if (meta.command !== cmd) problems.push(`command mismatch: ${meta.command}`);
   if (meta.rc !== 0) problems.push(`suite exited ${meta.rc}`);
   if (meta.logSha256 !== sha256(body)) problems.push('log sha256 mismatch');
-  if (meta.tree !== tree) problems.push(`tested tree ${meta.tree} is not ${tree}`);
+  try {
+    if (!/^[0-9a-f]{40}$/.test(meta.head ?? '') || !/^[0-9a-f]{40}$/.test(meta.tree ?? '')) throw Error('missing or invalid commit/tree');
+    if (git('rev-parse', `${meta.head}^{tree}`) !== meta.tree) throw Error('recorded commit does not bind the supplied tree');
+    if (codeTreeOf(meta.head) !== meta.codeTree) throw Error('recorded commit does not bind the supplied code tree');
+    if (sourceTreeOf(meta.head) !== meta.sourceTree) throw Error('recorded commit does not bind the supplied source tree');
+  } catch (e) { problems.push(`tested tree ${meta.tree} cannot be independently bound to its commit: ${e.message}`); }
   if (meta.codeTree !== codeTree) problems.push(`tested code tree ${meta.codeTree} is not ${codeTree}`);
+  if (meta.sourceTree !== sourceTree) problems.push(`tested source tree ${meta.sourceTree} is not ${sourceTree}`);
   if (problems.length) invalid.push({ suite: name, reason: problems.join('; ') });
   runs.set(name, { body, meta, valid: problems.length === 0, log: logFile, metaFile });
 }
@@ -81,7 +94,7 @@ for (const c of verified) {
     if (!lines.length) continue;
     if (!run.valid) { rejected.push({ suite: suiteName(cmd), reason: 'unproven run: PASS line ignored' }); continue; }
     for (const line of lines) {
-      hits.push({ suite: suiteName(cmd), line: line.trim(), rc: run.meta.rc, log: run.log, logSha256: run.meta.logSha256, tree: run.meta.tree, codeTree: run.meta.codeTree });
+      hits.push({ suite: suiteName(cmd), line: line.trim(), rc: run.meta.rc, log: run.log, logSha256: run.meta.logSha256, tree: run.meta.tree, codeTree: run.meta.codeTree, sourceTree: run.meta.sourceTree });
     }
   }
   rows.push({ id: c.id, requirement: c.requirement, direct: hits.length, hits, rejected });
@@ -92,16 +105,16 @@ const summary = {
   schema: 'ohcc.direct-matrix.v2',
   generatedAt: new Date().toISOString(),
   mode: fromLogs ? 'from-logs' : 'execute',
-  head, tree, codeTree, suites: suites.length, criteria: rows.length,
+  head, tree, codeTree, sourceTree, suites: suites.length, criteria: rows.length,
   withDirectPass: rows.filter((r) => r.direct > 0).length,
   invalid, missing, rows,
 };
-writeFileSync(join(outDir, 'S30-DIRECT-MATRIX.json'), `${JSON.stringify(summary, null, 1)}\n`);
+writeFileSync(join(outDir, 'S33-DIRECT-MATRIX.json'), `${JSON.stringify(summary, null, 1)}\n`);
 const tsv = ['id\trequirement\tdirect\tsuite\trc\ttree\tlogSha256\tline'];
 for (const r of rows) {
   if (!r.hits.length) tsv.push(`${r.id}\t${r.requirement}\t0\t\t\t\t\t`);
   for (const h of r.hits) tsv.push(`${r.id}\t${r.requirement}\t${r.direct}\t${h.suite}\t${h.rc}\t${h.tree}\t${h.logSha256}\t${h.line}`);
 }
-writeFileSync(join(outDir, 'S30-DIRECT-MATRIX.tsv'), `${tsv.join('\n')}\n`);
+writeFileSync(join(outDir, 'S33-DIRECT-MATRIX.tsv'), `${tsv.join('\n')}\n`);
 console.log(JSON.stringify({ criteria: rows.length, withDirectPass: summary.withDirectPass, invalid: invalid.length, missing, out: outDir }));
 process.exit(missing.length === 0 && invalid.length === 0 ? 0 : 1);
