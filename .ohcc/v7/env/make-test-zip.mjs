@@ -124,7 +124,9 @@ function qaReport(head) {
   const paths = git('ls-tree','-r','--name-only',head).split('\n').filter(Boolean);
   const pinCount = verifyMatrixPins(rawMatrix, paths, (commit,name)=>git('rev-parse',commit+':'+name), head);
   const counts = table.counts;
-  const codeTree = execFileSync('bash', [join(root, '.ohcc/v7/env/code-tree.sh'), head], {cwd: root, encoding: 'utf8'}).trim().split('code_tree=')[1].split(' ')[0];
+  const treeOf = (script, key) => execFileSync('bash', [join(root, '.ohcc/v7/env', script), head], {cwd: root, encoding: 'utf8'}).trim().split(key + '=')[1].split(' ')[0];
+  const codeTree = treeOf('code-tree.sh', 'code_tree');
+  const sourceTree = treeOf('source-tree.sh', 'source_tree');
   const text = [
     '# QA-REPORT CC7.0 (TEST)',
     '',
@@ -138,6 +140,7 @@ function qaReport(head) {
     'Criteria table commit: ' + table.testedCommit,
     'Archive source commit: ' + head,
     'Code tree: ' + codeTree,
+    'Source tree: ' + sourceTree,
     'All source files of the archive are byte-identical between these two commits;',
     'only the criteria table itself is regenerated, and that is proven by',
     '`node .ohcc/v7/env/make-test-zip.mjs --prove-tree=<commit>`.',
