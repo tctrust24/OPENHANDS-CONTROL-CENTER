@@ -72,7 +72,8 @@ export function verifyDefect(defect, {result, evidence, at} = {}) {
   if (!["PASS", "FAIL"].includes(result)) fail("DEFECT_QA_RESULT_INVALID");
   if (!evidence) fail("DEFECT_QA_EVIDENCE_REQUIRED");
   if (result === "FAIL") {
-    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, reopenedReason: "Повторное QA не прошло"}, at);
+    return move(defect, "REOPENED", {fixCommit: null, qaEvidence: null, qaFailedEvidence: evidence,
+      qaResult: "FAIL", reopenedReason: "Повторное QA не прошло"}, at, "Повторное QA не прошло: " + evidence);
   }
   return move(defect, "VERIFIED", {qaEvidence: evidence}, at);
 }
@@ -175,6 +176,7 @@ export function exportForGitHub(defects, projectId) {
   const rows = projectRegistry(defects, projectId).map(d => ({
     number: d.number, title: d.title, severity: d.severity, kind: d.kind, state: d.state,
     developer: d.developer, fixCommit: d.fixCommit, build: d.build,
+    qaEvidence: d.qaEvidence, qaFailedEvidence: d.qaFailedEvidence,
     attachments: d.attachments.map(f => f.name), history: d.history,
   }));
   const body = JSON.stringify({schema: "ohcc.defects.v1", projectId, defects: rows}, null, 2) + "\n";

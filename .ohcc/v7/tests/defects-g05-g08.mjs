@@ -142,6 +142,15 @@ await check('G05-server-attachment', 'G05 a visual defect keeps its screenshot h
   const row = listed.body.defects.find(d => d.number === number);
   assert.equal(row.kind, 'VISUAL');
   assert.equal(row.attachments[0].sha256, shot);
+  assert.equal(row.attachments[0].name, 'screen.png');
+  assert.equal(row.attachments[0].size, 2048);
+  const other = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Второй скриншот',
+    severity: 'MINOR', kind: 'VISUAL', reporter: 'owner', attachments: [{name: 'second.png', size: 4096, sha256: 'd'.repeat(64)}]});
+  const after = await call('v7_defects', {op: 'list', projectKey: PROJECT});
+  const first = after.body.defects.find(d => d.number === number);
+  const second = after.body.defects.find(d => d.number === other.body.defect.number);
+  assert.equal(first.attachments[0].sha256, shot, 'the first screenshot hash did not drift');
+  assert.equal(second.attachments[0].sha256, 'd'.repeat(64), 'each defect keeps its own file');
 });
 
 await check('G05-server-bad-hash', 'G05 a screenshot whose hash is not a sha256 is refused and writes nothing', async () => {
@@ -162,6 +171,17 @@ await check('G07-server-handover', 'G07 the defect is handed to an existing deve
   assert.equal(ok.status, 200, JSON.stringify(ok.body));
   assert.equal(ok.body.defect.state, 'ASSIGNED');
   assert.equal(await psql("select payload->>'developer' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'tctrust24');
+  const second = await call('v7_defects', {op: 'create', projectKey: PROJECT, title: 'Другому разработчику',
+    severity: 'MINOR', kind: 'TEXT', reporter: 'owner'});
+  const other = second.body.defect.number;
+  assert.equal((await call('v7_defects', {op: 'assign', projectKey: PROJECT, number: other, developer: 'second-dev'})).status, 200);
+  const module = await import('../../../supabase/functions/openhands-control-center/v7/defects.mjs');
+  const doc = JSON.parse(module.exportForGitHub((await call('v7_defects', {op: 'list', projectKey: PROJECT})).body.defects, PROJECT).content);
+  const mine = doc.defects.find(d => d.number === number);
+  const theirs = doc.defects.find(d => d.number === other);
+  assert.equal(mine.developer, 'tctrust24', 'the delivery document names the selected developer');
+  assert.equal(theirs.developer, 'second-dev');
+  assert.notEqual(mine.developer, theirs.developer, 'deliveries stay separated per developer');
 });
 
 await check('G08-server-reqa', 'G08 a fix is re-tested: a failed QA reopens it, a passed QA needs evidence and closing before the build is refused', async () => {
@@ -176,8 +196,9 @@ await check('G08-server-reqa', 'G08 a fix is re-tested: a failed QA reopens it, 
   assert.equal(noEvidence.status, 400, JSON.stringify(noEvidence.body));
   const failed = await call('v7_defects', {op: 'verify', projectKey: PROJECT, number, result: 'FAIL', evidence: 'qa-fail.log'});
   assert.equal(failed.body.defect.state, 'REOPENED', JSON.stringify(failed.body));
-  // Observed gap: the evidence of a failed re-test is not kept after reopen.
-  console.log('NOTE G08 failed-QA evidence after reopen:', JSON.stringify(await psql("select payload::text like '%qa-fail.log%' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'")));
+  assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'qa-fail.log');
+  assert.equal(await psql("select payload->>'qaResult' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'FAIL');
+  assert.equal(await psql("select payload->'history'->-1->>'reason' from ohcc_v7_defects where number='" + number + "' and project_id='" + PROJECT + "'"), 'Повторное QA не прошло: qa-fail.log');
   const again = await call('v7_defects', {op: 'assign', projectKey: PROJECT, number, developer: 'tctrust24'});
   assert.equal(again.status, 200, JSON.stringify(again.body));
   const refix = await call('v7_defects', {op: 'fix', projectKey: PROJECT, number, commit: 'c'.repeat(40)});
