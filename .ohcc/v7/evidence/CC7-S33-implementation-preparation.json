@@ -1,0 +1,54 @@
+{
+  "schema": "cc7.implementation.preparation.v1",
+  "stage": "S33 parallel preparation against independently integrated S32",
+  "developerHead": "f237ba33659f77d815d50fbfcd1ad8f8ba2df993",
+  "baseTree": "57bb61241caa30ea6a5aa6af5c556dfd706c05f4",
+  "independentPatch": "S31 matrix fix, applied cleanly to S32, 15/15 PASS",
+  "zipChecks": 8,
+  "matrixBindingChecks": 22,
+  "voiceChecks": 3,
+  "voiceBoundary": "real FFmpeg Ogg/Opus, Deno native, Telegram stub; live H04 remains OPEN",
+  "rollback": {
+    "testDataDumpRestore": true,
+    "exactRC18Backend": true,
+    "pinnedRC8Frontend": true,
+    "nativePostgreSQLPostgRESTDenoChromium": true,
+    "noDuplicateNotification": true,
+    "productionDataBackup": false,
+    "productionWrite": false,
+    "scope": "isolated fixture; no production deployment authorized"
+  },
+  "productionGate": "RC18 unchanged; formal 25/109; S33 executing; no paid resources connected",
+  "logs": {
+    "zip": {
+      "sha256": "fcb5272bf89a8c3515d0e31e90066945df7acfb577179940a82852fba7613ceb",
+      "rc": 0,
+      "output": "PASS K04 real complete manifest and archive\nPASS K04 corrupt archive refused\nPASS K04/G09 omitted file with recomputed source digest refused\nPASS K04 wrong manifest count refused\nPASS K04 incomplete manifest refused\nPASS K04 Unix symbolic link refused\nPASS K04 inflate stops at forged output size\nPASS K04 real published archive verifies\n"
+    },
+    "zip-matrix": {
+      "sha256": "a3128a28fbeb4eb64c4f0f71a705e44fbe7f47a6d50b8df3503a85202b54c9a5",
+      "rc": 0,
+      "output": "22 PASS\n"
+    },
+    "matrix-fixed": {
+      "sha256": "204c7712e7d7142856588760615f01e27b7778df55ab41b128e6ab1d3fbb1943",
+      "rc": 0,
+      "output": "PASS direct-matrix honest run counts the line\nPASS direct-matrix honest run records rc 0 and tree\nPASS direct-matrix ignores PASS from a suite that exited 1\nPASS direct-matrix lists the failing suite as invalid\nPASS direct-matrix reports a missing criterion\nPASS direct-matrix rejects a log whose bytes changed\nPASS direct-matrix names the sha mismatch\nPASS direct-matrix rejects meta with rc 1\nPASS direct-matrix rejects a foreign tree\nPASS direct-matrix rejects a swapped command\nPASS direct-matrix rejects logs without meta\nPASS direct-matrix initial run can be replayed\nPASS direct-matrix accepts evidence-only commit with verified original commit\nPASS direct-matrix rejects unavailable claimed commit even with matching log\nPASS direct-matrix rejects prior code tree after code change\n{\"cases\":15,\"failed\":0}\n"
+    },
+    "voice-ffmpeg": {
+      "sha256": "16b31571d5b8b4c6fa9d9cc7b94c9b0ff6f5f01eaad2d430477d2881c8eee5f2",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nNOTE voice bytes=16098 sha256=c871af06f7f8d2305addc4e177cb392f7504ded6caa79d65698cbe0995c86e2f duration=2s subtype=OPUS rate=48000\nPASS H04-native H04 a real encoded Ogg/Opus voice message is refused in Russian, never downloaded, never transcribed\nPASS H04-native-mime H04 a real voice message with a wrong declared mime is still refused and never downloaded\nPASS H04-native-size H04 a real voice message claiming an oversized file is refused and never downloaded\n{\"ids\":[\"H04-native\",\"H04-native-mime\",\"H04-native-size\"],\"checks\":3,\"outbound\":3,\"blocked\":[],\"voice\":{\"bytes\":16098,\"sha256\":\"c871af06f7f8d2305addc4e177cb392f7504ded6caa79d65698cbe0995c86e2f\",\"duration\":2,\"subtype\":\"OPUS\",\"durationSeconds\":2.0065}}\n"
+    },
+    "rollback-candidate": {
+      "sha256": "93514150e52e5c96aa0ee620a2449afb5eab0e4c3ce775b334e51fba4d022db7",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nPASS candidate wraps actual RC18 observation function; v7 queue drained\nOHCC_ROLLBACK_CANDIDATE_PASS\n"
+    },
+    "rollback-restored": {
+      "sha256": "8c06108859b3d641673befc14e1f0df1e47fb37817a958716eb3d1bdea27fe3c",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nPASS restored RC18 does not duplicate pre-rollback terminal report\nPASS restored RC18 processes next lifecycle with additive v7 tables retained\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS restored native RC18 health and v7 routes absent\nPASS restored pinned RC8 frontend loads native RC18 catalog in Chromium\nOHCC_ROLLBACK_RESTORED_PASS\n"
+    }
+  }
+}
