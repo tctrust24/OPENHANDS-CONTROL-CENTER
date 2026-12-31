@@ -1,0 +1,8 @@
+file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/call-graph.test.mjs:27
+if (failed.length) throw Error(JSON.stringify(failed));
+                         ^
+
+Error: [["handler imports the panel projection",false],["report route binds and projects the panel",false]]
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/call-graph.test.mjs:27:26
+
+Node.js v24.22.3

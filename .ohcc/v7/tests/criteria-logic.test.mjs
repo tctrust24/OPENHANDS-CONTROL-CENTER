@@ -199,10 +199,10 @@ await check('E06', 'the next action is derived from the actual state', async () 
 });
 
 await check('E07', 'the full source answer is preserved while credentials are removed', async () => {
-  const long = 'Ответ. ' + 'x'.repeat(250000) + ' token=ghp_' + 'A'.repeat(36);
+  const long = 'Ответ. ' + 'x'.repeat(4_200_000) + ' token=ghp_' + 'A'.repeat(36);
   const r = stopReport({project, report: {...baseReport, lastDeveloperMessage: {text: long}}});
   assert.ok(r.raw.length > 5000, 'the answer is not shortened to a snippet');
-  assert.ok(r.raw.length <= 200000 + 300, 'the safety cap still applies');
+  assert.ok(r.raw.length <= 4_000_000 + 300, 'the explicit 4M answer limit still applies, above it the answer is cut with a visible marker');
   assert.equal(r.sourceTruncated, true, 'the truncation is declared, not silent');
   assert.equal(r.sourceTruncated, true);
   assert.doesNotMatch(r.raw, /ghp_[A-Za-z0-9]{20,}/);

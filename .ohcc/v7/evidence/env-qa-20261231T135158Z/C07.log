@@ -1,0 +1,7 @@
+PASS K04 real complete manifest and archive
+PASS K04 corrupt archive refused
+PASS K04/G09 omitted file with recomputed source digest refused
+PASS K04 wrong manifest count refused
+PASS K04 incomplete manifest refused
+PASS K04 Unix symbolic link refused
+PASS K04 inflate stops at forged output size

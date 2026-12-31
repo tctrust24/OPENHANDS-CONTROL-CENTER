@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2026-12-31T13:39:50Z",
+  "generated": "2026-12-31T13:52:41Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-integration",
-  "commit": "e3f91cd08a0911f2a0a46226f3bdbab6226e69c6",
+  "commit": "58287e95d7de1945fd522e50820e646c6dfc69bb",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -36,9 +36,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef",
-      "bytes": 163689,
-      "git_blob": "3b43b2724fc8f963e3a692f5c7de6d460a445911"
+      "sha256": "2d05cff93fd769f547b69af244fdeef943e56d064c1c2b698cf7a2c34cd443d6",
+      "bytes": 163768,
+      "git_blob": "9a076a7fd754792781d8fad2b7094bd13f1d911f"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
@@ -108,9 +108,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/defects.mjs",
-      "sha256": "ea8cf111d9608cbf0e22e2325951b5341c627ec95be6fd80a7865e278487274f",
-      "bytes": 10285,
-      "git_blob": "4f576492de78a53958982fd0ad7381232dfeed88"
+      "sha256": "fb45896234c4e574b2b83a3cd6b50d72e4522f3bb739cd500aea974d0729bea2",
+      "bytes": 11611,
+      "git_blob": "9e1e0ea1106d45c7d785288b7b465ed3a39f26af"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/diagnostics.mjs",
@@ -198,9 +198,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/reports.mjs",
-      "sha256": "b08913652a66bbaadfc6a5c191573ed81dca56df1df61c038e23898613a9cbea",
-      "bytes": 11595,
-      "git_blob": "b6c056855ca1b2a720ed6d0e3d11d3bb23f709aa"
+      "sha256": "01b051b71fa9a4f463ee54f67da62c7dab1637390ae7be941c429feb7454ccd6",
+      "bytes": 11586,
+      "git_blob": "b2e32812c05ec8bb15c3be7ea3c93fe462a43721"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/stop-delivery.mjs",

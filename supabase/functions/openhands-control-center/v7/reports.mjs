@@ -16,15 +16,6 @@ export function branchIdentity({claimed = null, proven = []} = {}) {
   return list.includes(cl) ? {claimed: cl, proven: list, state: "OK"} : {claimed: cl, proven: list, state: "NOT_EQUAL"};
 }
 
-// The stored copy and the API response keep the explicit 200k safety cap with a visible marker;
-// delivery and the answer artifact keep the sanitized answer untouched.
-const REPORT_RAW_CAP = 200000;
-export function boundReport(report) {
-  const text = typeof report?.raw === "string" ? report.raw : "";
-  if (text.length <= REPORT_RAW_CAP) return report;
-  return {...report, raw: text.slice(0, REPORT_RAW_CAP) + ` …[обрезано: лимит ${REPORT_RAW_CAP} симв.]`, sourceTruncated: true};
-}
-
 export function stopReport(input, redactFn){
   const p = input.project ?? {}, r = input.report ?? {};
   const preserve = value => {
@@ -151,7 +142,11 @@ export function stopReportDelivery(report) {
 }
 
 function splitReport(text, size) {
-  const rows = text.split("\n");
+  const rows = [];
+  for (const row of text.split("\n")) {
+    if (row.length <= size) { rows.push(row); continue; }
+    for (let i = 0; i < row.length; i += size) rows.push(row.slice(i, i + size));
+  }
   const parts = [];
   let current = "";
   for (const row of rows) {

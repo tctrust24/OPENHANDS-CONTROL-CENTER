@@ -1,0 +1,15 @@
+Listening on http://127.0.0.1:8000/
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(r.raw.includes('КОНЕЦ_ОТВЕТА'))
+
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/controller/controller-native.mjs:98:11
+    at async check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/controller/controller-native.mjs:85:43)
+    at async file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/controller/controller-native.mjs:94:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -84,7 +84,17 @@ export function sourceDigest(text) {
 // report keeps the explicit safety cap with a visible marker; the untouched full answer is
 // stored separately as the server answer artifact.
 export const MAX_ANSWER_CHARS = 4_000_000;
+const CAP_MARKER = (n) => `\n…[обрезано: показаны начало и конец, лимит ${n} симв.]\n`;
+
+// E07: the owner reads the whole reply up to the explicit 4M limit; above it the head and the
+// tail are kept and the marker names the limit instead of hiding it.
 export function redactAnswer(value) {
-  const clean = redact(value, {maxChars: SAFETY_CAP});
-  return {...clean, sha256: sourceDigest(clean.text)};
+  const clean = redact(value, {maxChars: MAX_ANSWER_CHARS});
+  if (clean.text.length <= MAX_ANSWER_CHARS) return {...clean, sha256: sourceDigest(clean.text)};
+  const marker = CAP_MARKER(MAX_ANSWER_CHARS);
+  const tail = Math.floor(MAX_ANSWER_CHARS / 4);
+  const head = MAX_ANSWER_CHARS - tail - marker.length;
+  const text = clean.text.slice(0, head) + marker + clean.text.slice(-tail);
+  return {...clean, text, truncated: true, sha256: sourceDigest(text)};
 }
+
