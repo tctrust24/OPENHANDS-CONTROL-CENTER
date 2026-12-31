@@ -34,6 +34,8 @@ try{
  await page.getByText('Сервер: isolated').waitFor();
  const dialog=page.locator('#modal');
  await page.getByRole('button',{name:'Единый каталог v7 (тест)'}).click();await dialog.getByText('Единый каталог v7',{exact:true}).waitFor();
+ await dialog.getByLabel('Основной разработчик').selectOption('a'.repeat(32));
+ check('Chromium selected exact existing sandbox',await dialog.getByLabel('Основной разработчик').inputValue()==='a'.repeat(32));
  await dialog.getByRole('button',{name:'История выбранной среды'}).click();
  await dialog.getByText('История отчётов',{exact:true}).waitFor();
  const history=await (await fetch(process.env.OHCC_LOCAL_API+'/functions/v1/openhands-control-center',{method:'POST',body:JSON.stringify({initData:p.toString(),action:'v7_report_history',id:'a'.repeat(32)})})).json();
@@ -44,4 +46,4 @@ try{
  check('Chromium mobile no horizontal document overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  check('Chromium no renderer errors or escaped requests',errors.length===0&&unexpected.length===0);
  console.log('OHCC_CONTROLLER_BROWSER_PASS '+count);
-}finally{await browser.close();}
+}catch(e){console.error('BROWSER_DIAGNOSTICS',JSON.stringify({errors,unexpected,modal:(await page.locator('#modal').innerText()).slice(0,2000)}));throw e;}finally{await browser.close();}
