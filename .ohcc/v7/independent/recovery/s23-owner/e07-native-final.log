@@ -1,0 +1,52 @@
+Independent Colab free CPU — exact tested GitHub commit 6dc1596005ed095a58a9929ad51e6c80f955933b
+PostgreSQL 16.16; Deno 2.9.10; PostgREST 12.2.3; native deno check PASS.
+{"criterion":"E07","checks":20,"cleanChars":330036,"sha256":"23774b73c58747e65054610652fe3168d8971986e755870cbd293b9b59fc5314","delivery":"document","oversizeExplicit":true}
+PASS H01-menu H01 the start command answers with a button menu, no command needed to move on
+PASS H02-projects H02 the projects button either lists real projects or refuses explicitly, never silently
+PASS H02-catalog H02 with the provider answering, the projects button lists its projects as buttons
+PASS H07-draft H07 a plain text message is answered without a command and does not start anything
+PASS H08-report-file H08 the report file button answers explicitly instead of sending an empty document
+{"ids":["H01-menu","H02-projects","H02-catalog","H07-draft","H08-report-file"],"checks":5,"telegramCalls":8,"blockedHosts":1}
+PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler
+PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC
+PASS E07 native Deno direct panel has full answer and exact parity
+PASS E07 source cap explicit in actual HTTP
+PASS I10 native Deno analysis runs without external AI and never changes readiness
+PASS D08 real reviews valid other stage do not invalidate current stage
+PASS F08 real contradictory reviews do not become PASS
+PASS D08 real PostgREST 109 independent review rows
+PASS F08 real PostgREST ceiling fails closed
+OHCC_CONTROLLER_REAL_REST_PASS 8
+OHCC_CONTROLLER_BROWSER_EXIT=1
+Chromium timeout: locator('#modal').getByText('История отчётов', { exact: true }); test clicked without selecting existing sandbox. Corrected test at 37468231e02e083402be8dc4babb58ea4917c952; repeat pending.
+Synthetic upstream fixtures, no real production access or expenditures. No final owner PASS declared.
+
+FINAL REPEAT: TESTED=37468231e02e083402be8dc4babb58ea4917c952
+PostgreSQL 16.16; Deno 2.9.10; PostgREST 12.2.3; deno check PASS
+{"criterion":"E07","checks":20,"cleanChars":330036,"sha256":"23774b73c58747e65054610652fe3168d8971986e755870cbd293b9b59fc5314","delivery":"document","oversizeExplicit":true}
+PASS H01-menu H01 the start command answers with a button menu, no command needed to move on
+PASS H02-projects H02 the projects button either lists real projects or refuses explicitly, never silently
+PASS H02-catalog H02 with the provider answering, the projects button lists its projects as buttons
+PASS H07-draft H07 a plain text message is answered without a command and does not start anything
+PASS H08-report-file H08 the report file button answers explicitly instead of sending an empty document
+{"ids":["H01-menu","H02-projects","H02-catalog","H07-draft","H08-report-file"],"checks":5,"telegramCalls":8,"blockedHosts":1}
+PASS I10 offline analysis persisted in real PostgreSQL and same text delivered through actual report handler
+PASS E07 native Deno long report + existing event replay through exact PostgreSQL RPC
+PASS E07 native Deno direct panel has full answer and exact parity
+PASS E07 source cap explicit in actual HTTP
+PASS I10 native Deno analysis runs without external AI and never changes readiness
+PASS D08 real reviews valid other stage do not invalidate current stage
+PASS F08 real contradictory reviews do not become PASS
+PASS D08 real PostgREST 109 independent review rows
+PASS F08 real PostgREST ceiling fails closed
+OHCC_CONTROLLER_REAL_REST_PASS 8
+PASS Chromium selected exact existing sandbox
+PASS Chromium report complete raw text equality
+PASS Chromium report tail and secret redaction
+PASS Chromium report delivery visible
+PASS Chromium mobile no horizontal document overflow
+PASS Chromium no renderer errors or escaped requests
+OHCC_CONTROLLER_BROWSER_PASS 6
+OHCC_CONTROLLER_BROWSER_EXIT=0
+E07_NATIVE_DONE
+Initial PostgREST HTTP 503 during boot recovered automatically; final test exit 0. No production writes or real Telegram messages.

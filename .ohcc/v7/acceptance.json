@@ -289,8 +289,13 @@
     {
       "id": "E07",
       "requirement": "Полный исходный ответ",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/s23-owner/e07-native-final.log",
+        ".ohcc/v7/independent/recovery/s23-owner/e07-handler.log",
+        ".ohcc/v7/independent/recovery/s23-owner/e07-module.log",
+        "commit 37468231e02e083402be8dc4babb58ea4917c952: real Deno/PostgreSQL/PostgREST, Chromium mobile exact 330036-character sanitized reply and single-document delivery; synthetic external services; explicit incomplete marker above 4M characters."
+      ]
     },
     {
       "id": "E08",
@@ -443,7 +448,8 @@
       "status": "OPEN",
       "evidence": [
         ".ohcc/v7/independent/recovery/owner-build-proof-20261230.json: actual HTTP and durable local SQLite with published ZIP; source and artifact bound; positive/negative checks. Native PostgreSQL/PostgREST/Deno and applicable browser/external acceptance pending. OPEN unchanged.",
-        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS."
+        ".ohcc/v7/independent/recovery/owner-native-final-20261230.json: limited tests passed; open limitations documented, not full PASS.",
+        ".ohcc/v7/independent/recovery/s23-owner/g08-native.log: native Deno/PostgREST/PostgreSQL 11/11 confirms persistence, retry and FAIL rejection; immutable independent QA proof binding still OPEN."
       ]
     },
     {
@@ -468,8 +474,12 @@
     {
       "id": "H01",
       "requirement": "Кнопочное меню",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/recovery/s23-owner/e07-native-final.log",
+        ".ohcc/v7/independent/recovery/s23-owner/h01-module.log",
+        "commit 37468231e02e083402be8dc4babb58ea4917c952: native webhook /start exact keyboard, module four callbacks and foreign-user/unknown-button refusal; synthetic Telegram transport."
+      ]
     },
     {
       "id": "H02",
