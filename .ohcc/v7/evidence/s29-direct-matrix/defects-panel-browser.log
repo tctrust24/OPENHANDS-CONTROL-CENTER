@@ -1,0 +1,17 @@
+PASS G01 one shared section offers every project and keeps registries apart
+PASS G02 the project registry shows its own defects newest first with numbers
+PASS G02b opening another project opens another registry
+PASS G10 the dialog shows the whole closing history and offers a reopen with a reason
+PASS G09 a closed defect shows the build it was included in
+PASS G07 a defect is handed to the named developer, not to a new one
+PASS G08 an assigned defect offers no build inclusion before QA
+PASS G07b an open defect is assigned through the existing developer field
+PASS G08-ui-before-proof FIXED cannot enter build
+PASS G08-ui-cancel cancel does not submit
+PASS G08-ui-pins explicit review submits report commit, path and SHA256
+PASS G09-ui-locked inclusion is disabled before archive verification
+PASS G09-ui-negative a rejected archive cannot be included
+PASS G09-ui-preview successful preview makes inclusion possible
+PASS G09-ui-selection changing sessions invalidates proof
+PASS G09-ui-pins the real button submits immutable preview pins and selected existing session
+{"criteria":6,"ids":["G01","G02","G10","G09","G07","G08"]}

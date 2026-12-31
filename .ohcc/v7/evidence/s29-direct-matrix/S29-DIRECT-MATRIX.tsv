@@ -1,0 +1,163 @@
+id	requirement	direct	suite	line	rc
+A03	Резервирование и откат	2	cc7-gap-criteria	PASS A03-local a reservation and a rollback restore real files and real rows	0
+A03	Резервирование и откат	2	criteria-kinds	PASS A03 rollback restores a real row and a real file and refuses an incomplete plan	0
+A04	Сохранить механизм запуска	1	criteria-handler	PASS A04 launch stays a single owner-approved path and no new write route appeared	0
+A05	Сохранить авторизацию и токены	1	criteria-handler	PASS A05 authorisation contract is unchanged and no credential literal is embedded	0
+A06	Сохранить выбранную модель	2	criteria-logic	PASS A06 the model of every session is preserved read-only and never defaulted	0
+A06	Сохранить выбранную модель	2	criteria-kinds	PASS A06 the preserved model is reported and a paid model configuration is refused	0
+A08	Обратная совместимость	1	criteria-handler	PASS A08 every legacy request keeps its status and shape on the candidate	0
+B01	Разделить проекты и активные/исторические среды	2	criteria-logic	PASS B01 catalog separates active, paused and archived sessions per project	0
+B01	Разделить проекты и активные/исторические среды	2	criteria-kinds	PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip	0
+B02	Проверять проект, репозиторий и разработчика	2	criteria-logic	PASS B02 conflicting repository identity and missing branch are not accepted	0
+B02	Проверять проект, репозиторий и разработчика	2	criteria-logic	PASS B02 the developer of every session is read from the provider and conflicts are flagged	0
+B03	Разрешать привязки по доказательствам	2	criteria-logic	PASS B03 a report without plan hash, build and QA evidence is never bound	0
+B03	Разрешать привязки по доказательствам	2	criteria-kinds	PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL	0
+B04	Автообнаружение проектов	1	criteria-logic	PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects	0
+B07	Общий обзор	1	criteria-panel-browser	PASS B07 the overview counts repositories, environments and states	0
+C01	Четыре комплексные команды ChatGPT	2	teams-criteria	PASS C01 four complex teams exist, each with a role, outputs and owned criteria	0
+C01	Четыре комплексные команды ChatGPT	2	criteria-kinds	PASS C01 an incomplete team set is not admitted and the four teams are real objects	0
+C02	38 инженерных направлений	2	teams-criteria	PASS C02 38 engineering directions are present, unique and owned	0
+C02	38 инженерных направлений	2	criteria-kinds	PASS C02 a duplicated direction is refused and all 38 directions are unique	0
+C03	Стандарт GitHub	2	teams-criteria	PASS C03 the GitHub standard accepts a good change and refuses a bad one	0
+C03	Стандарт GitHub	2	criteria-kinds	PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked	0
+C04	Логика управления до дизайна	2	teams-criteria	PASS C04 control logic exists before design and does not depend on it	0
+C04	Логика управления до дизайна	2	criteria-kinds	PASS C04 control logic is required before design and its absence blocks admission	0
+C05	Интерактивный прототип и утверждение	2	cc7-gap-criteria	PASS C05 the prototype needs an owner approval with evidence and never launches by itself	0
+C05	Интерактивный прототип и утверждение	2	criteria-kinds	PASS C05 a prototype without owner approval is refused and an approved prototype is not refused	0
+C06	Полный пакет рендеров	6	visual-package	PASS C06 the render package covers every screen and dialog at both widths and both themes	0
+C06	Полный пакет рендеров	6	renders-browser	PASS C06 a real Chromium render at 360px has a PNG hash	0
+C06	Полный пакет рендеров	6	renders-browser	PASS C06 a real Chromium render at 768px has a PNG hash	0
+C06	Полный пакет рендеров	6	renders-browser	PASS C06 a real Chromium render at 1024px has a PNG hash	0
+C06	Полный пакет рендеров	6	renders-browser	PASS C06 a real Chromium render at 1440px has a PNG hash	0
+C06	Полный пакет рендеров	6	criteria-kinds	PASS C06 a render set with a missing viewport is not complete	0
+C07	Сохранение визуальных материалов в GitHub	3	visual-package	PASS C07 the materials live in the repository and every byte matches the published hash	0
+C07	Сохранение визуальных материалов в GitHub	3	visual-package	PASS C07b the published checksum file is the same set, not a stale copy	0
+C07	Сохранение визуальных материалов в GitHub	3	criteria-kinds	PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier	0
+C08	Индивидуальные этапы и задачи	2	teams-criteria	PASS C08 each stage and each criterion carries its own task and team	0
+C08	Индивидуальные этапы и задачи	2	criteria-kinds	PASS C08 a stage without its own task is not addressable	0
+C09	Специализированные критерии	2	teams-criteria	PASS C09 specialised criteria are routed to specialised teams, never to one generic owner	0
+C09	Специализированные критерии	2	criteria-kinds	PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused	0
+C10	Допуск инженерного пакета	2	teams-criteria	PASS C10 the admission gate admits only a complete package and names every gap	0
+C10	Допуск инженерного пакета	2	criteria-kinds	PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL	0
+D01	Содержательные ответы OpenHands	3	criteria-logic	PASS D01 the report carries the developer answer itself, not only a status	0
+D01	Содержательные ответы OpenHands	3	criteria-panel-browser	PASS D01 the developer answer is shown in the panel	0
+D01	Содержательные ответы OpenHands	3	criteria-kinds	PASS D01 a report without a developer answer is refused and the answer reaches a real database column	0
+D02	Результат последней сессии	3	criteria-logic	PASS D02 the last session result and its summary are shown	0
+D02	Результат последней сессии	3	criteria-panel-browser	PASS D02 the developer and the preserved model are shown for the session	0
+D02	Результат последней сессии	3	criteria-kinds	PASS D02 a result without a session is refused and the stored summary is read back	0
+D03	Причина остановки	3	criteria-logic	PASS D03 the stop reason is carried and the next action follows the state	0
+D03	Причина остановки	3	criteria-panel-browser	PASS D03 the stop reason is shown	0
+D03	Причина остановки	3	criteria-kinds	PASS D03 an unknown stop reason is not invented and the reason column keeps the real text	0
+D04	Ошибки и блокеры	3	criteria-logic	PASS D04 errors and blockers survive into the report and a build failure degrades honestly	0
+D04	Ошибки и блокеры	3	criteria-panel-browser	PASS D04 errors and blockers are shown	0
+D04	Ошибки и блокеры	3	criteria-kinds	PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL	0
+D05	История всех сессий	2	criteria-logic	PASS D05 every session page is read and persisted before the next cursor is used	0
+D05	История всех сессий	2	criteria-kinds	PASS D05 a history page for another session is refused and the page count is persisted	0
+D08	Привязка результата к этапу и версии	3	criteria-logic	PASS D08 stage, plan hash and tested commit are kept and the version is not substituted	0
+D08	Привязка результата к этапу и версии	3	criteria-panel-browser	PASS D08 stage and tested version are shown	0
+D08	Привязка результата к этапу и версии	3	criteria-kinds	PASS D08 an unverified version yields no percentage and the stage binding is stored with the report	0
+E01	Автоотчёт после остановки	2	criteria-logic	PASS E01 a stop produces the report and the delivery attempt without a manual step	0
+E01	Автоотчёт после остановки	2	criteria-kinds	PASS E01 a report is queued exactly once and a second claim of the same stop is refused	0
+E02	Понятный русский язык	2	criteria-logic	PASS E02 every report label and next action is Russian	0
+E02	Понятный русский язык	2	criteria-kinds	PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored	0
+E04	Ошибки и оставшиеся задачи	2	criteria-panel-browser	PASS E04 open issues and the remaining work are shown together	0
+E04	Ошибки и оставшиеся задачи	2	criteria-kinds	PASS E04 an empty issue list is not reported as a blocker and real issues are stored	0
+E05	Изменение готовности	3	criteria-logic	PASS E05 readiness change is reported as a delta on the same plan only	0
+E05	Изменение готовности	3	criteria-panel-browser	PASS E05 readiness change is shown	0
+E05	Изменение готовности	3	criteria-kinds	PASS E05 a delta across different plans is refused and a same-plan delta is stored	0
+E06	Следующее действие	3	criteria-logic	PASS E06 the next action is derived from the actual state	0
+E06	Следующее действие	3	criteria-panel-browser	PASS E06 the next action is shown	0
+E06	Следующее действие	3	criteria-kinds	PASS E06 a next action is always present and never empty for an unknown state	0
+F01	Фазы и этапы	2	criteria-logic	PASS F01 the five preparation stages are ordered and the first incomplete one is next	0
+F01	Фазы и этапы	2	criteria-kinds	PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness	0
+F02	Выполненные и оставшиеся задачи	2	criteria-logic	PASS F02 completed and remaining tasks are separated per stage	0
+F02	Выполненные и оставшиеся задачи	2	criteria-kinds	PASS F02 evidence for another commit does not count and the remaining items are listed	0
+F03	Готовность функций	2	criteria-logic	PASS F03 function readiness is grouped by kind and stage	0
+F03	Готовность функций	2	criteria-kinds	PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 the home screen shows the overview counters	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 the project tab lists the real project	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 opening the project shows the execution card with the developer	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 the QA tab shows the confirmed report with the tested SHA	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 the back navigation returns to the overview	0
+F04	Функциональное QA	6	cc7-ui-evidence	PASS F04 no page or console error occurred in the whole pass	0
+F05	Визуальное QA	3	cc7-ui-evidence	PASS F05 the primary button text keeps a contrast of at least 4.5	0
+F05	Визуальное QA	3	cc7-ui-evidence	PASS F05 the body font is readable and no visible text is below 10px	0
+F05	Визуальное QA	3	cc7-ui-evidence	PASS F05 every button has a real touch height	0
+F06	Независимая приёмка	2	cc7-gap-criteria	PASS F06 the developer cannot accept their own work; only the owner attestation counts	0
+F06	Независимая приёмка	2	criteria-kinds	PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded	0
+F10	Готовность публикации отдельно	2	criteria-logic	PASS F10 publication readiness is a separate state and fails closed	0
+F10	Готовность публикации отдельно	2	criteria-kinds	PASS F10 publication readiness is separate from execution and is denied without an owner approval	0
+G04	Сохранение в GitHub	1	defects-criteria	PASS G04 the GitHub document is byte stable and survives a real git commit	0
+G05	Скриншоты и файлы	1	defects-criteria	PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised	0
+G06	Голосовые дефекты	1	defects-criteria	PASS G06 a voice defect cannot exist without its attachment	0
+G07	Передача выбранных дефектов существующему разработчику	3	defects-criteria	PASS G07 a selected defect is handed to the existing developer and nobody else	0
+G07	Передача выбранных дефектов существующему разработчику	3	defects-panel-browser	PASS G07 a defect is handed to the named developer, not to a new one	0
+G07	Передача выбранных дефектов существующему разработчику	3	defects-panel-browser	PASS G07b an open defect is assigned through the existing developer field	0
+H02	Выбор проекта в чате	2	chat-criteria	PASS H02-projects H02 the project picker is a real keyboard built from the catalog	0
+H02	Выбор проекта в чате	2	chat-criteria	PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked	0
+H05	Изображения и документы	2	chat-criteria	PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed	0
+H05	Изображения и документы	2	chat-criteria	PASS H05b-attachment-limits H05 an oversized or empty document is refused before download	0
+H06	Распознавание в бесплатной квоте	1	cc7-gap-criteria	PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched	0
+H07	Подтверждение и редактирование	1	chat-criteria	PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message	0
+H08	Отчёты и сборки в чате	1	chat-criteria	PASS H08-report-file H08 the report is shown in chat and can be sent as a document	0
+I01	Программные переходы этапов	2	controller-criteria	PASS I01 a finished phase advances to the next one without waiting an hour	0
+I01	Программные переходы этапов	2	criteria-kinds	PASS I01 an unknown phase never advances and a known phase yields a real transition	0
+I02	Выбор команды по состоянию	2	controller-criteria	PASS I02 the team is chosen from the criterion block, not from a person	0
+I02	Выбор команды по состоянию	2	criteria-kinds	PASS I02 a phase with a failed criterion does not advance	0
+I03	Адресные поручения по критериям	2	controller-criteria	PASS I03 an instruction can be addressed to a single criterion	0
+I03	Адресные поручения по критериям	2	criteria-kinds	PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase	0
+I04	Бесплатный ИИ после проверки квоты	3	controller-criteria	PASS I04 a free-AI step is refused until the quota is confirmed	0
+I04	Бесплатный ИИ после проверки квоты	3	ai-adapter	PASS I04 the offline analyser needs no key, no network and is deterministic	0
+I04	Бесплатный ИИ после проверки квоты	3	criteria-kinds	PASS I04 the analyser works with no key and refuses a paid configuration	0
+I05	Анализ ответов	2	ai-adapter	PASS I05 an answer is analysed for contradictions, unsupported claims and blockers	0
+I05	Анализ ответов	2	criteria-kinds	PASS I05 a contradiction between two reports is detected and the detection is stored	0
+I06	Противоречия и недостоверность	3	controller-criteria	PASS I06 contradicting claims for one commit are detected deterministically	0
+I06	Противоречия и недостоверность	3	ai-adapter	PASS I06 a claim with a real log is accepted and an empty claim is not	0
+I06	Противоречия и недостоверность	3	criteria-kinds	PASS I06 an unsupported claim is refused and a claim with a log is accepted	0
+I07	Ручной и AUTO режимы	2	controller-criteria	PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan	0
+I07	Ручной и AUTO режимы	2	criteria-kinds	PASS I07 AUTO never advances without an approved plan and MANUAL advances only on owner acceptance	0
+I08	LOCKS и STOP-GATE	2	controller-criteria	PASS I08 LOCKS and STOP-GATE stop every production action	0
+I08	LOCKS и STOP-GATE	2	criteria-kinds	PASS I08 a RUNNING session blocks a duplicate launch and the STOP-GATE blocks production writes	0
+I09	Предотвращение бессмысленных повторов	2	controller-criteria	PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated	0
+I09	Предотвращение бессмысленных повторов	2	criteria-kinds	PASS I09 the same work is not repeated twice and a different head is allowed	0
+J01	Функциональные проверки	2	product-qa-browser	PASS J01 every section loads and shows its own functional screen	0
+J01	Функциональные проверки	2	product-qa-browser	PASS J01b the refresh control really asks the server again	0
+J02	Визуальные проверки	3	product-qa-browser	PASS J02 text contrast, layout width and heading boxes are measured, not assumed	0
+J02	Визуальные проверки	3	renders-browser	PASS J02 the dark theme renders and differs from the light one	0
+J02	Визуальные проверки	3	renders-browser	PASS J02 the whole render pass produced no page or console error	0
+J03	Сравнение с рендерами	3	cc7-ui-evidence	PASS J03 every approved render matches its recorded hash	0
+J03	Сравнение с рендерами	3	cc7-ui-evidence	PASS J03 a fresh render is comparable and a visual change is detected	0
+J03	Сравнение с рендерами	3	cc7-ui-evidence	PASS J03 an injected visual change produces a different hash	0
+J04	Логика управления и навигация	1	product-qa-browser	PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked	0
+J05	Кнопки и сценарии	1	product-qa-browser	PASS J05 every button is wired and the defect scenario opens and cancels without leftovers	0
+J07	Звук и голос	1	cc7-ui-evidence	PASS J07 a real audio stream plays in the page	0
+J08	Видео	1	cc7-ui-evidence	PASS J08 a real webm plays: it decodes to pixels and its clock advances	0
+J09	Изображения	1	renders-browser	PASS J09 every image on the page decodes or there is none	0
+J10	Интеграции	2	cc7-gap-criteria	PASS J10-github GitHub answers for real	0
+J10	Интеграции	2	cc7-gap-criteria	PASS J10 an unconfigured Telegram is reported, not faked	0
+J11	Безопасность и производительность	1	product-qa-browser	PASS J11 server text stays text, no storage secrets, and the first paint is measured	0
+J12	Адаптивность, языки, темы	1	product-qa-browser	PASS J12 the layout fits three widths, the language is Russian and the dark theme is real	0
+J13	Регрессия	1	product-qa-browser	PASS J13 a recorded matrix run is green with at least 450 assertions	0
+J14	Независимая приёмка	2	cc7-ui-evidence	PASS J14 an unconfirmed acceptance is shown as a dash, never as a percentage	0
+J14	Независимая приёмка	2	cc7-ui-evidence	PASS J14 the report counters keep the developer claim at zero PASS	0
+K01	Раздел сборок	1	builds-criteria	PASS K01 a build section entry is produced from a real archive	0
+K02	Актуальные архивы	1	builds-criteria	PASS K02 the archive is current: it carries the tested commit and a version	0
+K05	TEST и STORE	1	builds-criteria	PASS K05 TEST and STORE are separate channels and an unknown channel is refused	0
+K06	История версий	1	builds-criteria	PASS K06 the version history is newest first without duplicates	0
+K07	Скачивание из панели	1	builds-criteria	PASS K07 the panel download link is stable and channel specific	0
+K08	Файлы или защищённые ссылки в Telegram	1	builds-criteria	PASS K08 Telegram delivery is blocked without an authorised recipient	0
+L01	Журнал ошибок	2	diagnostics-criteria	PASS L01 every failure lands in one bounded redacted journal entry	0
+L01	Журнал ошибок	2	criteria-kinds	PASS L01 an error is classified and the journal entry lands in a real table	0
+L02	Ошибки авторизации моделей	2	diagnostics-criteria	PASS L02 model authorisation failures are separated from owner authorisation	0
+L02	Ошибки авторизации моделей	2	criteria-kinds	PASS L02 an authorisation error recommends a real action and a secret is not journalled	0
+L03	Квоты и ресурсы	2	diagnostics-criteria	PASS L03 quota and resource limits are classified and never invented	0
+L03	Квоты и ресурсы	2	criteria-kinds	PASS L03 an unobserved quota is not reported as zero and the observed value is stored	0
+L04	Подключения OpenHands/GitHub	2	diagnostics-criteria	PASS L04 connection health distinguishes failure from an unchecked connection	0
+L04	Подключения OpenHands/GitHub	2	criteria-kinds	PASS L04 an unconfigured connection is reported as unknown, not as connected, and is stored	0
+L05	Расходы по подтверждённому API	2	diagnostics-criteria	PASS L05 cost is not observable without a confirmed API and is never zero-filled	0
+L05	Расходы по подтверждённому API	2	criteria-kinds	PASS L05 an unmeasured cost is not invented and a measured cost is stored	0
+L06	Квота анализатора	3	diagnostics-criteria	PASS L06 the analyzer stays closed until a free quota is confirmed	0
+L06	Квота анализатора	3	ai-adapter	PASS L06 a missing key, a missing model and a paid configuration are refused	0
+L06	Квота анализатора	3	criteria-kinds	PASS L06 a missing analyser quota is refused, never assumed free	0
+L08	Рекомендуемые действия при ошибках	2	diagnostics-criteria	PASS L08 every diagnostic code carries one Russian recommendation	0
+L08	Рекомендуемые действия при ошибках	2	criteria-kinds	PASS L08 every error code has a recommended action and the recommendation is stored	0
