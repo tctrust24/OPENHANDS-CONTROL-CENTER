@@ -245,6 +245,9 @@ step I01 "native Deno + real PostgREST P03/P04 REST and Chromium UI" \
 step I02 "real GitHub, real HTTP/PostgREST and real Chromium negative evidence" \
   "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-run=node,psql,git .ohcc/v7/tests/http-github-integration.mjs
 
+step H04N "real Ogg/Opus voice file refused by the real handler, never downloaded (3)" \
+  "${DENO_ENV[@]}" deno run --allow-env --allow-net --allow-read --allow-write=/tmp --allow-run=/usr/local/bin/python3 .ohcc/v7/tests/voice-native-h04.test.mjs
+
 step RM1 "safe rollback manifest without secrets" python3 .ohcc/v7/env/rollback-manifest.py
 step DB2 "real PostgreSQL 17 queue SENDING fencing, concurrency and rollback" bash -c 'psql -v ON_ERROR_STOP=1 -q -d ohcc_int -f .ohcc/v7/tests/queue-reconcile.sql'
 
