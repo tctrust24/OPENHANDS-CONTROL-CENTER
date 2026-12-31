@@ -1,0 +1,18 @@
+{
+  "stage": "S32",
+  "developerHead": "f237ba33659f77d815d50fbfcd1ad8f8ba2df993",
+  "verifiedDeltaTree": "57bb61241caa30ea6a5aa6af5c556dfd706c05f4",
+  "deltaFiles": 4472,
+  "sourceArchiveHead": "fac21c024fa2a64bf4419225750ea87724f3cdd9",
+  "sourceArchiveTree": "ae4e63ed372d666c6b8db3de1b74d0de9687d389",
+  "downloaded": 6,
+  "manifestChecks": 5,
+  "zipCrc": "PASS 48 entries",
+  "sourceManifest": "418/421 matching, three generated dist files differ",
+  "reproducedMatrixRegression": "11/11 fail; independent S31 fix 15/15 PASS previously preserved in 2832784; S33 requested to reconcile",
+  "sourcePublication": "local exact delta integration only; not full publication in GitHub",
+  "ownerAcceptance": "25/109",
+  "developerReported": "956 assertions zero fail; 82 local; two blocked A02 and H04",
+  "openHands": "S33 RUNNING confirmed in existing session",
+  "productionWrites": 0
+}
