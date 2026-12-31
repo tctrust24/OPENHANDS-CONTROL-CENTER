@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/defects-panel-browser.test.mjs",
+ "rc": 0,
+ "startedAt": "2026-12-31T18:42:10.549Z",
+ "finishedAt": "2026-12-31T18:42:12.517Z",
+ "head": "31f9d2e3e432cc70e4defb143f3df69fd53fa3bd",
+ "tree": "10687a435fc4dc037735d6b7e6e2ff1fc62e5805",
+ "codeTree": "e27af78bd3acf73a5654d04f6b00fb289c954c16",
+ "sourceTree": "ed12223693c7a04730b6984fbc5e468de9334258",
+ "log": "defects-panel-browser.log",
+ "logSha256": "cd2bf1ced86e8a6e96ea556134b1ef9d69b93b0e5ad4678533c880ed18186005"
+}
