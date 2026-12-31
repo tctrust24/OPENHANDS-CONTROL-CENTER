@@ -495,9 +495,11 @@
     {
       "id": "H03",
       "requirement": "Запуск без технических команд",
-      "status": "OPEN",
+      "status": "PASS",
       "evidence": [
-        ".ohcc/v7/independent/recovery/s24-owner/g08-browser-s24.log: actual native webhook refusal/stale confirmation PASS; positive launch proof still OPEN."
+        ".ohcc/v7/independent/recovery/s24-owner/g08-browser-s24.log: actual native webhook refusal/stale confirmation PASS; positive launch proof still OPEN.",
+        ".ohcc/v7/independent/recovery/s25-owner/h03-native.log: exact code d449d0a622c2e905cc9836bcb25f13d9d1bcc4c1, native Deno webhook, actual PostgreSQL/PostgREST, isolated external runtime recorder; positive dispatch and durable ACCEPTED, negative foreign owner, duplicate, stale HEAD and mismatched router checks; production launch excluded under STOP-GATE.",
+        ".ohcc/v7/tests/owner-h03-launch-native.mjs + owner-h03-launch.sql: 6 native checks; 11 controller guards and 11 chat regression checks."
       ]
     },
     {
