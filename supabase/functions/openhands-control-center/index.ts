@@ -13,6 +13,7 @@ import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
+import { verifyDefectQA } from "./v7/defect-qa.mjs";
 import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect, registrySummary, byNumberDesc, formatNumber } from "./v7/defects.mjs";
 import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OpenHands Control Center 5.2 · independent Telegram Supabase.
@@ -1718,7 +1719,7 @@ Deno.serve(async (req: Request) => {
       const at=new Date(Math.max(Date.now(),Date.parse(row.updated_at)+1)).toISOString();
       const next=op==="assign"?assignDefect(current,{developer:safeText(body.developer,80),at})
         :op==="fix"?markFixed(current,{commit:String(body.commit||""),at})
-        :op==="verify"?verifyDefect(current,{result:String(body.result||""),evidence:safeText(body.evidence,500),at})
+        :op==="verify"?await verifyDefectWithProof(current,projectKey,body,at)
         :op==="build"?await includeBuildWithAncestry(current,projectKey,body,at)
         :op==="close"?closeDefect(current,{reason:safeText(body.reason,500),at})
         :op==="reopen"?reopenDefect(current,{reason:safeText(body.reason,500),at})
@@ -1727,6 +1728,7 @@ Deno.serve(async (req: Request) => {
       // Compare-and-swap prevents a concurrent stale build/close/reopen overwriting a newer state.
       const saved=await db("ohcc_v7_defects",{project_id:"eq."+projectKey,number:"eq."+current.number,state:"eq."+current.state,updated_at:"eq."+row.updated_at},"PATCH",{payload:next,state:next.state,updated_at:at},"return=representation");
       if(!Array.isArray(saved)||saved.length!==1||saved[0]?.number!==current.number||saved[0]?.state!==next.state||saved[0]?.payload?.state!==next.state)return fail("Дефект изменён или не сохранён. Обновите реестр.",409);
+      if(op==="verify"&&Object.entries(next.qaAttempts.at(-1).proof).some(([k,v])=>saved[0].payload?.qaAttempts?.at(-1)?.proof?.[k]!==v))return fail("Привязка QA не сохранена",409);
       if(op==="build"&&(saved[0].payload?.build?.artifactSha256!==next.build.artifactSha256||saved[0].payload?.build?.artifactCommit!==next.build.artifactCommit))return fail("Привязка архива не сохранена",409);
       return json({ok:true,defect:saved[0].payload});
     }
@@ -1900,13 +1902,22 @@ Deno.serve(async (req: Request) => {
 
 
 
+async function verifyDefectWithProof(current:any,repository:string,body:any,at:string){
+ const result=String(body.result||"");
+ const proof=await verifyDefectQA({defect:current,repository,result,claim:body.qaProof,reviewer:OWNER_ID,
+  safePath:safeDocPath,readArtifact:(path:string,head:string)=>v7Artifact({repository},path,head),
+  ancestor:(base:string,head:string)=>verifyAncestry(repository,base,head,(r:string,path:string)=>githubJson({repository:r},path,true))});
+ const next=verifyDefect(current,{result,evidence:proof.reportPath,at});
+ const qaAttempts=next.qaAttempts.map((attempt:any,i:number)=>i===next.qaAttempts.length-1?{...attempt,proof}:attempt);
+ return {...next,qaAttempts,qaProof:result==="PASS"?proof:null};
+}
 async function defectBuildHead(repository:string,taskId:string){
  const p=v7Session(await rawProject(normalizeId(taskId)));
  if(p.identityConflict||!p.repository||p.repository.toLowerCase()!==repository.toLowerCase()||!p.branch)throw Error("G09: проект/ветка среды не подтверждены");
  return await githubHead(p);
 }
 async function defectBuildProof(current:any,repository:string,artifactCommit:string,expected?:any){
- if(current?.state!=="VERIFIED"||!current.qaEvidence||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
+ if(current?.state!=="VERIFIED"||!current.qaEvidence||current.qaProof?.testedCommit!==current.fixCommit||current.qaProof?.result!=="PASS"||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
  const p={repository};
  return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit:current.fixCommit,
   expectedSource:expected?.buildSha,expectedVersion:expected?.version,expectedArtifactSha256:expected?.artifactSha256,

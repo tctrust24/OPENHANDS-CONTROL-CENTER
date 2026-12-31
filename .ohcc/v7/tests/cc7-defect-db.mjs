@@ -2,6 +2,7 @@
 // PostgreSQL: a defect is created, handed to the existing developer, fixed, verified, included in
 // a real build archive and closed/reopened, and every state is read back from the database.
 import assert from 'node:assert/strict';
+import {qaRequest,qaContent} from './fixtures/defect-qa-fixture.mjs';
 import {createHmac} from 'node:crypto';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -63,7 +64,7 @@ assert.equal(entry.testedCommit,buildCommit);
 const blobs=new Map([[fixture.artifactTree.tree.find(x=>x.path==='dist/manifest.json').sha,manifestBytes],[fixture.artifactTree.tree.find(x=>x.path==='dist/ohcc-test.zip').sha,bytes]]);
 for(const [sha,raw] of blobs)assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),sha);
 const buildRequest={artifactCommit,buildSha:buildCommit,version:entry.version,artifactSha256:entry.sha256};
-let compare = 'identical';
+let compare = 'identical',qaMode='normal';
 const upstreamFetch = globalThis.fetch.bind(globalThis);
 const response = x => Response.json(x);
 const json = x => ({...x, contentType: 'application/json'});
@@ -71,6 +72,7 @@ globalThis.fetch = async (input, opts = {}) => {
   const u = new URL(input);
   if (u.origin === local) return upstreamFetch(input, opts);
   if (u.hostname === 'api.github.com' && opts.method !== 'POST') {
+    if(u.pathname.includes('/contents/')){const [r,path]=u.pathname.slice('/repos/'.length).split('/contents/');const a=u.searchParams.get('ref')===fixture.artifact?qaContent(r,decodeURIComponent(path),qaMode):null;return a?response(a):Response.json({}, {status:404});}
     if(u.pathname.includes('/git/trees/')){
       const sha=u.pathname.split('/').pop();const tree=sha===fixture.source?fixture.sourceTree:sha===fixture.artifact?fixture.artifactTree:sha===fixture.stale?fixture.staleTree:null;
       return tree?response(tree):Response.json({}, {status: 404});
@@ -211,17 +213,30 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     const noEvidence = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'PASS'});
     assert.equal(noEvidence.status, 400);
     assert.equal((await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'FAIL', evidence: '   '})).status,400);
-    const failed = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'FAIL', evidence: 'qa.log'});
+    const proof=qaRequest(repo,'0001',fixCommit,'PASS','negative',artifactCommit);
+    for(const [label,extra] of [
+      ['free text',{result:'PASS',evidence:'arbitrary'}],
+      ['wrong report digest',{...proof,qaProof:{...proof.qaProof,sha256:'0'.repeat(64)}}],
+      ['wrong defect',qaRequest(repo,'0002',fixCommit,'PASS','wrong-defect',artifactCommit)],
+      ['wrong result',{...proof,result:'FAIL'}],
+      ['unapproved',{...proof,qaProof:{...proof.qaProof,approved:false}}],
+    ]){const r=await call('v7_defects',{projectKey:repo,number:'0001',op:'verify',...extra});assert.equal(r.status,400,label+JSON.stringify(r));}
+    qaMode='qa_bad_log';assert.equal((await call('v7_defects',{projectKey:repo,number:'0001',op:'verify',...proof})).status,400);qaMode='qa_missing';assert.equal((await call('v7_defects',{projectKey:repo,number:'0001',op:'verify',...proof})).status,400);qaMode='normal';
+    compare='behind';assert.equal((await call('v7_defects',{projectKey:repo,number:'0001',op:'verify',...proof})).status,400);compare='identical';
+    assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'FIXED');
+    const failed = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', ...qaRequest(repo,'0001',fixCommit,'FAIL','initial-fail',artifactCommit)});
     assert.equal(failed.defect.state, 'REOPENED');
-    assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'qa.log');
+    assert.equal(await psql("select payload->>'qaFailedEvidence' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),qaRequest(repo,'0001',fixCommit,'FAIL','initial-fail',artifactCommit).qaProof.path);
     assert.equal(await psql("select payload->'qaAttempts'->0->>'fixCommit' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),fixCommit);
     assert.equal(await psql("select state from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), 'REOPENED');
     assert.equal(await psql("select payload->>'fixCommit' from ohcc_v7_defects where number='0001' and project_id='" + repo + "'"), '');
     const reassigned = await call('v7_defects', {projectKey: repo, number: '0001', op: 'assign', developer: 'owner-777'});
     assert.equal(reassigned.status, 200);
     await call('v7_defects', {projectKey: repo, number: '0001', op: 'fix', commit: fixCommit});
-    const verified = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', result: 'PASS', evidence: 'qa.log'});
+    const verified = await call('v7_defects', {projectKey: repo, number: '0001', op: 'verify', ...qaRequest(repo,'0001',fixCommit,'PASS','retry-pass',artifactCommit)});
     assert.equal(verified.defect.state, 'VERIFIED');
+    assert.equal(verified.defect.qaProof.reportCommit,artifactCommit);assert.equal(verified.defect.qaProof.testedCommit,fixCommit);assert.equal(verified.defect.qaProof.reviewer,'123');
+    assert.equal(await psql("select payload->'qaProof'->>'logSha256' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),verified.defect.qaProof.logSha256);
     assert.equal(await psql("select jsonb_array_length(payload->'qaAttempts') from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'2');
     assert.equal(await psql("select payload->'qaAttempts'->0->>'result' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'FAIL');
     assert.equal(await psql("select payload->'qaAttempts'->1->>'result' from ohcc_v7_defects where number='0001' and project_id='"+repo+"'"),'PASS');
@@ -310,7 +325,7 @@ await check('G02', 'the defect registry answers over real HTTP for one project o
     const number = created.defect.number;
     await call('v7_defects', {projectKey: reasonsRepo, number, op: 'assign', developer: 'owner-777'});
     await call('v7_defects', {projectKey: reasonsRepo, number, op: 'fix', commit: fixCommit});
-    await call('v7_defects', {projectKey: reasonsRepo, number, op: 'verify', result: 'PASS', evidence: 'qa.log'});
+    await call('v7_defects', {projectKey: reasonsRepo, number, op: 'verify', ...qaRequest(reasonsRepo,number,fixCommit,'PASS','reasons-pass',artifactCommit)});
     const built = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'build', ...buildRequest});
     assert.equal(built.status, 200, JSON.stringify(built));
     const closed = await call('v7_defects', {projectKey: reasonsRepo, number, op: 'close', reason: 'Сборка принята владельцем'});
