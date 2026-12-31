@@ -1,0 +1,42 @@
+{
+  "schema": "cc7.independent-checkpoint.addendum.v1",
+  "parentCheckpoint": "630762b4ab673026b609c24d4c1f3bc9d4b04a5f",
+  "candidateTree": "9a8a59d67aedef948441af0e92bd8dcad8cfa8ac",
+  "nativeE2E": {
+    "DenoPostgRESTPostgreSQL": 27,
+    "ChromiumRealLocalREST": 10,
+    "exit": 0,
+    "notes": "Real local runtime; Telegram and external GitHub/provider responses are stubs. Product code unchanged. Browser cache path uses verified existing user-space bundle; local PostgreSQL UTF8 and TCP only."
+  },
+  "H06": "Negative local quota/foreign-chat tests passed, live voice recognition with confirmed quota not verified",
+  "J10": "No hardcoded token test passed; authenticated GitHub connector read returned repository identity and active status, direct sandbox DNS still EAI_AGAIN",
+  "acceptanceChanged": false,
+  "openHands": "RUNNING at last poll; do not interrupt",
+  "logs": {
+    "integration-real-rest-e2e": {
+      "sha256": "46e22c837afc6d65d17fcdf7765f778063da9222b85edbd254976cb6418ea056",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS actual Deno HTTP health and auth\nPASS feature flags default off\nPASS P02 REST persists verified preference and rejects update without consent\nPASS P03 failed cloud read durably defers queue\nPASS P03 real REST recovery and one simulated Telegram delivery\nPASS P03 duplicate scan and REST history\nPASS P03 stored report stays visible but unverified before plan approval\nPASS P03 monitor report keeps its own plan hash (no substitution)\nPASS P04 no unapproved denominator\nPASS P04 reject wrong plan and persist real approval\nPASS P04 proof hash and independent review authorization\nPASS P04 persistent progress and regression\nPASS P03 verified binding and panel/text parity over real REST\nPASS P03 missing report hash is never substituted over REST\nPASS P03 wrong report hash is rejected over REST\nPASS P03 fabricated commit is rejected over REST\nPASS P03 stale build is rejected over REST\nPASS P03 verified state is restored after the evidence is corrected\nPASS P03 version must match the build manifest at the tested commit\nPASS P03 malformed plan stage criteria are rejected over REST\nPASS P04 F05/F10 publication state and visual tracking over REST\nPASS P03 verification is restored after the version is corrected\nPASS P03 review outside the stage is rejected over REST\nPASS P03 digest that does not match the file is rejected over REST\nPASS P03 identical duplicate review is contradictory over REST\nPASS P03 reviewed FAIL makes the QA state contradictory over REST\nPASS P03 legacy report stays visible and explicitly unverified\nOHCC_REAL_REST_PASS 27\nPASS Chromium P02 saved developer and priority from real REST\nPASS Chromium P03 persisted delivery status\nPASS Chromium REST->DOM parity: summary\nPASS Chromium REST->DOM parity: stage and version\nPASS Chromium REST->DOM parity: redacted source\nPASS Chromium legacy report visible and unverified\nPASS Chromium P03 restored event history\nPASS Chromium P04 persisted snapshot and regression\nPASS Chromium mobile no horizontal overflow\nPASS Chromium no renderer errors or escaped requests\nOHCC_REAL_BROWSER_PASS 10\nOHCC_BROWSER_EXIT=0\n"
+    },
+    "h06-j10-local-extracted": {
+      "sha256": "984551182f52e82116787c427b4c10be67563ef59fe1ce36c3c84e092b4300ee",
+      "rc": 0,
+      "output": "PASS J10 an unconfigured Telegram is reported, not faked\nPASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched\n"
+    },
+    "deno-check": {
+      "sha256": "56338655dfa953dca050f4b9496b14adfd6f833fc6b6f249212d1291d621db0a",
+      "rc": 0,
+      "output": "Check supabase/functions/openhands-control-center/index.ts\n"
+    },
+    "chat-attachments-h05": {
+      "sha256": "278226baf861ceb8fd9c5573028d7626af8f4c03aa9c43dafe9677b9cac6a40d",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nPASS H05-oversized H05 an oversized file is refused before any download\nPASS H05-accept H05 a real image is downloaded, hashed and offered for confirmation\nPASS H05-secret H05 a wrong webhook secret is refused\nPASS H05-containment H05 nothing left the sandbox: every non-Telegram host was blocked\n{\"checks\":4,\"telegramCalls\":4,\"blockedHosts\":0}\n"
+    },
+    "chat-flow-h01-h08": {
+      "sha256": "ef2922fb0e2d983cad76f4975a64262e45d13ae012b3b4bbb6b20db5719b7ae1",
+      "rc": 0,
+      "output": "Listening on http://127.0.0.1:8000/\nPASS H01-menu H01 the start command answers with a button menu, no command needed to move on\nPASS H02-projects H02 the projects button either lists real projects or refuses explicitly, never silently\nPASS H02-catalog H02 with the provider answering, the projects button lists its projects as buttons\nPASS H07-draft H07 a plain text message is answered without a command and does not start anything\nPASS H08-report-file H08 the report file button answers explicitly instead of sending an empty document\nPASS H03-answered H03 the task command always answers: a launch preview or an explicit refusal, never silence\nPASS H03-stale H03 a stale confirm token is refused instead of launching something\n{\"ids\":[\"H01-menu\",\"H02-projects\",\"H02-catalog\",\"H07-draft\",\"H08-report-file\",\"H03-answered\",\"H03-stale\"],\"checks\":7,\"telegramCalls\":11,\"blockedHosts\":1}\n"
+    }
+  }
+}
