@@ -1628,7 +1628,8 @@ Deno.serve(async (req: Request) => {
     // S41: the candidate backend answers a transition question with the real controller.
     // Read only: no database write and no external dispatch is started from here.
     if(body.action==="v7_transition_plan"){
-      const decision=nextTransition({mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null});
+      const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null};
+      const decision=nextTransition(question);
       const repeat=repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria});
       return json({ok:true,decision,repeat,readOnly:true});
     }

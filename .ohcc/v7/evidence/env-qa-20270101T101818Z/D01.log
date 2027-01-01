@@ -1,0 +1,5 @@
+[0m[32mCheck[0m supabase/functions/openhands-control-center/index.ts
+[0m[1mTS2353 [0m[ERROR]: Object literal may only specify known properties, and 'phase' does not exist in type '{ mode?: string | undefined; matrix?: never[] | undefined; running?: never[] | undefined; stopGate?: boolean | undefined; planApproved?: boolean | undefined; acceptanceSource?: string | undefined; head?: null | undefined; lastAdvance?: null | undefined; }'.
+    at [0m[36mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/supabase/functions/openhands-control-center/index.ts[0m:[0m[33m1631[0m:[0m[33m80[0m
+
+[0m[1m[31merror[0m: Type checking failed.

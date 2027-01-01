@@ -1,0 +1,27 @@
+PASS B01 catalog separates active, paused and archived sessions per project
+PASS B02 conflicting repository identity and missing branch are not accepted
+PASS B03 a report without plan hash, build and QA evidence is never bound
+PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects
+PASS D01 the report carries the developer answer itself, not only a status
+PASS D02 the last session result and its summary are shown
+PASS D03 the stop reason is carried and the next action follows the state
+PASS D04 errors and blockers survive into the report and a build failure degrades honestly
+PASS D05 every session page is read and persisted before the next cursor is used
+PASS D06 recovery resumes from the durable checkpoint instead of restarting
+PASS D07 delivery state is separate from execution state
+PASS D08 stage, plan hash and tested commit are kept and the version is not substituted
+PASS E02 every report label and next action is Russian
+PASS E03 test results are shown, and unverified results are not invented
+PASS E05 readiness change is reported as a delta on the same plan only
+PASS E06 the next action is derived from the actual state
+PASS E07 the full source answer is preserved while credentials are removed
+PASS E08 panel and message use one field table
+PASS F01 the five preparation stages are ordered and the first incomplete one is next
+PASS F02 completed and remaining tasks are separated per stage
+PASS F03 function readiness is grouped by kind and stage
+PASS F08 unverified claims never count as readiness
+PASS F10 publication readiness is a separate state and fails closed
+PASS E01 a stop produces the report and the delivery attempt without a manual step
+PASS B02 the developer of every session is read from the provider and conflicts are flagged
+PASS A06 the model of every session is preserved read-only and never defaulted
+{"criteria":26,"ids":["B01","B02","B03","B04","D01","D02","D03","D04","D05","D06","D07","D08","E02","E03","E05","E06","E07","E08","F01","F02","F03","F08","F10","E01","A06"]}
