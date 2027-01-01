@@ -1660,8 +1660,12 @@ Deno.serve(async (req: Request) => {
       const question:any={mode,phase,matrix,planApproved,stopGate,acceptanceSource:"OWNER",head,running};
       const decision=nextTransition(question);
       const claimBody={project_key:projectKey,branch,phase,head,tool,mode,action:decision.action,code:decision.code??null,decision,plan_hash:planHash,owner_id:OWNER_ID};
-      const claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation");
-      if(!Array.isArray(claim)||claim.length!==1){
+      // The unique index is the arbiter. A concurrent identical claim reaches it as a 409 and is
+      // answered from the stored row, so exactly one request can own the transition.
+      let claim:any[]=[]; let conflicted=false;
+      try{ claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation"); }
+      catch(e){ if(!/уже зарегистрирована/.test(String((e as Error)?.message??"")))throw e; conflicted=true; }
+      if(conflicted||!Array.isArray(claim)||claim.length!==1){
         const existing=await db("ohcc_v7_transition_claims",{...scope,phase:"eq."+phase,head:"eq."+head,tool:"eq."+tool,select:"action,code,decision,claimed_at",limit:"1"});
         return json({ok:true,claimed:false,duplicate:true,decision,stored:existing?.[0]??null});
       }
