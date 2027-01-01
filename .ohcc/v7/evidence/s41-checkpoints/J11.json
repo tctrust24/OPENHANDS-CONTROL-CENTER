@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "J11",
+ "requirement": "Безопасность и производительность",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "product-qa-browser",
+ "command": "node .ohcc/v7/tests/product-qa-browser.test.mjs",
+ "rc": 0,
+ "line": "PASS J11 server text stays text, no storage secrets, and the first paint is measured",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/product-qa-browser.log",
+ "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032"
+}

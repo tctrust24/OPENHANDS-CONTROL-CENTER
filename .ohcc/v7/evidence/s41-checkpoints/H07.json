@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "H07",
+ "requirement": "Подтверждение и редактирование",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "chat-criteria",
+ "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/chat-criteria.log",
+ "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+}

@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "L06",
+ "requirement": "Квота анализатора",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "diagnostics-criteria",
+ "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS L06 the analyzer stays closed until a free quota is confirmed",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/diagnostics-criteria.log",
+ "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+}

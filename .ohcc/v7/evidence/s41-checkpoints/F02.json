@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "F02",
+ "requirement": "Выполненные и оставшиеся задачи",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "criteria-logic",
+ "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+ "rc": 0,
+ "line": "PASS F02 completed and remaining tasks are separated per stage",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/criteria-logic.log",
+ "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+}

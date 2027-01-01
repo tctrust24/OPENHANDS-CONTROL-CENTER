@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "H06",
+ "requirement": "Распознавание в бесплатной квоте",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "cc7-gap-criteria",
+ "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/cc7-gap-criteria.log",
+ "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98"
+}

@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "C06",
+ "requirement": "Полный пакет рендеров",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "visual-package",
+ "command": "node .ohcc/v7/tests/visual-package.test.mjs",
+ "rc": 0,
+ "line": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/visual-package.log",
+ "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876"
+}

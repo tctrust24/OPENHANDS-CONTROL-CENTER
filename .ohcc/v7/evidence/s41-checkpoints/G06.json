@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "G06",
+ "requirement": "Голосовые дефекты",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "a88576ebdc7a419444eed2f347db6d557767d115",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "suite": "defects-criteria",
+ "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS G06 a voice defect cannot exist without its attachment",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/defects-criteria.log",
+ "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d"
+}
