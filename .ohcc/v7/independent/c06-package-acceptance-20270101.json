@@ -1,0 +1,88 @@
+{
+  "schema": "ohcc.cc7.independent.c06.package-acceptance.v1",
+  "date": "2027-01-01",
+  "criterion": "C06",
+  "requirement": "Полный пакет рендеров",
+  "scope": "Exact approved package completeness and integrity, not design/interaction approval",
+  "verdict": "PASS",
+  "contract": {
+    "commit": "ab06534c7480c2ef402e9bf65107daab6b380a5b",
+    "path": ".ohcc/v7/staging/C06-contract.candidate.json",
+    "gitBlob": "c97351cb8508479476d27b858463007c1b2d2ce6",
+    "sha256": "780e0125dd78ef787c3a5c3c49d5d919a2f74619339d6a5c2a0a71f4db6a4335",
+    "approvalCommit": "c7fd5ee6c54bd977aa5121d2d1b8e9cbc0b811c8",
+    "views": 17,
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "fullPage": true,
+    "requiredRenders": 68
+  },
+  "artifact": {
+    "commit": "e16fea78785ec963cd94ba676c4294ba1e6a2deb",
+    "sourceHead": "c024c408d7854f1ff2f6b02339ca1613cb164c45",
+    "path": ".ohcc/v7/dist/cc7-c06-visual-TEST.zip",
+    "gitBlob": "d3731ed50c089dcc207e9a40ba454d89f76b4b37",
+    "bytes": 4130463,
+    "sha256": "e1c27a4078b31cf1d93fc008d42dc7110ef1b58560469b39fb5feab48497595e",
+    "crc32": "3403805a",
+    "entries": 70,
+    "manifestGitBlob": "a517b8ae25928197552ba5903b6917fbe5d6b523",
+    "manifestSha256": "f8600bff8d8b575c98d88684b04939aebcd34879d8aaec90de59aba083007e88"
+  },
+  "independentChecks": {
+    "method": "Read actual ZIP bytes from GitHub base64 connector; reconstruct locally; Python hashlib, zipfile, zlib, Pillow and exact approved-contract verifier",
+    "gitBlobMatches": true,
+    "zipSha256Matches": true,
+    "zipCrc32Matches": true,
+    "zipCrcEveryEntry": true,
+    "zipEntriesUnique": true,
+    "zipExtractionSuccessful": true,
+    "embeddedManifestByteIdentical": true,
+    "contractTuples": 68,
+    "manifestTuples": 68,
+    "verifiedFileSha256Crc32SizeDimensionsAndPngChunkCrc": 68,
+    "sha256sumsVerified": 68,
+    "pillowFullDecodes": 68,
+    "missing": [],
+    "extra": [],
+    "unlistedPNG": [],
+    "absentPNG": [],
+    "errors": [],
+    "integrityPass": true
+  },
+  "verifierCorrection": "The approved contract has no explicit state field. Require manifest state to equal the state-* suffix for those views, otherwise absent; exact approved view/scheme/viewport/fullPage tuples unchanged.",
+  "identicalPairs": "The four home/state-finished pairs are byte-identical; inspected generator explicitly opens home with the FINISHED fixture (execution FINISHED, sandbox PAUSED), so identity is expected under this approved contract; no missing tuple. Unique binary images:64.",
+  "visualInspection": {
+    "contactSheetsReviewed": 4,
+    "renderedViewsReviewed": 68,
+    "findings": [
+      "Mobile bottom navigation labels overlap at 390 px in some screens.",
+      "Defects screen displays 'Всего: undefined' in fixture.",
+      "Settings displays interface version 6.0-RC8; reconcile version label with CC7.0 scope.",
+      "Detail screenshot in dark mobile can contain transient 'Проверяем допуск'; use deterministic wait for final UI in further QA."
+    ],
+    "visualQualityAcceptance": false,
+    "functionalAcceptance": false,
+    "independentFreshChromiumRun": false,
+    "reason": "Local Chromium wrapper exists but executable /usr/lib/chromium/chromium missing. Developer DOM 68/68 is separate, not an independent rerun; loading/empty checks have no semantic marker in the developer script."
+  },
+  "safety": {
+    "productionModified": false,
+    "mainModified": false,
+    "rc18StopGatePreserved": true,
+    "paidExternalResourcesUsed": false
+  },
+  "notes": "C06 narrowly PASS for the complete delivered package; F05, J02, J03, J12, J14 and other quality/behavior gates remain OPEN. Revalidate regenerated package after changes."
+}
