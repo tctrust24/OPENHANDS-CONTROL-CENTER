@@ -1,0 +1,23 @@
+{
+  "schema": "ohcc.cc7.independent.journal-ui.v1",
+  "sourceHead": "c9457f8ed5102c909a8d83a7b4116925e8aa0499",
+  "date": "2027-01-02",
+  "findings": [
+    "Previous test never selected project; CORS preflight not handled; browser leaked on exceptions.",
+    "Previous UI accessed text/error rather than server's message/code/action.",
+    "Journal pagination error could be hidden behind modal."
+  ],
+  "fixed": [
+    "Explicit no-project selection navigation and selected ID guard.",
+    "Actual server schema, response project/readonly/offset validation, status feedback and stale navigation guard.",
+    "One bounded Chromium session, closed pages on all branches, 5 real-browser scenarios and corrected CORS fixtures."
+  ],
+  "executed": {
+    "syntax": "PASS",
+    "contractFunctionChecks": 11,
+    "output": "PASS actual message code and recommendation\nPASS empty page with next\nPASS previous page request\nPASS next page request\nPASS authorization failure visibly reported\nPASS pagination failure in modal\nPASS wrong project fail closed\nPASS invalid next fail closed\nPASS legacy record cannot be silently blank\nPASS stale response cannot open modal after navigation\nPASS unselected project performs no IO\n{\"passed\":11,\"scope\":\"actual journalDialog function; minimal DOM adapter, not Chromium\"}\n",
+    "chromium": "BLOCKED_LOCAL_BINARY_MISSING",
+    "note": "Actual journalDialog function executed with minimal DOM adapter; not live browser or persisted DB. No criterion changed."
+  },
+  "sourceBlob": "e78123f9f570dd5bac1935af5677a227b417306a"
+}

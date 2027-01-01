@@ -97,14 +97,29 @@ function buildsPage(){
 }
 let diag=null,diagError="",diagLoading=false;
 async function journalDialog(id,offset=0){
+ if(!id||selected!==id||page!=="diagnostics")return;
+ const epoch=loadEpoch;
  await working(async()=>{
-  const d=await api("v7_journal",{id,offset,limit:20});
-  const content=[heading("Журнал событий"),caption("Только чтение · записей: "+d.entries.length+(d.sources.length?" · источники: "+d.sources.join(", "):""))];
-  for(const e of d.entries)content.push(card(title(date(e.occurredAt)),caption("Источник: "+e.source),e.journalEntry&&e.journalEntry.kind?caption("Тип: "+e.journalEntry.kind):null,e.journalEntry&&e.journalEntry.text?el("pre","",e.journalEntry.text):null,e.journalEntry&&e.journalEntry.error?caption("Ошибка: "+e.journalEntry.error):null));
-  if(!d.entries.length)content.push(caption("Записей нет"));
-  if(offset)content.push(btn("Предыдущая страница",()=>void journalDialog(id,Math.max(0,offset-20))));
-  if(d.next!=null)content.push(btn("Следующая страница",()=>void journalDialog(id,d.next)));
-  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+  try{
+   const d=await api("v7_journal",{id,offset,limit:20});
+   if(selected!==id||page!=="diagnostics"||epoch!==loadEpoch)return;
+   if(d.projectId!==id||d.readOnly!==true||!Array.isArray(d.entries)||d.entries.length>20||!Array.isArray(d.sources)||!(d.next==null||d.next===offset+20))throw Error("Некорректный ответ журнала");
+   const content=[heading("Журнал событий"),caption("Только чтение · записей: "+d.entries.length+(d.sources.length?" · источники: "+d.sources.join(", "):""))];
+   for(const e of d.entries){
+    const j=e?.journalEntry;
+    if(!j||typeof j.message!=="string"||typeof j.code!=="string")throw Error("Некорректная запись журнала");
+    content.push(card(title(date(e.occurredAt)),caption("Источник: "+(e.source||"UNKNOWN")),caption("Тип: "+j.code+(j.kind?" · "+j.kind:"")),el("pre","",j.message),j.action?caption("Рекомендация: "+j.action):null));
+   }
+   if(!d.entries.length)content.push(caption("Записей нет"));
+   if(offset)content.push(btn("Предыдущая страница",()=>void journalDialog(id,Math.max(0,offset-20))));
+   if(d.next!=null)content.push(btn("Следующая страница",()=>void journalDialog(id,d.next)));
+   content.push(btn("Закрыть",closeModal,"full secondary"));msg("");modalShow(...content);
+  }catch(e){
+   if(selected!==id||page!=="diagnostics"||epoch!==loadEpoch)return;
+   const error=e.message||"Не удалось получить журнал";
+   if(modal.open)modalShow(heading("Журнал событий"),el("div","empty",error),btn("Повторить чтение",()=>void journalDialog(id,offset)),btn("Закрыть",closeModal,"full secondary"));
+   msg(error,true);
+  }
  });
 }
 async function loadDiagnostics(){diagLoading=true;diagError="";render();try{const d=await api("self_test",{});diag=d;}catch(e){diagError=e.message;diag=null;}diagLoading=false;render();}
@@ -117,7 +132,8 @@ function diagnosticsPage(){
  const passed=checks.filter(([,v])=>v&&v.ok).length;
  append(screen,group(metric(String(passed),"Пройдено"),metric(String(checks.length-passed),"С ошибкой")));
  if(diag.version)screen.append(caption("Версия: "+String(diag.version)));
- if(selected)screen.append(btn("Журнал событий проекта",()=>void journalDialog(selected),"full secondary"));
+ if(selected&&all.some(p=>p.id===selected))screen.append(btn("Журнал событий проекта",()=>void journalDialog(selected),"full secondary"));
+ else screen.append(btn("Выбрать проект для журнала",()=>nav("projects"),"full secondary"));
  if(!checks.length){screen.append(el("div","empty","Проверки не вернули результатов"));return}
  const list=el("div","list");
  for(const [name,v] of checks){
