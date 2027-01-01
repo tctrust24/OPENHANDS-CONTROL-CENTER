@@ -88,9 +88,9 @@ function buildsPage(){
  append(screen,group(metric(String(builds.length),"Сборок"),metric(String(new Set(builds.map(b=>b.channel)).size),"Каналов")));
  const list=el("div","list");
  for(const b of builds){
-  const row=el("div","project");
-  append(row,row(el("strong","",String(b.version??"без версии")),el("span","pill"," "+String(b.channel??"—"))),caption(keys.filter(k=>k!=="version"&&k!=="channel"&&b[k]!=null&&b[k]!=="").map(k=>k+": "+String(b[k])).join(" · ")));
-  list.append(row);
+  const card=el("div","project");
+  append(card,row(el("strong","",String(b.version??"без версии")),el("span","pill"," "+String(b.channel??"—"))),caption(keys.filter(k=>k!=="version"&&k!=="channel"&&b[k]!=null&&b[k]!=="").map(k=>k+": "+String(b[k])).join(" · ")));
+  list.append(card);
  }
  screen.append(list);
 }
