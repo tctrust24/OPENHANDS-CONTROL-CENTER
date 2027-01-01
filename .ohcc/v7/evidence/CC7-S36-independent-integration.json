@@ -1,0 +1,768 @@
+{
+  "schema": "ohcc.independent.integration.v1",
+  "stage": "S36",
+  "date": "2027-01-01T00:09:37.408282+00:00",
+  "head": "bf92b44967314429df4cdb901b41f7ee05bb0d54",
+  "fullTree": "c812ddc063d79c02f8aee4ed9f1123f96a58c5c1",
+  "sourceTree": "705e24a208593d343dc7999c6858155e363fd46f",
+  "sourceFiles": 421,
+  "developer": {
+    "status": "finished",
+    "sandbox": "RUNNING",
+    "push": "credential prompt, timeout; no new credential; developer reported token printed in terminal; value not retrieved"
+  },
+  "history": {
+    "receivedManifest": {
+      "head": "bf92b44967314429df4cdb901b41f7ee05bb0d54",
+      "sourceTree": "705e24a208593d343dc7999c6858155e363fd46f",
+      "legacyBlob": "5b789cdca26509b850f046c943ff5b3e562e2319",
+      "files": {
+        "CC7-S36-SELF-CONTAINED.bundle": {
+          "sha256": "4e5caf1651ce9933f43baa40bf030a2bd9a04d2fc3d49dbfc3410d7999768f70",
+          "crc32": 167049818,
+          "size": 50678974
+        },
+        "CC7-S36-THIN.bundle": {
+          "sha256": "c9ecab47cf9d0e1877aaa17f4fce78bce179e8d9f2ad07b97b9aba72d01b2b02",
+          "crc32": 71036581,
+          "size": 261196
+        },
+        "RESTORE.md": {
+          "sha256": "b0bb20ab886ccdf30a64c2ab50beea6948088f88d1646f443c3f4ea460709c1a",
+          "crc32": 1763206405,
+          "size": 2160
+        }
+      }
+    },
+    "receivedBundleClone": "HEAD and both trees matched; git fsck rc=2, two missing parent commits f6fd4ce84ae6bd9c07705e2d43f9007ecda96614 and 9c24c390384efcb174892b056b175711e333c5b9",
+    "repair": "public read-only Git fetch using existing trusted proxy CA, development and owner-qa branches",
+    "repairedFsckRc": 0,
+    "historyCount": 466,
+    "developmentAncestor": true,
+    "developmentHead": "eef37e16825e22fd1ec3781c96f19a6b55f6d7f8",
+    "independentlyRebuiltBundle": {
+      "name": "CC7-S36-VERIFIED-COMPLETE.bundle",
+      "bytes": 51023557,
+      "sha256": "272003f4389f545d4796e1ef1640d93b73734613306510421551919d4b7438a6",
+      "crc32": 4208743875,
+      "freshCloneFsckRc": 0
+    }
+  },
+  "integration": {
+    "branch": "cc7-owner-qa",
+    "prior": "287adb817af6994cdce87c76d4e575cb4b427183",
+    "commit": "cf5d84a5b86c5cf4cf172709a942f4c23e5ab32f",
+    "tree": "99b5cec8319277cb76c058cf6f694d4e2d470355",
+    "payloadTree": "1a7ea09762398eaa9038e5eee8a7aed424a5d7cd",
+    "paths": 44,
+    "changedPaths": 6,
+    "readBackDiffExit": 0,
+    "fastForward": true,
+    "scope": "deployment payload only, not full source/commit; owner-QA base preserved, no production deployment"
+  },
+  "productionReadOnly": {
+    "project": "aijfmwnwohsrvaggznve",
+    "function": "openhands-control-center",
+    "deployedVersion": 20,
+    "status": "ACTIVE",
+    "sourceFileBytes": 48018,
+    "sourceFileSha256": "96363c875b40940d680402283fbb03ca9659018e5d72799b3875220dcc2922b9",
+    "rc18PinnedSha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+    "candidateSha256": "8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef",
+    "exactMatch": false,
+    "ohccTables": 9,
+    "ohccV7Tables": 0,
+    "snapshot": "local source only, not full restorable production snapshot; no secret values or rows accessed",
+    "productionWrites": false
+  },
+  "independent": {
+    "officialPass": 25,
+    "officialOpen": 84,
+    "localComponentsPreviouslyPass": 82,
+    "localPassUnaffected": 80,
+    "reopenedLocal": [
+      "I01",
+      "I09"
+    ],
+    "liveBlockers": [
+      "A02",
+      "H04"
+    ],
+    "negativeCommand": "node --input-type=module (three assertions against exact S35 controller; see negativeProbe below)",
+    "negativeExit": 1,
+    "negativeLog": "FAIL I09 AUTO same HEAD already advanced {\"actual\":\"ADVANCE\",\"expected\":\"WAIT\"}\nFAIL I09 FAIL history must not skip {\"actual\":true,\"expected\":false}\nFAIL I01 incomplete matrix cannot advance {\"actual\":\"ADVANCE\",\"expected\":\"ADVANCE\"}\n{\"tests\":3,\"failed\":3,\"head\":\"bf92b44967314429df4cdb901b41f7ee05bb0d54\"}\n",
+    "negativeLogSha256": "e2b7e6272460cdaf195eae088cd5d82145159815a052330fc00fe8d46f760122",
+    "reviewer": "ChatGPT independent",
+    "checkedAt": "2027-01-01T00:09:37.408282+00:00",
+    "negativeProbe": {
+      "I01": "nextTransition({phase:P01, mode:AUTO, matrix:[{id:A01,status:PASS}], head, stopGate:false, planApproved:true, acceptanceSource:OWNER}) must not ADVANCE; actual ADVANCE",
+      "I09-AUTO": "full matrix P01 complete, same phase and HEAD in lastAdvance; nextTransition must WAIT; actual ADVANCE",
+      "I09-failed": "repeatGuard([{...candidate,status:FAIL,rc:1}],candidate).skip must be false; actual true"
+    },
+    "rows": [
+      {
+        "id": "A01",
+        "official": "PASS",
+        "local": "NOT_REPEATED_OR_LIVE",
+        "newFailure": null
+      },
+      {
+        "id": "A02",
+        "official": "OPEN",
+        "local": "NOT_REPEATED_OR_LIVE",
+        "newFailure": null
+      },
+      {
+        "id": "A03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "A04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "A05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "A06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "A07",
+        "official": "PASS",
+        "local": "NOT_REPEATED_OR_LIVE",
+        "newFailure": null
+      },
+      {
+        "id": "A08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B05",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "B06",
+        "official": "PASS",
+        "local": "NOT_REPEATED_OR_LIVE",
+        "newFailure": null
+      },
+      {
+        "id": "B07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C09",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "C10",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D06",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D07",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "D08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E03",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E07",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "E08",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F07",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F08",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F09",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "F10",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G01",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G02",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G03",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G08",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G09",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "G10",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H01",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H03",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H04",
+        "official": "OPEN",
+        "local": "NOT_REPEATED_OR_LIVE",
+        "newFailure": null
+      },
+      {
+        "id": "H05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "H08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I01",
+        "official": "OPEN",
+        "local": "FAIL_NEW_NEGATIVE",
+        "newFailure": "incomplete matrix advances"
+      },
+      {
+        "id": "I02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "I09",
+        "official": "OPEN",
+        "local": "FAIL_NEW_NEGATIVE",
+        "newFailure": "AUTO repeats same HEAD and failed history suppresses retry"
+      },
+      {
+        "id": "I10",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J06",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J09",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J10",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J11",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J12",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J13",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "J14",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K03",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K04",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K07",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "K08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L01",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L02",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L03",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L04",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L05",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L06",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L07",
+        "official": "PASS",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      },
+      {
+        "id": "L08",
+        "official": "OPEN",
+        "local": "PASS_LOCAL_COMPONENT",
+        "newFailure": null
+      }
+    ]
+  },
+  "implementationLock": {
+    "stage": "I01 payload integrated; I02 partial; I03 incomplete; I04 FAIL I01/I09; I05 BLOCKED",
+    "gate": "RC18 STOP-GATE",
+    "productionTouched": false,
+    "mainTouched": false,
+    "paidResourcesInitiated": false,
+    "newEnvironment": false,
+    "next": "S37 fix I01/I09 with actual complete approved matrix, fail-closed previous PASS, AUTO idempotence; test negatives and full regression; no production writes; A02/H04 remain live, actual production mismatch blocks rollback readiness."
+  }
+}
