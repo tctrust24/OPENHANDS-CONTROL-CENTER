@@ -14,7 +14,7 @@ const sign = (f, t) => { const p = new URLSearchParams(f); const c = Array.from(
 const initData = sign({auth_date: String(Math.floor(Date.now()/1000)), user: JSON.stringify({id: Number(OWNER), first_name: 'Test'})}, TOKEN);
 const psql = (sql) => execFileSync('psql', ['-h','127.0.0.1','-p','55432','-U','postgres','-d','ohcc_s76','-t','-A','-c',sql], {env: {...process.env, PATH: '/workspace/.ohcc-env/bin:' + process.env.PATH}}).toString().trim();
 const start = () => spawn(DENO, ['run','--allow-net=0.0.0.0:8000,127.0.0.1:3997','--allow-env','--allow-read','.ohcc/v7/env/test-launcher.ts'], {
-  env: {...process.env, SUPABASE_URL:'https://ebhvdcncwxymbonwonzh.supabase.co', SUPABASE_SERVICE_ROLE_KEY: process.env.S71_JWT || 'dummy', TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_OWNER_ID: OWNER, OHCC_TEST_DB_ORIGIN: DB, OHCC_WRITE_DISABLED: 'false', OHCC_RC18_STOP_GATE: '1'},
+  env: {...process.env, SUPABASE_URL:'https://ebhvdcncwxymbonwonzh.supabase.co', SUPABASE_SERVICE_ROLE_KEY: process.env.S71_JWT || 'dummy', TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_OWNER_ID: OWNER, OHCC_TEST_DB_ORIGIN: DB, OHCC_WRITE_DISABLED: 'false', OHCC_RC18_STOP_GATE: '1', OHCC_TEST_HANG_AFTER_CLAIM: process.env.OHCC_TEST_HANG_AFTER_CLAIM || '0'},
   stdio: 'ignore', detached: true});
 const ready = async () => { for (let i=0;i<40;i++){ try { await fetch('http://127.0.0.1:8000/health',{signal:AbortSignal.timeout(1200)}); return true; } catch { await sleep(400); } } return false; };
 const body = () => JSON.stringify({action:'v7_transition', projectKey:'tctrust24/Test', branch: BRANCH, phase:'P06', head: HEAD, mode:'MANUAL', initData});
@@ -24,13 +24,15 @@ let child = start();
 try {
   if (!await ready()) throw new Error('launcher did not start');
   psql("delete from ohcc_v7_transition_claims");
-  const inflight = call().catch(() => null);
+  const inflight = call().then((v) => ({answered: true, value: v}), () => ({answered: false}));
   let seen = '0';
-  for (let i = 0; i < 60 && seen !== '1'; i++) { await sleep(50); seen = psql("select count(*) from ohcc_v7_transition_claims"); }
+  for (let i = 0; i < 120 && seen !== '1'; i++) { await sleep(50); seen = psql("select count(*) from ohcc_v7_transition_claims"); }
   out.claimWrittenBeforeKill = seen;
-  try { process.kill(-child.pid, 'SIGKILL'); } catch {}
-  await inflight;
-  out.killedAtCommit = true;
+  let killed = false;
+  try { process.kill(-child.pid, 'SIGKILL'); killed = true; } catch { killed = false; }
+  const lost = await inflight;
+  out.killSignalSent = killed;
+  out.httpAnswerLost = lost.answered === false;
   out.decisionStoredAtomically = psql("select count(*) from ohcc_v7_transition_claims where decision is not null and decision->>'code' is not null");
   out.headStored = psql("select distinct head from ohcc_v7_transition_claims");
   await sleep(400);
@@ -38,13 +40,14 @@ try {
   if (!await ready()) throw new Error('launcher did not restart');
   const replay = await call();
   out.replayBody = {claimed: replay?.claimed, duplicate: replay?.duplicate, storedCode: replay?.stored?.code ?? null};
+  out.replayIsExactDuplicate = replay?.duplicate === true && replay?.claimed === false && replay?.stored?.code === 'PLAN_MISSING';
   out.claimsAfterRestart = psql("select count(*) from ohcc_v7_transition_claims");
   const burst = await Promise.all(Array.from({length: 10}, call));
   out.burstShapes = burst.map((r) => r?.decision?.code ? 'decision:' + r.decision.code : r?.duplicate === true && r?.stored ? 'duplicate:' + (r.stored.code ?? 'stored') : r?.claim?.code ? 'claim:' + r.claim.code : 'UNKNOWN:' + Object.keys(r || {}).join('|'));
   out.burstDistinct = [...new Set(out.burstShapes)];
   out.claimsAfterBurst = psql("select count(*) from ohcc_v7_transition_claims");
-  out.noSilentSuccess = out.burstDistinct.every((s) => s.startsWith('decision:') || s.startsWith('duplicate:') || s.startsWith('claim:'));
-  out.crashRecovery = out.claimWrittenBeforeKill === '1' && out.decisionStoredAtomically === '1' && out.headStored === HEAD
+  out.noSilentSuccess = burst.every((r) => r?.duplicate === true && r?.claimed === false && r?.stored?.code === 'PLAN_MISSING');
+  out.crashRecovery = out.killSignalSent === true && out.httpAnswerLost === true && out.replayIsExactDuplicate === true && out.claimWrittenBeforeKill === '1' && out.decisionStoredAtomically === '1' && out.headStored === HEAD
     && out.claimsAfterRestart === '1' && out.claimsAfterBurst === '1' && out.noSilentSuccess ? 'PASS' : 'FAIL';
 } finally { try { process.kill(-child.pid,'SIGKILL'); } catch {} await sleep(300); }
 console.log(JSON.stringify(out));
