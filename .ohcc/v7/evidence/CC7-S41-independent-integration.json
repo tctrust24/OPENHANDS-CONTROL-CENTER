@@ -1,0 +1,165 @@
+{
+  "schema": "ohcc.independent.integration.v1",
+  "stage": "S41",
+  "checkedAt": "2027-01-01T10:45:45.310908+00:00",
+  "head": "24fa9b7fdc088e147a6e021b8cb335c76ee03417",
+  "tree": "4900ac46914ea8e5941fb8f5bfa04fee8b9f8727",
+  "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+  "sourceFiles": 427,
+  "developerReported": {
+    "state": "FINISHED",
+    "qaSteps": 69,
+    "assertions": 960,
+    "localCriteria": 82,
+    "officialPass": 25
+  },
+  "transfer": {
+    "manifest": {
+      "head": "24fa9b7fdc088e147a6e021b8cb335c76ee03417",
+      "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+      "previous": "1bb3c354657dc7cd5bdac3b7291d32a689d675cd",
+      "files": {
+        "CC7-S40-to-S41-DELTA.patch": {
+          "sha256": "6f814a4c18f4e8cde0e08696d5927fbe51ef4121e420c692d1c6dd44908bf30e",
+          "crc32": 1186845180,
+          "size": 1046363
+        },
+        "CC7-S40-to-S41.bundle": {
+          "sha256": "5ddf912a3b00b185657c5c4e004ae1e332f46cc1c3eb2a1fa574b9b2b7d57df6",
+          "crc32": 1614758742,
+          "size": 203949
+        },
+        "CC7-S41-EVIDENCE.tgz": {
+          "sha256": "7980604de48b98ce3ebb9e672585d691856c42d04089e93266558a8b9e6f0d83",
+          "crc32": 3941948836,
+          "size": 596903
+        },
+        "CC7-S41-TEST-ZIP.zip": {
+          "sha256": "239d9ae5e377b79b46cf3803b799f34e20d0237a33a224e08897b152bb9b77cf",
+          "crc32": 3777059889,
+          "size": 216185
+        }
+      }
+    },
+    "filesVerified": 4,
+    "deltaExact": true,
+    "gitFsckRc": 0,
+    "zipNativeVerifierRc": 0,
+    "zipProveTreeRc": 0,
+    "zipEntries": 49,
+    "checkpointIntegrity": 82,
+    "checkpointCommands": 82,
+    "missing": [
+      "A02",
+      "H04"
+    ]
+  },
+  "integration": {
+    "branch": "cc7-owner-qa",
+    "prior": "484f18b38c80e67ae674f25cced1d25ca9b424e7",
+    "commit": "1a282f156752075de191c5ebfd3d13fcaa056e5c",
+    "tree": "e77e8fb20e2e931198f2682c8dafdd97e28855ce",
+    "deploymentPayloadTree": "ffd503c4987ed4861644b126c0cff00fd2718850",
+    "paths": 45,
+    "changedPaths": 2,
+    "readBackDiffExit": 0,
+    "fastForward": true,
+    "scope": "exact runtime payload; not whole source HEAD or deployment"
+  },
+  "independent": {
+    "previousRegression": 11,
+    "originalTwoFailuresFixed": 2,
+    "handler6": "PASS Node Deno shim, upstream stubs, no native Deno here",
+    "newNegativeFailures": 3,
+    "details": [
+      "I09 timestamp-reordered stale PASS suppresses actual latest FAIL",
+      "I09 malformed criteria throws",
+      "I01 malformed running state throws"
+    ],
+    "runtimeScope": "v7_transition_plan is read-only and uses caller-supplied matrix/stopGate/owner/lastAdvance/history; no authoritative persisted transition or dispatch integration, no proof of atomic idempotence; not actual production action",
+    "logs": {
+      "I01-I09.log": {
+        "sha256": "54585a678f2e135d2111b7faec2877cb6f50a45f4f639596056874a19124cd05",
+        "rc": 0,
+        "output": "PASS I01 rejects incomplete matrix\nPASS I01 rejects duplicate ID\nPASS I01 rejects foreign ID\nPASS I01 full accepted P01 advances\nPASS I01 an open P01 item does not advance\nPASS I09 AUTO same HEAD already advanced\nPASS I09 MANUAL same HEAD already advanced\nPASS I09 FAIL history must not skip\nPASS I09 missing confirmation must not skip\nPASS I09 active RUNNING blocks launch\nPASS I08 STOP-GATE blocks transition\n{\"head\":\"24fa9b7fdc088e147a6e021b8cb335c76ee03417\",\"tests\":11,\"failed\":0}\n"
+      },
+      "handler.log": {
+        "sha256": "c839b766978a5b713a6681d7b61ee35c2e9ecdc29a583f8eca8d81ddd879e16e",
+        "rc": 0,
+        "output": "PASS I01-handler a null matrix is refused by the real handler, not a crash\nPASS I01-handler malformed rows are refused by the real handler\nPASS I01-handler the full matrix advances and the stop gate still blocks\nPASS I09-handler a stale PASS followed by a FAIL is not skipped\nPASS I09-handler concurrent duplicates never dispatch twice\nPASS I09-handler a foreign owner cannot ask the handler\n{\"passed\":6,\"scope\":\"real candidate handler, Node Deno shim, stubbed upstream reads, zero dispatches\"}\n"
+      },
+      "zip-verify.log": {
+        "sha256": "f5e369873f305c260a74379cc63d7ace0383bc27fb06fed4a5aa21384b01f9ea",
+        "rc": 0,
+        "output": "{\"verify\":\"PASS\",\"testedCommit\":\"603612743790de94a1bf3144dc69af89defc433e\",\"currentHead\":\"24fa9b7fdc088e147a6e021b8cb335c76ee03417\",\"sha256\":\"239d9ae5e377b79b46cf3803b799f34e20d0237a33a224e08897b152bb9b77cf\",\"crc32\":3777059889,\"files\":49,\"size\":216185}\n"
+      },
+      "zip-tree.log": {
+        "sha256": "e6304745a85174f6904f056eaf2761fd892b9a4447bb127e2c676e88c939893e",
+        "rc": 0,
+        "output": "{\"proveTree\":\"PASS\",\"commit\":\"24fa9b7fdc088e147a6e021b8cb335c76ee03417\",\"tree\":\"4900ac46914ea8e5941fb8f5bfa04fee8b9f8727\",\"files\":49,\"archiveSha256\":\"239d9ae5e377b79b46cf3803b799f34e20d0237a33a224e08897b152bb9b77cf\",\"generated\":\"QA-REPORT.md\"}\n"
+      },
+      "S41-direct-negative.log": {
+        "sha256": "45ff282925b79a3c9e55682e648a16c5b0fa792c666fa86a2bd18ae7fb680bdc",
+        "rc": 1,
+        "output": "PASS I09 original chronological FAIL invalidates PASS\nPASS I01 original null matrix refused\nFAIL I09 reversed timestamps must not suppress a newer FAIL Expected values to be strictly equal:\n\ntrue !== false\n\nFAIL I09 malformed criteria must fail closed instead of throwing Got unwanted exception.\nActual message: \"(candidate.criteria ?? []) is not iterable\"\nFAIL I01 malformed running state must fail closed instead of throwing Got unwanted exception.\nActual message: \"Cannot read properties of null (reading 'some')\"\n{\"tests\":5,\"failed\":3}\n"
+      },
+      "hardening-original.log": {
+        "sha256": "54585a678f2e135d2111b7faec2877cb6f50a45f4f639596056874a19124cd05",
+        "rc": 0,
+        "output": "PASS I01 rejects incomplete matrix\nPASS I01 rejects duplicate ID\nPASS I01 rejects foreign ID\nPASS I01 full accepted P01 advances\nPASS I01 an open P01 item does not advance\nPASS I09 AUTO same HEAD already advanced\nPASS I09 MANUAL same HEAD already advanced\nPASS I09 FAIL history must not skip\nPASS I09 missing confirmation must not skip\nPASS I09 active RUNNING blocks launch\nPASS I08 STOP-GATE blocks transition\n{\"head\":\"24fa9b7fdc088e147a6e021b8cb335c76ee03417\",\"tests\":11,\"failed\":0}\n"
+      },
+      "hardening-negative.log": {
+        "sha256": "98deb1aed0d7b80f88e87dde29bd85fa7f146053cacaf9a2dfd010ea213c3280",
+        "rc": 0,
+        "output": "PASS I09 original chronological FAIL invalidates PASS\nPASS I01 original null matrix refused\nPASS I09 reversed timestamps must not suppress a newer FAIL\nPASS I09 malformed criteria yields no skip\nPASS I01 malformed running state refused\nPASS I09 latest timestamp PASS accepted regardless of transport order\nPASS I09 equal timestamps ambiguous\nPASS I09 mix of dated and undated records ambiguous\nPASS I09 malformed history fails closed\nPASS I09 legacy chronological order remains compatible\n{\"tests\":10,\"failed\":0}\n"
+      },
+      "hardening-handler.log": {
+        "sha256": "c839b766978a5b713a6681d7b61ee35c2e9ecdc29a583f8eca8d81ddd879e16e",
+        "rc": 0,
+        "output": "PASS I01-handler a null matrix is refused by the real handler, not a crash\nPASS I01-handler malformed rows are refused by the real handler\nPASS I01-handler the full matrix advances and the stop gate still blocks\nPASS I09-handler a stale PASS followed by a FAIL is not skipped\nPASS I09-handler concurrent duplicates never dispatch twice\nPASS I09-handler a foreign owner cannot ask the handler\n{\"passed\":6,\"scope\":\"real candidate handler, Node Deno shim, stubbed upstream reads, zero dispatches\"}\n"
+      }
+    }
+  },
+  "independentHardening": {
+    "localReviewCommit": "2b4173ca580d714efb6a2efb5d8bfebe604ac8cb",
+    "tree": "7eed435dfeda40fd6cc54ebe15f43d318787143d",
+    "sourceTree": "c76bda28e2fabc18eda2290dc33c58d7fe40eab0",
+    "patchPath": ".ohcc/v7/evidence/S41-independent-hardening.patch",
+    "patchSha256": "6d5b4f490e5287c1ae8d4eb093ab1378cde9df14df12af3b1c4c1e6468e65300",
+    "patchCommit": "7002bf0cc54f8a6dab7f53de8be521d6aba98503",
+    "probePath": ".ohcc/v7/evidence/S42-rls-native-probe.sql",
+    "probeSha256": "6d2d95392a14a3e10a4c96ed0f318fbb276e2643859e7038132952464aa82f77",
+    "probeCommit": "b095f65b58c2f2217bdd3aaa38269eaf7ad1d4f9",
+    "localResults": {
+      "original": 11,
+      "new": 10,
+      "existingControllerRegression": 23,
+      "handlerShim": 6,
+      "staticRls": 5,
+      "patchCheckRc": 0
+    },
+    "nativePostgres": "NOT RUN, binary unavailable; require disposable native PG with production-like grants, service role CRUD and denied anon/authenticated",
+    "status": "local review fix only; not yet source candidate integrated or release approved"
+  },
+  "acceptance": {
+    "officialPass": 25,
+    "open": 84,
+    "developerLocal": 82,
+    "I01I09": "not accepted end-to-end due new counterexamples and advisory-only handler",
+    "security": "A05/J11 remain OPEN pending native RLS",
+    "externalBlockers": [
+      "A02",
+      "H04"
+    ],
+    "G04": "candidate runtime GitHub write not verified"
+  },
+  "implementationLock": {
+    "phase": "I01 integrated exact S41 payload; I04 independent hardening pending native QA; I05 BLOCKED",
+    "gate": "RC18 STOP-GATE",
+    "productionTouched": false,
+    "mainTouched": false,
+    "paidResourcesInitiated": false,
+    "newEnvironment": false,
+    "next": "S42 apply independently prepared exact patch, run native role/REST probe, actual authoritative handler decisions with fail-closed persisted inputs, full regression, exact archives; retain existing locks."
+  }
+}
