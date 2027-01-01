@@ -1,0 +1,283 @@
+{
+  "schema": "cc7.independent.integration.v1",
+  "stage": "S46",
+  "checkedAt": "2027-01-01T13:12:46.940Z",
+  "phase": "I01 partial verified integration C02; I04 controller FAIL 2 remaining independent negatives; C06 OPEN",
+  "developer": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "execution": "running",
+    "sandbox": "RUNNING",
+    "followup": "S47 accepted: C06 and controller only; C02 operator fix separately, reconcile next"
+  },
+  "candidate": {
+    "head": "1c5671754cd894e7230a0006d31e62d6ba67eff9",
+    "sourceTree": "b4a51ae4e13564d445a079bd477ad5fdc779ac84",
+    "fullTree": "152663962c0ce866f46c44e38e3395198d925d01",
+    "testedCommit": "51ab258ad13dfd0d649844cef8d2dfdadca8ff04",
+    "testedTree": "018f124e27d015e4bceebdb5f78b35343a29d474",
+    "manifest": {
+      "head": "1c5671754cd894e7230a0006d31e62d6ba67eff9",
+      "sourceTree": "b4a51ae4e13564d445a079bd477ad5fdc779ac84",
+      "previous": "4baa2ea3021416f147a6545b39c9917e3ff77172",
+      "files": {
+        "CC7-S45-to-S46-DELTA.patch": {
+          "sha256": "31f6f3e686bda4f6b324af46cb51b5e2be07b8cf2fe8cf51cdd6dbf2f9be5db2",
+          "crc32": 3697605776,
+          "size": 482829
+        },
+        "CC7-S45-to-S46.bundle": {
+          "sha256": "9e47332896da1242cd534638d92da0cdfb805fa1f1a11b1b036f959292fa441a",
+          "crc32": 3827301043,
+          "size": 99581
+        },
+        "CC7-S46-TEST-ZIP.zip": {
+          "sha256": "53add4ecc8c53bfeba37f78bdaf1328b34914ce24a431463dd25f527b5e2e3f1",
+          "crc32": 1410156874,
+          "size": 219920
+        },
+        "sanitized/developer-verification.json": {
+          "sha256": "355c1e92db6d108583916b028faad776d16c91fa12e487d212e15c75d26c1198",
+          "crc32": 1931570048,
+          "size": 170587
+        },
+        "sanitized/env-qa-20270101T125655Z.json": {
+          "sha256": "a843b95a8e5773c3b360153bdc0cdf16cbdc51ff7ad6ac0ee3d7dd76dbd0012b",
+          "crc32": 436830974,
+          "size": 59162
+        },
+        "sanitized/gate-off.log": {
+          "sha256": "3cb5fd5cf07af73d6f247953118427cfdd12e44ac01d5e47c3920640689f905f",
+          "crc32": 2791927381,
+          "size": 1084
+        },
+        "sanitized/gate-on.log": {
+          "sha256": "5e72d26875eccb383a09eaeba21117d164a1e97b981f6825d44b09533b1bfbdf",
+          "crc32": 251679671,
+          "size": 221
+        }
+      }
+    },
+    "manifestSha256": "0ee039d35df0ef5db21617eb471325c1e65f77a106c2ce97ef637406134cf4a1",
+    "filesReceived": 8,
+    "payloadHashCrcSize": 7,
+    "gitFsck": 0,
+    "deltaExact": true,
+    "zipVerify": {
+      "verify": "PASS",
+      "testedCommit": "51ab258ad13dfd0d649844cef8d2dfdadca8ff04",
+      "currentHead": "1c5671754cd894e7230a0006d31e62d6ba67eff9",
+      "sha256": "53add4ecc8c53bfeba37f78bdaf1328b34914ce24a431463dd25f527b5e2e3f1",
+      "crc32": 1410156874,
+      "files": 50,
+      "size": 219920
+    },
+    "zipProveTree": {
+      "proveTree": "PASS",
+      "commit": "51ab258ad13dfd0d649844cef8d2dfdadca8ff04",
+      "tree": "018f124e27d015e4bceebdb5f78b35343a29d474",
+      "files": 50,
+      "archiveSha256": "53add4ecc8c53bfeba37f78bdaf1328b34914ce24a431463dd25f527b5e2e3f1",
+      "generated": "QA-REPORT.md"
+    },
+    "archiveHttpLog": {
+      "content": "PASS K02 the committed TEST archive is the newest one and is listed in SHA256SUMS\nPASS K04 SHA256 and CRC32 are recomputed from the downloaded bytes\nPASS K05 the downloaded archive is a real TEST build that unpacks to the manifest\nPASS K06 the archive is bound to the tested commit and that commit is proven by git\nPASS K07 the panel link downloads the exact archive over HTTP\nPASS K07-negative a swapped archive and a broken byte are refused\n{\"ids\":[\"K02\",\"K04\",\"K05\",\"K06\",\"K07\",\"K07-negative\"],\"assertions\":6}\n",
+      "sha256": "6ca0f92a210e64eaeaba91fc7538dc53764d8403313a27374a9001b711383b9d"
+    },
+    "K02": "S46 artifact subtest PASS; remains OPEN for integration candidate because C02 code was subsequently changed and endpoint withheld. K03/K04 evidence reconfirmed."
+  },
+  "controller": {
+    "command": "node --experimental-strip-types s46-check/controller-independent.mjs",
+    "rc": 1,
+    "pass": 11,
+    "fail": 2,
+    "scope": "actual candidate handler with Node shim, simulated database, no external dispatch. Prior 5 S45 defects fixed in this scope. Developer reported 16 native checks; independent Deno/PG not available.",
+    "script": {
+      "content": "import assert from 'node:assert/strict';\nimport {createHmac} from 'node:crypto';\nimport {APPROVED_IDS} from './restored/supabase/functions/openhands-control-center/v7/approved-matrix.mjs';\nconst host='https://ebhvdcncwxymbonwonzh.supabase.co',token='synthetic-bot',owner='123',H='a'.repeat(40),P='p'.repeat(64);let handler,dbstate,external,claims;\nconst env={SUPABASE_URL:host,TELEGRAM_BOT_TOKEN:token,TELEGRAM_OWNER_ID:owner,TELEGRAM_WEBHOOK_SECRET:'synthetic',OPENHANDS_API_KEY:'synthetic',SUPABASE_SERVICE_ROLE_KEY:'synthetic',OHCC_WRITE_DISABLED:'false',OHCC_RC18_STOP_GATE:'0'};\nglobalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};\nfunction reset(){external=[];claims=[];dbstate={ohcc_v7_approved_plans:[{project_key:'proj-1',branch:'dev',plan_hash:P,owner_id:owner}],ohcc_v7_evidence_reviews:APPROVED_IDS.map(criterion_id=>({criterion_id,status:'PASS',project_key:'proj-1',branch:'dev',build_sha:H,plan_hash:P,owner_id:owner,independently_attested:true})),ohcc_tasks:[{project_key:'proj-1',selected_branch:'dev',status:'FINISHED',sandbox_status:'STOPPED',head:H}]};}\nreset();globalThis.fetch=async (input,opts={})=>{let u=new URL(input),table=u.pathname.split('/rest/v1/')[1],method=(opts.method??'GET').toUpperCase();if(u.origin!==host||(!Object.hasOwn(dbstate,table)&&table!=='ohcc_v7_transition_claims')){external.push(u.origin+u.pathname);throw Error('Unexpected upstream')};if(method==='POST'){if(table!=='ohcc_v7_transition_claims')throw Error('unexpected write');let row=JSON.parse(opts.body);const keys=['project_key','branch','phase','head','plan_hash','revision'];if(claims.some(x=>keys.every(k=>x[k]===row[k])))return Response.json([]);claims.push(row);return Response.json([row],{status:201})}let rows=table==='ohcc_v7_transition_claims'?[...claims]:[...dbstate[table]];for(let [k,v] of u.searchParams){if(v.startsWith('eq.'))rows=rows.filter(x=>String(x[k])===v.slice(3));else if(v==='is.true')rows=rows.filter(x=>x[k]===true)}if(u.searchParams.get('order')==='revision.desc')rows.sort((a,b)=>b.revision-a.revision);const offset=Number(u.searchParams.get('offset')??0),limit=Number(u.searchParams.get('limit')??1000);rows=rows.slice(offset,offset+limit);let sel=u.searchParams.get('select');if(sel&&sel!=='*')rows=rows.map(x=>Object.fromEntries(sel.split(',').map(k=>[k,x[k]])));return Response.json(rows)};\nawait import('./restored/supabase/functions/openhands-control-center/index.ts');\nfunction signed(){let p=new URLSearchParams({auth_date:String(Math.floor(Date.now()/1000)),user:JSON.stringify({id:Number(owner)})});let secret=createHmac('sha256','WebAppData').update(token).digest();p.set('hash',createHmac('sha256',secret).update([...p].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+'='+v).join('\\n')).digest('hex'));return p.toString()}\nasync function call(body={}){let r=await handler(new Request(host+'/functions/v1/openhands-control-center',{method:'POST',body:JSON.stringify({initData:signed(),action:'v7_transition',projectKey:'proj-1',branch:'dev',phase:'P01',head:H,mode:'MANUAL',...body})}));return {status:r.status,...await r.json()}}\nconst action=x=>x.decision?.action??x.stored?.action;let results=[];async function test(name,fn){reset();try{await fn();assert.deepEqual(external,[]);results.push({name,pass:true});console.log('PASS',name)}catch(e){results.push({name,pass:false,error:e.message});console.log('FAIL',name,e.message)}}\nawait test('positive baseline advances',async()=>assert.equal(action(await call()),'ADVANCE'));\nawait test('old head reviews blocked',async()=>{dbstate.ohcc_v7_evidence_reviews.forEach(x=>x.build_sha='b'.repeat(40));assert.notEqual(action(await call()),'ADVANCE')});\nawait test('wrong plan reviews blocked',async()=>{dbstate.ohcc_v7_evidence_reviews.forEach(x=>x.plan_hash='q'.repeat(64));assert.notEqual(action(await call()),'ADVANCE')});\nawait test('sandbox running blocked',async()=>{dbstate.ohcc_tasks[0].sandbox_status='RUNNING';assert.notEqual(action(await call()),'ADVANCE')});\nawait test('tool cannot duplicate claim',async()=>{await call({tool:'one'});await call({tool:'two'});assert.equal(claims.length,1)});\nawait test('stored BLOCKED replay remains BLOCKED',async()=>{dbstate.ohcc_tasks[0].head='b'.repeat(40);assert.notEqual(action(await call()),'ADVANCE');dbstate.ohcc_tasks[0].head=H;let retry=await call();assert.equal(action(retry),'ADVANCE');assert.equal(claims.length,2)});\nawait test('unattested developer review cannot advance',async()=>{dbstate.ohcc_v7_evidence_reviews.forEach(x=>x.independently_attested=false);assert.notEqual(action(await call()),'ADVANCE')});\nawait test('unknown task state cannot advance',async()=>{dbstate.ohcc_tasks[0].status='UNKNOWN';dbstate.ohcc_tasks[0].sandbox_status='UNKNOWN';assert.notEqual(action(await call()),'ADVANCE')});\nawait test('older running task same branch prevents transition',async()=>{dbstate.ohcc_tasks.push({...dbstate.ohcc_tasks[0],status:'RUNNING',sandbox_status:'RUNNING'});assert.notEqual(action(await call()),'ADVANCE')});\nawait test('client revision cannot mint a second ADVANCE claim',async()=>{assert.equal(action(await call()),'ADVANCE');let b=await call({revision:2});assert.ok(!b.claimed||action(b)!=='ADVANCE')});\nawait test('replay after regression cannot advertise current ADVANCE',async()=>{assert.equal(action(await call()),'ADVANCE');dbstate.ohcc_v7_evidence_reviews[0].status='FAIL';let replay=await call();assert.equal(replay.authorized,false);assert.equal(replay.current.action,'BLOCKED')});\nawait test('unchanged BLOCKED cannot mint repeated claims',async()=>{dbstate.ohcc_tasks[0].head='b'.repeat(40);await call();await call();assert.equal(claims.length,1)});\nawait test('truncated task pagination cannot allow ADVANCE',async()=>{dbstate.ohcc_tasks=Array.from({length:1001},(_,i)=>({...dbstate.ohcc_tasks[0],status:i===1000?'RUNNING':'FINISHED',sandbox_status:i===1000?'RUNNING':'STOPPED'}));assert.notEqual(action(await call()),'ADVANCE')});\nconsole.log(JSON.stringify({scope:'actual handler via Node shim, simulated database with eq filters and unique key, no external calls',results}));process.exitCode=results.some(x=>!x.pass)?1:0;\n",
+      "sha256": "590dcb2a37ec01503a83de8324997bc0f46acbc1cfeb251f665f0d78ecc97b82"
+    },
+    "log": {
+      "content": "PASS positive baseline advances\nPASS old head reviews blocked\nPASS wrong plan reviews blocked\nPASS sandbox running blocked\nPASS tool cannot duplicate claim\nPASS stored BLOCKED replay remains BLOCKED\nPASS unattested developer review cannot advance\nPASS unknown task state cannot advance\nPASS older running task same branch prevents transition\nPASS client revision cannot mint a second ADVANCE claim\nPASS replay after regression cannot advertise current ADVANCE\nFAIL unchanged BLOCKED cannot mint repeated claims Expected values to be strictly equal:\n\n2 !== 1\n\nFAIL truncated task pagination cannot allow ADVANCE Expected \"actual\" to be strictly unequal to:\n\n'ADVANCE'\n{\"scope\":\"actual handler via Node shim, simulated database with eq filters and unique key, no external calls\",\"results\":[{\"name\":\"positive baseline advances\",\"pass\":true},{\"name\":\"old head reviews blocked\",\"pass\":true},{\"name\":\"wrong plan reviews blocked\",\"pass\":true},{\"name\":\"sandbox running blocked\",\"pass\":true},{\"name\":\"tool cannot duplicate claim\",\"pass\":true},{\"name\":\"stored BLOCKED replay remains BLOCKED\",\"pass\":true},{\"name\":\"unattested developer review cannot advance\",\"pass\":true},{\"name\":\"unknown task state cannot advance\",\"pass\":true},{\"name\":\"older running task same branch prevents transition\",\"pass\":true},{\"name\":\"client revision cannot mint a second ADVANCE claim\",\"pass\":true},{\"name\":\"replay after regression cannot advertise current ADVANCE\",\"pass\":true},{\"name\":\"unchanged BLOCKED cannot mint repeated claims\",\"pass\":false,\"error\":\"Expected values to be strictly equal:\\n\\n2 !== 1\\n\"},{\"name\":\"truncated task pagination cannot allow ADVANCE\",\"pass\":false,\"error\":\"Expected \\\"actual\\\" to be strictly unequal to:\\n\\n'ADVANCE'\"}]}\n",
+      "sha256": "8e67bbce6f99bd74b875628e77ba6a93aa3f17ab00c901688df8cbcc7b4b76de"
+    },
+    "blocked": [
+      "unchanged BLOCKED creates repeated claims",
+      "pagination cap fails open to 1001st RUNNING task",
+      "ohcc_tasks absent live production inventory (S45 read-only)"
+    ]
+  },
+  "C02": {
+    "status": "PASS",
+    "codeCommit": "d549bcf1144b612438ab312c10cef4447f3a69eb",
+    "localCommit": "2b9b3a9f47bbbfc0e0b69bcb4f6228ba051f1d4f",
+    "localFullTree": "d022a466462097dc2589fa7be249db01679f2c1f",
+    "localSourceTree": "8bf03dce633d6e2397c5a9df718dde26029ab9e7",
+    "publishedTree": "ab248a42f39221845dba099a8e2dbb609c65829a",
+    "verifiedBlobs": [
+      {
+        "path": ".ohcc/v7/tests/teams-c02-contract.test.mjs",
+        "exact": true,
+        "blob": "9f1c6d8e72f32b051e4dd8283634945b9a0a6801"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs",
+        "exact": true,
+        "blob": "f60a498def4d7d414b148648034921dd226f289f"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs",
+        "exact": true,
+        "blob": "ae1fde2a3f9fe92f3cb6502687be61111b7d664b"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs",
+        "exact": true,
+        "blob": "eed1f43977a76e52c9f0a7b57522b9054c82bf7a"
+      },
+      {
+        "path": "supabase/functions/openhands-control-center/v7/teams.mjs",
+        "exact": true,
+        "blob": "cb6b45219f110eb9c892139d54cf29c6d4371b6e"
+      }
+    ],
+    "testedAt": "2027-01-01T13:12:46.941Z",
+    "reviewer": "independent operator",
+    "log": {
+      "content": "PASS exact 38 approved directions, no legacy Dxx reinterpretation\nPASS team references stay inside approved 109 IDs\nPASS rejects substituted names, duplicate and wrong owner\nPASS versioned dispatch, absent/legacy/duplicate direction refused, RUNNING blocked\nEXIT 0 .ohcc/v7/tests/teams-c02-contract.test.mjs\nPASS C01 four complex teams exist, each with a role, outputs and owned criteria\nPASS C02 38 engineering directions are present, unique and owned\nPASS C03 the GitHub standard accepts a good change and refuses a bad one\nPASS C04 control logic exists before design and does not depend on it\nPASS C08 each stage and each criterion carries its own task and team\nPASS C09 specialised criteria are routed to specialised teams, never to one generic owner\nPASS C10 the admission gate admits only a complete package and names every gap\n{\"criteria\":7,\"ids\":[\"C01\",\"C02\",\"C03\",\"C04\",\"C08\",\"C09\",\"C10\"]}\nEXIT 0 .ohcc/v7/tests/teams-criteria.test.mjs\nEXIT 0 supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs\nEXIT 0 supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs\n",
+      "sha256": "d245af85459e56ad79306dd40dbc3b1fa0314430e1ca79cdeb8b0d5eb8ba4017"
+    },
+    "patch": ".ohcc/v7/evidence/CC7-S46-C02-owner-fix.patch",
+    "patchSha256": "6f0db8decbd711d81873d2a50b2c99edeb12399fa45d1fd972fe357954e953a3",
+    "decision": "Preserve all 109 criterion IDs; separate ENG01-ENG38 versioned directions, explicit reapproval for historic Dxx engineering packages, no reinterpretation; team allocation selected within existing 4 IDs, no owner design approval inferred. Legacy live launch flow not edited. Final integration regression required."
+  },
+  "C06": {
+    "status": "OPEN",
+    "reason": "developer did not implement full qualifying visual package; S47 priority"
+  },
+  "acceptance": {
+    "pass": 27,
+    "open": 82,
+    "acceptedIds": [
+      "A01",
+      "A07",
+      "B05",
+      "B06",
+      "C02",
+      "C07",
+      "D06",
+      "D07",
+      "E03",
+      "E07",
+      "E08",
+      "F07",
+      "F08",
+      "F09",
+      "G01",
+      "G02",
+      "G03",
+      "G08",
+      "G09",
+      "G10",
+      "H01",
+      "H03",
+      "I10",
+      "J06",
+      "K03",
+      "K04",
+      "L07"
+    ],
+    "openIds": [
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A08",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B07",
+      "C01",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D08",
+      "E01",
+      "E02",
+      "E04",
+      "E05",
+      "E06",
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F10",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "H02",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J07",
+      "J08",
+      "J09",
+      "J10",
+      "J11",
+      "J12",
+      "J13",
+      "J14",
+      "K01",
+      "K02",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L08"
+    ],
+    "developerCandidateMatrixStale": 25
+  },
+  "constraints": {
+    "productionTouched": false,
+    "mainTouched": false,
+    "newEnvironment": false,
+    "paidResourcesInitiated": false,
+    "duplicateRunning": false,
+    "stopGate": "RC18"
+  },
+  "next": "Wait for existing S47. Merge owner C02 exact commit/patch into recovered S47 (developer must reconcile; no duplicate work); verify C06 actual renders and fix 2 new controller negatives plus real provider state. Preserve 27 official PASS, regenerate candidate zip only post-integration."
+}

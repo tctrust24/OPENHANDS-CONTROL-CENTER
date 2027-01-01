@@ -135,8 +135,11 @@
     {
       "id": "C02",
       "requirement": "38 инженерных направлений",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/CC7-S46-independent-integration.json",
+        "commit d549bcf1144b612438ab312c10cef4447f3a69eb: exact CONTROL.md 38 names, versioned ENG identifiers, rejects arbitrary names, legacy and duplicate stages; 4 independent local Node suites exit 0; published 5 blobs exact. Final integrated candidate requires regression; no design approval inferred."
+      ]
     },
     {
       "id": "C03",
