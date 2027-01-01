@@ -28,8 +28,14 @@ const RULES = [
   [/validationerror|validation error|invalid tool/i, "VALIDATION"],
 ];
 
-export function classifyError(status, text) {
+export function classifyError(status, text, source) {
   const haystack = String(text ?? "");
+  const origin = typeof source === "string" ? source.trim().toLowerCase() : "";
+  // Explicit origin prevents a provider's HTTP 401 from being mistaken for
+  // a model-key rejection. Never infer owner identity from arbitrary prose.
+  if (origin === "owner" && ([401, 403].includes(Number(status)) || /signature|auth_date|owner authori[sz]ation/i.test(haystack))) return "AUTH_OWNER";
+  if (origin === "github") return "GITHUB";
+  if (origin === "telegram") return "TELEGRAM";
   for (const [pattern, code] of RULES) if (pattern.test(haystack) || pattern.test(String(status ?? ""))) return code;
   if (Number(status) >= 500) return "PROVIDER";
   return "UNKNOWN";
@@ -59,8 +65,9 @@ export function recommendation(code) {
 export function journalEntry({at, stage, status, message, source} = {}) {
   const time = typeof at === "string" && Number.isFinite(Date.parse(at)) ? at : null;
   const text = redactText(String(message ?? "")).slice(0, 500);
-  const code = classifyError(status, message);
-  return {at: time, stage: typeof stage === "string" ? stage.slice(0, 40) : null, code, kind: KINDS[code], message: text, source: typeof source === "string" ? source.slice(0, 40) : null, action: recommendation(code)};
+  const code = classifyError(status, message, source);
+  const label = value => typeof value === "string" ? redactText(value).slice(0, 40) : null;
+  return {at: time, stage: label(stage), code, kind: KINDS[code], message: text, source: label(source), action: recommendation(code)};
 }
 
 /** L04: a connection is OK only when it was actually checked. */
@@ -85,8 +92,8 @@ export function costState({apiConfirmed = false, amount = null} = {}) {
 }
 
 export function analyzerQuota({confirmed = false, paid = false} = {}) {
-  if (paid) return {allowed: false, code: "PAID_FORBIDDEN", note: "Платный анализатор запрещён"};
-  if (!confirmed) return {allowed: false, code: "QUOTA_UNCONFIRMED", note: "Бесплатная квота анализатора не подтверждена"};
+  if (paid !== false) return {allowed: false, code: "PAID_FORBIDDEN", note: "Платный анализатор запрещён"};
+  if (confirmed !== true) return {allowed: false, code: "QUOTA_UNCONFIRMED", note: "Бесплатная квота анализатора не подтверждена"};
   return {allowed: true, code: "OK", note: null};
 }
 

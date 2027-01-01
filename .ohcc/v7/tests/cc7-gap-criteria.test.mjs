@@ -13,16 +13,21 @@ import {preparationGate} from '../../../supabase/functions/openhands-control-cen
 import {readiness} from '../../../supabase/functions/openhands-control-center/v7/readiness.mjs';
 import {ghFetch, isAuthBlock} from './github-read.mjs';
 
-const ids = [];
-const failures = [];
-const blocked = [];
+const ids = [], failures = [], blocked = [];
+const known = ['A01','A03-local','A07','B05','B06','C05','F06','F07','F09','J10-github','J10','H06-local'];
+const only = process.env.OHCC_ONLY === undefined ? null : process.env.OHCC_ONLY.split(',').map(x => x.trim());
+if (only && (only.some(id => !known.includes(id)) || new Set(only).size !== only.length)) {
+  console.error('INVALID_OHCC_ONLY: select exact independent check IDs', known.join(','));
+  process.exit(2);
+}
+class ExternalBlock extends Error {}
 const check = async (id, name, fn) => {
-  const only = process.env.OHCC_ONLY && process.env.OHCC_ONLY.split(',').map(x => x.trim());
   if (only && !only.includes(id)) return;
   try { await fn(); ids.push(id); console.log('PASS', id, name); }
   catch (error) {
     const text = String((error && error.message) || error);
-    if (/ENOENT|ECONNREFUSED|ETIMEDOUT/.test(text)) {
+    const missingPsql = id === 'A03-local' && error?.code === 'ENOENT' && error?.path === 'psql';
+    if (error instanceof ExternalBlock || missingPsql) {
       blocked.push({id, reason: text.split('\n')[0]});
       console.log('BLOCKED', id, name, '->', text.split('\n')[0]);
     } else {
@@ -212,19 +217,16 @@ await check('F09', 'a regression turns PASS into FAIL and takes the readiness ba
   assert.equal(after.publicationReady, false);
 });
 
-const ghToken = process.env.GITHUB_TOKEN ?? '';
-const ghResponse = await ghFetch('https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER', {token: ghToken});
-if (isAuthBlock(ghResponse.status)) {
-  console.log('BLOCKED J10-github GitHub refused the read (' + ghResponse.status + '): rejected credential or exhausted anonymous quota');
-} else {
-  await check('J10-github', 'GitHub answers for real', async () => {
-    assert.equal(ghResponse.status, 200, 'the repository is reachable read-only');
-    const repo = await ghResponse.json();
-    assert.equal(repo.full_name, 'tctrust24/OPENHANDS-CONTROL-CENTER');
-    assert.ok(['public', 'private'].includes(repo.visibility), 'the repository reports its visibility');
-    assert.equal(repo.archived, false, 'the repository is active');
-  });
-}
+await check('J10-github', 'GitHub answers for real', async () => {
+  const ghToken = process.env.GITHUB_TOKEN ?? '';
+  const ghResponse = await ghFetch('https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER', {token: ghToken});
+  if (isAuthBlock(ghResponse.status)) throw new ExternalBlock('GitHub refused the read (' + ghResponse.status + '): rejected credential or exhausted anonymous quota');
+  assert.equal(ghResponse.status, 200, 'the repository is reachable read-only');
+  const repo = await ghResponse.json();
+  assert.equal(repo.full_name, 'tctrust24/OPENHANDS-CONTROL-CENTER');
+  assert.ok(['public', 'private'].includes(repo.visibility), 'the repository reports its visibility');
+  assert.equal(repo.archived, false, 'the repository is active');
+});
 
 await check('J10', 'an unconfigured Telegram is reported, not faked', async () => {
   assert.equal(process.env.TELEGRAM_BOT_TOKEN ?? '', '', 'no Telegram token is present in this environment');
@@ -262,8 +264,12 @@ await check('H06-local', 'a voice message is refused without a confirmed free qu
   assert.equal(sent.length, 1);
 });
 
-console.log(JSON.stringify({criteria: 11, ids: ['A01', 'A03', 'A07', 'B05', 'B06', 'C05', 'F06', 'F07', 'F09', 'J10', 'H06'], checks: ids}));
-
-
-console.log(JSON.stringify({passed: ids.length, failed: failures.map(f => f.id), blocked: blocked.map(b => b.id), blockedReasons: blocked}));
+const expected = only ?? known;
+const accounted = [...ids, ...failures.map(f => f.id), ...blocked.map(b => b.id)];
+if (accounted.length !== expected.length || expected.some(id => !accounted.includes(id))) {
+  console.error('FAIL incomplete check accounting');
+  process.exitCode = 1;
+}
+console.log(JSON.stringify({selected: expected, passed: ids.length, passedIds: ids, failed: failures.map(f => f.id), blocked: blocked.map(b => b.id), blockedReasons: blocked}));
 if (failures.length) process.exitCode = 1;
+else if (blocked.length && !process.exitCode) process.exitCode = 77;

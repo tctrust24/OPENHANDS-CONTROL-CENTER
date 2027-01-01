@@ -1,0 +1,46 @@
+{
+  "schema": "ohcc.cc7.independent.diagnostics-and-runner.v1",
+  "sourceHead": "0028a8c18c26c9e0c3736f6ade6360b9327164f7",
+  "baselineDiagnosticsBlob": "bfd5fd617a53d749fcee975d9587e4d320ef2200",
+  "baselineRunnerBlob": "d2fa7ab7924651a96a92b3f4a6466651f2b1be4b",
+  "date": "2027-01-01",
+  "scope": "Independent exact Git blob reconstruction, Node module and runner tests; no production API or external service writes.",
+  "diagnostics": {
+    "baselineAdditionalCasesFailed": 6,
+    "existingSuitePassed": 8,
+    "newRegressionPassed": 12,
+    "changes": [
+      "Classify explicit owner/GitHub/Telegram failures by origin without inferring identity from prose.",
+      "Require boolean true free-quota confirmation and boolean false paid flag.",
+      "Redact stage and source metadata, preserving bounded output."
+    ]
+  },
+  "runner": {
+    "offlineSelectedChecksPassed": 8,
+    "unknownSelectionExit": 2,
+    "blockedMixedRun": {
+      "passed": 1,
+      "blocked": [
+        "A03-local"
+      ],
+      "exit": 77,
+      "reason": "spawnSync psql ENOENT"
+    },
+    "guardTestsPassed": 7,
+    "changes": [
+      "Exact selection validation, no unselected GitHub request.",
+      "Explicit blocked accounting, exit 77 with blocked work; fail status 1 takes precedence.",
+      "Do not downgrade arbitrary ENOENT/ECONNREFUSED/ETIMEDOUT to external blocker."
+    ]
+  },
+  "limitations": [
+    "L-series is not accepted: diagnostics module not yet wired to actual authenticated server journal; synthetic GitHub responses in guard tests are labeled fixtures.",
+    "No independent Chromium rerun; binary unavailable in local environment.",
+    "No new acceptance statuses changed."
+  ],
+  "logs": [
+    "PASS L01 every failure lands in one bounded redacted journal entry\nPASS L02 model authorisation failures are separated from owner authorisation\nPASS L03 quota and resource limits are classified and never invented\nPASS L04 connection health distinguishes failure from an unchecked connection\nPASS L05 cost is not observable without a confirmed API and is never zero-filled\nPASS L06 the analyzer stays closed until a free quota is confirmed\nPASS L07 a single confirmed profile is required and any fallback is refused\nPASS L08 every diagnostic code carries one Russian recommendation\n{\"criteria\":8,\"ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\"]}\nPASS owner-401\nPASS owner-403\nPASS owner-origin-not-guessed\nPASS github-401\nPASS telegram-500\nPASS legacy-model-401\nPASS strict-confirmation\nPASS strict-paid-flag\nPASS true-free-confirmation\nPASS redact-stage\nPASS redact-source\nPASS bounded-labels\n{\"passed\":12}\n",
+    "PASS A07 every active lifecycle state blocks a second launch\nPASS B05 the primary developer is stored per project and never leaks to another\nPASS B06 a priority is accepted only inside 1..100\nPASS C05 the prototype needs an owner approval with evidence and never launches by itself\nPASS F06 the developer cannot accept their own work; only the owner attestation counts\nPASS F07 readiness history keeps the previous value and reports the delta\nPASS F09 a regression turns PASS into FAIL and takes the readiness back\nPASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched\n{\"selected\":[\"C05\",\"F06\",\"F07\",\"F09\",\"B05\",\"B06\",\"A07\",\"H06-local\"],\"passed\":8,\"passedIds\":[\"A07\",\"B05\",\"B06\",\"C05\",\"F06\",\"F07\",\"F09\",\"H06-local\"],\"failed\":[],\"blocked\":[],\"blockedReasons\":[]}\nsubset exit=0\nINVALID_OHCC_ONLY: select exact independent check IDs A01,A03-local,A07,B05,B06,C05,F06,F07,F09,J10-github,J10,H06-local\nunknown exit=2\nBLOCKED A03-local a reservation and a rollback restore real files and real rows -> spawnSync psql ENOENT\nPASS F06 the developer cannot accept their own work; only the owner attestation counts\n{\"selected\":[\"A03-local\",\"F06\"],\"passed\":1,\"passedIds\":[\"F06\"],\"failed\":[],\"blocked\":[\"A03-local\"],\"blockedReasons\":[{\"id\":\"A03-local\",\"reason\":\"spawnSync psql ENOENT\"}]}\nblocked mix exit=77\n",
+    "PASS offline selection performs no GitHub request\nPASS unknown selection rejected\nPASS duplicate selection rejected\nPASS empty selection rejected\nPASS denied GitHub is accounted BLOCKED, other check runs, exit 77\nPASS valid GitHub fixture is accounted PASS\nPASS real assertion failure is not downgraded to BLOCKED and subsequent test runs\n{\"passed\":7}\n"
+  ]
+}
