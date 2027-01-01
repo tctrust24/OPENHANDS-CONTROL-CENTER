@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {existsSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 const require=createRequire(import.meta.url);
 const {chromium}=existsSync('/workspace/.ohcc-env/nodeqa/index.js')?createRequire('/workspace/.ohcc-env/nodeqa/index.js')('playwright'):require('playwright');
 const src=await readFile(new URL('../../../index.html',import.meta.url),'utf8');
