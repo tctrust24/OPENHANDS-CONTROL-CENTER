@@ -6,7 +6,7 @@ const project={id:'a'.repeat(32),name:'Проект',repository:'tctrust24/Test'
 async function run(mode){
   const b=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
   const p=await b.newPage({viewport:{width:1280,height:900}});
-  const actions=[];
+  const actions=[];let policyCalls=0;
   await p.route('**/*',async r=>{
     const u=new URL(r.request().url());
     if(u.origin==='http://ohcc.test')return r.fulfill({contentType:'text/html',body:source});
@@ -14,7 +14,7 @@ async function run(mode){
     if(u.hostname==='ebhvdcncwxymbonwonzh.supabase.co'){
       const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};
       if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
-      const body=r.request().postDataJSON();actions.push(body.action);
+      const body=r.request().postDataJSON();actions.push(body.action);if(body.action==='configure_policy')policyCalls++;
       if(mode==='unauthorized'&&body.action==='project_overview')return r.fulfill({status:401,headers,json:{ok:false,error:'Не авторизовано'}});
       let res={ok:true};
       if(body.action==='list')res={ok:true,projects:[project]};
@@ -44,11 +44,11 @@ async function run(mode){
   out.checkboxes=await boxes.count();
   await boxes.nth(0).check();await boxes.nth(1).check();
   out.enabledAfter=!(await approve.isDisabled());
-  const before=actions.length;
+  const before=policyCalls;
   await approve.click();
-  await p.getByText('Отправка отключена').waitFor({timeout:5000});
-  out.noDispatch=actions.length===before;
-  out.dispatchActions=actions.slice(before);
+  await p.waitForTimeout(700);
+  out.singleDispatch=policyCalls===before+1;
+  out.dispatchActions=actions.slice(actions.length-(policyCalls-before));
   await p.getByRole('button',{name:'Отмена'}).click();
   out.disabledAfterCancel=await approve.isDisabled();
   out.uncheckedAfterCancel=(await p.locator('#screen input[type=checkbox]:checked').count())===0;
@@ -56,6 +56,6 @@ async function run(mode){
 }
 const approve=await run('approve');
 const unauth=await run('unauthorized');
-const ok=approve.nav===1&&approve.disabledBefore===true&&approve.checkboxes===2&&approve.enabledAfter===true&&approve.noDispatch===true&&approve.disabledAfterCancel===true&&approve.uncheckedAfterCancel===true&&unauth.errorShown===true&&unauth.approveButtons===0;
+const ok=approve.nav===1&&approve.disabledBefore===true&&approve.checkboxes===2&&approve.enabledAfter===true&&approve.singleDispatch===true&&approve.disabledAfterCancel===true&&approve.uncheckedAfterCancel===true&&unauth.errorShown===true&&unauth.approveButtons===0;
 console.log(JSON.stringify({actionConfirmation:ok?'PASS':'FAIL',approve,unauth}));
 if(!ok)process.exit(1);
