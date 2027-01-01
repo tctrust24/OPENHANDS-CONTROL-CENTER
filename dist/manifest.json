@@ -1,14 +1,14 @@
 {
   "channel": "TEST",
   "version": "7.0.0",
-  "testedCommit": "e019d8e035f9c331b821f5b3ceb1fac15514e855",
+  "testedCommit": "ffaee782b3b106ff032dffdf981b6a288785f829",
   "builtAt": null,
   "ancestry": "SAME_COMMIT",
-  "sourceSha256": "31583a1d9b45293d1487a414443e6d2f7b3a0a82e0b5e0b5e2247a29a11d964b",
+  "sourceSha256": "b5db3fa6acc4be74e614d570a44fd46122ebcf5bb0b6c2c006f4157316f81887",
   "file": "ohcc-test.zip",
-  "size": 215561,
-  "sha256": "b31a6bb03ee0eeaf8b9f6924129e070433bf0221463a5fb4b4c66c4b0c10f0de",
-  "crc32": 4276575870,
+  "size": 215566,
+  "sha256": "cc8f510b3fdfc6d35a94f439bee54a36946a0264b4b1009b04fc1bbf72a768f9",
+  "crc32": 1517348503,
   "files": 49,
   "fileHashes": {
     ".ohcc/v7/CONTROL.md": "8f3da65dbfacf6609df9396f97d2900277bfac402646f3ebe476a960d3f85b73",
@@ -18,8 +18,8 @@
     ".ohcc/v7/env/bootstrap.sh": "3d3acf01a97e30a0330e4bfd89ad69f01468d6eb0478fb1550544b4e1123c05c",
     ".ohcc/v7/env/environment-lock.json": "6bd9f79ce266a8e87103fce486d2a5597f98c6b2a092ebd3f3df638c1cb19f5c",
     ".ohcc/v7/env/qa-runner.sh": "9993e094c15619811c8ad62dca7ad48f6fac4a262da0d39ba7c3af9f51e5160a",
-    ".ohcc/v7/evidence/developer-verification.json": "ed9768acea0d92694918d2dc092e4cb15702f7ef7d26482a46dac85db07fb02f",
-    ".ohcc/v7/evidence/developer-verification.md": "e430e4558c6509479dc07598c80b547e4ee4c98941b3c6fc0818509d17085264",
+    ".ohcc/v7/evidence/developer-verification.json": "cd58c40d0cb8961729d67cdd33e9165be0c0bd43917203e1de93fd3828668d81",
+    ".ohcc/v7/evidence/developer-verification.md": "4e4ac5dd9f53bae8145cf43d709b7f76c58616d55da192ef57de58efba5fdcee",
     "index.html": "ab005808277fdf26233a75df57ee09f3ff092ce25b5c3d2eb761c306cffe9943",
     "supabase/functions/openhands-control-center/index.ts": "8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef",
     "supabase/functions/openhands-control-center/v7/ai-adapter.mjs": "f02265a1f980d3505f1001a09784861493beea1cb5c56cb3376c0b82055e90ed",
@@ -59,10 +59,10 @@
     "supabase/ohcc-v7-builds.sql": "9f6a241246cf64aba4b7d802ba033ed26dbebf597b0ee5edf7973475935c34c7",
     "supabase/ohcc-v7-defects.sql": "fb3c3882a29ba272a84d95b36a265a1227911cf9b7889f4bc862e15928bad867",
     "supabase/ohcc_owner_approval_registry_33.sql": "d804fe1572df012ec890350ceedabf7ca9bcb87abade003a3816fae4e583af0a",
-    "QA-REPORT.md": "50264f4a7244fdc32c76bf71c52bf53671709c9ac7881203a44ccb291753d7c7"
+    "QA-REPORT.md": "a359d4242cf03c0df7a77e26ab133125e4daa6b391676d3839ee8dd76dfee8d9"
   },
   "qaReport": "QA-REPORT.md",
   "download": "/builds/ohcc-test.zip",
-  "criteriaCommit": "6b7f96904059ada264b2fe9f6eb3bcba4ad148b0",
+  "criteriaCommit": "eb988bf8be5eb3e1b64b87f4b52f3fdca8129b42",
   "payloadCompared": 46
 }
