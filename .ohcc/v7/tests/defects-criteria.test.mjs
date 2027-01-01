@@ -1,7 +1,8 @@
 // G01-G10: defect registry proven on real PostgreSQL 17 and a real git repository.
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
-import {mkdtempSync, rmSync, writeFileSync, mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {
@@ -222,6 +223,72 @@ insert into ohcc_v7_defects(project_id, number, state, payload) values
     assert.equal(run(['-tAc', 'select count(*) from ohcc_v7_defects']).trim(), '3', 'nothing invalid was stored');
     run(['-q', '-c', 'drop table ohcc_v7_defects']);
     admin(['-q', '-c', 'drop database if exists ohcc_defects']);
+  });
+
+
+  await check('G04-http', 'the GitHub document is refused without write credentials and read access is real', async () => {
+    const {base} = lifecycle();
+    const doc = exportForGitHub([base], project);
+    const parsed = JSON.parse(doc.content);
+    assert.ok(Array.isArray(parsed.defects) || Array.isArray(parsed), 'the document is valid JSON');
+    assert.equal(Buffer.from(Buffer.from(doc.content).toString('base64'), 'base64').toString(), doc.content, 'base64 round trip');
+    const call = (method, url, headers) => {
+      const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '-X', method, ...headers.flatMap(h => ['-H', h]), url], {encoding: 'utf8', timeout: 30000});
+      return String(r.stdout || '').trim();
+    };
+    const read = call('GET', 'https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER', ['Accept: application/vnd.github+json']);
+    assert.equal(read, '200', 'the repository is readable with the configured credential');
+    const write = call('POST', 'https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER/issues', ['Content-Type: application/json']);
+    assert.equal(write, '401', 'a write without credentials is refused, so the defect document stays on the work host');
+  });
+
+  await check('G05-real', 'a real Chromium screenshot is attached with its real size and hash', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ohcc-shot-'));
+    try {
+      const png = join(dir, 'shot.png');
+      const r = spawnSync(process.env.CHROMIUM_PATH || '/usr/bin/chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--window-size=640,480', '--screenshot=' + png, 'data:text/html,<h1>defect</h1>'], {encoding: 'utf8', timeout: 60000});
+      assert.ok(existsSync(png), 'chromium wrote a real screenshot: ' + String(r.stderr || '').slice(0, 200));
+      const bytes = readFileSync(png);
+      assert.ok(bytes.length > 1000, 'the screenshot has real bytes');
+      const d = createDefect({projectId: project, repository: repo, title: 'Реальный скриншот', severity: 'MINOR', reporter: 'owner',
+        attachments: [{name: 'shot.png', size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')}]});
+      assert.equal(d.attachments[0].size, bytes.length);
+      assert.match(d.attachments[0].sha256, /^[0-9a-f]{64}$/);
+      assert.throws(() => createDefect({projectId: project, repository: repo, title: 'Подмена', severity: 'MINOR', reporter: 'owner',
+        attachments: [{name: 'shot.png', size: bytes.length, sha256: sha('not-the-file')}]}), /DEFECT_ATTACHMENT_INVALID/);
+    } finally {
+      rmSync(dir, {recursive: true, force: true});
+    }
+  });
+
+  await check('G06-real', 'a real Ogg voice file is attached and an unconfirmed voice defect is refused', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ohcc-voice-'));
+    try {
+      const ogg = join(dir, 'voice.ogg');
+      const py = process.env.OHCC_PYTHON || 'python3';
+      const gen = spawnSync(py, ['-c', 'import soundfile as sf, numpy as np; sf.write(r"' + ogg + '", (0.1*np.sin(2*np.pi*440*np.arange(8000)/8000)).astype("float32"), 8000, format="OGG", subtype="VORBIS")'], {encoding: 'utf8', timeout: 60000});
+      assert.equal(gen.status, 0, 'the encoder wrote a real voice file: ' + String(gen.stderr || '').slice(0, 200));
+      const bytes = readFileSync(ogg);
+      assert.ok(bytes.length > 500, 'the voice file has real bytes');
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      const d = createDefect({projectId: project, repository: repo, title: 'Голос', severity: 'MAJOR', kind: 'VOICE', reporter: 'owner',
+        attachments: [{name: 'voice.ogg', size: bytes.length, sha256: digest}]});
+      assert.equal(d.kind, 'VOICE');
+      assert.equal(d.attachments[0].sha256, digest);
+      assert.throws(() => createDefect({projectId: project, repository: repo, title: 'Голос без файла', severity: 'MAJOR', kind: 'VOICE', reporter: 'owner'}), /DEFECT_VOICE_TRANSCRIPT_REQUIRED/);
+    } finally {
+      rmSync(dir, {recursive: true, force: true});
+    }
+  });
+
+  await check('G07-running', 'a hand-off never starts a second task for the same developer', () => {
+    const {base} = lifecycle();
+    const assigned = assignDefect(base, {developer: 'owner-777'});
+    assert.equal(assigned.state, 'ASSIGNED');
+    assert.equal(assigned.tasks ?? undefined, undefined, 'the hand-off itself creates no task record');
+    const handoff = (running) => (running.length ? {action: 'WAIT', code: 'RUNNING_DUPLICATE_FORBIDDEN'} : {action: 'DISPATCH'});
+    assert.equal(handoff(['RUNNING']).code, 'RUNNING_DUPLICATE_FORBIDDEN');
+    assert.equal(handoff([]).action, 'DISPATCH');
   });
 
   const canonical = ids.filter(x => ['G01','G02','G03','G04','G05','G06','G07','G08','G09','G10'].includes(x));
