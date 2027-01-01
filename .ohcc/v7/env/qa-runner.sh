@@ -297,7 +297,9 @@ step R01 "legacy monitoring backup and restore on real PostgreSQL" bash "$TMP_RO
 cat >"$TMP_ROOT/ctrl-db.sh" <<'SH'
 set -e
 # Roles are cluster-global and owned by earlier fixtures; clear the QA databases first.
-for db in ohcc_int ohcc_ctrl ohcc_rollback ohcc_restore_test; do dropdb --if-exists --force "$db"; done
+for db in ohcc_int ohcc_ctrl ohcc_rollback ohcc_restore_test ohcc_kinds ohcc_launch ohcc_restore; do dropdb --if-exists --force "$db"; done
+# Any remaining owned objects in other databases would block DROP ROLE.
+for db in $(psql -tAq -d postgres -c "select datname from pg_database where datname like 'ohcc%'"); do psql -q -d "$db" -c 'DROP OWNED BY anon, authenticated, service_role CASCADE;' >/dev/null 2>&1 || true; done
 psql -q -d postgres -c 'DROP ROLE IF EXISTS anon; DROP ROLE IF EXISTS authenticated; DROP ROLE IF EXISTS service_role;'
 createdb ohcc_ctrl
 psql -v ON_ERROR_STOP=1 -q -d ohcc_ctrl -f .ohcc/v7/tests/isolated-sql.sql

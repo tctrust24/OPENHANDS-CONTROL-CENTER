@@ -56,9 +56,9 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
     return {action: "WAIT", code: "RUNNING_DUPLICATE_FORBIDDEN", phase, reason: "Среда уже выполняется: повторный запуск запрещён"};
   }
   if (stopGate) return {action: "BLOCKED", code: "STOP_GATE", phase, reason: "Активен STOP-GATE: production-записи запрещены", state};
+  if (state.failed.length) return {action: "BLOCKED", code: "CRITERIA_FAILED", phase, state, reopen: state.failed};
   const matrixCheck = validateMatrix(matrix);
   if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
-  if (state.failed.length) return {action: "BLOCKED", code: "CRITERIA_FAILED", phase, state, reopen: state.failed};
   if (!state.complete) return {action: "WAIT", code: "CRITERIA_OPEN", phase, state, reason: "Фаза не завершена: " + state.open.join(", ")};
   const next = PHASES[PHASES.indexOf(phase) + 1] ?? null;
   if (!next) return {action: "HOLD", code: "FINAL_PHASE", phase, state, reason: "Все фазы завершены; публикация решается отдельно"};
