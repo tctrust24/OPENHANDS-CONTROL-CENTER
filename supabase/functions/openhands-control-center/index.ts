@@ -4,7 +4,7 @@ import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
-import {nextTransition, repeatGuard} from "./v7/controller.mjs";
+import {nextTransition, repeatGuard, validateMatrix} from "./v7/controller.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
 import { stopReportDelivery } from "./v7/reports.mjs";
@@ -1637,7 +1637,12 @@ Deno.serve(async (req: Request) => {
       return json({ok:true,builds:rows});
     }
     if(body.action==="v7_transition_plan"){
-      const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null};
+      // Acceptance and prior-advance facts are never taken from the caller: this route has no
+      // trusted store, so it stays advisory and fails closed.
+      const advisoryPhase=String(body.phase??"");
+      const matrixCheck=validateMatrix(Array.isArray(body.matrix)?body.matrix:[]);
+      if(!matrixCheck.valid)return json({ok:false,advisory:true,readOnly:true,decision:{action:"BLOCKED",code:"MATRIX_INVALID",phase:advisoryPhase,reason:"Матрица приёмки не совпадает с утверждённой: "+matrixCheck.problems.join("; "),matrix:{missing:matrixCheck.missing.length,duplicates:matrixCheck.duplicates,unknown:matrixCheck.unknown}}});
+      const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:advisoryPhase,matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:null};
       return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});
     }
 
