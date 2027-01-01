@@ -1,0 +1,15 @@
+{
+  "schema": "ohcc.cc7.independent.journal-http.v1",
+  "sourceHead": "ed953f667ba64a08845e0a25be0730ad4a44e904",
+  "sourceBlobBefore": "d14ca60aabe5aa900efda60beb28dc205b186622",
+  "patchedSourceBlob": "da0eb9b80547b92a290f0ff68fe9f87cb30f3e23",
+  "findings": [
+    "Existing global HMAC owner gate is sufficient; extra unsigned owner ID and wrong environment variable blocked authorized clients.",
+    "Arbitrary nested source fields were exposed outside the journal redaction allowlist.",
+    "Route did not actually call journalEntry.",
+    "Fractional limit produced invalid DB query."
+  ],
+  "result": "9/9 actual Request/Response handler checks with mocked OpenHands and PostgREST; no network or writes; persistence NOT_VERIFIED",
+  "output": "PASS unsigned owner ID refused before IO\nPASS foreign signed identity refused\nPASS actual signed owner route, classified allowlisted journal, pagination and no writes\nPASS fractional limit rejected before IO\nPASS oversized limit rejected\nPASS invalid offset rejected\nPASS cross-project storage row rejected\nPASS mismatched provider identity refused before DB\nPASS reports stop flag honored\n{\"passed\":9,\"transport\":\"actual Request/Response handler, mocked provider and PostgREST\",\"persistence\":\"NOT_VERIFIED\"}\n",
+  "criteriaChanged": 0
+}

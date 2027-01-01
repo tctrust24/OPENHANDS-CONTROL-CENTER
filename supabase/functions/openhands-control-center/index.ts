@@ -12,6 +12,7 @@ import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } fro
 import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
 import { redact, redactAnswer } from "./v7/redact.mjs";
+import { journalEntry } from "./v7/diagnostics.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
 import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
@@ -1938,25 +1939,27 @@ Deno.serve(async (req: Request) => {
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
     if(body.action==="v7_journal"){
-      // Read-only journal over persisted event rows. Owner gate is mandatory:
-      // the caller must present the owner telegram id configured on the server.
-      const owner=String(ENV("OHCC_OWNER_TELEGRAM_ID")||"");
-      if(!owner)return fail("Журнал недоступен: владелец не настроен",403);
-      if(String(body.ownerTelegramId||"")!==owner)return fail("Журнал доступен только владельцу",403);
+      // The global authorize(initData) above has already validated the signed owner.
+      // Do not demand or trust a second caller-supplied identity.
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const id=normalizeId(String(body.id||""));
-      await rawProject(id);
-      const limit=Math.min(Math.max(Number(body.limit??20)||20,1),50);
-      const offset=body.offset??0;
+      const limit=body.limit??20,offset=body.offset??0;
+      if(!Number.isSafeInteger(limit)||limit<1||limit>50)return fail("Некорректный лимит");
       if(!Number.isSafeInteger(offset)||offset<0||offset>100000)return fail("Некорректная страница");
-      const rows=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:String(limit+1),offset:String(offset)});
-      const entries=rows.slice(0,limit).map((row:any)=>{
-        const payload={...(row.payload??{})};
-        for(const key of ["text","error","kind","source"]){
-          if(typeof payload[key]==="string")payload[key]=redact(payload[key]).text;
-        }
-        return {eventId:row.event_id, occurredAt:row.occurred_at, journalEntry:payload,
-          source:typeof payload.source==="string"?payload.source:"UNKNOWN"};
+      await rawProject(id);
+      const rows=await db("ohcc_v7_events",{task_id:"eq."+id,select:"task_id,event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:String(limit+1),offset:String(offset)});
+      if(!Array.isArray(rows)||rows.length>limit+1||rows.some((row:any)=>normalizeId(row.task_id)!==id))return fail("Не подтверждена принадлежность событий",502);
+      const entries=rows.slice(0,limit).flatMap((row:any)=>{
+        const p=row.payload??{};
+        const error=typeof p.error==="string"?p.error.trim():"";
+        const status=Number.isInteger(p.status)&&p.status>=400&&p.status<=599?p.status:null;
+        const exit=Number.isInteger(p.exitCode)&&p.exitCode!==0?p.exitCode:null;
+        const kind=typeof p.kind==="string"?p.kind:"";
+        if(!error&&status===null&&exit===null&&!/error|exception|failure/i.test(kind))return [];
+        const message=error||(typeof p.text==="string"?p.text:"")||(exit!==null?"Код завершения: "+exit:"Ошибка события");
+        const entry=journalEntry({at:row.occurred_at,stage:p.stage,status,message,source:p.source});
+        // Only explicit bounded fields leave the server; never copy arbitrary payload keys.
+        return [{eventId:redact(String(row.event_id??"")).text.slice(0,128),occurredAt:entry.at,journalEntry:entry,source:entry.source??"UNKNOWN"}];
       });
       return json({ok:true,projectId:id,readOnly:true,sources:[...new Set(entries.map(e=>e.source))],entries,next:rows.length>limit?offset+limit:null});
     }
