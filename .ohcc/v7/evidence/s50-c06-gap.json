@@ -1,0 +1,47 @@
+{
+ "sprint": "S50",
+ "source": "index.html",
+ "sourceSha256": "ab005808277fdf26233a75df57ee09f3ff092ce25b5c3d2eb761c306cffe9943",
+ "bytes": 70921,
+ "pages": [
+  "commands",
+  "defects",
+  "home",
+  "projects",
+  "reports",
+  "settings"
+ ],
+ "requiredViews": [
+  "home",
+  "detail",
+  "action-confirmation",
+  "reports",
+  "defects",
+  "builds",
+  "diagnostics",
+  "settings"
+ ],
+ "requiredStates": [
+  "loading",
+  "empty",
+  "error",
+  "unauthorized",
+  "running",
+  "finished"
+ ],
+ "missingViews": [
+  "detail",
+  "action-confirmation",
+  "builds",
+  "diagnostics"
+ ],
+ "stateHooks": {
+  "loading": true,
+  "empty": true,
+  "error": true,
+  "unauthorized": false,
+  "running": true,
+  "finished": true
+ },
+ "conclusion": "index.html has 6 pages and no loading/empty/error/unauthorized state rendering; builds, diagnostics and action-confirmation views do not exist, so the C06 contract cannot pass without implementing them first."
+}
