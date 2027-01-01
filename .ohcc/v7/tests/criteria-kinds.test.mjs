@@ -570,7 +570,9 @@ await check('I08', 'a RUNNING session blocks a duplicate launch and the STOP-GAT
 });
 
 await check('I09', 'the same work is not repeated twice and a different head is allowed', async () => {
-  const history = [{phase: 'P01', head: SHA40, tool: 'qa', criteria: ['A01']}];
+  const history = [{phase: 'P01', head: SHA40, tool: 'qa', criteria: ['A01'], status: 'PASS', rc: 0}];
+  // An unconfirmed entry is not a reason to skip: only PASS with rc 0 counts.
+  assert.equal(repeatGuard([{phase: 'P01', head: SHA40, tool: 'qa', criteria: ['A01']}], {phase: 'P01', head: SHA40, tool: 'qa', criteria: ['A01']}).skip, false);
   assert.equal(repeatGuard(history, {phase: 'P01', head: SHA40, tool: 'qa', criteria: ['A01']}).skip, true);
   assert.equal(repeatGuard(history, {phase: 'P01', head: 'd'.repeat(40), tool: 'qa', criteria: ['A01']}).skip, false);
   assert.notEqual(repeatGuard(history, {phase: 'P01', head: 'd'.repeat(40), tool: 'qa', criteria: ['A01']}).skip, true, 'a new head is never treated as a repeat');

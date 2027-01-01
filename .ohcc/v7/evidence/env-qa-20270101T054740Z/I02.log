@@ -1,0 +1,41 @@
+Listening on http://127.0.0.1:8000/
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin
+BLOCKED A02 the local handler differs from the published branch blob: local=8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef published=8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079; publishing is refused by GitHub credentials in this sandbox
+BLOCKED A02 main is not synchronized with the development branch: main=4d9ba6f0ffd61ad65d713c886ead0cdabbfb0be3 branch=921c6bd0b4aa9ba5bf74c144d2da6273a5877312; writing main or deploying is forbidden by the task
+PASS A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is refused
+PASS A04 the launch stays behind one approval gate and a launch without approval is refused over real HTTP
+PROBE no-initData 401 {"ok":false,"error":"Доступ запрещён"}
+PROBE forged 401 {"ok":false,"error":"Доступ запрещён"}
+PASS A05 authorization refusals and the accepted owner session are real HTTP statuses and no token leaves the server
+PASS A07 a repeated RUNNING scan is de-duplicated by the real database function
+PASS A08 legacy actions keep their status and shape on the candidate and an unknown action is refused
+PASS H03 a plain-language request is answered without a technical command and a foreign chat is ignored
+PASS H04 a native voice message is answered with a Russian refusal and is never transcribed without the free quota
+PASS B02 the project, its branch and its developer are read from real GitHub and a missing repository is refused
+PASS B04 discovery walks several real GitHub pages (public commit history) and a repeated cursor is refused
+PASS B06 priority is stored inside 1..100 by real PostgreSQL and a zero priority is refused by the constraint
+PASS F08 an unconfirmed review is not counted, a confirmed one is counted, and deleting evidence is refused by privileges
+PASS J09 the approved image is fetched from real GitHub with its real bytes and a changed byte is detected
+PASS J14 an unconfirmed acceptance is returned as a confirmed-absence and never as a percentage
+PASS J01 a project identifier the backend did not return opens no phantom project and shows the real catalog
+PASS J02 the contrast measurement passes the real screen and detects an unreadable pair
+PASS J03 the approved render hash matches and a changed byte is detected
+PASS J04 an unknown navigation target changes nothing and the real screen stays
+PASS J05 a write without consent is refused by the real backend and the screen reports the read-only state
+PASS J06 the real 360px layout has no overflow and the sweep detects an injected wide element
+PASS J07 a real audio stream plays and an empty one is detected as unplayable
+PASS J08 a real recording decodes to pixels and an empty video is detected as undecodable
+PASS J09 the approved real image decodes and a corrupted image is detected as broken
+PASS J11 assigned text stays text: no injected element runs and the markup is visible as characters
+PASS J12 the dark theme keeps readable contrast and no English status word leaks into the Russian UI
+PASS J13 a visual regression changes the hash and the recorded baseline detects it
+PASS B07 the overview counters and the settings version come from the real backend, an invented project is refused and no counter is built from unrelated REST rows
+PASS F04 a failed backend shows the real error text and no invented project list
+PASS F05 the font sweep detects an 8px label and the real screen stays at or above 10px
+PASS J06 no uncaught renderer error and no unexpected console error occurred in the negative pass
+{"checks":16,"ids":["J01","J02","J03","J04","J05","J06","J07","J08","J09","J11","J12","J13","B07","F04","F05"]}
+OHCC_BROWSER_EXIT=0
+OHCC_HTTP_GITHUB_PASS 14 {"ids":["A01","A02","A04","A05","A07","A08","H03","H04","B02","B04","B06","F08","J09","J14"],"github":10,"blocked":["app.all-hands.dev/api/v1/app-conversations","app.all-hands.dev/api/v1/app-conversations/search","api.telegram.org/botlocal-bot/getMe"]}
+OHCC_GITHUB_CALLS [{"url":"https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER","status":200},{"url":"https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER-definitely-missing-1798782506678","status":404},{"url":"https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER/commits?sha=ohcc-v7-development&per_page=100&page=1","status":200},{"url":"https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER/commits?sha=ohcc-v7-development&per_page=100&page=2","status":200},{"url":"https://api.github.com/repos/tctrust24/OPENHANDS-CONTROL-CENTER/commits?sha=ohcc-v7-development&per_page=100&page=3","status":200},{"url":"https://raw.githubusercontent.com/tctrust24/OPENHANDS-CONTROL-CENTER/ohcc-v7-development/.ohcc/v7/evidence/renders/mini-app-360.png","status":200}]
+{"ids":["A01","A02","A04","A05","A07","A08","H03","H04","B02","B04","B06","F08","J09","J14","J01","J02","J03","J04","J05","J06","J07","J08","J11","J12","J13","B07","F04","F05"],"checks":29,"githubCalls":10,"blocked":["app.all-hands.dev/api/v1/app-conversations","app.all-hands.dev/api/v1/app-conversations/search","api.telegram.org/botlocal-bot/getMe"]}
