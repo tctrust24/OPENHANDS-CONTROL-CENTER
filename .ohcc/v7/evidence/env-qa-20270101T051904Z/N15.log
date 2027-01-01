@@ -1,0 +1,64 @@
+PASS G01 one shared defect section groups every project without mixing them
+PASS G02 each project keeps its own registry, newest first
+PASS G03 numbers are unique and monotonic per project
+PASS G04 the GitHub document is byte stable and survives a real git commit
+PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised
+PASS G06 a voice defect cannot exist without its attachment
+PASS G07 a selected defect is handed to the existing developer and nobody else
+PASS G08 a fix is not a closure: QA re-runs and a failure reopens the defect
+PASS G09 inclusion in a build needs a verified fix, a commit and a version
+PASS G10 closing and reopening keep the whole history with reasons
+PASS G02-pages every project gets its own registry page with its own counts and history reasons
+PASS G03-big numbering stays unique and readable after 9999 and refuses a taken number
+PASS G10-reasons closing and reopening each keep their own reason in the stored history
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: psql -q -c drop database if exists ohcc_defects
+psql: error: connection to server at "127.0.0.1", port 55432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at admin (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:199:29)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:202:5
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:14:47)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/defects-criteria.test.mjs:197:9 {
+  status: 2,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(158) [Uint8Array] [
+      112, 115, 113, 108,  58,  32, 101, 114, 114, 111, 114,  58,
+       32,  99, 111, 110, 110, 101,  99, 116, 105, 111, 110,  32,
+      116, 111,  32, 115, 101, 114, 118, 101, 114,  32,  97, 116,
+       32,  34,  49,  50,  55,  46,  48,  46,  48,  46,  49,  34,
+       44,  32, 112, 111, 114, 116,  32,  53,  53,  52,  51,  50,
+       32, 102,  97, 105, 108, 101, 100,  58,  32,  67, 111, 110,
+      110, 101,  99, 116, 105, 111, 110,  32, 114, 101, 102, 117,
+      115, 101, 100,  10,   9,  73, 115,  32, 116, 104, 101,  32,
+      115, 101, 114, 118,
+      ... 58 more items
+    ]
+  ],
+  pid: 2505,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(158) [Uint8Array] [
+    112, 115, 113, 108,  58,  32, 101, 114, 114, 111, 114,  58,
+     32,  99, 111, 110, 110, 101,  99, 116, 105, 111, 110,  32,
+    116, 111,  32, 115, 101, 114, 118, 101, 114,  32,  97, 116,
+     32,  34,  49,  50,  55,  46,  48,  46,  48,  46,  49,  34,
+     44,  32, 112, 111, 114, 116,  32,  53,  53,  52,  51,  50,
+     32, 102,  97, 105, 108, 101, 100,  58,  32,  67, 111, 110,
+    110, 101,  99, 116, 105, 111, 110,  32, 114, 101, 102, 117,
+    115, 101, 100,  10,   9,  73, 115,  32, 116, 104, 101,  32,
+    115, 101, 114, 118,
+    ... 58 more items
+  ]
+}
+
+Node.js v24.22.3

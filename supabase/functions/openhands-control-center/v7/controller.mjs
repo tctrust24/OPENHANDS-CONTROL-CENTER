@@ -57,19 +57,21 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
   }
   if (stopGate) return {action: "BLOCKED", code: "STOP_GATE", phase, reason: "Активен STOP-GATE: production-записи запрещены", state};
   if (state.failed.length) return {action: "BLOCKED", code: "CRITERIA_FAILED", phase, state, reopen: state.failed};
-  const matrixCheck = validateMatrix(matrix);
-  if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
   if (!state.complete) return {action: "WAIT", code: "CRITERIA_OPEN", phase, state, reason: "Фаза не завершена: " + state.open.join(", ")};
   const next = PHASES[PHASES.indexOf(phase) + 1] ?? null;
   if (!next) return {action: "HOLD", code: "FINAL_PHASE", phase, state, reason: "Все фазы завершены; публикация решается отдельно"};
   const ownerAcceptance = acceptanceSource === "OWNER";
   const alreadyAdvanced = Boolean(lastAdvance && lastAdvance.phase === phase && lastAdvance.head === head);
   if (mode === "AUTO") {
+    const matrixCheck = validateMatrix(matrix);
     if (!planApproved || !ownerAcceptance) return {action: "WAIT", code: "AUTO_REQUIRES_OWNER_ACCEPTANCE", phase, next, state, reason: "AUTO без утверждённого плана и приёмки владельца не выполняется"};
+  if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
     if (alreadyAdvanced) return {action: "WAIT", code: "ALREADY_ADVANCED", mode: "AUTO", phase, next, state, reason: "Переход уже выполнен для этой версии"};
     return {action: "ADVANCE", mode: "AUTO", phase, next, state, head, reason: "Фаза завершена и принята владельцем"};
   }
+  const matrixCheck = validateMatrix(matrix);
   if (!ownerAcceptance) return {action: "WAIT", code: "MANUAL_REQUIRES_OWNER", phase, next, state, reason: "Переход выполняет владелец после независимой приёмки"};
+  if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
   if (alreadyAdvanced) return {action: "WAIT", code: "ALREADY_ADVANCED", phase, next, state, reason: "Переход уже выполнен для этой версии"};
   return {action: "ADVANCE", mode: "MANUAL", phase, next, state, head, reason: "Фаза завершена и принята владельцем"};
 }

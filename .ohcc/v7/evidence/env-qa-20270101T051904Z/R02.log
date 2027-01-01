@@ -1,0 +1,15 @@
+Listening on http://127.0.0.1:8000/
+REST ohcc_monitor_config 503 {"code":"PGRST002","details":null,"hint":null,"message":"Could not query the database for the schema cache. Retrying."}
+AssertionError [ERR_ASSERTION]: {"status":400,"ok":false,"error":"Хранилище HTTP 503. Проверьте установку OHCC-5.0-install.sql в проекте Telegram."}
+
+false !== true
+
+    at scan (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/rollback-native.mjs:64:84)
+    at async file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/rollback-native.mjs:69:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

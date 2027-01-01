@@ -1,0 +1,9 @@
+PASS K01 a build section entry is produced from a real archive
+PASS K02 the archive is current: it carries the tested commit and a version
+PASS K03 the build is bound to the tested version, its exact revision and its report
+PASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught
+PASS K05 TEST and STORE are separate channels and an unknown channel is refused
+PASS K06 the version history is newest first without duplicates
+PASS K07 the panel download link is stable and channel specific
+PASS K08 Telegram delivery is blocked without an authorised recipient
+{"criteria":8,"ids":["K01","K02","K03","K04","K05","K06","K07","K08"]}

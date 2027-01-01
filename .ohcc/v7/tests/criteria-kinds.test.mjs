@@ -542,7 +542,7 @@ await check('I06', 'an unsupported claim is refused and a claim with a log is ac
 });
 
 await check('I07', 'AUTO never advances without an approved plan and MANUAL advances only on owner acceptance', async () => {
-  const done = [{id: 'A01', status: 'PASS'}];
+  const done = APPROVED_IDS.map(id => ({id, requirement: id, status: 'PASS'}));
   const auto = nextTransition({mode: 'AUTO', phase: 'P01', matrix: done, planApproved: false, stopGate: false, acceptanceSource: 'OWNER', head: SHA40});
   assert.notEqual(auto.action, 'ADVANCE');
   assert.equal(auto.code, 'AUTO_REQUIRES_OWNER_ACCEPTANCE');
