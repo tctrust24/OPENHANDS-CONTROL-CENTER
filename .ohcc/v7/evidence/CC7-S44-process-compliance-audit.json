@@ -1,0 +1,237 @@
+{
+  "schema": "cc7.process-compliance.audit.v1",
+  "date": "2027-01-01",
+  "stage": "S44 RUNNING; S43 last recovered",
+  "scope": "read-only project assessment, no code or production changes",
+  "contract": "IMPLEMENTATION LOCK 1.0; CONTROL.md; RC18.lock.json; acceptance.json",
+  "task": {
+    "id": "077da792-f29e-4bf6-ad84-15964c8fb4d5",
+    "execution": "running",
+    "sandbox": "RUNNING"
+  },
+  "candidate": {
+    "head": "90d8d2bc6cd6adcd358ea1d8811f2efb5cfc3a36",
+    "tree": "b9a3cdc0b4fd4056d9588ccfb631daad487c2e17",
+    "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+    "githubCommitLookup": "422 no commit found"
+  },
+  "published": {
+    "main": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
+    "development": "eef37e16825e22fd1ec3781c96f19a6b55f6d7f8",
+    "independentEngineering": "749d4eeada60fa122fd1f4bf7bab25bde1f67085",
+    "ownerQaBeforeAudit": "d6f674a940851e90b21c05c66ad7cd6446931eee",
+    "ownerQaAheadOfDevelopment": 47,
+    "ownerQaBehindDevelopment": 0
+  },
+  "acceptance": {
+    "total": 109,
+    "pass": 25,
+    "open": 84,
+    "requirementsIdenticalBetweenOwnerAndDevelopment": true,
+    "groups": {
+      "A": {
+        "total": 8,
+        "PASS": 2,
+        "OPEN": 6
+      },
+      "B": {
+        "total": 7,
+        "PASS": 2,
+        "OPEN": 5
+      },
+      "C": {
+        "total": 10,
+        "PASS": 0,
+        "OPEN": 10
+      },
+      "D": {
+        "total": 8,
+        "PASS": 2,
+        "OPEN": 6
+      },
+      "E": {
+        "total": 8,
+        "PASS": 3,
+        "OPEN": 5
+      },
+      "F": {
+        "total": 10,
+        "PASS": 3,
+        "OPEN": 7
+      },
+      "G": {
+        "total": 10,
+        "PASS": 6,
+        "OPEN": 4
+      },
+      "H": {
+        "total": 8,
+        "PASS": 2,
+        "OPEN": 6
+      },
+      "I": {
+        "total": 10,
+        "PASS": 1,
+        "OPEN": 9
+      },
+      "J": {
+        "total": 14,
+        "PASS": 1,
+        "OPEN": 13
+      },
+      "K": {
+        "total": 8,
+        "PASS": 2,
+        "OPEN": 6
+      },
+      "L": {
+        "total": 8,
+        "PASS": 1,
+        "OPEN": 7
+      }
+    },
+    "acceptedIds": [
+      "A01",
+      "A07",
+      "B05",
+      "B06",
+      "D06",
+      "D07",
+      "E03",
+      "E07",
+      "E08",
+      "F07",
+      "F08",
+      "F09",
+      "G01",
+      "G02",
+      "G03",
+      "G08",
+      "G09",
+      "G10",
+      "H01",
+      "H03",
+      "I10",
+      "J06",
+      "K03",
+      "K04",
+      "L07"
+    ],
+    "openIds": [
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A08",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B07",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D08",
+      "E01",
+      "E02",
+      "E04",
+      "E05",
+      "E06",
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F10",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "H02",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J07",
+      "J08",
+      "J09",
+      "J10",
+      "J11",
+      "J12",
+      "J13",
+      "J14",
+      "K01",
+      "K02",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L08"
+    ],
+    "developerReportedLocal": 82,
+    "developerReportedAssertions": 960,
+    "finalExactCandidateRegression": false
+  },
+  "phases": {
+    "I00": "PASS as restoration/checkpoint, not final candidate freeze",
+    "I01": "PARTIAL; three hardening paths integrated; S43 full commit not published; endpoint/migration withheld for FAIL",
+    "I02": "PARTIAL; historical schema column inventory only, full current production identity/parity not proven",
+    "I03": "OPEN; RC18 bytes SHA256 verified; isolated rollback exists, actual deployment/data/schema/frontend parity incomplete",
+    "I04": "FAIL/OPEN; five independent negative failures, native Deno/PostgreSQL evidence incomplete; 25/109 published",
+    "I05": "BLOCKED; no qualifying preflight manifest or frozen accepted candidate; gate synthetic selftests 17/17 not product acceptance",
+    "I06": "BLOCKED; owner approval for exact 109/109 candidate absent",
+    "I07": "NOT STARTED",
+    "I08": "NOT STARTED",
+    "I09": "NOT STARTED"
+  },
+  "issues": [
+    "Official 25/109 unchanged S40/S41/S43 despite engineering changes; prioritize independent closure of unaffected criteria and final regression, not assertion count.",
+    "A02 production/GitHub sync, A03 full rollback, H04 native voice, G04 runtime GitHub writes remain OPEN.",
+    "I01/I08/I09 new negative failures; A05/J11 native security acceptance missing.",
+    "RC18 gate tension: any criterion requiring live production write before approval remains OPEN; never infer or bypass authorization.",
+    "No current billing audit; no paid resources invoked in this assessment; no developer interruption or duplication."
+  ],
+  "proof": {
+    "S43Integration": "d6f674a940851e90b21c05c66ad7cd6446931eee",
+    "hardening": "ee20acd6933d6a202118f418e1ea251dd2f5f5bb",
+    "RC18SHA256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+    "RC18Bytes": 114258,
+    "gateSelftests": 17
+  },
+  "next": "Do not disturb S44 RUNNING. On finish obtain exact artifacts; rerun five negative counterexamples and native security/controller tests; reconcile verified fixes in owner QA; independent criterion evidence and production inventory/backup read-only; final preflight only after all 109 are independently proven. RC18 STOP-GATE."
+}
