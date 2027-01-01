@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
+import {crc32} from 'node:zlib';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('visual/', ROOT);
@@ -28,6 +29,29 @@ function listStatus(state) {
 }
 
 const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), headless: true, args: ['--no-sandbox']});
+const SHOT_POLICY = {fullPage: true};
+const CANDIDATE_VIEWS = ['home', 'detail', 'action-confirmation', 'projects', 'reports', 'defects', 'defect-dialog', 'builds', 'diagnostics', 'settings', 'commands', 'state-loading', 'state-empty', 'state-error', 'state-unauthorized', 'state-running', 'state-finished'];
+const pngInfo = (bytes) => {
+  let width = 0, height = 0, i = 8, chunkCrcOk = true;
+  while (i + 12 <= bytes.length) {
+    const len = bytes.readUInt32BE(i), type = bytes.toString('ascii', i + 4, i + 8);
+    if (type === 'IHDR') { width = bytes.readUInt32BE(i + 8); height = bytes.readUInt32BE(i + 12); }
+    if ((crc32(bytes.subarray(i + 4, i + 8 + len)) >>> 0) !== bytes.readUInt32BE(i + 8 + len)) chunkCrcOk = false;
+    i += 12 + len;
+  }
+  return {width, height, chunkCrcOk};
+};
+// The package is only meaningful when it is tied to a clean, named source commit.
+const sourceHead = (() => {
+  const want = process.env.OHCC_SOURCE_HEAD;
+  if (!want) throw new Error('OHCC_SOURCE_HEAD_REQUIRED');
+  const repo = new URL('../..', import.meta.url).pathname;
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: repo}).toString().trim();
+  const dirty = execFileSync('git', ['status', '--porcelain'], {cwd: repo}).toString().trim();
+  if (dirty) throw new Error('SOURCE_DIRTY');
+  if (head !== want) throw new Error('SOURCE_HEAD_MISMATCH ' + head);
+  return head;
+})();
 const files = [];
 try {
   await rm(OUT, {recursive: true, force: true});
@@ -68,9 +92,12 @@ try {
     for (const scheme of ['light', 'dark']) {
       const shot = async (page, name, extra = {}) => {
         const file = `${width}-${name}${scheme === 'dark' ? '-dark' : ''}.png`;
-        const bytes = await page.screenshot({fullPage: true});
+        const bytes = await page.screenshot({fullPage: SHOT_POLICY.fullPage});
+        const info = pngInfo(bytes);
+        if (!info.chunkCrcOk) throw new Error('PNG_CHUNK_CRC ' + file);
+        if (!SHOT_POLICY.fullPage && (info.width !== width || info.height !== height)) throw new Error('DIMENSION_POLICY ' + file);
         await writeFile(new URL(file, OUT), bytes);
-        files.push({file, width, height, scheme, view: name, ...extra, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length});
+        files.push({file, view: name, scheme, viewportWidth: width, viewportHeight: height, width: info.width, height: info.height, fullPage: SHOT_POLICY.fullPage, ...extra, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), crc32: (crc32(bytes) >>> 0).toString(16).padStart(8, '0'), pngChunkCrc: info.chunkCrcOk});
       };
 
       const page = await openPage({width, height, scheme, state: 'finished'});
@@ -132,7 +159,10 @@ await writeFile(new URL('manifest.json', OUT), JSON.stringify({
   chromium: execFileSync(process.env.CHROMIUM_PATH || '/usr/bin/chromium', ['--version']).toString().trim(),
   viewports: [[390, 844], [1280, 900]],
   themes: ['light', 'dark'],
-  views: ['home', 'detail', 'action-confirmation', 'reports', 'defects', 'builds', 'diagnostics', 'settings'],
+  sourceHead,
+  shotPolicy: SHOT_POLICY,
+  candidateViews: CANDIDATE_VIEWS,
+  views: [...new Set(files.map(f => f.view))].sort(),
   states: ['loading', 'empty', 'error', 'unauthorized', 'running', 'finished'],
   files,
 }, null, 2) + '\n');
