@@ -1,0 +1,19 @@
+PASS claim reserves SENDING with claimed_at attempt_id and claim_count
+PASS concurrent worker cannot claim a reserved row
+PASS stale attempt cannot finish the reservation
+PASS finish without attempt id is refused
+PASS owning worker finishes with its attempt id
+PASS fresh SENDING refuses RETRY even with attestations
+PASS stale attempt cannot release the reservation
+PASS invalid decision refused
+PASS retry requires absence attestation
+PASS retry requires proof that the worker is dead
+PASS proven-dead reservation returns PENDING with backoff
+PASS old attempt cannot close a newer reservation
+PASS owner confirm closes report notice and queue
+PASS abandon closes the reservation as UNCERTAIN
+PASS missing notice rolls the completion back
+PASS partial delivery becomes UNCERTAIN with detail and is never pending
+PASS reconciliation of a missing report is a no-op
+PASS stale SENDING is never reclaimed automatically
+PASS queue reconciliation leaves no test rows
