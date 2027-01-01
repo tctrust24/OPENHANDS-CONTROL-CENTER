@@ -16,7 +16,7 @@ export const TEAMS = [
     name: "Архитектура",
     role: "Держит схему данных, контракты API и правила доступа до дизайна.",
     outputs: ["схема", "контракт API", "план миграций"],
-    owns: ["A02", "A03", "B05-B08", "F01-F03"],
+    owns: ["A02", "A03", "B05-B07", "F01-F03"],
   },
   {
     id: "SBORKA",
@@ -28,34 +28,54 @@ export const TEAMS = [
   {
     id: "STRAZH",
     name: "Страж",
-    role: "Проверяет безопастность, квоты, сторадж и локальную сторадж-сторадж-доступность.",
-    outputs: ["отчёт о рисках", "журнал ошыбок", "правила допуска"],
+    role: "Проверяет безопасность, квоты, доступность и независимую приёмку.",
+    outputs: ["отчёт о рисках", "журнал ошибок", "правила допуска"],
     owns: ["I01-I10", "L01-L08", "G01-G10"],
   },
 ];
 
-/** C02: 38 engineering directions, each owned by exactly one team. */
-export const DIRECTIONS = [
-  ["D01", "Требования", "ANALITIKA"], ["D02", "Критерии приёмки", "ANALITIKA"],
-  ["D03", "Трасировка", "ANALITIKA"], ["D04", "Риски", "ANALITIKA"],
-  ["D05", "Схема данных", "ARHITEKTURA"], ["D06", "Миграции", "ARHITEKTURA"],
-  ["D07", "Контракты API", "ARHITEKTURA"], ["D08", "Доступ и права", "ARHITEKTURA"],
-  ["D09", "Совместимость", "ARHITEKTURA"], ["D10", "Наблюдаемость", "ARHITEKTURA"],
-  ["D11", "Типизация", "SBORKA"], ["D12", "Тесты юнитов", "SBORKA"],
-  ["D13", "Интеграционные тесты", "SBORKA"], ["D14", "Браузерные тесты", "SBORKA"],
-  ["D15", "Сборки", "SBORKA"], ["D16", "Хеши артефактов", "SBORKA"],
-  ["D17", "Версионирование", "SBORKA"], ["D18", "Откат", "SBORKA"],
-  ["D19", "Релизы", "SBORKA"], ["D20", "Документация", "SBORKA"],
-  ["D21", "Безопастность", "STRAZH"], ["D22", "Секреты", "STRAZH"],
-  ["D23", "Квоты", "STRAZH"], ["D24", "Стоимость", "STRAZH"],
-  ["D25", "Сторадж", "STRAZH"], ["D26", "Резервные копии", "STRAZH"],
-  ["D27", "Журнал ошыбок", "STRAZH"], ["D28", "Лимиты", "STRAZH"],
-  ["D29", "Доступность", "STRAZH"], ["D30", "Локализация", "STRAZH"],
-  ["D31", "Производительность", "STRAZH"], ["D32", "Наблюдение", "STRAZH"],
-  ["D33", "Инциденты", "STRAZH"], ["D34", "Аудит", "STRAZH"],
-  ["D35", "Соответствие", "STRAZH"], ["D36", "Даные", "STRAZH"],
-  ["D37", "Интеграции", "SBORKA"], ["D38", "Приёмка", "STRAZH"],
-].map(([id, name, team]) => ({id, name, team}));
+/** C02: exact approved CONTROL.md list. ENG ids never reinterpret legacy Dxx ids. */
+export const DIRECTIONS_SCHEMA = "cc7.control-directions.v1";
+export const DIRECTIONS = Object.freeze([
+  ["ENG01", "Концепция", "ANALITIKA"],
+  ["ENG02", "пользователи", "ANALITIKA"],
+  ["ENG03", "ТЗ", "ANALITIKA"],
+  ["ENG04", "функции", "ANALITIKA"],
+  ["ENG05", "технические требования", "ANALITIKA"],
+  ["ENG06", "архитектура", "ARHITEKTURA"],
+  ["ENG07", "навигация", "ARHITEKTURA"],
+  ["ENG08", "дизайн-система", "ARHITEKTURA"],
+  ["ENG09", "интерфейсы", "ARHITEKTURA"],
+  ["ENG10", "рендеры", "ARHITEKTURA"],
+  ["ENG11", "адаптивность", "ARHITEKTURA"],
+  ["ENG12", "локализация", "ARHITEKTURA"],
+  ["ENG13", "безопасность", "STRAZH"],
+  ["ENG14", "производительность", "STRAZH"],
+  ["ENG15", "матрица QA", "SBORKA"],
+  ["ENG16", "LOCKS", "STRAZH"],
+  ["ENG17", "этапы", "SBORKA"],
+  ["ENG18", "приёмка", "STRAZH"],
+  ["ENG19", "инструкции OpenHands", "SBORKA"],
+  ["ENG20", "GitHub", "SBORKA"],
+  ["ENG21", "допуск", "STRAZH"],
+  ["ENG22", "сборка", "SBORKA"],
+  ["ENG23", "соответствие дизайну", "ARHITEKTURA"],
+  ["ENG24", "соответствие рендерам", "ARHITEKTURA"],
+  ["ENG25", "логика управления", "ARHITEKTURA"],
+  ["ENG26", "последовательность действий", "ARHITEKTURA"],
+  ["ENG27", "кнопки", "ARHITEKTURA"],
+  ["ENG28", "переходы", "ARHITEKTURA"],
+  ["ENG29", "браузер", "SBORKA"],
+  ["ENG30", "звук", "SBORKA"],
+  ["ENG31", "видео", "SBORKA"],
+  ["ENG32", "изображения", "SBORKA"],
+  ["ENG33", "адаптивность QA", "SBORKA"],
+  ["ENG34", "языки и темы QA", "SBORKA"],
+  ["ENG35", "негативные сценарии", "SBORKA"],
+  ["ENG36", "интеграции", "SBORKA"],
+  ["ENG37", "регрессия", "SBORKA"],
+  ["ENG38", "независимая приёмка", "STRAZH"]
+].map(([id,name,team])=>Object.freeze({id,name,team})));
 
 /** C03: the GitHub standard every change in this repository must satisfy. */
 export const GITHUB_STANDARD = {
@@ -88,7 +108,7 @@ export function admission({teams = TEAMS, directions = DIRECTIONS, standard, des
   if (!Array.isArray(teams) || !Array.isArray(directions) || teams.some(t=>!t) || directions.some(d=>!d)) return {ok:false,problems:["PACKAGE_INVALID"]};
   if (teams.length !== TEAMS_REQUIRED || teams.some(t=>!TEAMS.some(x=>x.id===t.id))) problems.push("TEAMS_COUNT");
   if (new Set(teams.map(t => t.id)).size !== teams.length) problems.push("TEAMS_DUPLICATE");
-  if (directions.length !== 38 || directions.some(d=>!DIRECTIONS.some(x=>x.id===d.id && x.team===d.team))) problems.push("DIRECTIONS_COUNT");
+  if (directions.length !== 38 || directions.some(d=>!DIRECTIONS.some(x=>x.id===d.id && x.team===d.team && x.name===d.name))) problems.push("DIRECTIONS_COUNT");
   if (new Set(directions.map(d => d.id)).size !== 38) problems.push("DIRECTIONS_DUPLICATE");
   const teamIds = new Set(teams.map(t => t.id));
   for (const direction of directions) if (!teamIds.has(direction.team)) problems.push("DIRECTION_OWNER:" + direction.id);
