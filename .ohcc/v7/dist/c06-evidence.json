@@ -1,0 +1,19 @@
+{
+  "schema": "ohcc.cc7.c06.evidence.v1",
+  "sourceHead": "c024c408d7854f1ff2f6b02339ca1613cb164c45",
+  "manifestSha256": "f8600bff8d8b575c98d88684b04939aebcd34879d8aaec90de59aba083007e88",
+  "manifestGitBlob": "a517b8ae25928197552ba5903b6917fbe5d6b523",
+  "files": 68,
+  "views": 17,
+  "renders": 68,
+  "domAssertions": 68,
+  "domPassed": 68,
+  "testZip": {
+    "path": ".ohcc/v7/dist/cc7-c06-visual-TEST.zip",
+    "bytes": 4130463,
+    "sha256": "e1c27a4078b31cf1d93fc008d42dc7110ef1b58560469b39fb5feab48497595e",
+    "crc32": "3403805a",
+    "entries": 70
+  },
+  "acceptance": "PENDING_INDEPENDENT_OWNER"
+}
