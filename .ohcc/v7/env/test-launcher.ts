@@ -2,7 +2,7 @@
 // project guard; only this process redirects that exact origin to loopback PostgREST.
 // Every other outbound request is refused instead of being sent.
 const EXPECTED = "https://ebhvdcncwxymbonwonzh.supabase.co";
-const LOCAL = "http://127.0.0.1:3996";
+const LOCAL = Deno.env.get("OHCC_TEST_DB_ORIGIN") || "http://127.0.0.1:3996";
 const original = globalThis.fetch;
 globalThis.fetch = ((input: any, init?: any) => {
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
