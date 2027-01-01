@@ -2,9 +2,9 @@
 
 Developer evidence only; acceptance.json is read-only here and independent acceptance stays with the controller/owner.
 
-Tested commit `d0b770b08062634095525bc35ef2bab1a7aa7ba0` (tree `4029cf15a59e`) on `cc7-integration`, source worktree dirty before the run: False, generated 2026-12-31T20:18:36Z.
+Tested commit `cf6901a4b2537aaeb10c0843d54d653726a1007e` (tree `7286d2fce3a2`) on `cc7-integration`, source worktree dirty before the run: False, generated 2027-01-01T06:07:24Z.
 
-Bound matrix run `.ohcc/v7/evidence/env-qa-20261231T200719Z.json` (69 steps, 956 assertions, 0 failed, commit `7828f74b59f0a47d7e40039465a4a0c8114810ac`).
+Bound matrix run `.ohcc/v7/evidence/env-qa-20270101T055445Z.json` (69 steps, 956 assertions, 0 failed, commit `8bef4eeaf2a8df210ebe7ebb87ee4284dd4b0337`).
 
 Counts: ACCEPTED_BY_OWNER=25, BLOCKED=2, VERIFIED_LOCALLY=82
 
