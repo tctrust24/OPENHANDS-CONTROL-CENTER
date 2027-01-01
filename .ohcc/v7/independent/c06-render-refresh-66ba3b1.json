@@ -559,15 +559,25 @@
   ],
   "uniqueByteHashes": 64,
   "zip": {
-    "status": "STALE",
-    "evidenceBlob": "1907831d00866650e075bc56854fd643653d946c",
-    "evidenceSourceHead": "c024c408d7854f1ff2f6b02339ca1613cb164c45",
-    "newSourceHead": "eb0069020765f8cbf0a9e0755368d4e27d761c63"
+    "status": "INTEGRITY_PASS",
+    "artifactCommit": "e945c18",
+    "gitBlob": "5cc74cb8ab4bfea96d672e5697d9e8c1c6b66089",
+    "evidenceBlob": "45103846eefb592900eb4bb6e8a4f6c814a3d330",
+    "sourceHead": "eb0069020765f8cbf0a9e0755368d4e27d761c63",
+    "zipSha256": "368cc1a6227190dc7843db3bdc265e3c3240de952cb078972976e029dcc55f4f",
+    "zipCrc32": "8b7136f0",
+    "entries": 70,
+    "manifestMatch": true,
+    "matchingSeparateGitHubPngs": 68,
+    "fullPngDecodes": 68,
+    "zipCrcAllEntries": true,
+    "bytes": 4127149,
+    "previousStaleZipResolved": true
   },
   "limitations": [
-    "No fresh independent Chromium run or full PNG pixel decoding; developer DOM 68/68 is separate.",
+    "No independent fresh Chromium run; developer DOM 68/68 remains separate.",
     "Developer reports remaining mobile nav and transient-state defects; visual QA not accepted.",
-    "New ZIP and matching evidence still missing; previous C06 limited acceptance remains unchanged; no new PASS."
+    "C06 package completeness refreshed for pinned source only; no new criterion PASS."
   ],
-  "verdict": "INDIVIDUAL_RENDER_INTEGRITY_PASS_PACKAGE_REFRESH_OPEN"
+  "verdict": "C06_REFRESH_PACKAGE_INTEGRITY_PASS_VISUAL_QA_OPEN"
 }
