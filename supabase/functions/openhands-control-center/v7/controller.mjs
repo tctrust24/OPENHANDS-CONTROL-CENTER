@@ -1,5 +1,7 @@
 // P07 deterministic controller: transitions are decided by recorded facts, never by a
 // model call. No AI, no paid fallback, no production write, no duplicated RUNNING task.
+import {APPROVED_IDS} from "./approved-matrix.mjs";
+
 export const PHASES = ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09"];
 export const BLOCK_PHASE = {A: "P01", B: "P02", C: "P05", D: "P03", E: "P03", F: "P04", G: "P06", H: "P06", I: "P07", J: "P09", K: "P08", L: "P07"};
 export const BLOCK_TEAM = {A: "engineering", B: "engineering", C: "design", D: "engineering", E: "engineering", F: "admission", G: "engineering", H: "interface", I: "engineering", J: "admission", K: "engineering", L: "engineering"};
@@ -13,6 +15,25 @@ export function addressCriterion(id, matrix = []) {
   const row = matrix.find(x => x?.id === id);
   if (!row) return {id, resolved: false, reason: "Критерий отсутствует в утверждённой матрице"};
   return {id, resolved: true, phase: phaseOf(id), team: teamOf(id), requirement: row.requirement, status: row.status, evidence: row.evidence ?? []};
+}
+
+/**
+ * I01: only the owner-approved matrix can decide a transition. Missing, duplicated or unknown
+ * ids make the matrix invalid; a valid but partial matrix can never be complete.
+ */
+export function validateMatrix(matrix = [], approvedIds = APPROVED_IDS) {
+  if (!Array.isArray(matrix)) return {valid: false, problems: ["матрица не массив"], missing: [], duplicates: [], unknown: []};
+  const ids = matrix.map(r => r?.id);
+  const known = new Set(approvedIds);
+  const seen = new Set(), duplicates = new Set();
+  for (const id of ids) { if (seen.has(id)) duplicates.add(id); seen.add(id); }
+  const unknown = [...new Set(ids.filter(id => !known.has(id)))];
+  const missing = approvedIds.filter(id => !seen.has(id));
+  const problems = [];
+  if (duplicates.size) problems.push("дубликаты: " + [...duplicates].join(", "));
+  if (unknown.length) problems.push("неизвестные ID: " + unknown.join(", "));
+  if (missing.length) problems.push("отсутствуют " + missing.length + " из " + approvedIds.length);
+  return {valid: problems.length === 0, complete: problems.length === 0 && missing.length === 0, problems, missing, duplicates: [...duplicates], unknown};
 }
 
 /** Phase summary from the acceptance matrix; unknown statuses never count as PASS. */
@@ -35,24 +56,29 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
     return {action: "WAIT", code: "RUNNING_DUPLICATE_FORBIDDEN", phase, reason: "Среда уже выполняется: повторный запуск запрещён"};
   }
   if (stopGate) return {action: "BLOCKED", code: "STOP_GATE", phase, reason: "Активен STOP-GATE: production-записи запрещены", state};
+  const matrixCheck = validateMatrix(matrix);
+  if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
   if (state.failed.length) return {action: "BLOCKED", code: "CRITERIA_FAILED", phase, state, reopen: state.failed};
   if (!state.complete) return {action: "WAIT", code: "CRITERIA_OPEN", phase, state, reason: "Фаза не завершена: " + state.open.join(", ")};
   const next = PHASES[PHASES.indexOf(phase) + 1] ?? null;
   if (!next) return {action: "HOLD", code: "FINAL_PHASE", phase, state, reason: "Все фазы завершены; публикация решается отдельно"};
   const ownerAcceptance = acceptanceSource === "OWNER";
+  const alreadyAdvanced = Boolean(lastAdvance && lastAdvance.phase === phase && lastAdvance.head === head);
   if (mode === "AUTO") {
     if (!planApproved || !ownerAcceptance) return {action: "WAIT", code: "AUTO_REQUIRES_OWNER_ACCEPTANCE", phase, next, state, reason: "AUTO без утверждённого плана и приёмки владельца не выполняется"};
+    if (alreadyAdvanced) return {action: "WAIT", code: "ALREADY_ADVANCED", mode: "AUTO", phase, next, state, reason: "Переход уже выполнен для этой версии"};
     return {action: "ADVANCE", mode: "AUTO", phase, next, state, head, reason: "Фаза завершена и принята владельцем"};
   }
   if (!ownerAcceptance) return {action: "WAIT", code: "MANUAL_REQUIRES_OWNER", phase, next, state, reason: "Переход выполняет владелец после независимой приёмки"};
-  if (lastAdvance && lastAdvance.phase === phase && lastAdvance.head === head) return {action: "WAIT", code: "ALREADY_ADVANCED", phase, next, state, reason: "Переход уже выполнен для этой версии"};
+  if (alreadyAdvanced) return {action: "WAIT", code: "ALREADY_ADVANCED", phase, next, state, reason: "Переход уже выполнен для этой версии"};
   return {action: "ADVANCE", mode: "MANUAL", phase, next, state, head, reason: "Фаза завершена и принята владельцем"};
 }
 
 /** I09: a confirmed check for the same phase, head and tool is not repeated. */
 export function repeatGuard(history = [], candidate = {}) {
   const signature = JSON.stringify([candidate.phase, candidate.head, candidate.tool, [...(candidate.criteria ?? [])].sort()]);
-  const hit = history.find(x => JSON.stringify([x.phase, x.head, x.tool, [...(x.criteria ?? [])].sort()]) === signature);
+  const confirmed = x => x?.status === "PASS" && x?.rc === 0;
+  const hit = history.find(x => confirmed(x) && JSON.stringify([x.phase, x.head, x.tool, [...(x.criteria ?? [])].sort()]) === signature);
   if (!hit) return {skip: false, signature};
   return {skip: true, signature, previous: hit, reason: "Проверка уже подтверждена для этой версии: повтор не требуется"};
 }

@@ -3,16 +3,14 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PHASES, addressCriterion, phaseState, nextTransition, repeatGuard, contradictions, authority, phaseOf, teamOf} from '../../../supabase/functions/openhands-control-center/v7/controller.mjs';
+import {APPROVED_IDS} from '../../../supabase/functions/openhands-control-center/v7/approved-matrix.mjs';
 
 const checks = [];
 const check = (id, name, fn) => { fn(); checks.push(id); console.log('PASS', id, name); };
 
-const matrix = [
-  {id: 'A01', requirement: 'RC18', status: 'PASS', evidence: ['.ohcc/v7/baseline/VERIFICATION.json']},
-  {id: 'A02', requirement: 'sync', status: 'PASS'},
-  {id: 'B01', requirement: 'projects', status: 'PASS'},
-  {id: 'C01', requirement: 'teams', status: 'OPEN'},
-];
+// The approved matrix is 109 rows: a short list must never look like a finished phase.
+const matrix = APPROVED_IDS.map(id => ({id, requirement: id, status: id === 'C01' ? 'OPEN' : 'PASS'}));
+matrix[0] = {id: 'A01', requirement: 'RC18', status: 'PASS', evidence: ['.ohcc/v7/baseline/VERIFICATION.json']};
 const p01 = matrix.filter(x => phaseOf(x.id) === 'P01');
 const p02 = matrix.filter(x => phaseOf(x.id) === 'P02');
 
@@ -72,7 +70,7 @@ check('I09', 'a RUNNING environment is never duplicated and a confirmed check is
   const t = nextTransition({phase: 'P01', matrix, stopGate: false, running: ['RUNNING'], acceptanceSource: 'OWNER'});
   assert.equal(t.action, 'WAIT');
   assert.equal(t.code, 'RUNNING_DUPLICATE_FORBIDDEN');
-  const history = [{phase: 'P03', head: 'c'.repeat(40), tool: 'qa-runner', criteria: ['D01', 'D02']}];
+  const history = [{phase: 'P03', head: 'c'.repeat(40), tool: 'qa-runner', criteria: ['D01', 'D02'], status: 'PASS', rc: 0}];
   const again = repeatGuard(history, {phase: 'P03', head: 'c'.repeat(40), tool: 'qa-runner', criteria: ['D02', 'D01']});
   assert.equal(again.skip, true);
   assert.equal(repeatGuard(history, {phase: 'P03', head: 'd'.repeat(40), tool: 'qa-runner', criteria: ['D01']}).skip, false);
