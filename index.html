@@ -167,7 +167,7 @@ function defectsPage(){
  for(const repo of repos){
   const r=known.get(repo);
   const b=btn("",()=>openRegistry(repo),"project");
-  append(b,row(el("strong","",repo),el("span","pill "+tone(r&&r.open?"MAJOR":"MINOR"),r?(r.open?String(r.open)+" откр.":"закрыт"):"нет дефектов")),caption(r?"Всего: "+r.total+" · последний номер: "+(r.newest||"—")+(r.lastChange?" · изменение: "+date(r.lastChange):""):"Реестр пуст. Номер начнётся с 0001."));
+  append(b,row(el("strong","",repo),el("span","pill "+tone(r&&r.open?"MAJOR":"MINOR"),r?(r.open?String(r.open)+" откр.":"закрыт"):"нет дефектов")),caption(r?"Всего: "+(r.total==null?"—":r.total)+" · последний номер: "+(r.newest||"—")+(r.lastChange?" · изменение: "+date(r.lastChange):""):"Реестр пуст. Номер начнётся с 0001."));
   screen.append(b);
  }
 }
