@@ -1,0 +1,296 @@
+diff --git a/.ohcc/v7/acceptance.json b/.ohcc/v7/acceptance.json
+index 519a7f8..1295997 100644
+--- a/.ohcc/v7/acceptance.json
++++ b/.ohcc/v7/acceptance.json
+@@ -135,8 +135,11 @@
+     {
+       "id": "C02",
+       "requirement": "38 инженерных направлений",
+-      "status": "OPEN",
+-      "evidence": []
++      "status": "PASS",
++      "evidence": [
++        ".ohcc/v7/evidence/CC7-S46-independent-integration.json",
++        "commit d549bcf1144b612438ab312c10cef4447f3a69eb: exact CONTROL.md 38 names, versioned ENG identifiers, rejects arbitrary names, legacy and duplicate stages; 4 independent local Node suites exit 0; published 5 blobs exact. Final integrated candidate requires regression; no design approval inferred."
++      ]
+     },
+     {
+       "id": "C03",
+@@ -165,8 +168,11 @@
+     {
+       "id": "C07",
+       "requirement": "Сохранение визуальных материалов в GitHub",
+-      "status": "OPEN",
+-      "evidence": []
++      "status": "PASS",
++      "evidence": [
++        ".ohcc/v7/evidence/C07-independent-visual-storage.json",
++        "commit 123cb777e07af96fc0b465275df1d6384be1db34: downloaded 32/32 actual PNG bytes from immutable owner-QA GitHub commit 382d4487, independently verified SHA256, exact Git blobs, dimensions, sizes and both manifests; SHA256 evidence edbdb871a886be029f9848be12d6b9acdeae08542ceaefbb6311766e9ca38e7b. C06 full render coverage remains OPEN; recheck changed package on final candidate."
++      ]
+     },
+     {
+       "id": "C08",
+@@ -518,9 +524,7 @@
+       "id": "H06",
+       "requirement": "Распознавание в бесплатной квоте",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "H07",
+@@ -538,73 +542,55 @@
+       "id": "I01",
+       "requirement": "Программные переходы этапов",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I02",
+       "requirement": "Выбор команды по состоянию",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I03",
+       "requirement": "Адресные поручения по критериям",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I04",
+       "requirement": "Бесплатный ИИ после проверки квоты",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I05",
+       "requirement": "Анализ ответов",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I06",
+       "requirement": "Противоречия и недостоверность",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I07",
+       "requirement": "Ручной и AUTO режимы",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I08",
+       "requirement": "LOCKS и STOP-GATE",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I09",
+       "requirement": "Предотвращение бессмысленных повторов",
+       "status": "OPEN",
+-      "evidence": [
+-        ".ohcc/v7/evidence/h06-i-series-cec1a0ff297e.json: executed checks from controller-criteria, ai-adapter and cc7-gap-criteria (commands and exit codes recorded in the file); engineering evidence only, independent acceptance stays with the owner."
+-      ]
++      "evidence": []
+     },
+     {
+       "id": "I10",
+diff --git a/.ohcc/v7/tests/teams-c02-contract.test.mjs b/.ohcc/v7/tests/teams-c02-contract.test.mjs
+new file mode 100644
+index 0000000..9f1c6d8
+--- /dev/null
++++ b/.ohcc/v7/tests/teams-c02-contract.test.mjs
+@@ -0,0 +1,12 @@
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {TEAMS,DIRECTIONS,DIRECTIONS_SCHEMA,admission} from '../../../supabase/functions/openhands-control-center/v7/teams.mjs';
++import {engineeringDispatch} from '../../../supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs';
++import {APPROVED_IDS} from '../../../supabase/functions/openhands-control-center/v7/approved-matrix.mjs';
++const control=readFileSync(new URL('../CONTROL.md',import.meta.url),'utf8');
++const approved=control.match(/## 38 направлений\n([^\n]+)/)[1].replace(/\.$/,'').split(';').map(s=>s.trim());
++assert.equal(approved.length,38);assert.deepEqual(DIRECTIONS.map(d=>d.name),approved);assert.equal(new Set(DIRECTIONS.map(d=>d.id)).size,38);assert.ok(DIRECTIONS.every(d=>/^ENG\d{2}$/.test(d.id)));console.log('PASS exact 38 approved directions, no legacy Dxx reinterpretation');
++const ids=new Set(APPROVED_IDS);assert.equal(ids.size,109);for(const t of TEAMS)for(const r of t.owns){const [lo,hi=lo]=r.split('-');assert.ok(ids.has(lo)&&ids.has(hi),r)}console.log('PASS team references stay inside approved 109 IDs');
++const good={directionsSchema:DIRECTIONS_SCHEMA,directions:DIRECTIONS,standard:{ok:true},design:{approved:true},control:{ok:true},repository:'a/b',taskId:'t',approved:true,locks:true,stopGate:true,criteria:['C02'],stages:[{id:'P05',team:'ANALITIKA',criteria:['C02'],directions:['ENG01']}]};
++assert.equal(admission(good).ok,true);assert.equal(admission({...good,directions:DIRECTIONS.map(d=>({...d,name:'fake '+d.id}))}).ok,false);assert.equal(admission({...good,directions:[...DIRECTIONS.slice(0,37),DIRECTIONS[0]]}).ok,false);assert.equal(admission({...good,directions:DIRECTIONS.map((d,i)=>i===0?{...d,team:'STRAZH'}:d)}).ok,false);console.log('PASS rejects substituted names, duplicate and wrong owner');
++const q={project:'p',repository:'a/b',taskId:'t',team:'ANALITIKA',stage:'P05'};const call=(p,state='FINISHED')=>engineeringDispatch(q,{loadApprovedPackage:async()=>p,getTaskState:async()=>state});assert.equal((await call(good)).ok,true);assert.equal((await call({...good,directionsSchema:undefined})).reason,'DIRECTIONS_REAPPROVAL_REQUIRED');assert.equal((await call({...good,directions:undefined})).reason,'DIRECTIONS_REAPPROVAL_REQUIRED');assert.equal((await call({...good,stages:[{...good.stages[0],directions:['D01']}]})).ok,false);assert.equal((await call({...good,stages:[{...good.stages[0],directions:['ENG01','ENG01']}]})).ok,false);assert.equal((await call(good,'RUNNING')).ok,false);console.log('PASS versioned dispatch, absent/legacy/duplicate direction refused, RUNNING blocked');
+diff --git a/supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs b/supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs
+index 5c26a9c..f60a498 100644
+--- a/supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs
++++ b/supabase/functions/openhands-control-center/v7/engineering-canonical.test.mjs
+@@ -1,4 +1,5 @@
++import {DIRECTIONS,DIRECTIONS_SCHEMA} from "./teams.mjs";
+ import {engineeringDispatch} from "./engineering-dispatch.mjs";
+ import assert from "node:assert/strict";
+ const check=(a,b)=>assert.equal(a,b);
+-const p={repository:"a/b",taskId:"t",approved:true,locks:true,stopGate:true,standard:{ok:true},design:{approved:true},control:{ok:true},criteria:["X99"],stages:[{id:"P01",team:"ANALITIKA",criteria:["X99"],directions:["D01"]}]};const q={project:"p",repository:"a/b",taskId:"t",team:"ANALITIKA",stage:"P01"};const src=p=>({loadApprovedPackage:async()=>p,getTaskState:async()=>"FINISHED"});check((await engineeringDispatch(q,src(p))).ok,false);check((await engineeringDispatch(q,src({...p,criteria:["C01"],stages:[{...p.stages[0],criteria:["C01"]}]}))).ok,true);
+\ No newline at end of file
++const p={directionsSchema:DIRECTIONS_SCHEMA,directions:DIRECTIONS,repository:"a/b",taskId:"t",approved:true,locks:true,stopGate:true,standard:{ok:true},design:{approved:true},control:{ok:true},criteria:["X99"],stages:[{id:"P01",team:"ANALITIKA",criteria:["X99"],directions:["ENG01"]}]};const q={project:"p",repository:"a/b",taskId:"t",team:"ANALITIKA",stage:"P01"};const src=p=>({loadApprovedPackage:async()=>p,getTaskState:async()=>"FINISHED"});check((await engineeringDispatch(q,src(p))).ok,false);check((await engineeringDispatch(q,src({...p,criteria:["C01"],stages:[{...p.stages[0],criteria:["C01"]}]}))).ok,true);
+\ No newline at end of file
+diff --git a/supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs b/supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs
+index 1c5ace7..ae1fde2 100644
+--- a/supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs
++++ b/supabase/functions/openhands-control-center/v7/engineering-dispatch.mjs
+@@ -1,16 +1,17 @@
+-import {TEAMS,DIRECTIONS,admission} from "./teams.mjs";
++import {TEAMS,DIRECTIONS,DIRECTIONS_SCHEMA,admission} from "./teams.mjs";
+ const CANONICAL=new Set(["A01","A02","A03","A04","A05","A06","A07","A08","B01","B02","B03","B04","B05","B06","B07","C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","D01","D02","D03","D04","D05","D06","D07","D08","E01","E02","E03","E04","E05","E06","E07","E08","F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","G01","G02","G03","G04","G05","G06","G07","G08","G09","G10","H01","H02","H03","H04","H05","H06","H07","H08","I01","I02","I03","I04","I05","I06","I07","I08","I09","I10","J01","J02","J03","J04","J05","J06","J07","J08","J09","J10","J11","J12","J13","J14","K01","K02","K03","K04","K05","K06","K07","K08","L01","L02","L03","L04","L05","L06","L07","L08"]);
+ export async function engineeringDispatch(request,source){
+  if(!request||!TEAMS.some(t=>t.id===request.team)||!request.project||!request.repository||!request.taskId)return {ok:false,reason:"IDENTITY"};
+  try{
+  const p=await source.loadApprovedPackage(request.project);
+  if(!p||!Array.isArray(p.criteria)||!p.criteria.length||new Set(p.criteria).size!==p.criteria.length||!p.criteria.every(c=>CANONICAL.has(c))||p.repository!==request.repository||p.taskId!==request.taskId||p.approved!==true||p.locks!==true||p.stopGate!==true)return {ok:false,reason:"PACKAGE"};
++ if(p.directionsSchema!==DIRECTIONS_SCHEMA||!Array.isArray(p.directions))return {ok:false,reason:"DIRECTIONS_REAPPROVAL_REQUIRED"};
+  if(!admission(p).ok)return {ok:false,reason:"ADMISSION"};
+  const stages=p.stages;if(!Array.isArray(stages)||!stages.length||new Set(stages.map(s=>s.id)).size!==stages.length)return {ok:false,reason:"STAGES"};
+  const n=stages.findIndex(s=>s.id===request.stage);
+  if(n<0||stages[n].team!==request.team||!(await Promise.all(stages.slice(0,n).map(s=>typeof source.isStageAccepted==="function"?source.isStageAccepted(s.id):false))).every(v=>v===true))return {ok:false,reason:"ORDER"};
+- const s=stages[n];if(!Array.isArray(s.criteria)||!s.criteria.length||new Set(s.criteria).size!==s.criteria.length||!s.criteria.every(c=>p.criteria.includes(c))||!Array.isArray(s.directions)||!s.directions.length||!s.directions.every(d=>DIRECTIONS.some(x=>x.id===d&&x.team===request.team)))return {ok:false,reason:"SCOPE"};
++ const s=stages[n];if(!Array.isArray(s.criteria)||!s.criteria.length||new Set(s.criteria).size!==s.criteria.length||!s.criteria.every(c=>p.criteria.includes(c))||!Array.isArray(s.directions)||!s.directions.length||new Set(s.directions).size!==s.directions.length||!s.directions.every(d=>DIRECTIONS.some(x=>x.id===d&&x.team===request.team)))return {ok:false,reason:"SCOPE"};
+  if(await source.getTaskState(request.taskId)!=="FINISHED")return {ok:false,reason:"TASK_NOT_FINISHED"};
+- return {ok:true,instruction:{taskId:request.taskId,repository:request.repository,team:request.team,stage:s.id,criteria:s.criteria,directions:s.directions,locks:"RC18 STOP-GATE"}};
++ return {ok:true,instruction:{taskId:request.taskId,repository:request.repository,team:request.team,stage:s.id,criteria:s.criteria,directions:s.directions,directionsSchema:DIRECTIONS_SCHEMA,locks:"RC18 STOP-GATE"}};
+  }catch{return {ok:false,reason:"SOURCE_ERROR"}}
+ }
+diff --git a/supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs b/supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs
+index ecd7456..eed1f43 100644
+--- a/supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs
++++ b/supabase/functions/openhands-control-center/v7/engineering-dispatch.test.mjs
+@@ -1,4 +1,5 @@
++import {DIRECTIONS,DIRECTIONS_SCHEMA} from "./teams.mjs";
+ import {engineeringDispatch} from "./engineering-dispatch.mjs";
+ import assert from "node:assert/strict";
+ const check=(n,a,b)=>assert.equal(a,b,n);
+-const p={repository:"a/b",taskId:"t",approved:true,locks:true,stopGate:true,standard:{ok:true},design:{approved:true},control:{ok:true},criteria:["C01"],stages:[{id:"P01",team:"ANALITIKA",criteria:["C01"],directions:["D01"]}]};const q={project:"p",repository:"a/b",taskId:"t",team:"ANALITIKA",stage:"P01"};const src=(pkg=p,state="FINISHED")=>({loadApprovedPackage:async()=>pkg,getTaskState:async()=>state});check("valid",(await engineeringDispatch(q,src())).ok,true);check("running",(await engineeringDispatch(q,src(p,"RUNNING"))).ok,false);check("wrong repo",(await engineeringDispatch({...q,repository:"x/y"},src())).ok,false);check("unapproved",(await engineeringDispatch(q,src({...p,approved:false}))).ok,false);check("wrong team",(await engineeringDispatch({...q,team:"SBORKA"},src())).ok,false);check("wrong direction",(await engineeringDispatch(q,src({...p,stages:[{...p.stages[0],directions:["D38"]}]}))).ok,false);check("wrong criterion",(await engineeringDispatch(q,src({...p,stages:[{...p.stages[0],criteria:["X99"]}]}))).ok,false);check("missing locks",(await engineeringDispatch(q,src({...p,locks:false}))).ok,false);
+\ No newline at end of file
++const p={directionsSchema:DIRECTIONS_SCHEMA,directions:DIRECTIONS,repository:"a/b",taskId:"t",approved:true,locks:true,stopGate:true,standard:{ok:true},design:{approved:true},control:{ok:true},criteria:["C01"],stages:[{id:"P01",team:"ANALITIKA",criteria:["C01"],directions:["ENG01"]}]};const q={project:"p",repository:"a/b",taskId:"t",team:"ANALITIKA",stage:"P01"};const src=(pkg=p,state="FINISHED")=>({loadApprovedPackage:async()=>pkg,getTaskState:async()=>state});check("valid",(await engineeringDispatch(q,src())).ok,true);check("running",(await engineeringDispatch(q,src(p,"RUNNING"))).ok,false);check("wrong repo",(await engineeringDispatch({...q,repository:"x/y"},src())).ok,false);check("unapproved",(await engineeringDispatch(q,src({...p,approved:false}))).ok,false);check("wrong team",(await engineeringDispatch({...q,team:"SBORKA"},src())).ok,false);check("wrong direction",(await engineeringDispatch(q,src({...p,stages:[{...p.stages[0],directions:["ENG38"]}]}))).ok,false);check("wrong criterion",(await engineeringDispatch(q,src({...p,stages:[{...p.stages[0],criteria:["X99"]}]}))).ok,false);check("missing locks",(await engineeringDispatch(q,src({...p,locks:false}))).ok,false);
+\ No newline at end of file
+diff --git a/supabase/functions/openhands-control-center/v7/teams.mjs b/supabase/functions/openhands-control-center/v7/teams.mjs
+index 0cd3fb6..cb6b452 100644
+--- a/supabase/functions/openhands-control-center/v7/teams.mjs
++++ b/supabase/functions/openhands-control-center/v7/teams.mjs
+@@ -16,7 +16,7 @@ export const TEAMS = [
+     name: "Архитектура",
+     role: "Держит схему данных, контракты API и правила доступа до дизайна.",
+     outputs: ["схема", "контракт API", "план миграций"],
+-    owns: ["A02", "A03", "B05-B08", "F01-F03"],
++    owns: ["A02", "A03", "B05-B07", "F01-F03"],
+   },
+   {
+     id: "SBORKA",
+@@ -28,34 +28,54 @@ export const TEAMS = [
+   {
+     id: "STRAZH",
+     name: "Страж",
+-    role: "Проверяет безопастность, квоты, сторадж и локальную сторадж-сторадж-доступность.",
+-    outputs: ["отчёт о рисках", "журнал ошыбок", "правила допуска"],
++    role: "Проверяет безопасность, квоты, доступность и независимую приёмку.",
++    outputs: ["отчёт о рисках", "журнал ошибок", "правила допуска"],
+     owns: ["I01-I10", "L01-L08", "G01-G10"],
+   },
+ ];
+ 
+-/** C02: 38 engineering directions, each owned by exactly one team. */
+-export const DIRECTIONS = [
+-  ["D01", "Требования", "ANALITIKA"], ["D02", "Критерии приёмки", "ANALITIKA"],
+-  ["D03", "Трасировка", "ANALITIKA"], ["D04", "Риски", "ANALITIKA"],
+-  ["D05", "Схема данных", "ARHITEKTURA"], ["D06", "Миграции", "ARHITEKTURA"],
+-  ["D07", "Контракты API", "ARHITEKTURA"], ["D08", "Доступ и права", "ARHITEKTURA"],
+-  ["D09", "Совместимость", "ARHITEKTURA"], ["D10", "Наблюдаемость", "ARHITEKTURA"],
+-  ["D11", "Типизация", "SBORKA"], ["D12", "Тесты юнитов", "SBORKA"],
+-  ["D13", "Интеграционные тесты", "SBORKA"], ["D14", "Браузерные тесты", "SBORKA"],
+-  ["D15", "Сборки", "SBORKA"], ["D16", "Хеши артефактов", "SBORKA"],
+-  ["D17", "Версионирование", "SBORKA"], ["D18", "Откат", "SBORKA"],
+-  ["D19", "Релизы", "SBORKA"], ["D20", "Документация", "SBORKA"],
+-  ["D21", "Безопастность", "STRAZH"], ["D22", "Секреты", "STRAZH"],
+-  ["D23", "Квоты", "STRAZH"], ["D24", "Стоимость", "STRAZH"],
+-  ["D25", "Сторадж", "STRAZH"], ["D26", "Резервные копии", "STRAZH"],
+-  ["D27", "Журнал ошыбок", "STRAZH"], ["D28", "Лимиты", "STRAZH"],
+-  ["D29", "Доступность", "STRAZH"], ["D30", "Локализация", "STRAZH"],
+-  ["D31", "Производительность", "STRAZH"], ["D32", "Наблюдение", "STRAZH"],
+-  ["D33", "Инциденты", "STRAZH"], ["D34", "Аудит", "STRAZH"],
+-  ["D35", "Соответствие", "STRAZH"], ["D36", "Даные", "STRAZH"],
+-  ["D37", "Интеграции", "SBORKA"], ["D38", "Приёмка", "STRAZH"],
+-].map(([id, name, team]) => ({id, name, team}));
++/** C02: exact approved CONTROL.md list. ENG ids never reinterpret legacy Dxx ids. */
++export const DIRECTIONS_SCHEMA = "cc7.control-directions.v1";
++export const DIRECTIONS = Object.freeze([
++  ["ENG01", "Концепция", "ANALITIKA"],
++  ["ENG02", "пользователи", "ANALITIKA"],
++  ["ENG03", "ТЗ", "ANALITIKA"],
++  ["ENG04", "функции", "ANALITIKA"],
++  ["ENG05", "технические требования", "ANALITIKA"],
++  ["ENG06", "архитектура", "ARHITEKTURA"],
++  ["ENG07", "навигация", "ARHITEKTURA"],
++  ["ENG08", "дизайн-система", "ARHITEKTURA"],
++  ["ENG09", "интерфейсы", "ARHITEKTURA"],
++  ["ENG10", "рендеры", "ARHITEKTURA"],
++  ["ENG11", "адаптивность", "ARHITEKTURA"],
++  ["ENG12", "локализация", "ARHITEKTURA"],
++  ["ENG13", "безопасность", "STRAZH"],
++  ["ENG14", "производительность", "STRAZH"],
++  ["ENG15", "матрица QA", "SBORKA"],
++  ["ENG16", "LOCKS", "STRAZH"],
++  ["ENG17", "этапы", "SBORKA"],
++  ["ENG18", "приёмка", "STRAZH"],
++  ["ENG19", "инструкции OpenHands", "SBORKA"],
++  ["ENG20", "GitHub", "SBORKA"],
++  ["ENG21", "допуск", "STRAZH"],
++  ["ENG22", "сборка", "SBORKA"],
++  ["ENG23", "соответствие дизайну", "ARHITEKTURA"],
++  ["ENG24", "соответствие рендерам", "ARHITEKTURA"],
++  ["ENG25", "логика управления", "ARHITEKTURA"],
++  ["ENG26", "последовательность действий", "ARHITEKTURA"],
++  ["ENG27", "кнопки", "ARHITEKTURA"],
++  ["ENG28", "переходы", "ARHITEKTURA"],
++  ["ENG29", "браузер", "SBORKA"],
++  ["ENG30", "звук", "SBORKA"],
++  ["ENG31", "видео", "SBORKA"],
++  ["ENG32", "изображения", "SBORKA"],
++  ["ENG33", "адаптивность QA", "SBORKA"],
++  ["ENG34", "языки и темы QA", "SBORKA"],
++  ["ENG35", "негативные сценарии", "SBORKA"],
++  ["ENG36", "интеграции", "SBORKA"],
++  ["ENG37", "регрессия", "SBORKA"],
++  ["ENG38", "независимая приёмка", "STRAZH"]
++].map(([id,name,team])=>Object.freeze({id,name,team})));
+ 
+ /** C03: the GitHub standard every change in this repository must satisfy. */
+ export const GITHUB_STANDARD = {
+@@ -88,7 +108,7 @@ export function admission({teams = TEAMS, directions = DIRECTIONS, standard, des
+   if (!Array.isArray(teams) || !Array.isArray(directions) || teams.some(t=>!t) || directions.some(d=>!d)) return {ok:false,problems:["PACKAGE_INVALID"]};
+   if (teams.length !== TEAMS_REQUIRED || teams.some(t=>!TEAMS.some(x=>x.id===t.id))) problems.push("TEAMS_COUNT");
+   if (new Set(teams.map(t => t.id)).size !== teams.length) problems.push("TEAMS_DUPLICATE");
+-  if (directions.length !== 38 || directions.some(d=>!DIRECTIONS.some(x=>x.id===d.id && x.team===d.team))) problems.push("DIRECTIONS_COUNT");
++  if (directions.length !== 38 || directions.some(d=>!DIRECTIONS.some(x=>x.id===d.id && x.team===d.team && x.name===d.name))) problems.push("DIRECTIONS_COUNT");
+   if (new Set(directions.map(d => d.id)).size !== 38) problems.push("DIRECTIONS_DUPLICATE");
+   const teamIds = new Set(teams.map(t => t.id));
+   for (const direction of directions) if (!teamIds.has(direction.team)) problems.push("DIRECTION_OWNER:" + direction.id);
