@@ -1,0 +1,3 @@
+Listening on http://127.0.0.1:8003/
+PASS server-gate a caller stopGate:false cannot switch RC18 off
+{"passed":1,"gate":"ON","scope":"real Deno handler, real PostgreSQL 17.12, real PostgREST 12.2.3, no external dispatch"}

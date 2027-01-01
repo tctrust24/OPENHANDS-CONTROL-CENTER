@@ -1,0 +1,17 @@
+Listening on http://127.0.0.1:8003/
+PASS FAIL1 reviews of another build_sha never advance the requested head
+PASS FAIL2 reviews of another plan_hash never advance
+PASS FAIL3 FINISHED execution with RUNNING sandbox forbids the transition
+PASS FAIL4 the caller tool cannot mint a second claim
+PASS FAIL5 a stored BLOCKED is kept as history and only a safe retry may advance
+PASS state-missing an absent task blocks instead of assuming
+PASS state-incomplete a missing sandbox status blocks
+PASS head-mismatch a different requested head blocks
+PASS owner-foreign a foreign owner cannot claim
+PASS replay-after-regression the stored ADVANCE survives a later review regression
+PASS FAIL6 a caller revision cannot mint a second claim
+PASS FAIL7 an un-attested review never advances
+PASS FAIL8 an unknown provider state blocks
+PASS FAIL9 an older RUNNING task on the same branch denies
+PASS FAIL10 a later FAIL makes the present authorization false while history stays
+{"passed":15,"gate":"OFF","scope":"real Deno handler, real PostgreSQL 17.12, real PostgREST 12.2.3, no external dispatch"}

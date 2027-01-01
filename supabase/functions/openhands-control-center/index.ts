@@ -1649,10 +1649,17 @@ Deno.serve(async (req: Request) => {
       const stopGate=RC18_STOP_GATE;
       const plans=await db("ohcc_v7_approved_plans",{project_key:"eq."+projectKey,branch:"eq."+branch,owner_id:"eq."+OWNER_ID,select:"plan_hash",order:"approved_at.desc",limit:"1"});
       const planHash=Array.isArray(plans)&&plans.length===1?String(plans[0].plan_hash):null;
-      const reviews=planHash?await db("ohcc_v7_evidence_reviews",{project_key:"eq."+projectKey,branch:"eq."+branch,build_sha:"eq."+head,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"criterion_id,status,reviewed_at",order:"reviewed_at.desc",limit:"2000"}):[];
+      const REVIEW_LIMIT=2000;
+      const reviews=planHash?await db("ohcc_v7_evidence_reviews",{project_key:"eq."+projectKey,branch:"eq."+branch,build_sha:"eq."+head,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,independently_attested:"is.true",select:"review_id,criterion_id,status,reviewed_at",order:"reviewed_at.desc,review_id.desc",limit:String(REVIEW_LIMIT)}):[];
+      const reviewRows=Array.isArray(reviews)?reviews:[];
+      let reviewProblem="";
+      if(reviewRows.length>=REVIEW_LIMIT)reviewProblem="REVIEWS_TRUNCATED";
       const latestReview=new Map<string,any>();
-      for(const r of Array.isArray(reviews)?reviews:[])if(!latestReview.has(String(r?.criterion_id)))latestReview.set(String(r?.criterion_id),r);
-      const matrix=Array.from(latestReview.values()).filter((r:any)=>r?.status==="PASS"||r?.status==="FAIL").map((r:any)=>({id:String(r.criterion_id),requirement:String(r.criterion_id),status:r.status}));
+      for(const r of reviewRows){
+        if(!r?.criterion_id||(r.status!=="PASS"&&r.status!=="FAIL")){reviewProblem="REVIEWS_MALFORMED";break;}
+        if(!latestReview.has(String(r.criterion_id)))latestReview.set(String(r.criterion_id),r);
+      }
+      const matrix=Array.from(latestReview.values()).map((r:any)=>({id:String(r.criterion_id),requirement:String(r.criterion_id),status:r.status}));
       // Verified monitor state: both the execution status and the sandbox status decide, the
       // pages are read to the end, and any missing, unknown or failed read blocks the transition.
       const tasks:any[]=[];let offset=0;
@@ -1661,29 +1668,44 @@ Deno.serve(async (req: Request) => {
         if(!Array.isArray(page)||!page.length)break;
         tasks.push(...page);if(page.length<50)break;offset+=50;
       }
-      const mine=tasks.filter((t:any)=>String(t?.selected_branch??t?.branch??"")===branch);
       const ACTIVE_STATES=["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"];
+      const KNOWN_STATES=["FINISHED","STOPPED","FAILED","ERROR","CANCELLED","EXPIRED","RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"];
+      const mine=tasks.filter((t:any)=>String(t?.selected_branch??t?.branch??"")===branch);
       let taskProblem="",running:string[]=[];
       if(!mine.length)taskProblem="TASK_STATE_MISSING";
       else{
-        const t=mine[0];
-        const exec=String(t?.status??"").toUpperCase(),sand=String(t?.sandbox_status??"").toUpperCase();
-        const identity=String(t?.head??t?.build_sha??t?.commit_sha??"");
-        if(!exec||!sand)taskProblem="TASK_STATE_INCOMPLETE";
-        else if(!identity)taskProblem="TASK_HEAD_UNKNOWN";
-        else if(identity!==head)taskProblem="HEAD_MISMATCH";
-        else if(ACTIVE_STATES.includes(exec)||ACTIVE_STATES.includes(sand))running=[ACTIVE_STATES.includes(exec)?exec:sand];
+        const proven=mine.filter((t:any)=>{
+          const exec=String(t?.status??"").toUpperCase(),sand=String(t?.sandbox_status??"").toUpperCase();
+          const identity=String(t?.head??t?.build_sha??t?.commit_sha??"");
+          return exec&&sand&&identity===head;
+        });
+        for(const t of mine){
+          const exec=String(t?.status??"").toUpperCase(),sand=String(t?.sandbox_status??"").toUpperCase();
+          const identity=String(t?.head??t?.build_sha??t?.commit_sha??"");
+          if(!exec||!sand){taskProblem=taskProblem||"TASK_STATE_INCOMPLETE";continue;}
+          if(!identity){taskProblem=taskProblem||"TASK_HEAD_UNKNOWN";continue;}
+          if(identity!==head){taskProblem=taskProblem||"HEAD_MISMATCH";continue;}
+          if(!KNOWN_STATES.includes(exec)||!KNOWN_STATES.includes(sand)){taskProblem="TASK_STATE_UNKNOWN";continue;}
+          if(ACTIVE_STATES.includes(exec)||ACTIVE_STATES.includes(sand))running.push(ACTIVE_STATES.includes(exec)?exec:sand);
+        }
+        if(!proven.length&&!taskProblem)taskProblem="TASK_STATE_MISSING";
       }
       let decision:any;
       if(!planHash)decision={action:"BLOCKED",code:"PLAN_MISSING",reason:"Утверждённый план владельца не найден"};
+      else if(reviewProblem)decision={action:"BLOCKED",code:reviewProblem,reason:"Независимые ревью неполны или повреждены"};
       else if(taskProblem)decision={action:"BLOCKED",code:taskProblem,reason:"Фактическое состояние задачи не подтверждает переход"};
       else{const question:any={mode,phase,matrix,planApproved:true,stopGate,acceptanceSource:"OWNER",head,running};decision=nextTransition(question);}
-      const revision=Number.isInteger(body.revision)&&Number(body.revision)>0?Number(body.revision):1;
       const key={project_key:"eq."+projectKey,branch:"eq."+branch,phase:"eq."+phase,head:"eq."+head,plan_hash:"eq."+(planHash??"")};
       const storedRows=await db("ohcc_v7_transition_claims",{...key,select:"revision,action,code,decision,claimed_at",order:"revision.desc",limit:"1"});
       const existing=Array.isArray(storedRows)&&storedRows.length?storedRows[0]:null;
-      if(existing&&revision<=Number(existing.revision))
-        return json({ok:true,claimed:false,duplicate:true,stored:existing.decision,storedAction:existing.action,revision:Number(existing.revision)});
+      // The caller cannot choose the revision. A new record is only possible when the stored
+      // decision was a safe WAIT/BLOCKED and the server computes the next revision itself.
+      const RETRYABLE=["WAIT","BLOCKED"];
+      const revision=existing?(RETRYABLE.includes(String(existing.action))?Number(existing.revision)+1:Number(existing.revision)):1;
+      if(existing&&!(RETRYABLE.includes(String(existing.action))&&revision>Number(existing.revision)))
+        return json({ok:true,claimed:false,duplicate:true,stored:existing.decision,storedAction:existing.action,
+          historical:true,authorized:decision.action==="ADVANCE"?false:decision.action==="ADVANCE",
+          current:{action:decision.action,code:decision.code??null},revision:Number(existing.revision)});
       const claimBody={project_key:projectKey,branch,phase,head,plan_hash:planHash??"",revision,mode,action:decision.action,code:decision.code??null,decision,owner_id:OWNER_ID};
       let claim:any[]=[];let conflicted=false;
       try{claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation");}

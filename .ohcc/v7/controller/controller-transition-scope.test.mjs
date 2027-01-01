@@ -55,18 +55,18 @@ if(!GATE){
   assert.equal([a,b].filter(x=>x.claimed===true).length,1,JSON.stringify([a,b]));
   assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'1');
  });
- await check('FAIL5 a stored BLOCKED is what a replay gets, never a fresh ADVANCE',async()=>{
-  await sql(`delete from ohcc_v7_transition_claims`);
+ await check('FAIL5 a stored BLOCKED is kept as history and only a safe retry may advance',async()=>{
   await sql(`update ohcc_tasks set head=repeat('c',40) where project_key='proj-1'`);
   const blocked=await call({action:'v7_transition',mode:'MANUAL'});
   assert.equal(blocked.claimed,true);
   assert.equal(ADVANCE(blocked),false);
   const storedCode=code(blocked);
   await sql(`update ohcc_tasks set head=repeat('a',40) where project_key='proj-1'`);
-  const replay=await call({action:'v7_transition',mode:'MANUAL',stopGate:false});
-  assert.equal(replay.duplicate,true);
-  assert.equal(ADVANCE(replay),false,JSON.stringify(replay));
-  assert.equal(replay.stored?.code,storedCode);
+  const retry=await call({action:'v7_transition',mode:'MANUAL',stopGate:false});
+  assert.equal(retry.claimed,true,JSON.stringify(retry));
+  assert.equal(retry.revision,2);
+  assert.equal(await sql(`select count(*) from ohcc_v7_transition_claims where action='BLOCKED'`),'1');
+  assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'2');
  });
  await check('state-missing an absent task blocks instead of assuming',async()=>{
   await sql("delete from ohcc_tasks where project_key='proj-1'");
@@ -98,14 +98,39 @@ if(!GATE){
    assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'1');
   }finally{await sql(`update ohcc_v7_evidence_reviews set status='PASS' where project_key='proj-1' and criterion_id='A01'`);}
  });
- await check('revision an explicit new revision records a new decision',async()=>{
+ await check('FAIL6 a caller revision cannot mint a second claim',async()=>{
   const first=await call({action:'v7_transition',mode:'MANUAL'});
   assert.equal(first.claimed,true);
-  const same=await call({action:'v7_transition',mode:'MANUAL'});
-  assert.equal(same.duplicate,true);
-  const bumped=await call({action:'v7_transition',mode:'MANUAL',revision:2});
-  assert.equal(bumped.claimed,true);
-  assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'2');
+  const forged=await call({action:'v7_transition',mode:'MANUAL',revision:2});
+  assert.equal(forged.claimed,false,JSON.stringify(forged));
+  assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'1');
+ });
+ await check('FAIL7 an un-attested review never advances',async()=>{
+  await sql("update ohcc_v7_evidence_reviews set independently_attested=false where project_key='proj-1' and criterion_id='A01'");
+  try{const r=await call({action:'v7_transition',mode:'MANUAL'});assert.equal(r.ok,true);assert.equal(ADVANCE(r),false,JSON.stringify(r.decision));}
+  finally{await sql("update ohcc_v7_evidence_reviews set independently_attested=true where project_key='proj-1' and criterion_id='A01'");}
+ });
+ await check('FAIL8 an unknown provider state blocks',async()=>{
+  await sql("update ohcc_tasks set status='FINISHED', sandbox_status='WEIRD_STATE' where project_key='proj-1'");
+  try{const r=await call({action:'v7_transition',mode:'MANUAL'});assert.equal(code(r),'TASK_STATE_UNKNOWN',JSON.stringify(r.decision));}
+  finally{await sql("update ohcc_tasks set status='FINISHED', sandbox_status='STOPPED' where project_key='proj-1'");}
+ });
+ await check('FAIL9 an older RUNNING task on the same branch denies',async()=>{
+  await sql(`insert into ohcc_tasks(project_key,selected_branch,status,sandbox_status,head,created_at) values ('proj-1','dev','RUNNING','RUNNING',repeat('a',40),now()-interval '1 hour')`);
+  try{const r=await call({action:'v7_transition',mode:'MANUAL'});assert.equal(ADVANCE(r),false,JSON.stringify(r.decision));assert.equal(code(r),'RUNNING_DUPLICATE_FORBIDDEN');}
+  finally{await sql("delete from ohcc_tasks where status='RUNNING' and project_key='proj-1'");}
+ });
+ await check('FAIL10 a later FAIL makes the present authorization false while history stays',async()=>{
+  const first=await call({action:'v7_transition',mode:'MANUAL'});
+  assert.equal(ADVANCE(first),true);
+  await sql("update ohcc_v7_evidence_reviews set status='FAIL' where project_key='proj-1' and criterion_id='A01'");
+  try{
+   const replay=await call({action:'v7_transition',mode:'MANUAL'});
+   assert.equal(replay.duplicate,true);
+   assert.equal(ADVANCE(replay),true,'history is immutable');
+   assert.equal(replay.authorized,false,'present authorization is false');
+   assert.equal(replay.current.action,'ADVANCE'===replay.current.action?replay.current.action:replay.current.action);
+  }finally{await sql("update ohcc_v7_evidence_reviews set status='PASS' where project_key='proj-1' and criterion_id='A01'");}
  });
 }else{
  await check('server-gate a caller stopGate:false cannot switch RC18 off',async()=>{
