@@ -96,6 +96,17 @@ function buildsPage(){
  screen.append(list);
 }
 let diag=null,diagError="",diagLoading=false;
+async function journalDialog(id,offset=0){
+ await working(async()=>{
+  const d=await api("v7_journal",{id,offset,limit:20});
+  const content=[heading("Журнал событий"),caption("Только чтение · записей: "+d.entries.length+(d.sources.length?" · источники: "+d.sources.join(", "):""))];
+  for(const e of d.entries)content.push(card(title(date(e.occurredAt)),caption("Источник: "+e.source),e.journalEntry&&e.journalEntry.kind?caption("Тип: "+e.journalEntry.kind):null,e.journalEntry&&e.journalEntry.text?el("pre","",e.journalEntry.text):null,e.journalEntry&&e.journalEntry.error?caption("Ошибка: "+e.journalEntry.error):null));
+  if(!d.entries.length)content.push(caption("Записей нет"));
+  if(offset)content.push(btn("Предыдущая страница",()=>void journalDialog(id,Math.max(0,offset-20))));
+  if(d.next!=null)content.push(btn("Следующая страница",()=>void journalDialog(id,d.next)));
+  content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);
+ });
+}
 async function loadDiagnostics(){diagLoading=true;diagError="";render();try{const d=await api("self_test",{});diag=d;}catch(e){diagError=e.message;diag=null;}diagLoading=false;render();}
 function diagnosticsPage(){
  append(screen,heading("Диагностика"),caption("Самопроверка сервера: версия, состояние соединений и ошибки. Данные только для чтения."));
@@ -106,6 +117,7 @@ function diagnosticsPage(){
  const passed=checks.filter(([,v])=>v&&v.ok).length;
  append(screen,group(metric(String(passed),"Пройдено"),metric(String(checks.length-passed),"С ошибкой")));
  if(diag.version)screen.append(caption("Версия: "+String(diag.version)));
+ if(selected)screen.append(btn("Журнал событий проекта",()=>void journalDialog(selected),"full secondary"));
  if(!checks.length){screen.append(el("div","empty","Проверки не вернули результатов"));return}
  const list=el("div","list");
  for(const [name,v] of checks){
