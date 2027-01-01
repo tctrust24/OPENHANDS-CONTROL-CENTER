@@ -1,0 +1,5 @@
+RUN .ohcc/v7/independent/gates.test.mjs
+Independent gate fixtures passed; not production acceptance
+RUN .ohcc/v7/independent/engineering.test.mjs
+RUN .ohcc/v7/independent/integration.test.mjs
+RUN supabase/functions/openhands-control-center/v7/readiness-independent.test.mjs

@@ -1,0 +1,54 @@
+PASS A03 rollback restores a real row and a real file and refuses an incomplete plan
+PASS A06 the preserved model is reported and a paid model configuration is refused
+PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip
+PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL
+PASS B05 a project without a chosen developer has no primary developer and the choice is persisted
+PASS C01 an incomplete team set is not admitted and the four teams are real objects
+PASS C02 a duplicated direction is refused and all 38 directions are unique
+PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked
+PASS C04 control logic is required before design and its absence blocks admission
+PASS C05 a prototype without owner approval is refused and an approved prototype is not refused
+PASS C06 a render set with a missing viewport is not complete
+PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier
+PASS C08 a stage without its own task is not addressable
+PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused
+PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL
+PASS D01 a report without a developer answer is refused and the answer reaches a real database column
+PASS D02 a result without a session is refused and the stored summary is read back
+PASS D03 an unknown stop reason is not invented and the reason column keeps the real text
+PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL
+PASS D05 a history page for another session is refused and the page count is persisted
+PASS D06 an already persisted event is not duplicated and the checkpoint is read from the real store
+PASS D07 a failed delivery is not reported as SENT and the delivery column stays separate from execution
+PASS D08 an unverified version yields no percentage and the stage binding is stored with the report
+PASS E01 a report is queued exactly once and a second claim of the same stop is refused
+PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored
+PASS E03 unverified tests are not shown as numbers and the verified numbers are stored
+PASS E04 an empty issue list is not reported as a blocker and real issues are stored
+PASS E05 a delta across different plans is refused and a same-plan delta is stored
+PASS E06 a next action is always present and never empty for an unknown state
+PASS E07 the full developer answer is not truncated and the whole text round-trips through PostgreSQL
+PASS E08 the panel shows the same report values as the message and the projection is served from the store
+PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness
+PASS F02 evidence for another commit does not count and the remaining items are listed
+PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL
+PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded
+PASS F07 a readiness history keeps both points and the delta is computed on the same plan only
+PASS F09 a regression turns PASS into FAIL and publication is blocked
+PASS F10 publication readiness is separate from execution and is denied without an owner approval
+PASS I01 an unknown phase never advances and a known phase yields a real transition
+PASS I02 a phase with a failed criterion does not advance
+PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase
+PASS I04 the analyser works with no key and refuses a paid configuration
+PASS I05 a contradiction between two reports is detected and the detection is stored
+PASS I06 an unsupported claim is refused and a claim with a log is accepted
+file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-kinds.test.mjs:545
+  const done = APPROVED_IDS.map(id => ({id, requirement: id, status: 'PASS'}));
+               ^
+
+ReferenceError: APPROVED_IDS is not defined
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-kinds.test.mjs:545:16
+    at check (file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-kinds.test.mjs:31:9)
+    at file:///workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/criteria-kinds.test.mjs:544:7
+
+Node.js v24.22.3

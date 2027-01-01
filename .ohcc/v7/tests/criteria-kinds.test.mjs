@@ -15,6 +15,7 @@ import {readiness, validatePlan} from '../../../supabase/functions/openhands-con
 import {preparationGate} from '../../../supabase/functions/openhands-control-center/v7/preparation.mjs';
 import {TEAMS, DIRECTIONS, checkGitHubStandard, admission, controlReady} from '../../../supabase/functions/openhands-control-center/v7/teams.mjs';
 import {addressCriterion, nextTransition, repeatGuard, contradictions, phaseState} from '../../../supabase/functions/openhands-control-center/v7/controller.mjs';
+import {APPROVED_IDS} from '../../../supabase/functions/openhands-control-center/v7/approved-matrix.mjs';
 import {classifyError, recommendation, journalEntry, connectionState, quotaState, costState, analyzerQuota, noPaidFallback} from '../../../supabase/functions/openhands-control-center/v7/diagnostics.mjs';
 import {createAdapter, adapterConfig, checkAdapter, analyseAnswer} from '../../../supabase/functions/openhands-control-center/v7/ai-adapter.mjs';
 import {buildEntry, verifyArchive, extractArchive, listArchive, crc32} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
