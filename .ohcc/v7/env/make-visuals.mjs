@@ -97,13 +97,13 @@ try {
         await page.locator('[data-page=action-confirmation]').dispatchEvent('click');
         await page.getByText('Подтверждение действия', {exact: true}).first().waitFor({timeout: 8000});
         await shot(page, 'action-confirmation');
-        try {
-          await page.locator('[data-page=defects]').dispatchEvent('click');
-          await page.getByText('Кнопка не отвечает').waitFor({timeout: 8000});
-          await page.locator('button.project', {hasText: 'Кнопка не отвечает'}).click();
-          await page.getByText('История').waitFor({timeout: 8000});
-          await shot(page, 'defect-dialog');
-        } catch (e) { console.error('defect-dialog skipped:', e.message.split('\n')[0]); }
+        await page.locator('[data-page=defects]').dispatchEvent('click');
+        await page.getByText('tctrust24/Test').first().waitFor({timeout: 8000});
+        await page.locator('button.project', {hasText: 'tctrust24/Test'}).first().click();
+        await page.getByText('Кнопка не отвечает').first().waitFor({timeout: 8000});
+        await page.locator('button.project', {hasText: 'Кнопка не отвечает'}).first().click();
+        await page.getByText('История').first().waitFor({timeout: 8000});
+        await shot(page, 'defect-dialog');
       } finally {
         await page.close();
       }

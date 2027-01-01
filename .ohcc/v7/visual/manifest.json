@@ -90,6 +90,24 @@
       "bytes": 364708
     },
     {
+      "file": "1280-defect-dialog-dark.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "defect-dialog",
+      "sha256": "6032e49d781c48dd5574a4b0c05b07c2cc70dc9f21d93e1c24e1d163d2f8332e",
+      "bytes": 64349
+    },
+    {
+      "file": "1280-defect-dialog.png",
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "defect-dialog",
+      "sha256": "72c6a7f601d170526e0e6012ff44cd46889264596fd70be96d5c00b3a457f0bc",
+      "bytes": 64239
+    },
+    {
       "file": "1280-defects-dark.png",
       "width": 1280,
       "height": 900,
@@ -388,6 +406,24 @@
       "view": "commands",
       "sha256": "22959e52af742dbbf80764155c1542624f32f9049cc083bdae0d2d23ede60658",
       "bytes": 327489
+    },
+    {
+      "file": "390-defect-dialog-dark.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "defect-dialog",
+      "sha256": "fe280416249984993c0d60c6201a8e787d6b01aa4e5e7b847c081eda3128547a",
+      "bytes": 46501
+    },
+    {
+      "file": "390-defect-dialog.png",
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "defect-dialog",
+      "sha256": "72da65a3f0bec120b1eef5c8d5b42eb084b6bb79912c080d9a23bc135f59e844",
+      "bytes": 46065
     },
     {
       "file": "390-defects-dark.png",
