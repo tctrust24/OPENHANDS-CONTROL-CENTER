@@ -1,0 +1,160 @@
+{
+  "schema": "ohcc.independent.integration.v1",
+  "stage": "S43",
+  "checkedAt": "2027-01-01T12:09:20.430466+00:00",
+  "head": "90d8d2bc6cd6adcd358ea1d8811f2efb5cfc3a36",
+  "tree": "b9a3cdc0b4fd4056d9588ccfb631daad487c2e17",
+  "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+  "sourceFiles": 430,
+  "developerReported": {
+    "state": "FINISHED",
+    "qaSteps": 69,
+    "assertions": 960,
+    "localCriteria": 82,
+    "officialPass": 25,
+    "nativeTransitionChecks": 8,
+    "nativeClaimRls": "PASS"
+  },
+  "transfer": {
+    "initial": "404 PAUSED then 502; service restored without new environment or development",
+    "manifests": {
+      "S42": {
+        "head": "020dd12ae9c6ad83ec21d340b5d72ad12d6ea7f5",
+        "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+        "previous": "24fa9b7fdc088e147a6e021b8cb335c76ee03417",
+        "files": {
+          "CC7-S41-to-S42-DELTA.patch": {
+            "sha256": "b5c50c8ae149e0da3883ce64888f433edcee2a5564a7720daa79f8ef84c54d51",
+            "crc32": 1844332741,
+            "size": 814100
+          },
+          "CC7-S41-to-S42.bundle": {
+            "sha256": "ca4aede2b0457808eb7e3428ccba175f37de4aa7eaccc923b3d0fb87e1c4646b",
+            "crc32": 916303744,
+            "size": 169724
+          },
+          "CC7-S42-EVIDENCE.tgz": {
+            "sha256": "2a9c6acde09584db02e813afbd816f37267873abb940751892c9f876dcbcac54",
+            "crc32": 1466483541,
+            "size": 601133
+          },
+          "CC7-S42-TEST-ZIP.zip": {
+            "sha256": "60f039070378448115464bb2ed74a157f4bdc1a8dbd477471e74ed48c18ab2af",
+            "crc32": 1561265766,
+            "size": 218614
+          },
+          "S41-independent-hardening.patch": {
+            "sha256": "6d5b4f490e5287c1ae8d4eb093ab1378cde9df14df12af3b1c4c1e6468e65300",
+            "crc32": 3126418972,
+            "size": 8408
+          },
+          "S42-rls-native-probe.sql": {
+            "sha256": "6d2d95392a14a3e10a4c96ed0f318fbb276e2643859e7038132952464aa82f77",
+            "crc32": 3517082569,
+            "size": 1994
+          }
+        }
+      },
+      "S43": {
+        "head": "90d8d2bc6cd6adcd358ea1d8811f2efb5cfc3a36",
+        "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+        "previous": "020dd12ae9c6ad83ec21d340b5d72ad12d6ea7f5",
+        "files": {
+          "CC7-S42-to-S43-DELTA.patch": {
+            "sha256": "430117c8ab3ecb8ea44449d21bc41e772750bafecdd5c577dbf56c801f570639",
+            "crc32": 3298948150,
+            "size": 762906
+          },
+          "CC7-S42-to-S43.bundle": {
+            "sha256": "e450487bfe8b775e6c32dfbf4fba7d1e079d7a964c26b51547be0d7ef2e6e2ad",
+            "crc32": 3390880518,
+            "size": 151946
+          },
+          "CC7-S43-EVIDENCE.tgz": {
+            "sha256": "2cbcb575aaff304412383bd35bed4e7a5779f998f4c6dc068b6236240fc7cf4d",
+            "crc32": 2486676894,
+            "size": 312962
+          },
+          "CC7-S43-TEST-ZIP.zip": {
+            "sha256": "dfa884ce24f1b149da042f019d4394d4b5199512b7fce514c0da8b6a161fd837",
+            "crc32": 3296892942,
+            "size": 218770
+          }
+        }
+      }
+    },
+    "filesVerified": 10,
+    "deltaExact": 2,
+    "bundleChainExact": 2,
+    "gitFsckRc": 0,
+    "zipNativeVerifierRc": 0,
+    "zipProveTreeRc": 0,
+    "zipEntries": 50,
+    "checkpointIntegrity": 82,
+    "checkpointCommands": 82,
+    "missing": [
+      "A02",
+      "H04"
+    ]
+  },
+  "integration": {
+    "branch": "cc7-owner-qa",
+    "prior": "afe37b77773a0276620d3096d12a114053510c50",
+    "commit": "ee20acd6933d6a202118f418e1ea251dd2f5f5bb",
+    "tree": "b2a4c02e1d03212b4fc32a96dd57e796adc2ca86",
+    "paths": [
+      "supabase/functions/openhands-control-center/v7/controller.mjs",
+      "supabase/ohcc-v7-builds.sql",
+      "supabase/ohcc-v7-defects.sql"
+    ],
+    "readBackDiffExit": 0,
+    "fastForward": true,
+    "scope": "three hardening paths exactly match independent S41 local review commit 2b4173ca and S43; withheld index.ts new authoritative route and transitions migration due independent FAIL; not full S43 release"
+  },
+  "independent": {
+    "originalControllerRegression": 11,
+    "authoritativeHandlerNodeShim": 9,
+    "newFailures": 5,
+    "negativeExit": 1,
+    "negativeLog": "FAIL I01 stale reviews from another head must not advance Expected \"actual\" to be strictly unequal to:\n\n'ADVANCE'\nFAIL I01 stale reviews from another approved plan must not advance Expected \"actual\" to be strictly unequal to:\n\n'ADVANCE'\nFAIL I09 sandbox RUNNING cannot advance even if execution reports FINISHED Expected \"actual\" to be strictly unequal to:\n\n'ADVANCE'\nFAIL I09 client tool cannot create second claim for same phase/head Expected values to be strictly equal:\n\n2 !== 1\n\nFAIL I08 replay must not advertise a new ADVANCE after stored BLOCKED Expected \"actual\" to be strictly unequal to:\n\n'ADVANCE'\n{\"tests\":5,\"failed\":5,\"scope\":\"candidate handler Node shim; simulated database filters; zero external dispatch\"}\n",
+    "negativeLogSha256": "f60fd0f8294434936c3c6a88a8f70236feb5d11bff3bbb6fbdacd62e7ddcdee0",
+    "details": [
+      "I01 stale build_sha not filtered; wrong-head reviews yield ADVANCE",
+      "I01 stale plan_hash not filtered; wrong-plan reviews yield ADVANCE",
+      "I09 execution FINISHED but sandbox_status RUNNING yields ADVANCE",
+      "I09 caller-controlled tool changes unique key; two claims same phase/head",
+      "I08 duplicate replay returns newly computed ADVANCE alongside stored BLOCKED"
+    ],
+    "additionalStaticFindings": [
+      "client stopGate can be false; no server-controlled RC18 authorization",
+      "reviews not scoped to exact head/plan/owner",
+      "ohcc_tasks is a synthetic table absent from prior actual production schema inventory; no verified provider identity or live task query",
+      "query limit 50 and unknown state not fail-closed",
+      "no actual dispatch proof; native test only claims"
+    ],
+    "securityStaticChecks": 5,
+    "securityPatchExact": true,
+    "nativePgIndependent": "NOT RUN (no psql/Deno in current independent environment); developer native checks reported, raw native role/transition logs not found in transferred evidence, require preserved output with SHA and source identity"
+  },
+  "acceptance": {
+    "officialPass": 25,
+    "open": 84,
+    "developerLocal": 82,
+    "I01I07I08I09": "not accepted end-to-end due new counterexamples",
+    "A05J11": "hardening integrated to owner QA only, native evidence pending independent acceptance",
+    "externalBlockers": [
+      "A02",
+      "H04"
+    ],
+    "G04": "candidate runtime GitHub write not verified"
+  },
+  "implementationLock": {
+    "phase": "I01 partial integration; I04 FAIL new authoritative handler; I05 BLOCKED",
+    "gate": "RC18 STOP-GATE",
+    "productionTouched": false,
+    "mainTouched": false,
+    "paidResourcesInitiated": false,
+    "newEnvironment": false,
+    "next": "S44 close verified findings, server-controlled STOP-GATE, scope approved reviews to plan/head/owner, verified existing project state incl sandbox, canonical phase/head claim no client tool bypass, replay stored decision and retry WAIT/BLOCKED only safely, native raw logs, exact artifact; no production writes."
+  }
+}
