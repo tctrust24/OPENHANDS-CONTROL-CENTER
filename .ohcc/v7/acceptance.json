@@ -161,8 +161,12 @@
     {
       "id": "C06",
       "requirement": "Полный пакет рендеров",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/c06-package-acceptance-20270101.json: independently retrieved exact approved visual package; 68/68 exact contract tuples, PNG SHA256/CRC32/internal CRC and dimensions verified, ZIP SHA256/CRC32 and extraction PASS. Source c024c408d7854f1ff2f6b02339ca1613cb164c45; artifact e16fea78785ec963cd94ba676c4294ba1e6a2deb. Narrow C06 only; visual quality and functional QA remain OPEN."
+      ],
+      "acceptedBy": "OWNER",
+      "acceptedFrom": "2d6e3aa526140fb4698ab4e64cc7045c698ed683"
     },
     {
       "id": "C07",
