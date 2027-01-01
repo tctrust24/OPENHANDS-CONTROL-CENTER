@@ -53,6 +53,7 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
   if (!PHASES.includes(phase)) return {action: "BLOCKED", reason: "Неизвестная фаза", code: "PHASE_UNKNOWN"};
   if (!Array.isArray(matrix)) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки не массив", matrix: {missing: 0, duplicates: [], unknown: []}};
   if (matrix.some(r => !r || typeof r !== "object" || typeof r.id !== "string")) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки содержит некорректные строки", matrix: {missing: 0, duplicates: [], unknown: []}};
+  if (!Array.isArray(running) || running.some(x => typeof x !== "string")) return {action: "BLOCKED", code: "RUNNING_STATE_INVALID", phase, reason: "Состояние выполнения не подтверждено"};
   const state = phaseState(phase, matrix);
   if (running.some(id => ACTIVE.includes(String(id).toUpperCase())) || running.length > 0) {
     return {action: "WAIT", code: "RUNNING_DUPLICATE_FORBIDDEN", phase, reason: "Среда уже выполняется: повторный запуск запрещён"};
@@ -80,16 +81,33 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
 
 /** I09: a confirmed check for the same phase, head and tool is not repeated. */
 export function repeatGuard(history = [], candidate = {}) {
-  const signature = JSON.stringify([candidate.phase, candidate.head, candidate.tool, [...(candidate.criteria ?? [])].sort()]);
-  const key = x => JSON.stringify([x?.phase, x?.head, x?.tool, [...(x?.criteria ?? [])].sort()]);
-  const confirmed = x => x?.status === "PASS" && x?.rc === 0;
-  const rows = Array.isArray(history) ? history : [];
-  const matches = rows.filter(x => key(x) === signature);
+  const criteriaKey = x => Array.isArray(x?.criteria) && x.criteria.every(id => typeof id === "string" && id.length > 0) ? [...x.criteria].sort() : null;
+  const key = x => {
+    const criteria = criteriaKey(x);
+    return x && typeof x.phase === "string" && typeof x.head === "string" && typeof x.tool === "string" && criteria !== null
+      ? JSON.stringify([x.phase, x.head, x.tool, criteria]) : null;
+  };
+  const signature = key(candidate);
+  const open = reason => ({skip: false, signature, reason});
+  if (signature === null || !Array.isArray(history)) return open("Некорректный ключ или история проверки");
+  // A malformed history row prevents a trusted skip. A failed result must never be
+  // hidden by an earlier confirmed PASS, even if a transport reorders the rows.
+  if (history.some(x => key(x) === null)) return open("История проверки содержит некорректные записи");
+  const matches = history.filter(x => key(x) === signature);
   if (!matches.length) return {skip: false, signature};
-  // Chronology is array order; the last recorded outcome decides. Anything that is not a
-  // confirmed PASS keeps the guard open, so an ambiguous history never suppresses a rerun.
-  const last = matches[matches.length - 1];
-  if (!confirmed(last)) return {skip: false, signature, previous: last, reason: "Последняя проверка по этому ключу не подтверждена: повтор выполняется"};
+  const dated = matches.filter(x => x.finishedAt !== undefined && x.finishedAt !== null);
+  let last;
+  if (dated.length) {
+    if (dated.length !== matches.length || dated.some(x => typeof x.finishedAt !== "string" || !Number.isFinite(Date.parse(x.finishedAt)))) return open("Хронология проверки неоднозначна");
+    const latest = Math.max(...dated.map(x => Date.parse(x.finishedAt)));
+    const sameTime = dated.filter(x => Date.parse(x.finishedAt) === latest);
+    if (sameTime.length !== 1) return open("Хронология проверки неоднозначна");
+    last = sameTime[0];
+  } else {
+    // Older records use the documented chronological array order.
+    last = matches[matches.length - 1];
+  }
+  if (last.status !== "PASS" || last.rc !== 0) return {skip: false, signature, previous: last, reason: "Последняя проверка по этому ключу не подтверждена: повтор выполняется"};
   return {skip: true, signature, previous: last, reason: "Проверка уже подтверждена для этой версии: повтор не требуется"};
 }
 

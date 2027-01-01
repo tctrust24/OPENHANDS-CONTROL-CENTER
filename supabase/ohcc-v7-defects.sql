@@ -107,3 +107,33 @@ do $$ begin
     execute 'grant all on ohcc_v7_answer_parts to service_role';
   end if;
 end $$;
+
+-- Security gate: these tables are server-only. Supabase default grants can expose
+-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.
+revoke all on table public.ohcc_v7_defects from public;
+alter table public.ohcc_v7_defect_counters enable row level security;
+revoke all on table public.ohcc_v7_defect_counters from public;
+alter table public.ohcc_v7_answer_artifacts enable row level security;
+revoke all on table public.ohcc_v7_answer_artifacts from public;
+alter table public.ohcc_v7_answer_parts enable row level security;
+revoke all on table public.ohcc_v7_answer_parts from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'revoke all on table public.ohcc_v7_defects from anon';
+    execute 'revoke all on table public.ohcc_v7_defect_counters from anon';
+    execute 'revoke all on table public.ohcc_v7_answer_artifacts from anon';
+    execute 'revoke all on table public.ohcc_v7_answer_parts from anon';
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then
+    execute 'revoke all on table public.ohcc_v7_defects from authenticated';
+    execute 'revoke all on table public.ohcc_v7_defect_counters from authenticated';
+    execute 'revoke all on table public.ohcc_v7_answer_artifacts from authenticated';
+    execute 'revoke all on table public.ohcc_v7_answer_parts from authenticated';
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant select, insert, update, delete on table public.ohcc_v7_defects to service_role';
+    execute 'grant select, insert, update, delete on table public.ohcc_v7_defect_counters to service_role';
+    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_artifacts to service_role';
+    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_parts to service_role';
+  end if;
+end $$;

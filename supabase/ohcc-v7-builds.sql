@@ -17,3 +17,19 @@ create table if not exists ohcc_v7_builds (
 
 -- K03: an artifact must not be registered twice for the same channel and version.
 create unique index if not exists ohcc_v7_builds_one_per_version on ohcc_v7_builds (channel, version);
+
+-- Security gate: these tables are server-only. Supabase default grants can expose
+-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.
+alter table public.ohcc_v7_builds enable row level security;
+revoke all on table public.ohcc_v7_builds from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'revoke all on table public.ohcc_v7_builds from anon';
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then
+    execute 'revoke all on table public.ohcc_v7_builds from authenticated';
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant select, insert, update, delete on table public.ohcc_v7_builds to service_role';
+  end if;
+end $$;

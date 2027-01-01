@@ -1,0 +1,117 @@
+diff --git a/supabase/functions/openhands-control-center/v7/controller.mjs b/supabase/functions/openhands-control-center/v7/controller.mjs
+index b610fa9..06ca941 100644
+--- a/supabase/functions/openhands-control-center/v7/controller.mjs
++++ b/supabase/functions/openhands-control-center/v7/controller.mjs
+@@ -53,6 +53,7 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
+   if (!PHASES.includes(phase)) return {action: "BLOCKED", reason: "Неизвестная фаза", code: "PHASE_UNKNOWN"};
+   if (!Array.isArray(matrix)) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки не массив", matrix: {missing: 0, duplicates: [], unknown: []}};
+   if (matrix.some(r => !r || typeof r !== "object" || typeof r.id !== "string")) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки содержит некорректные строки", matrix: {missing: 0, duplicates: [], unknown: []}};
++  if (!Array.isArray(running) || running.some(x => typeof x !== "string")) return {action: "BLOCKED", code: "RUNNING_STATE_INVALID", phase, reason: "Состояние выполнения не подтверждено"};
+   const state = phaseState(phase, matrix);
+   if (running.some(id => ACTIVE.includes(String(id).toUpperCase())) || running.length > 0) {
+     return {action: "WAIT", code: "RUNNING_DUPLICATE_FORBIDDEN", phase, reason: "Среда уже выполняется: повторный запуск запрещён"};
+@@ -80,16 +81,33 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
+ 
+ /** I09: a confirmed check for the same phase, head and tool is not repeated. */
+ export function repeatGuard(history = [], candidate = {}) {
+-  const signature = JSON.stringify([candidate.phase, candidate.head, candidate.tool, [...(candidate.criteria ?? [])].sort()]);
+-  const key = x => JSON.stringify([x?.phase, x?.head, x?.tool, [...(x?.criteria ?? [])].sort()]);
+-  const confirmed = x => x?.status === "PASS" && x?.rc === 0;
+-  const rows = Array.isArray(history) ? history : [];
+-  const matches = rows.filter(x => key(x) === signature);
++  const criteriaKey = x => Array.isArray(x?.criteria) && x.criteria.every(id => typeof id === "string" && id.length > 0) ? [...x.criteria].sort() : null;
++  const key = x => {
++    const criteria = criteriaKey(x);
++    return x && typeof x.phase === "string" && typeof x.head === "string" && typeof x.tool === "string" && criteria !== null
++      ? JSON.stringify([x.phase, x.head, x.tool, criteria]) : null;
++  };
++  const signature = key(candidate);
++  const open = reason => ({skip: false, signature, reason});
++  if (signature === null || !Array.isArray(history)) return open("Некорректный ключ или история проверки");
++  // A malformed history row prevents a trusted skip. A failed result must never be
++  // hidden by an earlier confirmed PASS, even if a transport reorders the rows.
++  if (history.some(x => key(x) === null)) return open("История проверки содержит некорректные записи");
++  const matches = history.filter(x => key(x) === signature);
+   if (!matches.length) return {skip: false, signature};
+-  // Chronology is array order; the last recorded outcome decides. Anything that is not a
+-  // confirmed PASS keeps the guard open, so an ambiguous history never suppresses a rerun.
+-  const last = matches[matches.length - 1];
+-  if (!confirmed(last)) return {skip: false, signature, previous: last, reason: "Последняя проверка по этому ключу не подтверждена: повтор выполняется"};
++  const dated = matches.filter(x => x.finishedAt !== undefined && x.finishedAt !== null);
++  let last;
++  if (dated.length) {
++    if (dated.length !== matches.length || dated.some(x => typeof x.finishedAt !== "string" || !Number.isFinite(Date.parse(x.finishedAt)))) return open("Хронология проверки неоднозначна");
++    const latest = Math.max(...dated.map(x => Date.parse(x.finishedAt)));
++    const sameTime = dated.filter(x => Date.parse(x.finishedAt) === latest);
++    if (sameTime.length !== 1) return open("Хронология проверки неоднозначна");
++    last = sameTime[0];
++  } else {
++    // Older records use the documented chronological array order.
++    last = matches[matches.length - 1];
++  }
++  if (last.status !== "PASS" || last.rc !== 0) return {skip: false, signature, previous: last, reason: "Последняя проверка по этому ключу не подтверждена: повтор выполняется"};
+   return {skip: true, signature, previous: last, reason: "Проверка уже подтверждена для этой версии: повтор не требуется"};
+ }
+ 
+diff --git a/supabase/ohcc-v7-builds.sql b/supabase/ohcc-v7-builds.sql
+index 2988e79..d2f1660 100644
+--- a/supabase/ohcc-v7-builds.sql
++++ b/supabase/ohcc-v7-builds.sql
+@@ -17,3 +17,19 @@ create table if not exists ohcc_v7_builds (
+ 
+ -- K03: an artifact must not be registered twice for the same channel and version.
+ create unique index if not exists ohcc_v7_builds_one_per_version on ohcc_v7_builds (channel, version);
++
++-- Security gate: these tables are server-only. Supabase default grants can expose
++-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.
++alter table public.ohcc_v7_builds enable row level security;
++revoke all on table public.ohcc_v7_builds from public;
++do $$ begin
++  if exists (select 1 from pg_roles where rolname = 'anon') then
++    execute 'revoke all on table public.ohcc_v7_builds from anon';
++  end if;
++  if exists (select 1 from pg_roles where rolname = 'authenticated') then
++    execute 'revoke all on table public.ohcc_v7_builds from authenticated';
++  end if;
++  if exists (select 1 from pg_roles where rolname = 'service_role') then
++    execute 'grant select, insert, update, delete on table public.ohcc_v7_builds to service_role';
++  end if;
++end $$;
+diff --git a/supabase/ohcc-v7-defects.sql b/supabase/ohcc-v7-defects.sql
+index 970ee94..d98ecc5 100644
+--- a/supabase/ohcc-v7-defects.sql
++++ b/supabase/ohcc-v7-defects.sql
+@@ -107,3 +107,33 @@ do $$ begin
+     execute 'grant all on ohcc_v7_answer_parts to service_role';
+   end if;
+ end $$;
++
++-- Security gate: these tables are server-only. Supabase default grants can expose
++-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.
++revoke all on table public.ohcc_v7_defects from public;
++alter table public.ohcc_v7_defect_counters enable row level security;
++revoke all on table public.ohcc_v7_defect_counters from public;
++alter table public.ohcc_v7_answer_artifacts enable row level security;
++revoke all on table public.ohcc_v7_answer_artifacts from public;
++alter table public.ohcc_v7_answer_parts enable row level security;
++revoke all on table public.ohcc_v7_answer_parts from public;
++do $$ begin
++  if exists (select 1 from pg_roles where rolname = 'anon') then
++    execute 'revoke all on table public.ohcc_v7_defects from anon';
++    execute 'revoke all on table public.ohcc_v7_defect_counters from anon';
++    execute 'revoke all on table public.ohcc_v7_answer_artifacts from anon';
++    execute 'revoke all on table public.ohcc_v7_answer_parts from anon';
++  end if;
++  if exists (select 1 from pg_roles where rolname = 'authenticated') then
++    execute 'revoke all on table public.ohcc_v7_defects from authenticated';
++    execute 'revoke all on table public.ohcc_v7_defect_counters from authenticated';
++    execute 'revoke all on table public.ohcc_v7_answer_artifacts from authenticated';
++    execute 'revoke all on table public.ohcc_v7_answer_parts from authenticated';
++  end if;
++  if exists (select 1 from pg_roles where rolname = 'service_role') then
++    execute 'grant select, insert, update, delete on table public.ohcc_v7_defects to service_role';
++    execute 'grant select, insert, update, delete on table public.ohcc_v7_defect_counters to service_role';
++    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_artifacts to service_role';
++    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_parts to service_role';
++  end if;
++end $$;

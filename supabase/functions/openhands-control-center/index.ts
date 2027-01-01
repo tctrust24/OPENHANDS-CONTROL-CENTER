@@ -1625,14 +1625,51 @@ Deno.serve(async (req: Request) => {
       return fail("Доступ запрещён", 401);
     }
 
-    // S41: the candidate backend answers a transition question with the real controller.
-    // Read only: no database write and no external dispatch is started from here.
+    // S42: the advisory preview. It answers from the values in the request and decides nothing:
+    // no database write, no claim, no dispatch. The authoritative path is v7_transition below.
     if(body.action==="v7_transition_plan"){
       const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null};
-      const decision=nextTransition(question);
-      const repeat=repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria});
-      return json({ok:true,decision,repeat,readOnly:true});
+      return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});
     }
+
+    // S42: authoritative transition. Every input that decides the transition is read from the
+    // database: the approved plan, the independent reviews and the real task state. The client
+    // chooses only the mode. The claim is one atomic insert, so concurrent identical requests
+    // cannot both advance, and a replay returns the stored decision.
+    if(body.action==="v7_transition"){
+      if(!writesEnabled())return fail("Переходы запрещены: запись выключена",503);
+      const projectKey=typeof body.projectKey==="string"?body.projectKey.trim():"";
+      const branch=typeof body.branch==="string"?body.branch.trim():"";
+      const phase=String(body.phase??"");
+      const head=typeof body.head==="string"?body.head:"";
+      const tool=typeof body.tool==="string"&&body.tool?body.tool:"transition";
+      const mode=body.mode==="MANUAL"?"MANUAL":"AUTO";
+      if(!projectKey||!branch||!phase||!/^[0-9a-f]{40}$/.test(head))return fail("Нужны projectKey, branch, phase и полный head",400);
+      if(mode==="AUTO"&&body.approved!==true)return fail("AUTO требует подтверждения владельца",403);
+      const scope={project_key:"eq."+projectKey,branch:"eq."+branch};
+      const plans=await db("ohcc_v7_approved_plans",{...scope,select:"plan_hash,owner_id,approved_at",order:"approved_at.desc",limit:"1"});
+      const planApproved=Array.isArray(plans)&&plans.length===1&&plans[0].owner_id===OWNER_ID;
+      const planHash=planApproved?plans[0].plan_hash:null;
+      const reviews=await db("ohcc_v7_evidence_reviews",{...scope,select:"criterion_id,status,independently_attested,reviewed_at",order:"reviewed_at.desc",limit:"2000"});
+      const latest=new Map<string,any>();
+      for(const r of Array.isArray(reviews)?reviews:[])if(!latest.has(r.criterion_id))latest.set(r.criterion_id,r);
+      const matrix=Array.from(latest.values()).filter((r:any)=>r.independently_attested===true).map((r:any)=>({id:r.criterion_id,requirement:r.criterion_id,status:r.status}));
+      const tasks=await db("ohcc_tasks",{project_key:"eq."+projectKey,select:"status,sandbox_status",limit:"50"});
+      const running=(Array.isArray(tasks)?tasks:[]).map((t:any)=>String(t.status??"").toUpperCase()).filter(s=>["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(s));
+      const stopGate=body.stopGate!==false;
+      const question:any={mode,phase,matrix,planApproved,stopGate,acceptanceSource:"OWNER",head,running};
+      const decision=nextTransition(question);
+      const claimBody={project_key:projectKey,branch,phase,head,tool,mode,action:decision.action,code:decision.code??null,decision,plan_hash:planHash,owner_id:OWNER_ID};
+      const claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation");
+      if(!Array.isArray(claim)||claim.length!==1){
+        const existing=await db("ohcc_v7_transition_claims",{...scope,phase:"eq."+phase,head:"eq."+head,tool:"eq."+tool,select:"action,code,decision,claimed_at",limit:"1"});
+        return json({ok:true,claimed:false,duplicate:true,decision,stored:existing?.[0]??null});
+      }
+      return json({ok:true,claimed:true,decision,claim:claim[0]});
+    }
+
+    // S41: the candidate backend answers a transition question with the real controller.
+    // Read only: no database write and no external dispatch is started from here.
 
     if(body.action==="webhook_status"||body.action==="webhook_setup"){
       const expected=WEBHOOK_URL;
