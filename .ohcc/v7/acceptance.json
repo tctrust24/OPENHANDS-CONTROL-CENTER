@@ -165,8 +165,11 @@
     {
       "id": "C07",
       "requirement": "Сохранение визуальных материалов в GitHub",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/evidence/C07-independent-visual-storage.json",
+        "commit 123cb777e07af96fc0b465275df1d6384be1db34: downloaded 32/32 actual PNG bytes from immutable owner-QA GitHub commit 382d4487, independently verified SHA256, exact Git blobs, dimensions, sizes and both manifests; SHA256 evidence edbdb871a886be029f9848be12d6b9acdeae08542ceaefbb6311766e9ca38e7b. C06 full render coverage remains OPEN; recheck changed package on final candidate."
+      ]
     },
     {
       "id": "C08",
