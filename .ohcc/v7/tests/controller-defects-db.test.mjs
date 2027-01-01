@@ -11,7 +11,7 @@ const sign = (f, t) => { const p = new URLSearchParams(f); const c = Array.from(
 const initData = sign({auth_date: String(Math.floor(Date.now()/1000)), user: JSON.stringify({id: Number(OWNER), first_name: 'Test'})}, TOKEN);
 const psql = (sql) => execFileSync('psql', ['-h','127.0.0.1','-p','55432','-U','postgres','-d','ohcc_v7test','-t','-A','-c',sql], {env: {...process.env, PATH: '/workspace/.ohcc-env/bin:' + process.env.PATH}}).toString().trim();
 const child = spawn(DENO, ['run','--allow-net=0.0.0.0:8000,127.0.0.1:3997','--allow-env','--allow-read','.ohcc/v7/env/test-launcher.ts'], {
-  env: {...process.env, SUPABASE_URL:'https://ebhvdcncwxymbonwonzh.supabase.co', SUPABASE_SERVICE_ROLE_KEY:'dummy', DB_KEY:'dummy', TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_OWNER_ID: OWNER, OHCC_V7_DEFECTS_ENABLED:'true', OHCC_TEST_DB_ORIGIN: DB, OHCC_WRITE_DISABLED: 'false'},
+  env: {...process.env, SUPABASE_URL:'https://ebhvdcncwxymbonwonzh.supabase.co', SUPABASE_SERVICE_ROLE_KEY: process.env.S71_JWT || 'dummy', TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_OWNER_ID: OWNER, OHCC_V7_DEFECTS_ENABLED:'true', OHCC_TEST_DB_ORIGIN: DB, OHCC_WRITE_DISABLED: 'false'},
   stdio: 'ignore', detached: true});
 const post = async (body) => { const r = await fetch('http://127.0.0.1:8000/', {method:'POST', headers:{Origin:ORIGIN,'content-type':'application/json'}, body: JSON.stringify({...body, initData})}); return {status:r.status, body: await r.json().catch(()=>({}))}; };
 const out = {defectsDb: 'FAIL'};
