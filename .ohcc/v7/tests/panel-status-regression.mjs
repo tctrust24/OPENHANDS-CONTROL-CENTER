@@ -8,7 +8,7 @@ const CASES = [
   {name:'RUNNING', project:proj({execution:'RUNNING', sandbox:'RUNNING'}), marker:'1 Работают'},
   {name:'PAUSED', project:proj({execution:'FINISHED', sandbox:'PAUSED'}), marker:'1 Приостановлены'},
   {name:'FINISHED', project:proj({execution:'FINISHED', sandbox:'FINISHED'}), marker:'Работают 0'},
-  {name:'UNKNOWN', project:proj({execution:undefined, sandbox:undefined}), marker:'1 Не подтверждены'},
+  {name:'UNKNOWN', project:proj({execution:undefined, sandbox:undefined}), marker:'1 Статус не подтверждён'},
 ];
 const browser = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
 const run = async (handler) => {
@@ -40,7 +40,7 @@ try {
     call += 1;
     const first = call === 1;
     if (first) await new Promise(res => setTimeout(res, 2500));
-    return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[proj(first ? {name:'ПЕРВЫЙ', execution:'FINISHED', sandbox:'FINISHED'} : {name:'ВТОРОЙ', execution:'FINISHED', sandbox:'FINISHED'})], next:null}});
+    return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[proj(first ? {name:'ПЕРВЫЙ', execution:'FINISHED', sandbox:'PAUSED'} : {name:'ВТОРОЙ', execution:'FINISHED', sandbox:'PAUSED'})], next:null}});
   });
   await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelector('#refresh').click());

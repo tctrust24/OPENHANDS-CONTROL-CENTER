@@ -29,7 +29,7 @@ const group=(...children)=>append(el("div","grid"),...children);
 const heading=t=>el("h2","",t);
 const title=t=>el("h3","",t);
 const ru=x=>RU[x]||"Не подтверждено";
-const status=p=>p.sandbox==="PAUSED"?"PAUSED":p.execution;
+const status=p=>p.sandbox==="PAUSED"?"PAUSED":(typeof p.execution==="string"&&RU[p.execution]?p.execution:"UNKNOWN");
 const tone=x=>["RUNNING","READY","VERIFIED"].includes(x)?"good":["ERROR","STUCK","REJECTED"].includes(x)?"bad":"warn";
 const pill=x=>el("span","pill "+tone(x),ru(x));
 function msg(text="",error=false){notice.replaceChildren();if(text)notice.append(el("div","notice"+(error?" error":""),text));}
@@ -60,7 +60,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>nav(b.dataset.
 document.querySelector("#refresh").onclick=()=>void load();
 function count(k){return all.filter(p=>status(p)===k).length;}
 function metric(n,t){return card(el("div","metric",n),caption(t))}
-function home(){if(loadError)screen.append(el("div","empty",loadError));append(screen,heading("Рабочий обзор"),caption(complete?"Синхронизировано с OpenHands":"Каталог ещё не подтверждён"),group(metric(groups().filter(g=>g[0].repository).length,"Репозитории"),metric(all.length,"Среды"),metric(count("RUNNING"),"Работают"),metric(count("PAUSED"),"Приостановлены"),metric(count("ERROR")+count("STUCK"),"Ошибки"),metric(all.filter(p=>!p.repository||!p.branch).length,"Не идентифицированы")),btn("Открыть проекты",()=>nav("projects"),"primary full"),heading("Требуют внимания"));
+function home(){if(loadError)screen.append(el("div","empty",loadError));append(screen,heading("Рабочий обзор"),caption(complete?"Синхронизировано с OpenHands":"Каталог ещё не подтверждён"),group(metric(groups().filter(g=>g[0].repository).length,"Репозитории"),metric(all.length,"Среды"),metric(count("RUNNING"),"Работают"),metric(count("PAUSED"),"Приостановлены"),metric(count("ERROR")+count("STUCK"),"Ошибки"),metric(count("UNKNOWN"),"Статус не подтверждён"),metric(all.filter(p=>!p.repository||!p.branch).length,"Не идентифицированы")),btn("Открыть проекты",()=>nav("projects"),"primary full"),heading("Требуют внимания"));
  const attention=all.filter(p=>["ERROR","STUCK","PAUSED","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(status(p))).slice(0,5);
  if(!attention.length)screen.append(el("div","empty","Нет подтверждённых событий для отображения"));else attention.forEach(p=>screen.append(projectButton(p,[p])));
 }
