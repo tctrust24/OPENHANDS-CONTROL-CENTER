@@ -1,3 +1,4 @@
+import {nextTransition, repeatGuard, validateMatrix} from "./v7/controller.mjs";
 import { parseVersionManifest } from "./v7/version-manifest.mjs";
 import {verifyArchive} from "./v7/builds.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
@@ -1643,6 +1644,16 @@ Deno.serve(async (req: Request) => {
       const config=await db("ohcc_monitor_config",{id:"eq.1",select:"last_scan,scanned"});
       const notices=await db("ohcc_notifications",{select:"task_id,repository,branch,execution,sandbox,detected_at,delivery,is_test",order:"detected_at.desc",limit:"50"});
       return json({ok:true,monitor:config[0]||null,notifications:notices});
+    }
+    // Development-only, owner-authenticated preview. No trusted advance or acceptance store here.
+    if(body.action==="v7_transition_plan"){
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
+      const phase=String(body.phase??"");
+      const matrixCheck=validateMatrix(body.matrix);
+      if(!matrixCheck.valid)return json({ok:false,advisory:true,readOnly:true,releaseAuthorized:false,decision:{action:"BLOCKED",code:"MATRIX_INVALID",phase,reason:matrixCheck.problems.join("; ")}});
+      const decision=nextTransition({mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase,matrix:body.matrix,stopGate:ENV("OHCC_RC18_STOP_GATE")!=="0",planApproved:false,acceptanceSource:"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:null});
+      const repeat=repeatGuard([], {phase,head:body.head,tool:body.tool,criteria:body.criteria});
+      return json({ok:true,advisory:true,readOnly:true,releaseAuthorized:false,decision,repeat});
     }
     if(body.action==="v7_defects"){
       if(ENV("OHCC_V7_DEFECTS_ENABLED")!=="true")return fail("Реестр дефектов отключён",403);
