@@ -1937,6 +1937,30 @@ Deno.serve(async (req: Request) => {
     }
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
+    if(body.action==="v7_journal"){
+      // Read-only journal over persisted event rows. Owner gate is mandatory:
+      // the caller must present the owner telegram id configured on the server.
+      const owner=String(ENV("OHCC_OWNER_TELEGRAM_ID")||"");
+      if(!owner)return fail("Журнал недоступен: владелец не настроен",403);
+      if(String(body.ownerTelegramId||"")!==owner)return fail("Журнал доступен только владельцу",403);
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
+      const id=normalizeId(String(body.id||""));
+      await rawProject(id);
+      const limit=Math.min(Math.max(Number(body.limit??20)||20,1),50);
+      const offset=body.offset??0;
+      if(!Number.isSafeInteger(offset)||offset<0||offset>100000)return fail("Некорректная страница");
+      const rows=await db("ohcc_v7_events",{task_id:"eq."+id,select:"event_id,occurred_at,payload",order:"occurred_at.desc,event_id.desc",limit:String(limit+1),offset:String(offset)});
+      const entries=rows.slice(0,limit).map((row:any)=>{
+        const payload={...(row.payload??{})};
+        for(const key of ["text","error","kind","source"]){
+          if(typeof payload[key]==="string")payload[key]=redact(payload[key]).text;
+        }
+        return {eventId:row.event_id, occurredAt:row.occurred_at, journalEntry:payload,
+          source:typeof payload.source==="string"?payload.source:"UNKNOWN"};
+      });
+      return json({ok:true,projectId:id,readOnly:true,sources:[...new Set(entries.map(e=>e.source))],entries,next:rows.length>limit?offset+limit:null});
+    }
+
     if(body.action==="v7_report_history"||body.action==="v7_event_history"){
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Отчёты v7 отключены",403);
       const id=normalizeId(String(body.id||""));
