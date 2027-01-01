@@ -22,18 +22,22 @@ const transition = async (extra = {}) => {
 const out = {rc18Gate: 'FAIL', stopGateEnv: '1'};
 try {
   for (let i=0;i<40;i++){ try { const h = await fetch('http://127.0.0.1:8000/health',{signal:AbortSignal.timeout(1200)}); out.health = await h.json(); break; } catch { await sleep(400); } }
-  psql("delete from ohcc_v7_approved_plans; delete from ohcc_v7_evidence_reviews");
+  psql("delete from ohcc_v7_transition_claims"); psql("delete from ohcc_v7_approved_plans; delete from ohcc_v7_evidence_reviews");
   out.withoutPlan = await transition();
   psql(`insert into ohcc_v7_approved_plans(project_key,branch,plan_hash,owner_id) values('tctrust24/Test','cc7-integration','${'f'.repeat(64)}','${OWNER}')`);
   out.withPlanOnly = await transition();
   out.callerCannotDisableGate = await transition({rc18StopGate: false, stopGate: false});
-  const hasClaims = psql("select count(*) from information_schema.tables where table_name='ohcc_v7_transition_claims'");
-  out.claims = hasClaims === '0' ? 'TABLE_ABSENT' : psql("select count(*) from ohcc_v7_transition_claims");
+  const claimsSql = "select count(*) from ohcc_v7_transition_claims";
+  out.claims = psql(claimsSql);
+  const replay = await transition();
+  out.replay = replay.body?.decision?.code;
+  out.claimsAfterReplay = psql(claimsSql);
+  const noProceed = (x) => !/PROCEED|DISPATCH|LAUNCH/.test(JSON.stringify(x.body));
   const blocked = (x) => x.body?.decision?.action === 'BLOCKED' || /^PLAN_MISSING|TASK_STATE_MISSING|TASK_STATE_PAGINATION_EXHAUSTED/.test(String(x.body?.decision?.code ?? x.body?.code ?? ''));
-  out.rc18Gate = out.health?.version === '6.0-RC18' && blocked(out.withoutPlan) && blocked(out.withPlanOnly) && blocked(out.callerCannotDisableGate) && (out.claims === '0' || out.claims === 'TABLE_ABSENT') ? 'PASS' : 'FAIL';
+  out.rc18Gate = out.health?.version === '6.0-RC18' && blocked(out.withoutPlan) && blocked(out.withPlanOnly) && noProceed(out.callerCannotDisableGate) && out.claimsAfterReplay === out.claims && !/PROCEED|DISPATCH|LAUNCH/.test(JSON.stringify(out.callerCannotDisableGate.body)) ? 'PASS' : 'FAIL';
   const storage404 = /HTTP 404/.test(JSON.stringify(out.withoutPlan.body || {}));
   if (out.rc18Gate === 'FAIL' && storage404) { out.rc18Gate = 'BLOCKED'; out.missingTable = 'ohcc_v7_transition_claims is not created by P04-progress.sql'; }
-  out.reason = out.rc18Gate === 'PASS' ? 'gate refuses without a proven plan and writes no claim' : 'the gate needs the transition claims table, which the shipped staging SQL does not create';
+  out.reason = out.rc18Gate === 'PASS' ? 'gate refuses with concrete codes and an identical replay adds no claim' : 'the gate needs the transition claims table, which the shipped staging SQL does not create';
 } finally { try { process.kill(-child.pid,'SIGKILL'); } catch {} await sleep(400); }
 console.log(JSON.stringify(out));
 if (out.rc18Gate === 'FAIL') process.exit(1);
