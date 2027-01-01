@@ -1,5 +1,7 @@
 // G01-G10: defect registry. Pure state machine plus a deterministic GitHub export;
 // nothing here talks to the network, the caller supplies the rows.
+import { createHash } from "node:crypto";
+import { Buffer } from "node:buffer";
 export const SEVERITIES = ["BLOCKER", "CRITICAL", "MAJOR", "MINOR", "TRIVIAL"];
 export const KINDS = ["VISUAL", "VOICE", "TEXT", "DATA", "PERFORMANCE"];
 export const STATES = ["OPEN", "ASSIGNED", "FIXED", "VERIFIED", "IN_BUILD", "CLOSED", "REOPENED"];
@@ -32,6 +34,7 @@ export function createDefect({projectId, repository, title, description = "", se
   if (!reporter) fail("DEFECT_REPORTER_REQUIRED");
   for (const item of attachments) {
     if (!item?.name || !(item.size > 0) || !/^[a-f0-9]{64}$/.test(String(item.sha256 ?? ""))) fail("DEFECT_ATTACHMENT_INVALID");
+    if (item.content !== undefined) checkAttachmentBytes(item);
   }
   if (kind === "VOICE" && !attachments.length) fail("DEFECT_VOICE_TRANSCRIPT_REQUIRED");
   const assigned = number === undefined ? nextNumber(defects, projectId) : formatNumber(number);
@@ -40,13 +43,34 @@ export function createDefect({projectId, repository, title, description = "", se
   return {
     id: projectId + "#" + assigned, projectId, repository, number: assigned, title: text,
     description: String(description).slice(0, 4000), severity, kind,
-    attachments: attachments.map(item => ({name: safeName(item.name), size: item.size, sha256: item.sha256})),
+    attachments: attachments.map(item => item.content === undefined
+      ? {name: safeName(item.name), size: item.size, sha256: item.sha256, retained: false}
+      : {name: safeName(item.name), size: item.size, sha256: item.sha256, retained: true, content: item.content}),
     reporter, state: "OPEN", developer: null, fixCommit: null, qaEvidence: null,
     build: null, history: [{state: "OPEN", at: stamp, by: reporter}],
   };
 }
 
 const safeName = name => String(name).replace(/[^\w.\-]/g, "_").slice(0, 120);
+
+export const MAX_ATTACHMENT_BYTES = 512 * 1024;
+const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
+
+/**
+ * G05: the screenshot is only accepted when the bytes the server received are the bytes the
+ * defect claims. The digest is recomputed here, never taken from the caller.
+ */
+export function checkAttachmentBytes(item) {
+  const raw = String(item?.content ?? "").replace(/\s+/g, "");
+  if (!raw || raw.length % 4 !== 0 || !BASE64.test(raw)) fail("DEFECT_ATTACHMENT_CONTENT_INVALID");
+  const bytes = Buffer.from(raw, "base64");
+  if (!bytes.length || bytes.length > MAX_ATTACHMENT_BYTES) fail("DEFECT_ATTACHMENT_CONTENT_SIZE");
+  if (bytes.toString("base64").replace(/=+$/, "") !== raw.replace(/=+$/, "")) fail("DEFECT_ATTACHMENT_CONTENT_INVALID");
+  if (bytes.length !== item.size) fail("DEFECT_ATTACHMENT_SIZE_MISMATCH");
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  if (digest !== String(item.sha256).toLowerCase()) fail("DEFECT_ATTACHMENT_HASH_MISMATCH");
+  return {digest, size: bytes.length};
+}
 
 function move(defect, state, extra = {}, at, reason = null) {
   return {...defect, ...extra, state,

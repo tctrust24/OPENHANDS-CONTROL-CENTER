@@ -5,7 +5,9 @@ import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
-import { renderStopReport, panelProjection, stopReportDelivery } from "./v7/reports.mjs";
+import { renderStopReport, panelProjection } from "./v7/reports.mjs";
+import { stopReportDelivery } from "./v7/reports.mjs";
+import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } from "./v7/answer-artifact.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
 import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
 import { redact, redactAnswer } from "./v7/redact.mjs";
@@ -1423,6 +1425,14 @@ function v7StopIO(){
   async claimPending(key:any){const rows=await db("rpc/ohcc_v7_claim_report",{},"POST",{p_task:key.taskId,p_stop:key.stopId});return rows[0]??null;},
   async send(report:any){
    const delivery=stopReportDelivery(report);
+   if(delivery.kind==="parts"){
+    let index=0;
+    for(const part of delivery.parts){
+     const sent=await telegram("sendMessage",{chat_id:OWNER_ID,text:part});
+     if(!Number.isSafeInteger(sent?.message_id))throw Error("Telegram не подтвердил доставку части "+(++index));
+    }
+    return {ok:true};
+   }
    if(delivery.kind==="document"){
     const sent=await sendDocument(OWNER_ID,delivery.name,new TextEncoder().encode(delivery.text),"Отчёт разработчика — "+(report.sourceTruncated===true?"неполный исходный ответ":"полный очищенный текст"));
     if(!Number.isSafeInteger(sent?.message_id)||!sent?.document?.file_id)throw Error("Telegram не подтвердил доставку документа");
@@ -1670,6 +1680,48 @@ Deno.serve(async (req: Request) => {
         if(part.length<pageSize)return all;
       }
       throw Error("Реестр превышает безопасный предел чтения; требуется постраничный запрос");
+    }
+
+    if(body.action==="v7_answer_artifact"){
+      const op=String(body.op||"get");
+      const taskId=String(body.taskId||"").trim();
+      if(op==="get"){
+        if(!taskId)return fail("Не указан идентификатор задачи");
+        const rows=await db("ohcc_v7_answer_artifacts",{task_id:"eq."+taskId,select:"task_id,sha256,chars,payload,body",limit:"1"});
+        if(!Array.isArray(rows)||!rows.length)return fail("Артефакт ответа не найден",404);
+        const row:any=rows[0];
+        return json({ok:true,artifact:{taskId:row.task_id,sha256:row.sha256,chars:row.chars,redactions:row.payload?.redactions??[]},text:row.body});
+      }
+      if(op!=="put")return fail("Неизвестная операция");
+      if(!writesEnabled())return fail("Запись отключена",403);
+      // A long answer cannot fit one 64 KiB body: parts are staged, then assembled once.
+      let text=body.text, total=1;
+      if(body.part!==undefined||body.seq!==undefined||body.of!==undefined){
+        let part:any;
+        try{part=answerPart({taskId,seq:body.seq,of:body.of,text:body.text});}
+        catch(error){
+          const code=String((error as Error).message);
+          return fail(code==="ANSWER_PART_TOO_LARGE"?"Часть ответа слишком велика":"Некорректная часть ответа: "+code,code==="ANSWER_PART_TOO_LARGE"?413:400);
+        }
+        await db("ohcc_v7_answer_parts",{},"POST",{task_id:part.taskId,seq:part.seq,of:part.of,body:part.text},"return=minimal,resolution=merge-duplicates");
+        const staged=await db("ohcc_v7_answer_parts",{task_id:"eq."+taskId,select:"seq,of,body",order:"seq.asc",limit:"200"});
+        if(!Array.isArray(staged))return fail("Хранилище частей недоступно",500);
+        if(staged.length<Number(part.of))return json({ok:true,pending:true,received:staged.length,of:part.of});
+        try{text=assembleParts(staged.map((row:any)=>({seq:row.seq,text:row.body})),part.of);}
+        catch(error){return fail("Ответ собран не полностью: "+String((error as Error).message));}
+        total=Number(part.of);
+      }
+      let artifact:any;
+      try{artifact=prepareAnswerArtifact({taskId,text,at:new Date().toISOString()});}
+      catch(error){
+        const code=String((error as Error).message);
+        if(code==="ANSWER_ARTIFACT_TOO_LARGE")return fail("Ответ превышает безопасный предел артефакта",413);
+        return fail("Ответ не принят: "+code);
+      }
+      const row={task_id:artifact.taskId,sha256:artifact.sha256,chars:artifact.chars,body:artifact.text,payload:{redactions:artifact.redactions,originalChars:artifact.originalChars,parts:total,at:artifact.at}};
+      await db("ohcc_v7_answer_artifacts",{},"POST",row,"return=minimal,resolution=merge-duplicates");
+      if(total>1)await db("ohcc_v7_answer_parts",{task_id:"eq."+taskId},"DELETE",undefined,"return=minimal");
+      return json({ok:true,artifact:artifactSummary(artifact)});
     }
 
     if(body.action==="v7_defects"){
