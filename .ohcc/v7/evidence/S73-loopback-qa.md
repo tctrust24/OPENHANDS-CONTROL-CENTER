@@ -1,0 +1,9 @@
+# S73 independent test-only loopback transport
+
+Independent implementation and test published in commit `858506f88b24b53ad5a36bb0cfc7db11baade8a6`. Node 24, real local HTTP listener, no external traffic or production credentials. 9/9 actual assertions passed: URL GET path/query; string POST method/header/body; Request POST method/header/body; local handler; foreign/deceptive origins blocked; external redirect refused; double-slash suffix cannot change origin; aborted request stays aborted; nonloopback configuration rejected.
+
+Re-fetched both exact published blobs and compared to executed local files; SHA256/CRC32 independently computed:
+- `loopback-fetch.mjs` blob `e3c7e3e2dbaf9ba96835f4ac350131e08f88217c`, SHA256 `ebbad015d9c593b3c929f3c74122e07674889386485d1350d111688ae6f76a69`, CRC32 `5be4a11f`.
+- `loopback-fetch.test.mjs` blob `c6ebfe55504fb940639ce9d398ca8b582b04c86f`, SHA256 `6911cc306c78ecf4751359fd3fa2ffbcc54f2f55c22df732d0d8af035abe21b7`, CRC32 `936d4d05`.
+
+Developer S72 local commit `e1e75107fae87df0f038a666ea200b9f809b4cf9`: real PostgreSQL builds persistence reported PASS (insert/readback, duplicate/bad SHA/bad JSON refusal). S73 local commit `5da3a36de3f17318da7e7d35d60167592ed55439`: real PostgreSQL defect create/list/summary reported HTTP 200, SQL readback, unauthenticated 401. These are developer reports, not independently executed PostgreSQL tests here. Developer supplied launcher text does not match claimed hashes: received 786 bytes SHA256 `f41964cfb850ae4ef319b5f6eadc97aee47d7d9b97f16de38bc54cd496074f02`, CRC32 `47026ce0`, vs reported SHA256 `7cd68db997ea19f9a76b97aee8419c44c95e9e64b33367e3ea1a6a0212fb9c32`, CRC32 decimal `901604081`. Do not integrate unverified bytes. S74 instructed to provide exact transport and exercise G11, RUNNING and RC18 protections with actual local DB. No full criterion acceptance increment, no production deployment.
