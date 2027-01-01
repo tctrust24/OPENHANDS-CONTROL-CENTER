@@ -1,0 +1,10 @@
+PASS J06 the product runs in a real Chromium engine, not a simulated DOM
+PASS J01 every section loads and shows its own functional screen
+PASS J02 text contrast, layout width and heading boxes are measured, not assumed
+PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked
+PASS J05 every button is wired and the defect scenario opens and cancels without leftovers
+PASS J01b the refresh control really asks the server again
+PASS J11 server text stays text, no storage secrets, and the first paint is measured
+PASS J12 the layout fits three widths, the language is Russian and the dark theme is real
+PASS J13 a recorded matrix run is green with at least 450 assertions
+{"criteria":8,"ids":["J06","J01","J02","J04","J05","J11","J12","J13"],"unexpected":[]}

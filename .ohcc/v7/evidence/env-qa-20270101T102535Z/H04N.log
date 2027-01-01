@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+NOTE voice bytes=16308 sha256=5d3ddeefd66c931f2c5e4fdb9111c262f008e538ba9f056d99403d7f5adbe688 duration=2s subtype=OPUS rate=48000
+PASS H04-native H04 a real encoded Ogg/Opus voice message is refused in Russian, never downloaded, never transcribed
+PASS H04-native-mime H04 a real voice message with a wrong declared mime is still refused and never downloaded
+PASS H04-native-size H04 a real voice message claiming an oversized file is refused and never downloaded
+{"ids":["H04-native","H04-native-mime","H04-native-size"],"checks":3,"outbound":3,"blocked":[],"voice":{"bytes":16308,"sha256":"5d3ddeefd66c931f2c5e4fdb9111c262f008e538ba9f056d99403d7f5adbe688","duration":2,"subtype":"OPUS","durationSeconds":2}}
