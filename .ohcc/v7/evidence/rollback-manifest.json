@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2027-01-01T12:40:02Z",
+  "generated": "2027-01-01T12:57:51Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-integration",
-  "commit": "a06ea64a5b6e704f95d3b60f6e1b1fa9400d312d",
+  "commit": "d31ee9a8793fc5c9901d6444e300dae007c536f1",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -36,9 +36,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "2b220977283f79af2e4d757f282529c0fc8da99aab4a17390d2430a15ac93c3a",
-      "bytes": 170514,
-      "git_blob": "7ca261905e6837227d8794ecfb2c26adfda31b66"
+      "sha256": "0c9e03d033aaf12acd0b63d2bd7a1bf264d883fc5a922a0ad1db7e6648384643",
+      "bytes": 172186,
+      "git_blob": "25e2efbe9553bfccbb3a075e454490c97d25e485"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
