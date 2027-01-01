@@ -1642,8 +1642,9 @@ Deno.serve(async (req: Request) => {
       const advisoryPhase=String(body.phase??"");
       const matrixCheck=validateMatrix(Array.isArray(body.matrix)?body.matrix:[]);
       if(!matrixCheck.valid)return json({ok:false,advisory:true,readOnly:true,decision:{action:"BLOCKED",code:"MATRIX_INVALID",phase:advisoryPhase,reason:"Матрица приёмки не совпадает с утверждённой: "+matrixCheck.problems.join("; "),matrix:{missing:matrixCheck.missing.length,duplicates:matrixCheck.duplicates,unknown:matrixCheck.unknown}}});
-      const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:advisoryPhase,matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:null};
-      return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});
+      if(ENV("OHCC_V7_READINESS_ENABLED")!=="true")return fail("Готовность v7 отключена",403);
+      const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:advisoryPhase,matrix:body.matrix,stopGate:RC18_STOP_GATE,planApproved:false,acceptanceSource:"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:null};
+      return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard([],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});
     }
 
     // S44: authoritative transition. The client chooses only the mode. The approved plan, the
