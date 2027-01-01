@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "A05",
+ "requirement": "Сохранить авторизацию и токены",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "7aafb08f53368cc902a0d95606a39678c5ac3a64",
+ "tree": "8e08a8eab72e05ebf8392e71e62c1ba11c04d918",
+ "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+ "suite": "criteria-handler",
+ "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+ "rc": 0,
+ "line": "PASS A05 authorisation contract is unchanged and no credential literal is embedded",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s42-direct-matrix/criteria-handler.log",
+ "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
+}

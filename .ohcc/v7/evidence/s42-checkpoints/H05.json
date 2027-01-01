@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "H05",
+ "requirement": "Изображения и документы",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "7aafb08f53368cc902a0d95606a39678c5ac3a64",
+ "tree": "8e08a8eab72e05ebf8392e71e62c1ba11c04d918",
+ "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+ "suite": "chat-criteria",
+ "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s42-direct-matrix/chat-criteria.log",
+ "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+}

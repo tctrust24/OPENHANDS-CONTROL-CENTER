@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "B02",
+ "requirement": "Проверять проект, репозиторий и разработчика",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "7aafb08f53368cc902a0d95606a39678c5ac3a64",
+ "tree": "8e08a8eab72e05ebf8392e71e62c1ba11c04d918",
+ "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+ "suite": "criteria-logic",
+ "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+ "rc": 0,
+ "line": "PASS B02 conflicting repository identity and missing branch are not accepted",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s42-direct-matrix/criteria-logic.log",
+ "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+}

@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "L08",
+ "requirement": "Рекомендуемые действия при ошибках",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "7aafb08f53368cc902a0d95606a39678c5ac3a64",
+ "tree": "8e08a8eab72e05ebf8392e71e62c1ba11c04d918",
+ "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+ "suite": "diagnostics-criteria",
+ "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS L08 every diagnostic code carries one Russian recommendation",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s42-direct-matrix/diagnostics-criteria.log",
+ "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+}

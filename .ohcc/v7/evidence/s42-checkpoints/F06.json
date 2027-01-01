@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "F06",
+ "requirement": "Независимая приёмка",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "7aafb08f53368cc902a0d95606a39678c5ac3a64",
+ "tree": "8e08a8eab72e05ebf8392e71e62c1ba11c04d918",
+ "sourceTree": "aa34bd27c9ca8b62f839512c505f48f9da903200",
+ "suite": "cc7-gap-criteria",
+ "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS F06 the developer cannot accept their own work; only the owner attestation counts",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s42-direct-matrix/cc7-gap-criteria.log",
+ "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98"
+}
