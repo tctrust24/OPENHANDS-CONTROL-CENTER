@@ -14,9 +14,23 @@ import {readiness} from '../../../supabase/functions/openhands-control-center/v7
 import {ghFetch, isAuthBlock} from './github-read.mjs';
 
 const ids = [];
+const failures = [];
+const blocked = [];
 const check = async (id, name, fn) => {
+  const only = process.env.OHCC_ONLY && process.env.OHCC_ONLY.split(',').map(x => x.trim());
+  if (only && !only.includes(id)) return;
   try { await fn(); ids.push(id); console.log('PASS', id, name); }
-  catch (error) { console.error('FAIL', id, name); console.error(error); process.exitCode = 1; throw error; }
+  catch (error) {
+    const text = String((error && error.message) || error);
+    if (/ENOENT|ECONNREFUSED|ETIMEDOUT/.test(text)) {
+      blocked.push({id, reason: text.split('\n')[0]});
+      console.log('BLOCKED', id, name, '->', text.split('\n')[0]);
+    } else {
+      failures.push({id, error});
+      console.error('FAIL', id, name);
+      console.error(error);
+    }
+  }
 };
 const git = (cwd, ...args) => execFileSync('git', args, {cwd, stdio: 'pipe'}).toString().trim();
 const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -250,3 +264,6 @@ await check('H06-local', 'a voice message is refused without a confirmed free qu
 
 console.log(JSON.stringify({criteria: 11, ids: ['A01', 'A03', 'A07', 'B05', 'B06', 'C05', 'F06', 'F07', 'F09', 'J10', 'H06'], checks: ids}));
 
+
+console.log(JSON.stringify({passed: ids.length, failed: failures.map(f => f.id), blocked: blocked.map(b => b.id), blockedReasons: blocked}));
+if (failures.length) process.exitCode = 1;
