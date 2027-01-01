@@ -1,0 +1,80 @@
+{
+  "schema": "ohcc.independent.checkpoint.v1",
+  "stage": "S41-in-progress",
+  "checkedAt": "2027-01-01T10:20:34.451101+00:00",
+  "sourceHead": "1bb3c354657dc7cd5bdac3b7291d32a689d675cd",
+  "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+  "ownerQaHeadBefore": "8bde5eef759f5e7ee2af126ce8e07305f75bb3e9",
+  "openhands": {
+    "status": "running",
+    "sandbox": "RUNNING",
+    "duplicateCreated": false,
+    "interrupted": false,
+    "S41ArtifactsNotYetAvailable": true
+  },
+  "productionReadOnly": {
+    "function": "openhands-control-center",
+    "deployedVersion": 20,
+    "sourceSha256": "96363c875b40940d680402283fbb03ca9659018e5d72799b3875220dcc2922b9",
+    "sourceBytes": 48018,
+    "priorActualSourceSame": true,
+    "pinnedRc18Sha256": "a113103ae355e487d1cd8f409f24efdab6776ba90f16c70ec61c60cccccebfa5",
+    "mainHead": "9bacc2cec7bdb3354be53b25580dfefccf34952c",
+    "mainBackendSha256": "b762fb565da0df9f2e3a2e3341694f2ccd6f14951765b48ee60c0ddb5f840c14",
+    "mainFrontendSha256": "0c70c358ce6798621665929cf71811dde9a527ded797c5e56b1ab2a5bb0adf32",
+    "schemaMetadataSha256": "1b109d5b942a73b4caa65ca6b705f0283b1ebb78e8404ff6348a3e85e54d77fb",
+    "tables": 9,
+    "columns": 86,
+    "constraints": 28,
+    "indexes": 12,
+    "RlsEnabledTables": 9,
+    "v7Tables": 0,
+    "actualBackupNotComplete": "code and schema metadata only; no secret values or user rows read, no restore proof"
+  },
+  "newSecurityFinding": {
+    "criteria": [
+      "A05",
+      "J11"
+    ],
+    "sourcePath": [
+      "supabase/ohcc-v7-builds.sql",
+      "supabase/ohcc-v7-defects.sql"
+    ],
+    "missingRls": [
+      "ohcc_v7_builds",
+      "ohcc_v7_defect_counters",
+      "ohcc_v7_answer_artifacts",
+      "ohcc_v7_answer_parts"
+    ],
+    "missingExplicitRevocation": [
+      "ohcc_v7_builds",
+      "ohcc_v7_defects",
+      "ohcc_v7_defect_counters",
+      "ohcc_v7_answer_artifacts",
+      "ohcc_v7_answer_parts"
+    ],
+    "actualDefaultAcl": "pg_default_acl confirms postgres and supabase_admin public table default grants SELECT, INSERT, UPDATE, DELETE, TRUNCATE, etc to anon and authenticated; deployment would risk unprotected access; not claiming current exposure because tables absent",
+    "status": "BLOCKER pre-deployment",
+    "proposedFix": {
+      "patchSha256": "71e9b8a53a55c3d8b4f66e9b023805167ace724272d525ae920387be9284265c",
+      "patchCheckRc": 0,
+      "staticChecksPassed": 5,
+      "patch": "--- a/supabase/ohcc-v7-builds.sql\n+++ b/supabase/ohcc-v7-builds.sql\n@@ -17,3 +17,19 @@\n \n -- K03: an artifact must not be registered twice for the same channel and version.\n create unique index if not exists ohcc_v7_builds_one_per_version on ohcc_v7_builds (channel, version);\n+\n+-- Security gate: these tables are server-only. Supabase default grants can expose\n+-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.\n+alter table public.ohcc_v7_builds enable row level security;\n+revoke all on table public.ohcc_v7_builds from public;\n+do $$ begin\n+  if exists (select 1 from pg_roles where rolname = 'anon') then\n+    execute 'revoke all on table public.ohcc_v7_builds from anon';\n+  end if;\n+  if exists (select 1 from pg_roles where rolname = 'authenticated') then\n+    execute 'revoke all on table public.ohcc_v7_builds from authenticated';\n+  end if;\n+  if exists (select 1 from pg_roles where rolname = 'service_role') then\n+    execute 'grant select, insert, update, delete on table public.ohcc_v7_builds to service_role';\n+  end if;\n+end $$;\n--- a/supabase/ohcc-v7-defects.sql\n+++ b/supabase/ohcc-v7-defects.sql\n@@ -107,3 +107,33 @@\n     execute 'grant all on ohcc_v7_answer_parts to service_role';\n   end if;\n end $$;\n+\n+-- Security gate: these tables are server-only. Supabase default grants can expose\n+-- a new public table to anon/authenticated; RLS plus explicit revocation fails closed.\n+revoke all on table public.ohcc_v7_defects from public;\n+alter table public.ohcc_v7_defect_counters enable row level security;\n+revoke all on table public.ohcc_v7_defect_counters from public;\n+alter table public.ohcc_v7_answer_artifacts enable row level security;\n+revoke all on table public.ohcc_v7_answer_artifacts from public;\n+alter table public.ohcc_v7_answer_parts enable row level security;\n+revoke all on table public.ohcc_v7_answer_parts from public;\n+do $$ begin\n+  if exists (select 1 from pg_roles where rolname = 'anon') then\n+    execute 'revoke all on table public.ohcc_v7_defects from anon';\n+    execute 'revoke all on table public.ohcc_v7_defect_counters from anon';\n+    execute 'revoke all on table public.ohcc_v7_answer_artifacts from anon';\n+    execute 'revoke all on table public.ohcc_v7_answer_parts from anon';\n+  end if;\n+  if exists (select 1 from pg_roles where rolname = 'authenticated') then\n+    execute 'revoke all on table public.ohcc_v7_defects from authenticated';\n+    execute 'revoke all on table public.ohcc_v7_defect_counters from authenticated';\n+    execute 'revoke all on table public.ohcc_v7_answer_artifacts from authenticated';\n+    execute 'revoke all on table public.ohcc_v7_answer_parts from authenticated';\n+  end if;\n+  if exists (select 1 from pg_roles where rolname = 'service_role') then\n+    execute 'grant select, insert, update, delete on table public.ohcc_v7_defects to service_role';\n+    execute 'grant select, insert, update, delete on table public.ohcc_v7_defect_counters to service_role';\n+    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_artifacts to service_role';\n+    execute 'grant select, insert, update, delete on table public.ohcc_v7_answer_parts to service_role';\n+  end if;\n+end $$;\n",
+      "nativePg": "BLOCKED local psql absent; no production DDL; require independent ACL and RLS verification in existing isolated PG as anon/authenticated/service_role using synthetic rows"
+    }
+  },
+  "acceptance": {
+    "officialPass": 25,
+    "open": 84,
+    "newSecurityBlocker": "J11/A05 remain OPEN; no new PASS",
+    "I01I09": "await S41 actual artifacts"
+  },
+  "lock": {
+    "productionTouched": false,
+    "mainTouched": false,
+    "newEnvironment": false,
+    "paidResourcesInitiated": false,
+    "gate": "RC18 STOP-GATE",
+    "next": "collect exact S41 results when FINISHED; integrate and native test targeted SQL patch (new tables only), verify candidate role grants and RLS, no production changes; continue acceptance."
+  }
+}
