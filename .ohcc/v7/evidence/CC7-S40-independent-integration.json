@@ -1,0 +1,453 @@
+{
+  "schema": "ohcc.independent.integration.v1",
+  "stage": "S40",
+  "date": "2027-01-01T10:11:06.424141+00:00",
+  "head": "1bb3c354657dc7cd5bdac3b7291d32a689d675cd",
+  "tree": "cb9868a9fab5ac6c0d1e9f23c8aa9508ec412c2d",
+  "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+  "sourceFiles": 425,
+  "developerReported": {
+    "nativeAssertions": 960,
+    "steps": 69,
+    "localCriteria": 82,
+    "officialPass": 25
+  },
+  "transfer": {
+    "initial": "404 while PAUSED; then 502 while service absent; existing sandbox resumed, actual HTTP200; no additional sandbox",
+    "manifests": {
+      "S38": {
+        "head": "c069d9c6be9ba24a4cb51b8a84c3207a02436e50",
+        "sourceTree": "f0a382213fa65e2d3c8f2daafb332d346952f5ae",
+        "previous": "bf92b44967314429df4cdb901b41f7ee05bb0d54",
+        "files": {
+          "CC7-S38-DELTA.patch": {
+            "sha256": "c9bf9065fa2ebc021bcd7b1210a3475f5668e7e2a3259f24ceac7ea32d0ef379",
+            "crc32": 638444312,
+            "size": 2273269
+          },
+          "CC7-S38-EVIDENCE.tgz": {
+            "sha256": "f81ceaab43a43a5e558d562256a269b7704246f7ec6f60b902caa3142124b053",
+            "crc32": 3022290783,
+            "size": 599493
+          },
+          "CC7-S38-TEST-ZIP.zip": {
+            "sha256": "c9558fd9ee88ba230d1a7c11a73596d12cea98e0e2d8c89340350decdc354356",
+            "crc32": 230166021,
+            "size": 215389
+          },
+          "CC7-S38.bundle": {
+            "sha256": "386b8532b3720714c7712407419a179ebca8922ffb746e3841694a3c46f7a5bc",
+            "crc32": 369490478,
+            "size": 177678
+          }
+        }
+      },
+      "S39": {
+        "head": "78213c4961ceb94772038350462bf5b623cd933d",
+        "sourceTree": "fcb65cfef89bcf40f63c620ca6e4652da3f9fa1e",
+        "previous": "c069d9c6be9ba24a4cb51b8a84c3207a02436e50",
+        "files": {
+          "CC7-S39-DELTA.patch": {
+            "sha256": "fb0338b41ee1eb7bd81a017dd22382c911c1e7df533edaabeb8d05b2ef0bbacc",
+            "crc32": 2584182523,
+            "size": 612134
+          },
+          "CC7-S39-EVIDENCE.tgz": {
+            "sha256": "adce5bfe82b4c75d0bd85771ef7d7fc807dd99ed16a7b24c5f63b72bc42f92fc",
+            "crc32": 2021178922,
+            "size": 601543
+          },
+          "CC7-S39-TEST-ZIP.zip": {
+            "sha256": "b31a6bb03ee0eeaf8b9f6924129e070433bf0221463a5fb4b4c66c4b0c10f0de",
+            "crc32": 4276575870,
+            "size": 215561
+          },
+          "CC7-S39.bundle": {
+            "sha256": "1337c271434e595cb7231ecfef9a68e6e1c161b51b0e4640d5ce86150eada678",
+            "crc32": 1810961321,
+            "size": 110384
+          }
+        }
+      },
+      "S40": {
+        "head": "1bb3c354657dc7cd5bdac3b7291d32a689d675cd",
+        "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+        "previous": "78213c4961ceb94772038350462bf5b623cd933d",
+        "files": {
+          "CC7-S40-DELTA.patch": {
+            "sha256": "4ace3516b065a1f13d82b1cebae46f84308e628e3edae3f9a039e1d14d437804",
+            "crc32": 2848241637,
+            "size": 690171
+          },
+          "CC7-S40-EVIDENCE.tgz": {
+            "sha256": "427296df2ea6b9007699c890168d206f82281272933e041a4ebf03a293643c18",
+            "crc32": 1692497432,
+            "size": 613843
+          },
+          "CC7-S40-TEST-ZIP.zip": {
+            "sha256": "cc8f510b3fdfc6d35a94f439bee54a36946a0264b4b1009b04fc1bbf72a768f9",
+            "crc32": 1517348503,
+            "size": 215566
+          },
+          "CC7-S40.bundle": {
+            "sha256": "68d73535786784ac011c4ee437961fb3e8231a6d7430b8b55702a33fadd3bc42",
+            "crc32": 2217409703,
+            "size": 140313
+          }
+        }
+      }
+    },
+    "filesVerified": 12,
+    "deltaTreesExact": 3,
+    "bundleChainExact": 3,
+    "gitFsckRc": 0,
+    "S35Ancestor": true,
+    "zip": {
+      "files": 49,
+      "nativeVerifyRc": 0,
+      "proveTreeRc": 0,
+      "sha256": "cc8f510b3fdfc6d35a94f439bee54a36946a0264b4b1009b04fc1bbf72a768f9"
+    }
+  },
+  "integration": {
+    "branch": "cc7-owner-qa",
+    "prior": "9617bc635f4973ff8bd7efe72bc27b31aa80d724",
+    "commit": "8a1dc5ec714a2884166e259e38e87f726bf388e3",
+    "tree": "7ed365310233b0a8cf93d1eeccd7bfcba43556b7",
+    "deploymentPayloadTree": "4bec4d23b8c5cd95c02b056f83d98b4c1bea8611",
+    "paths": 45,
+    "changedPaths": 2,
+    "readBackDiffExit": 0,
+    "fastForward": true,
+    "scope": "45 deployment payload files only, not whole source HEAD"
+  },
+  "evidence": {
+    "developerCheckpointsIntegrity": 82,
+    "checkpointCommandNull": 82,
+    "actualCommandsRecoveredFromAdjacentMeta": true,
+    "missing": [
+      "A02",
+      "H04"
+    ],
+    "independentOriginalRegression": 11,
+    "independentS37Regression": 23,
+    "independentAdditionalNegativeFail": 2,
+    "logs": {
+      "zip-verify.log": {
+        "sha256": "94c02190419b3930c2b704d14b5a42dba71f27693b5c6e0f523d162b4e440d73",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "{\"verify\":\"PASS\",\"testedCommit\":\"ffaee782b3b106ff032dffdf981b6a288785f829\",\"currentHead\":\"1bb3c354657dc7cd5bdac3b7291d32a689d675cd\",\"sha256\":\"cc8f510b3fdfc6d35a94f439bee54a36946a0264b4b1009b04fc1bbf72a768f9\",\"crc32\":1517348503,\"files\":49,\"size\":215566}"
+      },
+      "S40-extra-negative.log": {
+        "sha256": "d44d1dcaecccc6a67ed3ddf0d05b63df5e4097722669a0e2c1e01564bd4f2cf0",
+        "rc": 1,
+        "status": "FAIL",
+        "passLines": [],
+        "failureLines": [
+          "FAIL I09 later failed result must invalidate earlier PASS Expected values to be strictly equal:",
+          "FAIL I01 malformed matrix must fail closed instead of throwing Got unwanted exception."
+        ],
+        "summary": "{\"tests\":2,\"failed\":2}"
+      },
+      "I01-I09.log": {
+        "sha256": "50a116a4ff19fc8d9490eea1517cdb617c2c6bd9f5e8fdb99af1b87edd6e5fba",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS I01 rejects incomplete matrix",
+          "PASS I01 rejects duplicate ID",
+          "PASS I01 rejects foreign ID",
+          "PASS I01 full accepted P01 advances",
+          "PASS I01 an open P01 item does not advance",
+          "PASS I09 AUTO same HEAD already advanced",
+          "PASS I09 MANUAL same HEAD already advanced",
+          "PASS I09 FAIL history must not skip",
+          "PASS I09 missing confirmation must not skip",
+          "PASS I09 active RUNNING blocks launch",
+          "PASS I08 STOP-GATE blocks transition"
+        ],
+        "failureLines": [],
+        "summary": "{\"head\":\"1bb3c354657dc7cd5bdac3b7291d32a689d675cd\",\"tests\":11,\"failed\":0}"
+      },
+      "controller-criteria.log": {
+        "sha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS I01 a finished phase advances to the next one without waiting an hour",
+          "PASS I02 the team is chosen from the criterion block, not from a person",
+          "PASS I03 an instruction can be addressed to a single criterion",
+          "PASS I06 contradicting claims for one commit are detected deterministically",
+          "PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan",
+          "PASS I08 LOCKS and STOP-GATE stop every production action",
+          "PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated",
+          "PASS I10 the controller runs without any external AI",
+          "PASS I04 a free-AI step is refused until the quota is confirmed"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":9,\"ids\":[\"I01\",\"I02\",\"I03\",\"I06\",\"I07\",\"I08\",\"I09\",\"I10\",\"I04\"]}"
+      },
+      "zip-tree.log": {
+        "sha256": "707d4cca43ab4516c8438b286b233bf1f637025e02ef4d8eff19eeec201c6f55",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "{\"proveTree\":\"PASS\",\"commit\":\"1bb3c354657dc7cd5bdac3b7291d32a689d675cd\",\"tree\":\"cb9868a9fab5ac6c0d1e9f23c8aa9508ec412c2d\",\"files\":49,\"archiveSha256\":\"cc8f510b3fdfc6d35a94f439bee54a36946a0264b4b1009b04fc1bbf72a768f9\",\"generated\":\"QA-REPORT.md\"}"
+      },
+      "S37-regression.log": {
+        "sha256": "79047d7ec5ba5fb87ca6c263f1d831fcd20ad36df5de603071a46f4efb743f17",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS the approved matrix is exactly 109 unique ids",
+          "PASS I01 one-row matrix is blocked, not advanced",
+          "PASS I01 duplicate id blocks the transition",
+          "PASS I01 unknown id blocks the transition",
+          "PASS I01 the full approved matrix still advances",
+          "PASS I01 a failing row blocks with its id",
+          "PASS I01 an open row waits",
+          "PASS I01 validateMatrix reports the missing count, not a boolean only",
+          "PASS I09 AUTO waits when the phase already advanced for this head",
+          "PASS I09 MANUAL waits when the phase already advanced for this head",
+          "PASS I09 a different head or phase still advances",
+          "PASS I09 a failed check is never skipped",
+          "PASS I09 a check without a recorded rc is not confirmed",
+          "PASS I09 a PASS with a non-zero exit is not confirmed",
+          "PASS I09 a confirmed PASS is skipped and keeps its evidence",
+          "PASS I09 a different criterion set is a different check",
+          "PASS every phase advances to the next one on the full matrix",
+          "PASS AUTO without owner acceptance waits",
+          "PASS MANUAL without owner acceptance waits",
+          "PASS STOP-GATE blocks before any matrix question",
+          "PASS a RUNNING environment is never duplicated",
+          "PASS an unknown phase is refused as an error",
+          "PASS phaseState never counts a partial matrix as complete"
+        ],
+        "failureLines": [],
+        "summary": "{\"cases\":23,\"failed\":0}"
+      },
+      "independent-logs/builds-criteria.log": {
+        "sha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS K01 a build section entry is produced from a real archive",
+          "PASS K02 the archive is current: it carries the tested commit and a version",
+          "PASS K03 the build is bound to the tested version, its exact revision and its report",
+          "PASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught",
+          "PASS K05 TEST and STORE are separate channels and an unknown channel is refused",
+          "PASS K06 the version history is newest first without duplicates",
+          "PASS K07 the panel download link is stable and channel specific",
+          "PASS K08 Telegram delivery is blocked without an authorised recipient"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":8,\"ids\":[\"K01\",\"K02\",\"K03\",\"K04\",\"K05\",\"K06\",\"K07\",\"K08\"]}"
+      },
+      "independent-logs/product-qa-browser.log": {
+        "sha256": "0e096fa4b8e23e53df4063665e888d9ab07a467f462d1bd300f7488b6c8eb07d",
+        "rc": 1,
+        "status": "ENV_BLOCKED",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "Node.js v24.24.0"
+      },
+      "independent-logs/ai-adapter.log": {
+        "sha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS I04 the offline analyser needs no key, no network and is deterministic",
+          "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers",
+          "PASS I06 a claim with a real log is accepted and an empty claim is not",
+          "PASS I10 the product works with no external AI at all",
+          "PASS L06 a missing key, a missing model and a paid configuration are refused",
+          "PASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":6,\"ids\":[\"I04\",\"I05\",\"I06\",\"I10\",\"L06\",\"L07\"],\"checks\":[\"I04\",\"I05\",\"I06\",\"I10\",\"L06\",\"L07\"]}"
+      },
+      "independent-logs/criteria-logic.log": {
+        "sha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS B01 catalog separates active, paused and archived sessions per project",
+          "PASS B02 conflicting repository identity and missing branch are not accepted",
+          "PASS B03 a report without plan hash, build and QA evidence is never bound",
+          "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects",
+          "PASS D01 the report carries the developer answer itself, not only a status",
+          "PASS D02 the last session result and its summary are shown",
+          "PASS D03 the stop reason is carried and the next action follows the state",
+          "PASS D04 errors and blockers survive into the report and a build failure degrades honestly",
+          "PASS D05 every session page is read and persisted before the next cursor is used",
+          "PASS D06 recovery resumes from the durable checkpoint instead of restarting",
+          "PASS D07 delivery state is separate from execution state",
+          "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted",
+          "PASS E02 every report label and next action is Russian",
+          "PASS E03 test results are shown, and unverified results are not invented",
+          "PASS E05 readiness change is reported as a delta on the same plan only",
+          "PASS E06 the next action is derived from the actual state",
+          "PASS E07 the full source answer is preserved while credentials are removed",
+          "PASS E08 panel and message use one field table",
+          "PASS F01 the five preparation stages are ordered and the first incomplete one is next",
+          "PASS F02 completed and remaining tasks are separated per stage",
+          "PASS F03 function readiness is grouped by kind and stage",
+          "PASS F08 unverified claims never count as readiness",
+          "PASS F10 publication readiness is a separate state and fails closed",
+          "PASS E01 a stop produces the report and the delivery attempt without a manual step",
+          "PASS B02 the developer of every session is read from the provider and conflicts are flagged",
+          "PASS A06 the model of every session is preserved read-only and never defaulted"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":26,\"ids\":[\"B01\",\"B02\",\"B03\",\"B04\",\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"E02\",\"E03\",\"E05\",\"E06\",\"E07\",\"E08\",\"F01\",\"F02\",\"F03\",\"F08\",\"F10\",\"E01\",\"A06\"]}"
+      },
+      "independent-logs/diagnostics-criteria.log": {
+        "sha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS L01 every failure lands in one bounded redacted journal entry",
+          "PASS L02 model authorisation failures are separated from owner authorisation",
+          "PASS L03 quota and resource limits are classified and never invented",
+          "PASS L04 connection health distinguishes failure from an unchecked connection",
+          "PASS L05 cost is not observable without a confirmed API and is never zero-filled",
+          "PASS L06 the analyzer stays closed until a free quota is confirmed",
+          "PASS L07 a single confirmed profile is required and any fallback is refused",
+          "PASS L08 every diagnostic code carries one Russian recommendation"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":8,\"ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\"]}"
+      },
+      "independent-logs/cc7-ui-evidence.log": {
+        "sha256": "22a1fd7b8c03da068d03eb5e42be5e071b6e9ad03b814994b66ddaf0db318d37",
+        "rc": 1,
+        "status": "ENV_BLOCKED",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "Node.js v24.24.0"
+      },
+      "independent-logs/teams-criteria.log": {
+        "sha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+          "PASS C02 38 engineering directions are present, unique and owned",
+          "PASS C03 the GitHub standard accepts a good change and refuses a bad one",
+          "PASS C04 control logic exists before design and does not depend on it",
+          "PASS C08 each stage and each criterion carries its own task and team",
+          "PASS C09 specialised criteria are routed to specialised teams, never to one generic owner",
+          "PASS C10 the admission gate admits only a complete package and names every gap"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":7,\"ids\":[\"C01\",\"C02\",\"C03\",\"C04\",\"C08\",\"C09\",\"C10\"]}"
+      },
+      "independent-logs/visual-package.log": {
+        "sha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+          "PASS C07 the materials live in the repository and every byte matches the published hash",
+          "PASS C07b the published checksum file is the same set, not a stale copy"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":2,\"ids\":[\"C06\",\"C07\"],\"files\":32}"
+      },
+      "independent-logs/renders-browser.log": {
+        "sha256": "3bd2a8a805b482e22cbc0547319069122ff169cdd81ed3d020241109cbf4fa9b",
+        "rc": 1,
+        "status": "ENV_BLOCKED",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "Node.js v24.24.0"
+      },
+      "independent-logs/defects-panel-browser.log": {
+        "sha256": "ac69f1d86387ec24311df5d556a0b0239b1cf332662114b980979fb4e77138b1",
+        "rc": 1,
+        "status": "ENV_BLOCKED",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "Node.js v24.24.0"
+      },
+      "independent-logs/chat-criteria.log": {
+        "sha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit",
+          "PASS H02-projects H02 the project picker is a real keyboard built from the catalog",
+          "PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked",
+          "PASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation",
+          "PASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button",
+          "PASS H03c-launch-expired H03 an expired confirmation token cannot launch",
+          "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
+          "PASS H05b-attachment-limits H05 an oversized or empty document is refused before download",
+          "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message",
+          "PASS H08-report-file H08 the report is shown in chat and can be sent as a document",
+          "PASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":6,\"ids\":[\"H01\",\"H02\",\"H03\",\"H05\",\"H07\",\"H08\"],\"checks\":[\"H01-menu\",\"H02-projects\",\"H02b-projects-empty\",\"H03-launch-two-step\",\"H03b-launch-refused\",\"H03c-launch-expired\",\"H05-attachment\",\"H05b-attachment-limits\",\"H07-confirm-and-edit\",\"H08-report-file\",\"H-guards\"]}"
+      },
+      "independent-logs/criteria-panel-browser.log": {
+        "sha256": "85469e470a2d3b9f750a93a79f8da38ce56115483a61a17063675952f22927ed",
+        "rc": 1,
+        "status": "ENV_BLOCKED",
+        "passLines": [],
+        "failureLines": [],
+        "summary": "Node.js v24.24.0"
+      },
+      "independent-logs/criteria-handler.log": {
+        "sha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+        "rc": 0,
+        "status": "PASS",
+        "passLines": [
+          "PASS A08 every legacy request keeps its status and shape on the candidate",
+          "PASS A05 authorisation contract is unchanged and no credential literal is embedded",
+          "PASS A04 launch stays a single owner-approved path and no new write route appeared"
+        ],
+        "failureLines": [],
+        "summary": "{\"criteria\":3,\"ids\":[\"A08\",\"A05\",\"A04\"]}"
+      }
+    },
+    "testsRunAt": "2027-01-01T10:11:06.424141+00:00",
+    "reviewer": "ChatGPT independent",
+    "extraNegativeCommand": "node --input-type=module, exact controller import",
+    "extraNegativeCases": {
+      "I09": "repeatGuard([same key PASS rc0 finished earlier, same key FAIL rc1 finished later], key).skip -> true; expected false",
+      "I01": "nextTransition({mode:AUTO,phase:P01,matrix:null,stopGate:false,planApproved:true,acceptanceSource:OWNER,head}) throws TypeError; expected controlled refusal"
+    },
+    "runtimeWiring": "rg nextTransition|repeatGuard|validateMatrix in production candidate index.ts and index.html => zero matches; no actual handler call path proved. PostgREST probe writes decisions from directly imported module into test table only.",
+    "G04": "developer reports 401; independent GitHub connector integration commit is real but not evidence of candidate runtime G04 write path.",
+    "nativeEnvironment": "Chromium executable absent (/usr/lib/chromium/chromium missing), PostgreSQL/PostgREST/Deno unavailable this session. Browser launch failures are environment BLOCKED, not product defects; do not claim new independent native regression."
+  },
+  "acceptance": {
+    "officialPass": 25,
+    "open": 84,
+    "reopenedLocal": [
+      "I01",
+      "I09"
+    ],
+    "localComponentsPreviouslyVerified": 82,
+    "notOwnerAccepted": true,
+    "externalBlockers": [
+      "A02",
+      "H04"
+    ],
+    "G04NotClosed": true
+  },
+  "implementationLock": {
+    "phase": "I01 payload integrated; I02/I03 production drift unchanged from S36; I04 FAIL I01/I09, additional native evidence missing; I05 BLOCKED",
+    "gate": "RC18 STOP-GATE",
+    "productionTouched": false,
+    "mainTouched": false,
+    "paidResourcesInitiated": false,
+    "newEnvironment": false,
+    "next": "S41 fix real controller invocation path, malformed matrix, latest result supersedes earlier PASS, persisted transition idempotence; repair checkpoint command; actual end-to-end native handler + PostgREST test; no production writes."
+  }
+}
