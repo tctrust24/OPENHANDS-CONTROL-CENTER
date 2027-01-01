@@ -115,7 +115,7 @@ function diagnosticsPage(){
  }
  screen.append(list);
 }
-let confirmError="",confirmSent="",confirmA=false,confirmB=false;
+let confirmError="",confirmSent="",confirmA=false,confirmB=false,confirmBusy=false;
 function confirmReset(){confirmA=false;confirmB=false;confirmSent="";confirmError="";}
 function confirmBox(label,get,set){
  const wrap=el("label","");
@@ -123,6 +123,19 @@ function confirmBox(label,get,set){
  input.addEventListener("change",()=>{set(input.checked);render();});
  append(wrap,input,el("span","",label));
  return wrap;
+}
+async function sendConfirmation(){
+ if(confirmBusy)return;
+ if(!confirmA||!confirmB){confirmSent="Отметьте оба подтверждения.";render();return}
+ const head=String(overview?.head||"");
+ if(!head){confirmSent="Нет подтверждённого HEAD: отправка запрещена.";render();return}
+ confirmBusy=true;confirmSent="";render();
+ try{
+  const x=await api("configure_policy",{id:selected,head,generation:overview?.policy?.generation,externalRestriction:overview?.policy?.externalRestriction,restriction:overview?.policy?.restriction,approved:true,locksAttested:true,exclusiveAttested:true});
+  confirmSent=String(x?.message||"Подтверждение принято сервером.");
+  confirmA=false;confirmB=false;
+ }catch(e){confirmSent="Отправка отклонена: "+e.message;}
+ finally{confirmBusy=false;await loadDetail();render();}
 }
 function actionConfirmationPage(){
  append(screen,heading("Подтверждение действия"),caption("Проверьте факты и отметьте оба подтверждения. Кнопка отправки остаётся отключённой: отправку выполняет только владелец."));
@@ -137,8 +150,8 @@ function actionConfirmationPage(){
  append(cardBox,confirmBox("Подтверждаю исключительное управление выбранной средой.",()=>confirmB,v=>{confirmB=v;}));
  screen.append(cardBox);
  const ready=confirmA&&confirmB;
- const approve=btn("Подтвердить",()=>{confirmSent="Отправка отключена: подтверждение владельца не получено, действие не отправлено.";render();},"primary full");
- approve.disabled=!ready;
+ const approve=btn("Подтвердить",()=>{void sendConfirmation();},"primary full");
+ approve.disabled=!ready||confirmBusy;
  append(screen,approve,btn("Отмена",()=>{confirmReset();render();},"full secondary"));
  if(confirmSent)screen.append(el("div","empty",confirmSent));
 }
