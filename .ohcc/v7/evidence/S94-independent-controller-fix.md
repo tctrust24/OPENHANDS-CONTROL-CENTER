@@ -1,0 +1,7 @@
+# S94 independent controller fix
+
+Published old blob `d24d33d016873332ec382aefc690c07b2142c649` failed 8 of 24 independent contract cases (16/24). Rather than block on unfinished developer transfer, independently repaired the existing module and pinned all 109 approved IDs to exact owner ledger `693bd2700d541580551a2aaed101f9c0dab0d767` (blob `1295997914d3122c08e540c353b6949209135e47`).
+
+Independent code commit `85ea7c56159b7cffc3ab40752e2b18bee7bba80b`. Exact code re-fetched: 9509 bytes, SHA256 `b1c864e46006282c6df253c85a49e48f03653ad2cf91115c64f792376c55822e`, CRC32 `d0b10544`, Git blob `2f737c0c2713190a2fbbfbb23a81bdeff1e0bd59`. Not a byte-identical copy of developer HEAD; independent implementation. Node syntax exit 0. Existing regression test blob `4f2800402728f7209551a23126449b2213dd8927` executed with exact owner ledger and new module: 24/24 PASS, exit 0. Additional 12/12 pure function cases: unknown ID, malformed matrix, malformed running, valid matrix, reordered history, ambiguous same time, mixed chronology, malformed date, older FAIL then newer PASS, synthetic MANUAL/AUTO decisions, RC18 blocks synthetic fully-passed matrix. No external dispatch or production gate mutation.
+
+Fixed AUTO replay, incomplete/duplicate matrix advance, FAIL-only and later FAIL skips, nonzero rc skips, malformed history item and null candidate exceptions. Native Deno/PostgreSQL and current developer controller parity not yet independently verified. Keep I01/I08/I09 OPEN pending integration QA; owner ledger unchanged 27/109. No main/production/Actions changes.
