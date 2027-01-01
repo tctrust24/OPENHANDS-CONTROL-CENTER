@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "D08",
+ "requirement": "Привязка результата к этапу и версии",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "78213c4961ceb94772038350462bf5b623cd933d",
+ "tree": "87275f44535c1d664f04e452318e20dd9d37e675",
+ "sourceTree": "fcb65cfef89bcf40f63c620ca6e4652da3f9fa1e",
+ "suite": "criteria-logic",
+ "command": null,
+ "rc": 0,
+ "line": "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s39-direct-matrix/criteria-logic.log",
+ "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+}
