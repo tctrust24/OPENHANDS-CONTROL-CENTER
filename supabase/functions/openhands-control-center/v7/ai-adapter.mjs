@@ -65,7 +65,15 @@ export function analyseAnswer(text) {
 // Advisory offline interpretation of a real, already redacted developer response.
 // This path is intentionally independent of provider configuration and key/quota.
 // A log-looking word is not proof; this layer never grants or changes acceptance.
-export function observedAnswerAnalysis(text, sourceTruncated = false) {
+export function observedAnswerAnalysis(text, sourceTruncated = false, quota) {
+  // L06: the analyzer stays on the free offline path. A caller-supplied quota is
+  // honoured only when it is strictly {confirmed:true, paid:false}; anything else
+  // is denied before any work, and no external call exists on this path at all.
+  if (quota !== undefined && !(quota && quota.confirmed === true && quota.paid === false)) {
+    return {mode:"REFUSED",state:"QUOTA_NOT_CONFIRMED",sourceChars:0,analysedChars:0,limited:false,
+      findings:[],counts:{blockers:0,contradictions:0,unsupported:0},
+      text:"Анализ отклонён: бесплатная квота не подтверждена. Внешний вызов не выполнялся."};
+  }
   const full = typeof text === "string" ? text : "";
   if (!full.trim() || full === "Не подтверждено") return {
     mode:"OFFLINE",state:"NO_ANSWER",sourceChars:0,analysedChars:0,limited:false,
