@@ -1,0 +1,141 @@
+{
+  "observedAt": "2027-01-01T12:22:20.820Z",
+  "commit": "f78b7260d562e232b693100cb0ff9365b7d17149",
+  "note": "Executed checks only. A criterion with an empty list has no engineering evidence yet; independent acceptance stays with the owner.",
+  "suites": [
+    {
+      "file": ".ohcc/v7/tests/controller-criteria.test.mjs",
+      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+      "exitCode": 0,
+      "ms": 38,
+      "stdoutSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+      "lines": 10
+    },
+    {
+      "file": ".ohcc/v7/tests/ai-adapter.test.mjs",
+      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+      "exitCode": 0,
+      "ms": 34,
+      "stdoutSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+      "lines": 8
+    },
+    {
+      "file": ".ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+      "command": "node .ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+      "exitCode": 0,
+      "ms": 715,
+      "stdoutSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+      "lines": 13
+    }
+  ],
+  "criteria": {
+    "H06": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/cc7-gap-criteria.test.mjs",
+          "check": "a voice message is refused without a confirmed free quota and nothing is fetched"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I01": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "a finished phase advances to the next one without waiting an hour"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I02": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "the team is chosen from the criterion block, not from a person"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I03": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "an instruction can be addressed to a single criterion"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I04": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "a free-AI step is refused until the quota is confirmed"
+        },
+        {
+          "suite": ".ohcc/v7/tests/ai-adapter.test.mjs",
+          "check": "the offline analyser needs no key, no network and is deterministic"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I05": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/ai-adapter.test.mjs",
+          "check": "an answer is analysed for contradictions, unsupported claims and blockers"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I06": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "contradicting claims for one commit are detected deterministically"
+        },
+        {
+          "suite": ".ohcc/v7/tests/ai-adapter.test.mjs",
+          "check": "a claim with a real log is accepted and an empty claim is not"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I07": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "manual and AUTO modes are distinct and AUTO needs the owner plan"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I08": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "LOCKS and STOP-GATE stop every production action"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    },
+    "I09": {
+      "checks": [
+        {
+          "suite": ".ohcc/v7/tests/controller-criteria.test.mjs",
+          "check": "a RUNNING environment is never duplicated and a confirmed check is not repeated"
+        }
+      ],
+      "passed": true,
+      "acceptance": "owner"
+    }
+  }
+}

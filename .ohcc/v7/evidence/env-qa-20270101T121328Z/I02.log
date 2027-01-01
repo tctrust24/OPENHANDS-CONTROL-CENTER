@@ -1,0 +1,15 @@
+Listening on http://127.0.0.1:8000/
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin
+BLOCKED A02 the local handler differs from the published branch blob: local=2b220977283f79af2e4d757f282529c0fc8da99aab4a17390d2430a15ac93c3a published=8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079; publishing is refused by GitHub credentials in this sandbox
+BLOCKED A02 main is not synchronized with the development branch: main=4d9ba6f0ffd61ad65d713c886ead0cdabbfb0be3 branch=921c6bd0b4aa9ba5bf74c144d2da6273a5877312; writing main or deploying is forbidden by the task
+PASS A02 the deployable function blob is read from real GitHub, stored by real REST and a forged blob sha is refused
+PASS A04 the launch stays behind one approval gate and a launch without approval is refused over real HTTP
+PROBE no-initData 401 {"ok":false,"error":"Доступ запрещён"}
+PROBE forged 401 {"ok":false,"error":"Доступ запрещён"}
+PASS A05 authorization refusals and the accepted owner session are real HTTP statuses and no token leaves the server
+PASS A07 a repeated RUNNING scan is de-duplicated by the real database function
+PASS A08 legacy actions keep their status and shape on the candidate and an unknown action is refused
+PASS H03 a plain-language request is answered without a technical command and a foreign chat is ignored
+PASS H04 a native voice message is answered with a Russian refusal and is never transcribed without the free quota
+BLOCKED I02 GitHub refused the read (403) on /repos/tctrust24/OPENHANDS-CONTROL-CENTER/commits/eef37e16825e22fd1ec3781c96f19a6b55f6d7f8: rejected credential or exhausted anonymous quota

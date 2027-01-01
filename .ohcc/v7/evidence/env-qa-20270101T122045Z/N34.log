@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS G06-server-refuse G06 the server refuses a voice defect that has no recording and writes nothing
+PASS G06-server-store G06 a voice defect with its recording is stored in PostgreSQL and read back through the server
+PASS G04-server-export G04 the GitHub document built from the server registry is byte stable and survives a real git commit
+PASS G04-server-durable G04 the exported document is unchanged after PostgREST restarts, so a lost server loses no defect
+{"ids":["G06-server-refuse","G06-server-store","G04-server-export","G04-server-durable"],"checks":4}

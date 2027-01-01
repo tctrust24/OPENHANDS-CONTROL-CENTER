@@ -1,0 +1,1 @@
+{"evidence":"/.ohcc/v7/evidence/h06-i-series-f78b7260d562.json","commit":"f78b7260d562","suites":[{"file":".ohcc/v7/tests/controller-criteria.test.mjs","rc":0},{"file":".ohcc/v7/tests/ai-adapter.test.mjs","rc":0},{"file":".ohcc/v7/tests/cc7-gap-criteria.test.mjs","rc":0}],"passed":["H06","I01","I02","I03","I04","I05","I06","I07","I08","I09"],"missing":[]}

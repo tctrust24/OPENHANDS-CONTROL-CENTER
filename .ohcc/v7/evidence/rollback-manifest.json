@@ -1,9 +1,9 @@
 {
   "schema": "ohcc.rollback.manifest.v1",
-  "generated": "2027-01-01T11:13:35Z",
+  "generated": "2027-01-01T12:21:41Z",
   "repository": "tctrust24/OPENHANDS-CONTROL-CENTER",
   "branch": "cc7-integration",
-  "commit": "6e7a2d40c273fb71f5b481c498013062d92bdaff",
+  "commit": "f78b7260d562e232b693100cb0ff9365b7d17149",
   "production_writes": "none",
   "secrets_included": false,
   "pinned_baseline": {
@@ -36,9 +36,9 @@
     },
     {
       "path": "supabase/functions/openhands-control-center/index.ts",
-      "sha256": "c64632327f0576719437ac1b041bf536448a89b2deb8c3a42f0197b20002f7a6",
-      "bytes": 168430,
-      "git_blob": "d39a2f452a42654254c3dd492176c6c4405ab5c3"
+      "sha256": "2b220977283f79af2e4d757f282529c0fc8da99aab4a17390d2430a15ac93c3a",
+      "bytes": 170514,
+      "git_blob": "7ca261905e6837227d8794ecfb2c26adfda31b66"
     },
     {
       "path": "supabase/functions/openhands-control-center/v7/ai-adapter.mjs",
@@ -258,9 +258,9 @@
     },
     {
       "path": "supabase/ohcc-v7-transitions.sql",
-      "sha256": "4dbc395f6fbcfb0b9a63b65c88eec77f0e49016ca91976e11a6ca337103434b4",
-      "bytes": 1138,
-      "git_blob": "ab2a8e718b7b231122722939cff0d7eb390cb517"
+      "sha256": "a4e2d0b8d1084e4132648bcbf3844bb1e2bcce8d49c810ec77a30702f7449827",
+      "bytes": 1341,
+      "git_blob": "e40c4200b490803f8e2918ca5cc75142e016254f"
     },
     {
       "path": ".ohcc/v7/staging/P02-preferences.sql",
