@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "I04",
+ "requirement": "Бесплатный ИИ после проверки квоты",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "suite": "controller-criteria",
+ "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS I04 a free-AI step is refused until the quota is confirmed",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s43-direct-matrix/controller-criteria.log",
+ "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
+}

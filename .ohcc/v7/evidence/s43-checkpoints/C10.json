@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "C10",
+ "requirement": "Допуск инженерного пакета",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "suite": "teams-criteria",
+ "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS C10 the admission gate admits only a complete package and names every gap",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s43-direct-matrix/teams-criteria.log",
+ "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
+}

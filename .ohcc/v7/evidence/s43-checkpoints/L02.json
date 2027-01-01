@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "L02",
+ "requirement": "Ошибки авторизации моделей",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "suite": "diagnostics-criteria",
+ "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS L02 model authorisation failures are separated from owner authorisation",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s43-direct-matrix/diagnostics-criteria.log",
+ "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb"
+}

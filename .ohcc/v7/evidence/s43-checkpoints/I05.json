@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "I05",
+ "requirement": "Анализ ответов",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "suite": "ai-adapter",
+ "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+ "rc": 0,
+ "line": "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s43-direct-matrix/ai-adapter.log",
+ "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T11:20:07.992Z",
+ "finishedAt": "2027-01-01T11:20:08.025Z",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "codeTree": "80bac41d9094f824ffede0bf1bacda498c2218b2",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "log": "teams-criteria.log",
+ "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8"
+}

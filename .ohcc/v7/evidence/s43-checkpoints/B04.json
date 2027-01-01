@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "B04",
+ "requirement": "Автообнаружение проектов",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "suite": "criteria-logic",
+ "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+ "rc": 0,
+ "line": "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s43-direct-matrix/criteria-logic.log",
+ "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/visual-package.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T11:20:08.442Z",
+ "finishedAt": "2027-01-01T11:20:08.498Z",
+ "head": "2e785287a383de90582d2e974397681e4b69fd34",
+ "tree": "24071b4d666a465ce1160a49fecdafefdec908f8",
+ "codeTree": "80bac41d9094f824ffede0bf1bacda498c2218b2",
+ "sourceTree": "34a907fe8cb5964778cad5a4fd0baca18d2e0613",
+ "log": "visual-package.log",
+ "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876"
+}
