@@ -4,6 +4,7 @@ import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
 import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
+import {nextTransition, repeatGuard} from "./v7/controller.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
 import { stopReportDelivery } from "./v7/reports.mjs";
@@ -1490,6 +1491,7 @@ async function v7Progress(body:any){
   approvals=await db("ohcc_v7_approved_plans",{...scope,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
  }
  const planApproved=approvals.length===1;
+
  const report=await repoFile(p,".ohcc/report.json",head);
  const current=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&await reportCurrent(p,report,head).catch(()=>false);
  const build=current?report.tested_commit:head;
@@ -1621,6 +1623,14 @@ Deno.serve(async (req: Request) => {
 
     if (!(await authorize(typeof body.initData==="string"?body.initData:""))) {
       return fail("Доступ запрещён", 401);
+    }
+
+    // S41: the candidate backend answers a transition question with the real controller.
+    // Read only: no database write and no external dispatch is started from here.
+    if(body.action==="v7_transition_plan"){
+      const decision=nextTransition({mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null});
+      const repeat=repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria});
+      return json({ok:true,decision,repeat,readOnly:true});
     }
 
     if(body.action==="webhook_status"||body.action==="webhook_setup"){

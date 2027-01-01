@@ -21,6 +21,12 @@ for (const row of matrix.rows) {
   const hit = row.hits?.[0];
   if (!hit) continue;
   const logPath = hit.log;
+  // The matrix keeps the command in the sibling meta file; pin it so a checkpoint is replayable.
+  let command = hit.command ?? null;
+  if (!command && logPath) {
+    const metaPath = logPath.replace(/\.log$/, '.meta.json');
+    if (existsSync(metaPath)) { try { command = JSON.parse(readFileSync(metaPath, 'utf8')).command ?? null; } catch {} }
+  }
   const hasLog = logPath && existsSync(logPath);
   const logSha = hasLog ? createHash('sha256').update(readFileSync(logPath)).digest('hex') : null;
   const record = {
@@ -30,11 +36,11 @@ for (const row of matrix.rows) {
     verdict: 'VERIFIED_LOCALLY',
     note: 'Локальная проверка. Не является приёмкой владельца.',
     head, tree: matrix.tree, sourceTree: matrix.sourceTree,
-    suite: hit.suite, command: hit.command ?? null, rc: hit.rc, line: hit.line,
+    suite: hit.suite, command, rc: hit.rc, line: hit.line,
     log: logPath, logSha256: logSha,
   };
   writeFileSync(join(outDir, `${row.id}.json`), JSON.stringify(record, null, 1) + '\n');
-  index.push({id: row.id, suite: hit.suite, rc: hit.rc, logSha256: logSha});
+  index.push({id: row.id, suite: hit.suite, command, rc: hit.rc, logSha256: logSha});
 }
 const summary = {
   schema: 'ohcc.checkpoints.v1', head, tree: matrix.tree, sourceTree: matrix.sourceTree,

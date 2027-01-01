@@ -38,7 +38,7 @@ export function validateMatrix(matrix = [], approvedIds = APPROVED_IDS) {
 
 /** Phase summary from the acceptance matrix; unknown statuses never count as PASS. */
 export function phaseState(phase, matrix = []) {
-  const rows = matrix.filter(x => phaseOf(x?.id) === phase);
+  const rows = (Array.isArray(matrix) ? matrix : []).filter(x => phaseOf(x?.id) === phase);
   const pass = rows.filter(x => x?.status === "PASS").length;
   const failed = rows.filter(x => x?.status === "FAIL").map(x => x.id);
   const open = rows.filter(x => x?.status !== "PASS" && x?.status !== "FAIL").map(x => x.id);
@@ -51,6 +51,8 @@ export function phaseState(phase, matrix = []) {
  */
 export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [], stopGate = true, planApproved = false, acceptanceSource = "DEVELOPER", head = null, lastAdvance = null} = {}) {
   if (!PHASES.includes(phase)) return {action: "BLOCKED", reason: "Неизвестная фаза", code: "PHASE_UNKNOWN"};
+  if (!Array.isArray(matrix)) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки не массив", matrix: {missing: 0, duplicates: [], unknown: []}};
+  if (matrix.some(r => !r || typeof r !== "object" || typeof r.id !== "string")) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, reason: "Матрица приёмки содержит некорректные строки", matrix: {missing: 0, duplicates: [], unknown: []}};
   const state = phaseState(phase, matrix);
   if (running.some(id => ACTIVE.includes(String(id).toUpperCase())) || running.length > 0) {
     return {action: "WAIT", code: "RUNNING_DUPLICATE_FORBIDDEN", phase, reason: "Среда уже выполняется: повторный запуск запрещён"};
@@ -65,7 +67,7 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
   if (mode === "AUTO") {
     const matrixCheck = validateMatrix(matrix);
     if (!planApproved || !ownerAcceptance) return {action: "WAIT", code: "AUTO_REQUIRES_OWNER_ACCEPTANCE", phase, next, state, reason: "AUTO без утверждённого плана и приёмки владельца не выполняется"};
-  if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
+    if (!matrixCheck.valid) return {action: "BLOCKED", code: "MATRIX_INVALID", phase, state, reason: "Матрица приёмки не совпадает с утверждённой: " + matrixCheck.problems.join("; "), matrix: {missing: matrixCheck.missing.length, duplicates: matrixCheck.duplicates, unknown: matrixCheck.unknown}};
     if (alreadyAdvanced) return {action: "WAIT", code: "ALREADY_ADVANCED", mode: "AUTO", phase, next, state, reason: "Переход уже выполнен для этой версии"};
     return {action: "ADVANCE", mode: "AUTO", phase, next, state, head, reason: "Фаза завершена и принята владельцем"};
   }
@@ -79,10 +81,16 @@ export function nextTransition({mode = "MANUAL", phase, matrix = [], running = [
 /** I09: a confirmed check for the same phase, head and tool is not repeated. */
 export function repeatGuard(history = [], candidate = {}) {
   const signature = JSON.stringify([candidate.phase, candidate.head, candidate.tool, [...(candidate.criteria ?? [])].sort()]);
+  const key = x => JSON.stringify([x?.phase, x?.head, x?.tool, [...(x?.criteria ?? [])].sort()]);
   const confirmed = x => x?.status === "PASS" && x?.rc === 0;
-  const hit = history.find(x => confirmed(x) && JSON.stringify([x.phase, x.head, x.tool, [...(x.criteria ?? [])].sort()]) === signature);
-  if (!hit) return {skip: false, signature};
-  return {skip: true, signature, previous: hit, reason: "Проверка уже подтверждена для этой версии: повтор не требуется"};
+  const rows = Array.isArray(history) ? history : [];
+  const matches = rows.filter(x => key(x) === signature);
+  if (!matches.length) return {skip: false, signature};
+  // Chronology is array order; the last recorded outcome decides. Anything that is not a
+  // confirmed PASS keeps the guard open, so an ambiguous history never suppresses a rerun.
+  const last = matches[matches.length - 1];
+  if (!confirmed(last)) return {skip: false, signature, previous: last, reason: "Последняя проверка по этому ключу не подтверждена: повтор выполняется"};
+  return {skip: true, signature, previous: last, reason: "Проверка уже подтверждена для этой версии: повтор не требуется"};
 }
 
 /** I06: the same commit cannot carry two different claims for one criterion. */
