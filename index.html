@@ -8,7 +8,7 @@
 </style></head>
 <body><header><div class="brand"><div class="mark">OH</div><div><h1>Control Center</h1><small id="head-sub">Управление разработкой</small></div></div><button id="refresh" class="icon-btn" aria-label="Обновить">↻</button></header>
 <main class="wrap"><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section></main>
-<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="builds"><b>▦</b>Сборки</button><button data-page="diagnostics"><b>◎</b>Диагностика</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
+<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="builds"><b>▦</b>Сборки</button><button data-page="diagnostics"><b>◎</b>Диагностика</button><button data-page="action-confirmation"><b>✓</b>Подтверждение</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
 <dialog id="modal"><div id="modal-content"></div></dialog>
 <script>
 "use strict";
@@ -113,6 +113,33 @@ function diagnosticsPage(){
   list.append(card);
  }
  screen.append(list);
+}
+let confirmError="",confirmSent="",confirmA=false,confirmB=false;
+function confirmReset(){confirmA=false;confirmB=false;confirmSent="";confirmError="";}
+function confirmBox(label,get,set){
+ const wrap=el("label","");
+ const input=document.createElement("input");input.type="checkbox";input.checked=get();
+ input.addEventListener("change",()=>{set(input.checked);render();});
+ append(wrap,input,el("span","",label));
+ return wrap;
+}
+function actionConfirmationPage(){
+ append(screen,heading("Подтверждение действия"),caption("Проверьте факты и отметьте оба подтверждения. Кнопка отправки остаётся отключённой: отправку выполняет только владелец."));
+ if(!selected){screen.append(el("div","empty","Сначала выберите проект в разделе «Проекты»"));return}
+ if(overviewError){screen.append(el("div","empty",overviewError));return}
+ if(!overview){screen.append(el("div","empty","Загружаем состояние проекта…"));return}
+ const p=all.find(x=>x.id===selected)||{};
+ const head=String(overview.head||"");
+ append(screen,group(metric(head?head.slice(0,8):"—","HEAD"),metric(overview.policy&&overview.policy.stopGate?"ВКЛ":"ВЫКЛ","STOP-GATE")));
+ const cardBox=card(title("Подтверждения"));
+ append(cardBox,confirmBox("Я проверил документы и подтверждаю, что выбранная разработка разрешена.",()=>confirmA,v=>{confirmA=v;}));
+ append(cardBox,confirmBox("Подтверждаю исключительное управление выбранной средой.",()=>confirmB,v=>{confirmB=v;}));
+ screen.append(cardBox);
+ const ready=confirmA&&confirmB;
+ const approve=btn("Подтвердить",()=>{confirmSent="Отправка отключена: подтверждение владельца не получено, действие не отправлено.";render();},"primary full");
+ approve.disabled=!ready;
+ append(screen,approve,btn("Отмена",()=>{confirmReset();render();},"full secondary"));
+ if(confirmSent)screen.append(el("div","empty",confirmSent));
 }
 function defectsPage(){
  append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр, своя нумерация и своя история закрытий."));
@@ -376,7 +403,7 @@ function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="builds")buildsPage();else if(page==="diagnostics")diagnosticsPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="builds")buildsPage();else if(page==="diagnostics")diagnosticsPage();else if(page==="action-confirmation")actionConfirmationPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
 
