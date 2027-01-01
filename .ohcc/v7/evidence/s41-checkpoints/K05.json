@@ -4,13 +4,13 @@
  "requirement": "TEST и STORE",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "a88576ebdc7a419444eed2f347db6d557767d115",
- "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
- "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
  "suite": "builds-criteria",
  "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
  "rc": 0,
  "line": "PASS K05 TEST and STORE are separate channels and an unknown channel is refused",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/builds-criteria.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
  "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
 }

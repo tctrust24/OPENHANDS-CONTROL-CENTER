@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T10:32:59.592Z",
+ "finishedAt": "2027-01-01T10:33:02.786Z",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+ "log": "cc7-ui-evidence.log",
+ "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a"
+}

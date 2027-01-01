@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T10:33:03.202Z",
+ "finishedAt": "2027-01-01T10:33:03.255Z",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+ "log": "chat-criteria.log",
+ "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f"
+}

@@ -1,0 +1,2332 @@
+{
+ "schema": "ohcc.direct-matrix.v2",
+ "generatedAt": "2027-01-01T10:33:20.510Z",
+ "mode": "execute",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+ "suites": 17,
+ "criteria": 82,
+ "withDirectPass": 82,
+ "invalid": [],
+ "missing": [],
+ "rows": [
+  {
+   "id": "A03",
+   "requirement": "\u0420\u0435\u0437\u0435\u0440\u0432\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0438 \u043e\u0442\u043a\u0430\u0442",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS A03-local a reservation and a rollback restore real files and real rows",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS A03 rollback restores a real row and a real file and refuses an incomplete plan",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "A04",
+   "requirement": "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u043c\u0435\u0445\u0430\u043d\u0438\u0437\u043c \u0437\u0430\u043f\u0443\u0441\u043a\u0430",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "criteria-handler",
+     "line": "PASS A04 launch stays a single owner-approved path and no new write route appeared",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-handler.log",
+     "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "A05",
+   "requirement": "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0430\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u044e \u0438 \u0442\u043e\u043a\u0435\u043d\u044b",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "criteria-handler",
+     "line": "PASS A05 authorisation contract is unchanged and no credential literal is embedded",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-handler.log",
+     "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "A06",
+   "requirement": "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS A06 the model of every session is preserved read-only and never defaulted",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS A06 the preserved model is reported and a paid model configuration is refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "A08",
+   "requirement": "\u041e\u0431\u0440\u0430\u0442\u043d\u0430\u044f \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "criteria-handler",
+     "line": "PASS A08 every legacy request keeps its status and shape on the candidate",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-handler.log",
+     "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "B01",
+   "requirement": "\u0420\u0430\u0437\u0434\u0435\u043b\u0438\u0442\u044c \u043f\u0440\u043e\u0435\u043a\u0442\u044b \u0438 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0435/\u0438\u0441\u0442\u043e\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0441\u0440\u0435\u0434\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS B01 catalog separates active, paused and archived sessions per project",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS B01 a project without a live session is not counted as active, and the registry survives a real database round trip",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "B02",
+   "requirement": "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u043f\u0440\u043e\u0435\u043a\u0442, \u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439 \u0438 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0430",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS B02 conflicting repository identity and missing branch are not accepted",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-logic",
+     "line": "PASS B02 the developer of every session is read from the provider and conflicts are flagged",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "B03",
+   "requirement": "\u0420\u0430\u0437\u0440\u0435\u0448\u0430\u0442\u044c \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u043f\u043e \u0434\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u043c",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS B03 a report without plan hash, build and QA evidence is never bound",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS B03 a binding with a forged plan hash is refused by the real checker and the decision is stored in PostgreSQL",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "B04",
+   "requirement": "\u0410\u0432\u0442\u043e\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS B04 discovery walks every page, rejects a repeated cursor and finds the projects",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "B07",
+   "requirement": "\u041e\u0431\u0449\u0438\u0439 \u043e\u0431\u0437\u043e\u0440",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS B07 the overview counts repositories, environments and states",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C01",
+   "requirement": "\u0427\u0435\u0442\u044b\u0440\u0435 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441\u043d\u044b\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b ChatGPT",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C01 an incomplete team set is not admitted and the four teams are real objects",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C02",
+   "requirement": "38 \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u044b\u0445 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0439",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C02 38 engineering directions are present, unique and owned",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C02 a duplicated direction is refused and all 38 directions are unique",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C03",
+   "requirement": "\u0421\u0442\u0430\u043d\u0434\u0430\u0440\u0442 GitHub",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C03 the GitHub standard accepts a good change and refuses a bad one",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C03 the GitHub standard refuses a protected branch and a message without a reason, and a real commit message is checked",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C04",
+   "requirement": "\u041b\u043e\u0433\u0438\u043a\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u0434\u043e \u0434\u0438\u0437\u0430\u0439\u043d\u0430",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C04 control logic exists before design and does not depend on it",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C04 control logic is required before design and its absence blocks admission",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C05",
+   "requirement": "\u0418\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0439 \u043f\u0440\u043e\u0442\u043e\u0442\u0438\u043f \u0438 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS C05 the prototype needs an owner approval with evidence and never launches by itself",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C05 a prototype without owner approval is refused and an approved prototype is not refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C06",
+   "requirement": "\u041f\u043e\u043b\u043d\u044b\u0439 \u043f\u0430\u043a\u0435\u0442 \u0440\u0435\u043d\u0434\u0435\u0440\u043e\u0432",
+   "direct": 6,
+   "hits": [
+    {
+     "suite": "visual-package",
+     "line": "PASS C06 the render package covers every screen and dialog at both widths and both themes",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/visual-package.log",
+     "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS C06 a real Chromium render at 360px has a PNG hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS C06 a real Chromium render at 768px has a PNG hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS C06 a real Chromium render at 1024px has a PNG hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS C06 a real Chromium render at 1440px has a PNG hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C06 a render set with a missing viewport is not complete",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C07",
+   "requirement": "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0445 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u0432 GitHub",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "visual-package",
+     "line": "PASS C07 the materials live in the repository and every byte matches the published hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/visual-package.log",
+     "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "visual-package",
+     "line": "PASS C07b the published checksum file is the same set, not a stale copy",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/visual-package.log",
+     "logSha256": "525c5688c2a2db6bed91865db7bb878e7d167404676e7c88df10de3ce8eb3876",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C07 an archive with a changed byte or a missing required file is refused by the real verifier",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C08",
+   "requirement": "\u0418\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u044d\u0442\u0430\u043f\u044b \u0438 \u0437\u0430\u0434\u0430\u0447\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C08 each stage and each criterion carries its own task and team",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C08 a stage without its own task is not addressable",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C09",
+   "requirement": "\u0421\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C09 specialised criteria are routed to specialised teams, never to one generic owner",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C09 a criterion with a specialised team is addressed to that team and an unknown phase is refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "C10",
+   "requirement": "\u0414\u043e\u043f\u0443\u0441\u043a \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u043e\u0433\u043e \u043f\u0430\u043a\u0435\u0442\u0430",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "teams-criteria",
+     "line": "PASS C10 the admission gate admits only a complete package and names every gap",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/teams-criteria.log",
+     "logSha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS C10 admission refuses a package with an unapproved design and stores the decision in PostgreSQL",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D01",
+   "requirement": "\u0421\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043e\u0442\u0432\u0435\u0442\u044b OpenHands",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D01 the report carries the developer answer itself, not only a status",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS D01 the developer answer is shown in the panel",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D01 a report without a developer answer is refused and the answer reaches a real database column",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D02",
+   "requirement": "\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0439 \u0441\u0435\u0441\u0441\u0438\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D02 the last session result and its summary are shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS D02 the developer and the preserved model are shown for the session",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D02 a result without a session is refused and the stored summary is read back",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D03",
+   "requirement": "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D03 the stop reason is carried and the next action follows the state",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS D03 the stop reason is shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D03 an unknown stop reason is not invented and the reason column keeps the real text",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D04",
+   "requirement": "\u041e\u0448\u0438\u0431\u043a\u0438 \u0438 \u0431\u043b\u043e\u043a\u0435\u0440\u044b",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D04 errors and blockers survive into the report and a build failure degrades honestly",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS D04 errors and blockers are shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D04 a provider failure degrades honestly and the blocker row is stored in PostgreSQL",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D05",
+   "requirement": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0432\u0441\u0435\u0445 \u0441\u0435\u0441\u0441\u0438\u0439",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D05 every session page is read and persisted before the next cursor is used",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D05 a history page for another session is refused and the page count is persisted",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "D08",
+   "requirement": "\u041f\u0440\u0438\u0432\u044f\u0437\u043a\u0430 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430 \u043a \u044d\u0442\u0430\u043f\u0443 \u0438 \u0432\u0435\u0440\u0441\u0438\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS D08 stage, plan hash and tested commit are kept and the version is not substituted",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS D08 stage and tested version are shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS D08 an unverified version yields no percentage and the stage binding is stored with the report",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "E01",
+   "requirement": "\u0410\u0432\u0442\u043e\u043e\u0442\u0447\u0451\u0442 \u043f\u043e\u0441\u043b\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS E01 a stop produces the report and the delivery attempt without a manual step",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS E01 a report is queued exactly once and a second claim of the same stop is refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "E02",
+   "requirement": "\u041f\u043e\u043d\u044f\u0442\u043d\u044b\u0439 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS E02 every report label and next action is Russian",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS E02 a non-Russian label is refused by the report builder and the Russian text is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "E04",
+   "requirement": "\u041e\u0448\u0438\u0431\u043a\u0438 \u0438 \u043e\u0441\u0442\u0430\u0432\u0448\u0438\u0435\u0441\u044f \u0437\u0430\u0434\u0430\u0447\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS E04 open issues and the remaining work are shown together",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS E04 an empty issue list is not reported as a blocker and real issues are stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "E05",
+   "requirement": "\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0433\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS E05 readiness change is reported as a delta on the same plan only",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS E05 readiness change is shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS E05 a delta across different plans is refused and a same-plan delta is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "E06",
+   "requirement": "\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS E06 the next action is derived from the actual state",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-panel-browser",
+     "line": "PASS E06 the next action is shown",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-panel-browser.log",
+     "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS E06 a next action is always present and never empty for an unknown state",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F01",
+   "requirement": "\u0424\u0430\u0437\u044b \u0438 \u044d\u0442\u0430\u043f\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS F01 the five preparation stages are ordered and the first incomplete one is next",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS F01 a phase without a plan is refused and a fully evidenced plan reaches readiness",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F02",
+   "requirement": "\u0412\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u044b\u0435 \u0438 \u043e\u0441\u0442\u0430\u0432\u0448\u0438\u0435\u0441\u044f \u0437\u0430\u0434\u0430\u0447\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS F02 completed and remaining tasks are separated per stage",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS F02 evidence for another commit does not count and the remaining items are listed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F03",
+   "requirement": "\u0413\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u044c \u0444\u0443\u043d\u043a\u0446\u0438\u0439",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS F03 function readiness is grouped by kind and stage",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS F03 a function without evidence is not ready and its readiness is stored in PostgreSQL",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F04",
+   "requirement": "\u0424\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 QA",
+   "direct": 6,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 the home screen shows the overview counters",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 the project tab lists the real project",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 opening the project shows the execution card with the developer",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 the QA tab shows the confirmed report with the tested SHA",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 the back navigation returns to the overview",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F04 no page or console error occurred in the whole pass",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F05",
+   "requirement": "\u0412\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0435 QA",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F05 the primary button text keeps a contrast of at least 4.5",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F05 the body font is readable and no visible text is below 10px",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS F05 every button has a real touch height",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F06",
+   "requirement": "\u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u0430\u044f \u043f\u0440\u0438\u0451\u043c\u043a\u0430",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS F06 the developer cannot accept their own work; only the owner attestation counts",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS F06 a self acceptance and a forged digest are refused, and the refusal is recorded",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "F10",
+   "requirement": "\u0413\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u044c \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "criteria-logic",
+     "line": "PASS F10 publication readiness is a separate state and fails closed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-logic.log",
+     "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS F10 publication readiness is separate from execution and is denied without an owner approval",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "G04",
+   "requirement": "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0432 GitHub",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G04 the GitHub document is byte stable and survives a real git commit",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G04-http the GitHub document is refused without write credentials and read access is real",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "G05",
+   "requirement": "\u0421\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u0438 \u0444\u0430\u0439\u043b\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G05-real a real Chromium screenshot is attached with its real size and hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "G06",
+   "requirement": "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u044b\u0435 \u0434\u0435\u0444\u0435\u043a\u0442\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G06 a voice defect cannot exist without its attachment",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G06-real a real Ogg voice file is attached and an unconfirmed voice defect is refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "G07",
+   "requirement": "\u041f\u0435\u0440\u0435\u0434\u0430\u0447\u0430 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0434\u0435\u0444\u0435\u043a\u0442\u043e\u0432 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044e\u0449\u0435\u043c\u0443 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0443",
+   "direct": 4,
+   "hits": [
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G07 a selected defect is handed to the existing developer and nobody else",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-criteria",
+     "line": "PASS G07-running a hand-off never starts a second task for the same developer",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
+     "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-panel-browser",
+     "line": "PASS G07 a defect is handed to the named developer, not to a new one",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-panel-browser.log",
+     "logSha256": "cd2bf1ced86e8a6e96ea556134b1ef9d69b93b0e5ad4678533c880ed18186005",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "defects-panel-browser",
+     "line": "PASS G07b an open defect is assigned through the existing developer field",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-panel-browser.log",
+     "logSha256": "cd2bf1ced86e8a6e96ea556134b1ef9d69b93b0e5ad4678533c880ed18186005",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "H02",
+   "requirement": "\u0412\u044b\u0431\u043e\u0440 \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u0432 \u0447\u0430\u0442\u0435",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H02-projects H02 the project picker is a real keyboard built from the catalog",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "H05",
+   "requirement": "\u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f \u0438 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H05b-attachment-limits H05 an oversized or empty document is refused before download",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "H06",
+   "requirement": "\u0420\u0430\u0441\u043f\u043e\u0437\u043d\u0430\u0432\u0430\u043d\u0438\u0435 \u0432 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e\u0439 \u043a\u0432\u043e\u0442\u0435",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS H06-local a voice message is refused without a confirmed free quota and nothing is fetched",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "H07",
+   "requirement": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 \u0438 \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "H08",
+   "requirement": "\u041e\u0442\u0447\u0451\u0442\u044b \u0438 \u0441\u0431\u043e\u0440\u043a\u0438 \u0432 \u0447\u0430\u0442\u0435",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "chat-criteria",
+     "line": "PASS H08-report-file H08 the report is shown in chat and can be sent as a document",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/chat-criteria.log",
+     "logSha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I01",
+   "requirement": "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u043d\u044b\u0435 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u044b \u044d\u0442\u0430\u043f\u043e\u0432",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I01 a finished phase advances to the next one without waiting an hour",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I01 an unknown phase never advances and a known phase yields a real transition",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I02",
+   "requirement": "\u0412\u044b\u0431\u043e\u0440 \u043a\u043e\u043c\u0430\u043d\u0434\u044b \u043f\u043e \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044e",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I02 the team is chosen from the criterion block, not from a person",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I02 a phase with a failed criterion does not advance",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I03",
+   "requirement": "\u0410\u0434\u0440\u0435\u0441\u043d\u044b\u0435 \u043f\u043e\u0440\u0443\u0447\u0435\u043d\u0438\u044f \u043f\u043e \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u044f\u043c",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I03 an instruction can be addressed to a single criterion",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I03 a criterion outside the matrix is not addressable and a real one is addressed with its phase",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I04",
+   "requirement": "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0439 \u0418\u0418 \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u043a\u0432\u043e\u0442\u044b",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I04 a free-AI step is refused until the quota is confirmed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "ai-adapter",
+     "line": "PASS I04 the offline analyser needs no key, no network and is deterministic",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/ai-adapter.log",
+     "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I04 the analyser works with no key and refuses a paid configuration",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I05",
+   "requirement": "\u0410\u043d\u0430\u043b\u0438\u0437 \u043e\u0442\u0432\u0435\u0442\u043e\u0432",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "ai-adapter",
+     "line": "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/ai-adapter.log",
+     "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I05 a contradiction between two reports is detected and the detection is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I06",
+   "requirement": "\u041f\u0440\u043e\u0442\u0438\u0432\u043e\u0440\u0435\u0447\u0438\u044f \u0438 \u043d\u0435\u0434\u043e\u0441\u0442\u043e\u0432\u0435\u0440\u043d\u043e\u0441\u0442\u044c",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I06 contradicting claims for one commit are detected deterministically",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "ai-adapter",
+     "line": "PASS I06 a claim with a real log is accepted and an empty claim is not",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/ai-adapter.log",
+     "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I06 an unsupported claim is refused and a claim with a log is accepted",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I07",
+   "requirement": "\u0420\u0443\u0447\u043d\u043e\u0439 \u0438 AUTO \u0440\u0435\u0436\u0438\u043c\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I07 AUTO never advances without an approved plan and MANUAL advances only on owner acceptance",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I08",
+   "requirement": "LOCKS \u0438 STOP-GATE",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I08 LOCKS and STOP-GATE stop every production action",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I08 a RUNNING session blocks a duplicate launch and the STOP-GATE blocks production writes",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "I09",
+   "requirement": "\u041f\u0440\u0435\u0434\u043e\u0442\u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u0431\u0435\u0441\u0441\u043c\u044b\u0441\u043b\u0435\u043d\u043d\u044b\u0445 \u043f\u043e\u0432\u0442\u043e\u0440\u043e\u0432",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "controller-criteria",
+     "line": "PASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/controller-criteria.log",
+     "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS I09 the same work is not repeated twice and a different head is allowed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J01",
+   "requirement": "\u0424\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J01 every section loads and shows its own functional screen",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J01b the refresh control really asks the server again",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J02",
+   "requirement": "\u0412\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J02 text contrast, layout width and heading boxes are measured, not assumed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS J02 the dark theme renders and differs from the light one",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "renders-browser",
+     "line": "PASS J02 the whole render pass produced no page or console error",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J03",
+   "requirement": "\u0421\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u0441 \u0440\u0435\u043d\u0434\u0435\u0440\u0430\u043c\u0438",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J03 every approved render matches its recorded hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J03 a fresh render is comparable and a visual change is detected",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J03 an injected visual change produces a different hash",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J04",
+   "requirement": "\u041b\u043e\u0433\u0438\u043a\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u0438 \u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J05",
+   "requirement": "\u041a\u043d\u043e\u043f\u043a\u0438 \u0438 \u0441\u0446\u0435\u043d\u0430\u0440\u0438\u0438",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J05 every button is wired and the defect scenario opens and cancels without leftovers",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J07",
+   "requirement": "\u0417\u0432\u0443\u043a \u0438 \u0433\u043e\u043b\u043e\u0441",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J07 a real audio stream plays in the page",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J08",
+   "requirement": "\u0412\u0438\u0434\u0435\u043e",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J08 a real webm plays: it decodes to pixels and its clock advances",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J09",
+   "requirement": "\u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "renders-browser",
+     "line": "PASS J09 every image on the page decodes or there is none",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/renders-browser.log",
+     "logSha256": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J10",
+   "requirement": "\u0418\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u0438",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS J10-github GitHub answers for real",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-gap-criteria",
+     "line": "PASS J10 an unconfigured Telegram is reported, not faked",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-gap-criteria.log",
+     "logSha256": "a754b89f8d4d3e294812f4da24793b5765d0683f0b18bafc4e8c8cb4daa2ae98",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J11",
+   "requirement": "\u0411\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c \u0438 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J11 server text stays text, no storage secrets, and the first paint is measured",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J12",
+   "requirement": "\u0410\u0434\u0430\u043f\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c, \u044f\u0437\u044b\u043a\u0438, \u0442\u0435\u043c\u044b",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J12 the layout fits three widths, the language is Russian and the dark theme is real",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J13",
+   "requirement": "\u0420\u0435\u0433\u0440\u0435\u0441\u0441\u0438\u044f",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "product-qa-browser",
+     "line": "PASS J13 a recorded matrix run is green with at least 450 assertions",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/product-qa-browser.log",
+     "logSha256": "f5c63f41c70747d3c329d0c73a9ab87ec24c18aecf5ad75329dba6305659a032",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "J14",
+   "requirement": "\u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u0430\u044f \u043f\u0440\u0438\u0451\u043c\u043a\u0430",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J14 an unconfirmed acceptance is shown as a dash, never as a percentage",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "cc7-ui-evidence",
+     "line": "PASS J14 the report counters keep the developer claim at zero PASS",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
+     "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K01",
+   "requirement": "\u0420\u0430\u0437\u0434\u0435\u043b \u0441\u0431\u043e\u0440\u043e\u043a",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K01 a build section entry is produced from a real archive",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K02",
+   "requirement": "\u0410\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u0430\u0440\u0445\u0438\u0432\u044b",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K02 the archive is current: it carries the tested commit and a version",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K05",
+   "requirement": "TEST \u0438 STORE",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K05 TEST and STORE are separate channels and an unknown channel is refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K06",
+   "requirement": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0432\u0435\u0440\u0441\u0438\u0439",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K06 the version history is newest first without duplicates",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K07",
+   "requirement": "\u0421\u043a\u0430\u0447\u0438\u0432\u0430\u043d\u0438\u0435 \u0438\u0437 \u043f\u0430\u043d\u0435\u043b\u0438",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K07 the panel download link is stable and channel specific",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "K08",
+   "requirement": "\u0424\u0430\u0439\u043b\u044b \u0438\u043b\u0438 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u044b\u0435 \u0441\u0441\u044b\u043b\u043a\u0438 \u0432 Telegram",
+   "direct": 1,
+   "hits": [
+    {
+     "suite": "builds-criteria",
+     "line": "PASS K08 Telegram delivery is blocked without an authorised recipient",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/builds-criteria.log",
+     "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L01",
+   "requirement": "\u0416\u0443\u0440\u043d\u0430\u043b \u043e\u0448\u0438\u0431\u043e\u043a",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L01 every failure lands in one bounded redacted journal entry",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L01 an error is classified and the journal entry lands in a real table",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L02",
+   "requirement": "\u041e\u0448\u0438\u0431\u043a\u0438 \u0430\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u0438 \u043c\u043e\u0434\u0435\u043b\u0435\u0439",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L02 model authorisation failures are separated from owner authorisation",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L02 an authorisation error recommends a real action and a secret is not journalled",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L03",
+   "requirement": "\u041a\u0432\u043e\u0442\u044b \u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u044b",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L03 quota and resource limits are classified and never invented",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L03 an unobserved quota is not reported as zero and the observed value is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L04",
+   "requirement": "\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f OpenHands/GitHub",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L04 connection health distinguishes failure from an unchecked connection",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L04 an unconfigured connection is reported as unknown, not as connected, and is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L05",
+   "requirement": "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u043c\u0443 API",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L05 cost is not observable without a confirmed API and is never zero-filled",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L05 an unmeasured cost is not invented and a measured cost is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L06",
+   "requirement": "\u041a\u0432\u043e\u0442\u0430 \u0430\u043d\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440\u0430",
+   "direct": 3,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L06 the analyzer stays closed until a free quota is confirmed",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "ai-adapter",
+     "line": "PASS L06 a missing key, a missing model and a paid configuration are refused",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/ai-adapter.log",
+     "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L06 a missing analyser quota is refused, never assumed free",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "L08",
+   "requirement": "\u0420\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u0443\u0435\u043c\u044b\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043f\u0440\u0438 \u043e\u0448\u0438\u0431\u043a\u0430\u0445",
+   "direct": 2,
+   "hits": [
+    {
+     "suite": "diagnostics-criteria",
+     "line": "PASS L08 every diagnostic code carries one Russian recommendation",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/diagnostics-criteria.log",
+     "logSha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    },
+    {
+     "suite": "criteria-kinds",
+     "line": "PASS L08 every error code has a recommended action and the recommendation is stored",
+     "rc": 0,
+     "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/criteria-kinds.log",
+     "logSha256": "a885f25955a86eb02fac338aeae730328bd9f9df9406909169c2e5c98b4ef81a",
+     "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+     "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+     "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094"
+    }
+   ],
+   "rejected": []
+  }
+ ]
+}

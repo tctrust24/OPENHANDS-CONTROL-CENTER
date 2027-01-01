@@ -4,13 +4,13 @@
  "requirement": "Сохранение в GitHub",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "a88576ebdc7a419444eed2f347db6d557767d115",
- "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
- "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
  "suite": "defects-criteria",
  "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
  "rc": 0,
  "line": "PASS G04 the GitHub document is byte stable and survives a real git commit",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/defects-criteria.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/defects-criteria.log",
  "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d"
 }

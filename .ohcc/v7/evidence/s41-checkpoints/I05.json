@@ -4,13 +4,13 @@
  "requirement": "Анализ ответов",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "a88576ebdc7a419444eed2f347db6d557767d115",
- "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
- "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
  "suite": "ai-adapter",
  "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
  "rc": 0,
  "line": "PASS I05 an answer is analysed for contradictions, unsupported claims and blockers",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/ai-adapter.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/ai-adapter.log",
  "logSha256": "a915b726550d18786fd9b24a379cabcec5caf59acbf27df2422b4432794a6c74"
 }

@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T10:33:07.503Z",
+ "finishedAt": "2027-01-01T10:33:07.644Z",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "codeTree": "c433fc53254c765ff59d9e50d729d122491dad74",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
+ "log": "criteria-logic.log",
+ "logSha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b"
+}

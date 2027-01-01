@@ -4,13 +4,13 @@
  "requirement": "Видео",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "a88576ebdc7a419444eed2f347db6d557767d115",
- "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
- "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
+ "head": "05e55163417dac297ad680648f923ab372f3a389",
+ "tree": "98ff280f37efb000a8b51539659bef82ffb155de",
+ "sourceTree": "ad955aed3ed2ed4de27bd8e82e55c57ce9bdd094",
  "suite": "cc7-ui-evidence",
  "command": "node .ohcc/v7/tests/cc7-ui-evidence.test.mjs",
  "rc": 0,
  "line": "PASS J08 a real webm plays: it decodes to pixels and its clock advances",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/cc7-ui-evidence.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s41-direct-matrix/cc7-ui-evidence.log",
  "logSha256": "d6ae42348cc354c7316521d8ba3dfd69f27aba8667cd29dc78fcfcdab0a0077a"
 }
