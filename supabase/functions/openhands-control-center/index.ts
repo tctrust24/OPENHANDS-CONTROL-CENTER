@@ -44,6 +44,8 @@ const backgroundEnabled = () => writesEnabled() && ENV("OHCC_AUTO_ENABLED")==="t
 
 const BOT_TOKEN = ENV("TELEGRAM_BOT_TOKEN");
 const OWNER_ID = ENV("TELEGRAM_OWNER_ID");
+// RC18: the production stop gate is a server decision; no caller can switch it off.
+const RC18_STOP_GATE=(Deno.env.get("OHCC_RC18_STOP_GATE")??"1")!=="0";
 const OH_KEY = ENV("OPENHANDS_API_KEY");
 const SUPABASE_URL = ENV("SUPABASE_URL");
 const WEBHOOK_SECRET = ENV("TELEGRAM_WEBHOOK_SECRET");
@@ -1632,44 +1634,66 @@ Deno.serve(async (req: Request) => {
       return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});
     }
 
-    // S42: authoritative transition. Every input that decides the transition is read from the
-    // database: the approved plan, the independent reviews and the real task state. The client
-    // chooses only the mode. The claim is one atomic insert, so concurrent identical requests
-    // cannot both advance, and a replay returns the stored decision.
+    // S44: authoritative transition. The client chooses only the mode. The approved plan, the
+    // reviews, the task identity and the RC18 gate are server decisions; a caller cannot supply
+    // them, and cannot switch the gate off. The stored decision is the only answer a replay gets.
     if(body.action==="v7_transition"){
       if(!writesEnabled())return fail("Переходы запрещены: запись выключена",503);
       const projectKey=typeof body.projectKey==="string"?body.projectKey.trim():"";
       const branch=typeof body.branch==="string"?body.branch.trim():"";
       const phase=String(body.phase??"");
       const head=typeof body.head==="string"?body.head:"";
-      const tool=typeof body.tool==="string"&&body.tool?body.tool:"transition";
       const mode=body.mode==="MANUAL"?"MANUAL":"AUTO";
       if(!projectKey||!branch||!phase||!/^[0-9a-f]{40}$/.test(head))return fail("Нужны projectKey, branch, phase и полный head",400);
       if(mode==="AUTO"&&body.approved!==true)return fail("AUTO требует подтверждения владельца",403);
-      const scope={project_key:"eq."+projectKey,branch:"eq."+branch};
-      const plans=await db("ohcc_v7_approved_plans",{...scope,select:"plan_hash,owner_id,approved_at",order:"approved_at.desc",limit:"1"});
-      const planApproved=Array.isArray(plans)&&plans.length===1&&plans[0].owner_id===OWNER_ID;
-      const planHash=planApproved?plans[0].plan_hash:null;
-      const reviews=await db("ohcc_v7_evidence_reviews",{...scope,select:"criterion_id,status,independently_attested,reviewed_at",order:"reviewed_at.desc",limit:"2000"});
-      const latest=new Map<string,any>();
-      for(const r of Array.isArray(reviews)?reviews:[])if(!latest.has(r.criterion_id))latest.set(r.criterion_id,r);
-      const matrix=Array.from(latest.values()).filter((r:any)=>r.independently_attested===true).map((r:any)=>({id:r.criterion_id,requirement:r.criterion_id,status:r.status}));
-      const tasks=await db("ohcc_tasks",{project_key:"eq."+projectKey,select:"status,sandbox_status",limit:"50"});
-      const running=(Array.isArray(tasks)?tasks:[]).map((t:any)=>String(t.status??"").toUpperCase()).filter(s=>["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(s));
-      const stopGate=body.stopGate!==false;
-      const question:any={mode,phase,matrix,planApproved,stopGate,acceptanceSource:"OWNER",head,running};
-      const decision=nextTransition(question);
-      const claimBody={project_key:projectKey,branch,phase,head,tool,mode,action:decision.action,code:decision.code??null,decision,plan_hash:planHash,owner_id:OWNER_ID};
-      // The unique index is the arbiter. A concurrent identical claim reaches it as a 409 and is
-      // answered from the stored row, so exactly one request can own the transition.
-      let claim:any[]=[]; let conflicted=false;
-      try{ claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation"); }
-      catch(e){ if(!/уже зарегистрирована/.test(String((e as Error)?.message??"")))throw e; conflicted=true; }
-      if(conflicted||!Array.isArray(claim)||claim.length!==1){
-        const existing=await db("ohcc_v7_transition_claims",{...scope,phase:"eq."+phase,head:"eq."+head,tool:"eq."+tool,select:"action,code,decision,claimed_at",limit:"1"});
-        return json({ok:true,claimed:false,duplicate:true,decision,stored:existing?.[0]??null});
+      const stopGate=RC18_STOP_GATE;
+      const plans=await db("ohcc_v7_approved_plans",{project_key:"eq."+projectKey,branch:"eq."+branch,owner_id:"eq."+OWNER_ID,select:"plan_hash",order:"approved_at.desc",limit:"1"});
+      const planHash=Array.isArray(plans)&&plans.length===1?String(plans[0].plan_hash):null;
+      const reviews=planHash?await db("ohcc_v7_evidence_reviews",{project_key:"eq."+projectKey,branch:"eq."+branch,build_sha:"eq."+head,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"criterion_id,status,reviewed_at",order:"reviewed_at.desc",limit:"2000"}):[];
+      const latestReview=new Map<string,any>();
+      for(const r of Array.isArray(reviews)?reviews:[])if(!latestReview.has(String(r?.criterion_id)))latestReview.set(String(r?.criterion_id),r);
+      const matrix=Array.from(latestReview.values()).filter((r:any)=>r?.status==="PASS"||r?.status==="FAIL").map((r:any)=>({id:String(r.criterion_id),requirement:String(r.criterion_id),status:r.status}));
+      // Verified monitor state: both the execution status and the sandbox status decide, the
+      // pages are read to the end, and any missing, unknown or failed read blocks the transition.
+      const tasks:any[]=[];let offset=0;
+      for(let i=0;i<20;i++){
+        const page=await db("ohcc_tasks",{project_key:"eq."+projectKey,select:"*",order:"created_at.desc",offset:String(offset),limit:"50"});
+        if(!Array.isArray(page)||!page.length)break;
+        tasks.push(...page);if(page.length<50)break;offset+=50;
       }
-      return json({ok:true,claimed:true,decision,claim:claim[0]});
+      const mine=tasks.filter((t:any)=>String(t?.selected_branch??t?.branch??"")===branch);
+      const ACTIVE_STATES=["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"];
+      let taskProblem="",running:string[]=[];
+      if(!mine.length)taskProblem="TASK_STATE_MISSING";
+      else{
+        const t=mine[0];
+        const exec=String(t?.status??"").toUpperCase(),sand=String(t?.sandbox_status??"").toUpperCase();
+        const identity=String(t?.head??t?.build_sha??t?.commit_sha??"");
+        if(!exec||!sand)taskProblem="TASK_STATE_INCOMPLETE";
+        else if(!identity)taskProblem="TASK_HEAD_UNKNOWN";
+        else if(identity!==head)taskProblem="HEAD_MISMATCH";
+        else if(ACTIVE_STATES.includes(exec)||ACTIVE_STATES.includes(sand))running=[ACTIVE_STATES.includes(exec)?exec:sand];
+      }
+      let decision:any;
+      if(!planHash)decision={action:"BLOCKED",code:"PLAN_MISSING",reason:"Утверждённый план владельца не найден"};
+      else if(taskProblem)decision={action:"BLOCKED",code:taskProblem,reason:"Фактическое состояние задачи не подтверждает переход"};
+      else{const question:any={mode,phase,matrix,planApproved:true,stopGate,acceptanceSource:"OWNER",head,running};decision=nextTransition(question);}
+      const revision=Number.isInteger(body.revision)&&Number(body.revision)>0?Number(body.revision):1;
+      const key={project_key:"eq."+projectKey,branch:"eq."+branch,phase:"eq."+phase,head:"eq."+head,plan_hash:"eq."+(planHash??"")};
+      const storedRows=await db("ohcc_v7_transition_claims",{...key,select:"revision,action,code,decision,claimed_at",order:"revision.desc",limit:"1"});
+      const existing=Array.isArray(storedRows)&&storedRows.length?storedRows[0]:null;
+      if(existing&&revision<=Number(existing.revision))
+        return json({ok:true,claimed:false,duplicate:true,stored:existing.decision,storedAction:existing.action,revision:Number(existing.revision)});
+      const claimBody={project_key:projectKey,branch,phase,head,plan_hash:planHash??"",revision,mode,action:decision.action,code:decision.code??null,decision,owner_id:OWNER_ID};
+      let claim:any[]=[];let conflicted=false;
+      try{claim=await db("ohcc_v7_transition_claims",{},"POST",claimBody,"resolution=ignore-duplicates,return=representation");}
+      catch(e){if(!/уже зарегистрирована/.test(String((e as Error)?.message??"")))throw e;conflicted=true;}
+      if(conflicted||!Array.isArray(claim)||claim.length!==1){
+        const again=await db("ohcc_v7_transition_claims",{...key,select:"revision,action,code,decision,claimed_at",order:"revision.desc",limit:"1"});
+        const row=Array.isArray(again)&&again.length?again[0]:null;
+        return json({ok:true,claimed:false,duplicate:true,stored:row?.decision??null,storedAction:row?.action??null,revision:row?Number(row.revision):null});
+      }
+      return json({ok:true,claimed:true,decision,claim:claim[0],revision});
     }
 
     // S41: the candidate backend answers a transition question with the real controller.

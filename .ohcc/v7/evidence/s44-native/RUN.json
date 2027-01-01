@@ -1,0 +1,45 @@
+{
+ "sprint": "S44",
+ "source": {
+  "index.ts": "2b220977283f79af2e4d757f282529c0fc8da99aab4a17390d2430a15ac93c3a",
+  "transitions.sql": "a4e2d0b8d1084e4132648bcbf3844bb1e2bcce8d49c810ec77a30702f7449827",
+  "controller.mjs": "3dec257b5d83f4c15cecccc60bafedefde6eca62486bae1b4298740706f1e5a0"
+ },
+ "runs": [
+  {
+   "gate": "OFF",
+   "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-net=127.0.0.1:8003,127.0.0.1:3996 --allow-env --allow-read --allow-run=psql .ohcc/v7/controller/controller-transition-scope.test.mjs",
+   "env": "S44_GATE=0",
+   "exit": 0,
+   "passed": 11,
+   "log": ".ohcc/v7/evidence/s44-native/gate-off.log",
+   "logSha256": "2219ac4c27695d63a7b2a0c973603b18388aeeb145f58e7aa937d3663a18be46"
+  },
+  {
+   "gate": "ON",
+   "command": "env -u LD_LIBRARY_PATH -u LD_LIBRARY_PATH_ORIG deno run --allow-net=127.0.0.1:8003,127.0.0.1:3996 --allow-env --allow-read --allow-run=psql .ohcc/v7/controller/controller-transition-scope.test.mjs",
+   "env": "S44_GATE=1",
+   "exit": 0,
+   "passed": 1,
+   "log": ".ohcc/v7/evidence/s44-native/gate-on.log",
+   "logSha256": "5e72d26875eccb383a09eaeba21117d164a1e97b981f6825d44b09533b1bfbdf"
+  }
+ ],
+ "permissions": {
+  "command": "psql -d ohcc_s43 -f .ohcc/v7/evidence/s44-native/six-tables-permissions.sql",
+  "exit": 0,
+  "tables": [
+   "ohcc_v7_builds",
+   "ohcc_v7_defects",
+   "ohcc_v7_defect_counters",
+   "ohcc_v7_answer_artifacts",
+   "ohcc_v7_answer_parts",
+   "ohcc_v7_transition_claims"
+  ],
+  "file": ".ohcc/v7/evidence/s44-native/six-tables-permissions.sql",
+  "fileSha256": "55d3b5108f9ce701bef89a9717b3cfdb9b88d134eb9a5bbcf37dfb2498b4a391"
+ },
+ "database": "PostgreSQL 17.12 disposable ohcc_s43",
+ "postgrest": "PostgREST 12.2.3 on 127.0.0.1:3996",
+ "deno": "2.9.10"
+}
