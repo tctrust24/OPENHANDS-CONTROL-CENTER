@@ -1,0 +1,225 @@
+{
+  "criterion": "C06",
+  "scope": "manifest coverage and PNG integrity; not visual approval or full functional QA",
+  "verified": 32,
+  "missing": [
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "action-confirmation"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "builds"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "view": "diagnostics"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "loading"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "empty"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "error"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "unauthorized"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "running"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "light",
+      "state": "finished"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "action-confirmation"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "builds"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "view": "diagnostics"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "loading"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "empty"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "error"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "unauthorized"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "running"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "state": "finished"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "action-confirmation"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "builds"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "view": "diagnostics"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "loading"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "empty"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "error"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "unauthorized"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "running"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "light",
+      "state": "finished"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "action-confirmation"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "builds"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "view": "diagnostics"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "loading"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "empty"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "error"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "unauthorized"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "running"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scheme": "dark",
+      "state": "finished"
+    }
+  ],
+  "bad": [],
+  "status": "OPEN"
+}
