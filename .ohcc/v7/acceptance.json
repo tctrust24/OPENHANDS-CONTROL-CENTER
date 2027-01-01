@@ -135,8 +135,10 @@
     {
       "id": "C02",
       "requirement": "38 инженерных направлений",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [],
+      "acceptedBy": "OWNER",
+      "acceptedAtCommit": "693bd270"
     },
     {
       "id": "C03",
@@ -165,8 +167,10 @@
     {
       "id": "C07",
       "requirement": "Сохранение визуальных материалов в GitHub",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [],
+      "acceptedBy": "OWNER",
+      "acceptedAtCommit": "693bd270"
     },
     {
       "id": "C08",
