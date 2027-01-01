@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "K07",
+ "requirement": "Скачивание из панели",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "suite": "builds-criteria",
+ "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS K07 the panel download link is stable and channel specific",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s44-direct-matrix/builds-criteria.log",
+ "logSha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0"
+}

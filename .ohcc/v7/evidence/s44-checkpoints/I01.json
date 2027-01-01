@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "I01",
+ "requirement": "Программные переходы этапов",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "suite": "controller-criteria",
+ "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS I01 a finished phase advances to the next one without waiting an hour",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s44-direct-matrix/controller-criteria.log",
+ "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
+}

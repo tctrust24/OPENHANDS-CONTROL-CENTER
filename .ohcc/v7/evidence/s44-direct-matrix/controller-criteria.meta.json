@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T12:28:07.123Z",
+ "finishedAt": "2027-01-01T12:28:07.160Z",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "codeTree": "38302ed64a9b97e8a2c4c7d5c2ee06f62eb96240",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "log": "controller-criteria.log",
+ "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
+}

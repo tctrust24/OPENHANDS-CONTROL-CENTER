@@ -1,0 +1,13 @@
+{
+ "schema": "ohcc.suite-run.v1",
+ "command": "node .ohcc/v7/tests/criteria-panel-browser.test.mjs",
+ "rc": 0,
+ "startedAt": "2027-01-01T12:28:11.620Z",
+ "finishedAt": "2027-01-01T12:28:12.786Z",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "codeTree": "38302ed64a9b97e8a2c4c7d5c2ee06f62eb96240",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "log": "criteria-panel-browser.log",
+ "logSha256": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a"
+}

@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "A04",
+ "requirement": "Сохранить механизм запуска",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "suite": "criteria-handler",
+ "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+ "rc": 0,
+ "line": "PASS A04 launch stays a single owner-approved path and no new write route appeared",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s44-direct-matrix/criteria-handler.log",
+ "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
+}

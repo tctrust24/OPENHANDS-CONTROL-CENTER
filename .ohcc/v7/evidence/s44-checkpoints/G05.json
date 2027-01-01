@@ -1,0 +1,16 @@
+{
+ "schema": "ohcc.checkpoint.v1",
+ "id": "G05",
+ "requirement": "Скриншоты и файлы",
+ "verdict": "VERIFIED_LOCALLY",
+ "note": "Локальная проверка. Не является приёмкой владельца.",
+ "head": "db39434f02f40a512cb5b5f28c4a8a63d8ff94aa",
+ "tree": "6b44db3e1cd781199ae9c4760006a52cf1241b57",
+ "sourceTree": "cef236b9bd0a251114b31090f86da1584e662584",
+ "suite": "defects-criteria",
+ "command": "node .ohcc/v7/tests/defects-criteria.test.mjs",
+ "rc": 0,
+ "line": "PASS G05 screenshots and files are kept with a hash and unsafe names are neutralised",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s44-direct-matrix/defects-criteria.log",
+ "logSha256": "fa4597d4def96743b8bece787b0a94536fa53f692120499dcd40624783e5ca9d"
+}
