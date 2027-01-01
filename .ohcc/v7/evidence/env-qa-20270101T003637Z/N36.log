@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:8000/
+PASS G05-server-attachment G05 a visual defect keeps its screenshot hash in PostgreSQL and in the list
+PASS G05-server-bad-hash G05 a screenshot whose hash is not a sha256 is refused and writes nothing
+PASS G07-server-handover G07 the defect is handed to an existing developer, and a handover without a developer is refused
+PASS G08-server-reqa G08 a fix cannot be verified without the immutable QA report and its log (the positive path lives in owner-g08-proof.test.mjs)
+{"ids":["G05-server-attachment","G05-server-bad-hash","G07-server-handover","G08-server-reqa"],"checks":4}

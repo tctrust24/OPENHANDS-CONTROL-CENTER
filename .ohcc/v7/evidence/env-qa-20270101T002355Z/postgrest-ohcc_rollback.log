@@ -1,0 +1,90 @@
+01/Jan/2027:00:24:47 +0000: Starting PostgREST 12.2.3...
+01/Jan/2027:00:24:47 +0000: Listening on port 3000
+01/Jan/2027:00:24:47 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:24:47 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:24:47 +0000: Retrying listening for notifications in 1 seconds...
+01/Jan/2027:00:24:47 +0000: Failed to query the PostgreSQL version. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:47 +0000: Failed to query database settings for the config parameters.{"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:47 +0000: Failed to query the role settings. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:47 +0000: Config reloaded
+01/Jan/2027:00:24:47 +0000: Failed to load the schema cache. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+127.0.0.1 - service_role [01/Jan/2027:00:24:47 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:47 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:24:48 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:24:48 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:24:48 +0000: Retrying listening for notifications in 2 seconds...
+01/Jan/2027:00:24:48 +0000: Attempting to reconnect to the database in 1 seconds...
+01/Jan/2027:00:24:48 +0000: Failed to query the PostgreSQL version. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:48 +0000: Failed to query database settings for the config parameters.{"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:48 +0000: Failed to query the role settings. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:48 +0000: Config reloaded
+01/Jan/2027:00:24:48 +0000: Failed to load the schema cache. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+127.0.0.1 - service_role [01/Jan/2027:00:24:48 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:48 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:49 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:49 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:24:50 +0000: Attempting to reconnect to the database in 2 seconds...
+01/Jan/2027:00:24:50 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:24:50 +0000: Failed to query the PostgreSQL version. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:50 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:24:50 +0000: Retrying listening for notifications in 2 seconds...
+01/Jan/2027:00:24:50 +0000: Failed to query database settings for the config parameters.{"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:50 +0000: Failed to query the role settings. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:50 +0000: Config reloaded
+01/Jan/2027:00:24:50 +0000: Failed to load the schema cache. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+127.0.0.1 - service_role [01/Jan/2027:00:24:50 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:50 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:51 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:51 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:24:52 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:24:52 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:24:52 +0000: Retrying listening for notifications in 4 seconds...
+127.0.0.1 - service_role [01/Jan/2027:00:24:52 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:52 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:53 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:53 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:24:54 +0000: Attempting to reconnect to the database in 4 seconds...
+01/Jan/2027:00:24:54 +0000: Failed to query the PostgreSQL version. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:54 +0000: Failed to query database settings for the config parameters.{"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:54 +0000: Failed to query the role settings. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:24:54 +0000: Config reloaded
+01/Jan/2027:00:24:54 +0000: Failed to load the schema cache. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+127.0.0.1 - service_role [01/Jan/2027:00:24:54 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:54 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:55 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:55 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:24:56 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:24:56 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:24:56 +0000: Retrying listening for notifications in 8 seconds...
+127.0.0.1 - service_role [01/Jan/2027:00:24:56 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:56 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:57 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:57 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:58 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:58 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:59 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:24:59 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:00 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:00 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:01 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:01 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:25:02 +0000: Attempting to reconnect to the database in 8 seconds...
+01/Jan/2027:00:25:02 +0000: Failed to query the PostgreSQL version. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:25:02 +0000: Failed to query database settings for the config parameters.{"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:25:02 +0000: Failed to query the role settings. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+01/Jan/2027:00:25:02 +0000: Config reloaded
+01/Jan/2027:00:25:02 +0000: Failed to load the schema cache. {"code":"PGRST000","details":"connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n","hint":null,"message":"Database connection error. Retrying the connection."}
+127.0.0.1 - service_role [01/Jan/2027:00:25:02 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:02 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:03 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:03 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+01/Jan/2027:00:25:04 +0000: Failed listening for notifications on the "pgrst" channel. Just "connection to server at \"127.0.0.1\", port 55432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+01/Jan/2027:00:25:04 +0000: Failed listening for notifications on the "pgrst" channel. ExitFailure 1
+01/Jan/2027:00:25:04 +0000: Retrying listening for notifications in 16 seconds...
+127.0.0.1 - service_role [01/Jan/2027:00:25:04 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:04 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:05 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:05 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:06 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:06 +0000] "GET / HTTP/1.1" 503 - "" "curl/8.14.1"
+127.0.0.1 - service_role [01/Jan/2027:00:25:07 +0000] "POST /ohcc_monitor_config?on_conflict=id HTTP/1.1" 503 - "" "Deno/2.9.10"

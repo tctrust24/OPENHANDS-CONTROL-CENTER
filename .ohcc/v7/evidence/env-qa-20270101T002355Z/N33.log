@@ -1,0 +1,5 @@
+[0m[1m[31merror[0m: Uncaught (in promise) Error: install SQL failed: psql: error: connection to server at "127.0.0.1", port 55432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+if (applied.code !== 0) throw Error('install SQL failed: ' + new TextDecoder().decode(applied.stderr).trim());
+[0m[31m                              ^[0m
+    at [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/answer-artifact-http.test.mjs[0m:[0m[33m78[0m:[0m[33m31[0m

@@ -1,0 +1,13 @@
+Listening on http://127.0.0.1:8000/
+OHCC_HEALTH {"version":"6.0-RC18","manualEnabled":false,"autoEnabled":false}
+PASS A01 the RC18 baseline pin matches the real GitHub blob and a changed byte is refused by the pin
+BLOCKED A02 the local handler differs from the published branch blob: local=8c17f5454f8a221696847bacf78ab9e8d616e1a7757c40e193c8ebbac8aaf3ef published=8f9197a3239969b06855b8ee6a177405bf6d8caf028a07b3b33e76d48c0db079; publishing is refused by GitHub credentials in this sandbox
+[0m[1m[31merror[0m: Uncaught (in promise) Error: psql failed: psql: error: connection to server at "127.0.0.1", port 55432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+  if (out.code !== 0) throw new Error('psql failed: ' + new TextDecoder().decode(out.stderr));
+[0m[31m                            ^[0m
+    at [0m[1m[3mpsql[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m130[0m:[0m[33m29[0m)
+    at async [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m185[0m:[0m[33m5[0m
+    at async [0m[1m[3mcheck[0m ([0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m142[0m:[0m[33m3[0m)
+    at async [0m[2m[38;5;245mfile:///workspace/project/OPENHANDS-CONTROL-CENTER/[0m[0m[36m.ohcc/v7/tests/http-github-integration.mjs[0m:[0m[33m166[0m:[0m[33m3[0m
