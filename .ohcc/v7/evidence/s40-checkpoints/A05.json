@@ -4,13 +4,13 @@
  "requirement": "Сохранить авторизацию и токены",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "78213c4961ceb94772038350462bf5b623cd933d",
- "tree": "87275f44535c1d664f04e452318e20dd9d37e675",
- "sourceTree": "fcb65cfef89bcf40f63c620ca6e4652da3f9fa1e",
+ "head": "6a14e4c904032fbbc84a00aebf68c67c74378e3d",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
  "suite": "criteria-handler",
  "command": null,
  "rc": 0,
  "line": "PASS A05 authorisation contract is unchanged and no credential literal is embedded",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s39-direct-matrix/criteria-handler.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/criteria-handler.log",
  "logSha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80"
 }

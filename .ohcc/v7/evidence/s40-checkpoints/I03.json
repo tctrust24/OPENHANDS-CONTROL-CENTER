@@ -4,13 +4,13 @@
  "requirement": "Адресные поручения по критериям",
  "verdict": "VERIFIED_LOCALLY",
  "note": "Локальная проверка. Не является приёмкой владельца.",
- "head": "78213c4961ceb94772038350462bf5b623cd933d",
- "tree": "87275f44535c1d664f04e452318e20dd9d37e675",
- "sourceTree": "fcb65cfef89bcf40f63c620ca6e4652da3f9fa1e",
+ "head": "6a14e4c904032fbbc84a00aebf68c67c74378e3d",
+ "tree": "fb74afdeb34570d977169e15d794cf84340b7378",
+ "sourceTree": "777de9b32be4ca952e6ca78f4c71bd1934f94c54",
  "suite": "controller-criteria",
  "command": null,
  "rc": 0,
  "line": "PASS I03 an instruction can be addressed to a single criterion",
- "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s39-direct-matrix/controller-criteria.log",
+ "log": "/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/evidence/s40-direct-matrix/controller-criteria.log",
  "logSha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4"
 }
