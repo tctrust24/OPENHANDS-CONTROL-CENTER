@@ -1,0 +1,4 @@
+PASS exact 38 approved directions, no legacy Dxx reinterpretation
+PASS team references stay inside approved 109 IDs
+PASS rejects substituted names, duplicate and wrong owner
+PASS versioned dispatch, absent/legacy/duplicate direction refused, RUNNING blocked
