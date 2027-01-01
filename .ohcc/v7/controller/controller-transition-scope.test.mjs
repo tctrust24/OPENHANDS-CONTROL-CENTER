@@ -132,6 +132,22 @@ if(!GATE){
    assert.equal(replay.current.action,'ADVANCE'===replay.current.action?replay.current.action:replay.current.action);
   }finally{await sql("update ohcc_v7_evidence_reviews set status='PASS' where project_key='proj-1' and criterion_id='A01'");}
  });
+
+ await check('FAIL11 an identical BLOCKED replay adds no second record',async()=>{
+  await sql(`update ohcc_tasks set head=repeat('c',40) where project_key='proj-1'`);
+  try{
+   const a=await call({action:'v7_transition',mode:'MANUAL'});
+   assert.equal(a.claimed,true);
+   const b=await call({action:'v7_transition',mode:'MANUAL'});
+   assert.equal(b.duplicate,true,JSON.stringify(b));
+   assert.equal(await sql('select count(*) from ohcc_v7_transition_claims'),'1');
+  }finally{await sql(`update ohcc_tasks set head=repeat('a',40) where project_key='proj-1'`);}
+ });
+ await check('FAIL12 an exhausted pagination read blocks',async()=>{
+  await sql(`insert into ohcc_tasks(project_key,selected_branch,status,sandbox_status,head,created_at) select 'proj-1','other','FINISHED','STOPPED',repeat('a',40),now()-interval '1 hour' from generate_series(1,1001)`);
+  try{const r=await call({action:'v7_transition',mode:'MANUAL'});assert.equal(code(r),'TASK_STATE_PAGINATION_EXHAUSTED',JSON.stringify(r.decision));}
+  finally{await sql(`delete from ohcc_tasks where selected_branch='other'`);}
+ });
 }else{
  await check('server-gate a caller stopGate:false cannot switch RC18 off',async()=>{
   const r=await call({action:'v7_transition',mode:'MANUAL',stopGate:false});

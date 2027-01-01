@@ -1662,17 +1662,23 @@ Deno.serve(async (req: Request) => {
       const matrix=Array.from(latestReview.values()).map((r:any)=>({id:String(r.criterion_id),requirement:String(r.criterion_id),status:r.status}));
       // Verified monitor state: both the execution status and the sandbox status decide, the
       // pages are read to the end, and any missing, unknown or failed read blocks the transition.
-      const tasks:any[]=[];let offset=0;
+      const tasks:any[]=[];let offset=0;let pagesExhausted=false;
       for(let i=0;i<20;i++){
         const page=await db("ohcc_tasks",{project_key:"eq."+projectKey,select:"*",order:"created_at.desc",offset:String(offset),limit:"50"});
-        if(!Array.isArray(page)||!page.length)break;
-        tasks.push(...page);if(page.length<50)break;offset+=50;
+        if(!Array.isArray(page)){pagesExhausted=true;break;}
+        if(!page.length)break;
+        tasks.push(...page);
+        if(page.length<50)break;
+        offset+=50;
+        if(i===19)pagesExhausted=true;
       }
       const ACTIVE_STATES=["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"];
       const KNOWN_STATES=["FINISHED","STOPPED","FAILED","ERROR","CANCELLED","EXPIRED","RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"];
       const mine=tasks.filter((t:any)=>String(t?.selected_branch??t?.branch??"")===branch);
       let taskProblem="",running:string[]=[];
-      if(!mine.length)taskProblem="TASK_STATE_MISSING";
+      // An unexhausted read cannot prove that no other task is running, so it fails closed.
+      if(pagesExhausted)taskProblem="TASK_STATE_PAGINATION_EXHAUSTED";
+      if(!mine.length&&!taskProblem)taskProblem="TASK_STATE_MISSING";
       else{
         const proven=mine.filter((t:any)=>{
           const exec=String(t?.status??"").toUpperCase(),sand=String(t?.sandbox_status??"").toUpperCase();
@@ -1701,8 +1707,15 @@ Deno.serve(async (req: Request) => {
       // The caller cannot choose the revision. A new record is only possible when the stored
       // decision was a safe WAIT/BLOCKED and the server computes the next revision itself.
       const RETRYABLE=["WAIT","BLOCKED"];
-      const revision=existing?(RETRYABLE.includes(String(existing.action))?Number(existing.revision)+1:Number(existing.revision)):1;
-      if(existing&&!(RETRYABLE.includes(String(existing.action))&&revision>Number(existing.revision)))
+      // A retry needs a demonstrably changed, still-safe state. An identical decision, reason and
+      // evidence snapshot is a duplicate and must not add a second record.
+      const sameDecision=!!existing
+        &&String(existing.action)===String(decision.action)
+        &&String(existing.code??"")===String(decision.code??"")
+        &&String(existing.decision?.reason??"")===String(decision.reason??"");
+      const retryable=!!existing&&RETRYABLE.includes(String(existing.action))&&!sameDecision;
+      const revision=existing?(retryable?Number(existing.revision)+1:Number(existing.revision)):1;
+      if(existing&&!retryable)
         return json({ok:true,claimed:false,duplicate:true,stored:existing.decision,storedAction:existing.action,
           historical:true,authorized:decision.action==="ADVANCE"?false:decision.action==="ADVANCE",
           current:{action:decision.action,code:decision.code??null},revision:Number(existing.revision)});
