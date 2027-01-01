@@ -1629,6 +1629,13 @@ Deno.serve(async (req: Request) => {
 
     // S42: the advisory preview. It answers from the values in the request and decides nothing:
     // no database write, no claim, no dispatch. The authoritative path is v7_transition below.
+    // C06: read-only build inventory for the builds view. No writes, no dispatch.
+    if(body.action==="v7_builds"){
+      if(!writesEnabled())return fail("Каталог сборок недоступен: запись выключена",503);
+      const rows=await db("ohcc_v7_builds",{select:"*",order:"created_at.desc",limit:"50"});
+      if(!Array.isArray(rows))return fail("Каталог сборок недоступен",502);
+      return json({ok:true,builds:rows});
+    }
     if(body.action==="v7_transition_plan"){
       const question:any={mode:body.mode==="MANUAL"?"MANUAL":"AUTO",phase:String(body.phase??""),matrix:body.matrix,stopGate:body.stopGate!==false,planApproved:body.planApproved===true,acceptanceSource:body.acceptanceSource==="OWNER"?"OWNER":"DEVELOPER",head:typeof body.head==="string"?body.head:null,lastAdvance:body.lastAdvance&&typeof body.lastAdvance==="object"?body.lastAdvance:null};
       return json({ok:true,advisory:true,decision:nextTransition(question),repeat:repeatGuard(Array.isArray(body.history)?body.history:[],{phase:body.phase,head:body.head,tool:body.tool,criteria:body.criteria}),readOnly:true});

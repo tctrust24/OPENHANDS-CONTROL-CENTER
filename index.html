@@ -8,7 +8,7 @@
 </style></head>
 <body><header><div class="brand"><div class="mark">OH</div><div><h1>Control Center</h1><small id="head-sub">Управление разработкой</small></div></div><button id="refresh" class="icon-btn" aria-label="Обновить">↻</button></header>
 <main class="wrap"><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section></main>
-<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
+<nav class="nav" aria-label="Основное меню"><button data-page="home"><b>⌂</b>Главная</button><button data-page="projects"><b>▤</b>Проекты</button><button data-page="reports"><b>▥</b>Отчёты</button><button data-page="commands"><b>⌘</b>Команды</button><button data-page="builds"><b>▦</b>Сборки</button><button data-page="defects"><b>⚠</b>Дефекты</button><button data-page="settings"><b>⚙</b>Настройки</button></nav>
 <dialog id="modal"><div id="modal-content"></div></dialog>
 <script>
 "use strict";
@@ -76,6 +76,24 @@ const ST={OPEN:"Открыт",ASSIGNED:"Передан",FIXED:"Исправле�
 function defectRow(d){const b=btn("",()=>defectDialog(d),"project");append(b,row(el("strong","",d.number+" · "+d.title),el("span","pill "+tone(d.severity),SEV[d.severity]||d.severity)),caption((ST[d.state]||d.state)+" · "+d.kind+(d.developer?" · "+d.developer:"")+(d.attachments?.length?" · файлов: "+d.attachments.length:"")));return b}
 function openRegistry(repo){registryRepo=repo;registryRowsError="";page="registry";msg("");if(defectRepo!==repo){defectRepo=repo;defects=null;defectsError="";}render();}
 async function loadRegistryRows(){if(registryRows||registryRowsError)return;try{const d=await api("v7_defects",{op:"summary"});registryRows=Array.isArray(d.projects)?d.projects:[];}catch(e){registryRowsError=e.message;registryRows=[];}if(page==="defects")render();}
+let builds=null,buildsError="",buildsLoading=false;
+async function loadBuilds(){buildsLoading=true;buildsError="";render();try{const d=await api("v7_builds",{});builds=Array.isArray(d.builds)?d.builds:[];}catch(e){buildsError=e.message;builds=[];}buildsLoading=false;render();}
+function buildsPage(){
+ append(screen,heading("Сборки"),caption("Список версий сборок с каналами и контрольными суммами. Данные только для чтения."));
+ if(builds===null&&!buildsLoading&&!buildsError)void loadBuilds();
+ if(buildsError){screen.append(el("div","empty",buildsError));return}
+ if(builds===null||buildsLoading){screen.append(el("div","empty","Загружаем сборки…"));return}
+ if(!builds.length){screen.append(el("div","empty","Сборок пока нет"));return}
+ const keys=[...new Set(builds.flatMap(b=>Object.keys(b)))];
+ append(screen,group(metric(String(builds.length),"Сборок"),metric(String(new Set(builds.map(b=>b.channel)).size),"Каналов")));
+ const list=el("div","list");
+ for(const b of builds){
+  const row=el("div","project");
+  append(row,row(el("strong","",String(b.version??"без версии")),el("span","pill"," "+String(b.channel??"—"))),caption(keys.filter(k=>k!=="version"&&k!=="channel"&&b[k]!=null&&b[k]!=="").map(k=>k+": "+String(b[k])).join(" · ")));
+  list.append(row);
+ }
+ screen.append(list);
+}
 function defectsPage(){
  append(screen,heading("Дефекты"),caption("Общий раздел. У каждого проекта свой реестр, своя нумерация и своя история закрытий."));
  if(registryRows===null&&!registryRowsError)void loadRegistryRows();
@@ -338,7 +356,7 @@ function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
-function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
+function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="builds")buildsPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
 render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
 </script></body></html>
 
