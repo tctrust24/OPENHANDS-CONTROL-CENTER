@@ -6,7 +6,11 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const {chromium} = createRequire('/workspace/.ohcc-env/nodeqa/node_modules/index.js')('playwright');
 const src = await readFile(new URL('../../../index.html', import.meta.url), 'utf8');
-const EXPECTED = ['home','projects','reports','commands','builds','diagnostics','action-confirmation','defects','settings'];
+const EXPECTED = {
+  home:'Рабочий обзор', projects:'Проекты', reports:'Отчёты', commands:'Библиотека команд',
+  builds:'Сборки', diagnostics:'Диагностика', 'action-confirmation':'Подтверждение действия',
+  defects:'Дефекты', settings:'Настройки',
+};
 const failures = [];
 const check = (name, fn) => { try { fn(); } catch (e) { failures.push(name + ': ' + e.message); } };
 const b = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
@@ -24,17 +28,19 @@ await page.goto('http://ohcc.test/'); await page.waitForTimeout(700);
 const pages = await page.evaluate(() => [...document.querySelectorAll('.nav button')].map(x => x.dataset.page));
 check('exactly nine navigation pages', () => assert.equal(pages.length, 9));
 check('navigation pages are unique', () => assert.equal(new Set(pages).size, pages.length));
-check('navigation pages match the expected set', () => assert.deepEqual([...pages].sort(), [...EXPECTED].sort()));
+check('navigation pages match the expected set', () => assert.deepEqual([...pages].sort(), Object.keys(EXPECTED).sort()));
 const seen = new Map();
 for (const p of pages) {
   await page.locator(`[data-page=${p}]`).click();
-  await page.waitForTimeout(450);
+  // Wait for the panel to actually switch instead of sleeping a fixed time.
+  await page.waitForFunction(
+    want => document.querySelector('.nav button.current')?.dataset.page === want, p, {timeout: 5000});
   const screen = await page.evaluate(() => {
     const s = document.querySelector('#screen');
     return {text: (s?.innerText ?? '').trim(), heading: (s?.querySelector('h2')?.innerText ?? '').trim(), current: document.querySelector('.nav button.current')?.dataset.page ?? null};
   });
   check(p + ' marked current in navigation', () => assert.equal(screen.current, p));
-  check(p + ' renders its own heading', () => assert.ok(screen.heading.length > 0));
+  check(p + ' renders its exact heading', () => assert.equal(screen.heading, EXPECTED[p]));
   check(p + ' screen differs from the previous one', () => {
     assert.ok(!seen.has(screen.text), 'screen text repeated from page ' + seen.get(screen.text));
     seen.set(screen.text, p);
