@@ -1,0 +1,52 @@
+{
+  "scope": "ChatGPT isolated native QA; no production, owner approval, or live provider action",
+  "sourceHead": "a1fbafa7344490a9dc109280ad8579b978ed31b4",
+  "runtime": {
+    "deno": "2.9.10",
+    "postgresql": "17.12",
+    "postgrest": "12.2.3",
+    "chromium": "161.0.8219.4"
+  },
+  "nativeIntegration": {
+    "httpRestAssertions": 28,
+    "chromiumAssertions": 10,
+    "result": "PASS"
+  },
+  "renderPackage": {
+    "verified": 68,
+    "integrityPass": true,
+    "visualAcceptance": false
+  },
+  "localRegression": {
+    "passed": 73,
+    "expectedOldPinRejections": 1
+  },
+  "remaining": {
+    "productQaJ13": "BLOCKED: historical green matrix records absent from selective checkout; current full native matrix is not complete",
+    "ownerCriterionAcceptance": "not inferred from test counts",
+    "rc18": "STOP-GATE, not authorized"
+  },
+  "files": {
+    "catalog-browser.log": "b470b77b2e97238cd1d612ce09aa4968aaa277ad746403dd5a35de63db171870",
+    "criteria-panel-browser.log": "c8f55829485ab59bb737ecdefbf8dca5d8e603c88334831cc9df35d434479a9a",
+    "defects-panel-browser.log": "cd2bf1ced86e8a6e96ea556134b1ef9d69b93b0e5ad4678533c880ed18186005",
+    "defects-registry-browser.log": "4a55d980dd8ef94475718160178ad6637792460e7a53e6f5afa4fc5157d893cf",
+    "deno-check-v2.log": "56338655dfa953dca050f4b9496b14adfd6f833fc6b6f249212d1291d621db0a",
+    "integration-real-rest.log": "6e9a94448b2c50693d4bc5e91e0c2a1de8685431e9000e67b53781f098c8f8b3",
+    "isolated-sql.log": "d8c048752e82a18fb2d7f86fa688a2d27a4ad1a1bc151b84685a2a208bbaa011",
+    "k01-builds-panel.log": "c2226635d4141f7941a30f344b8c96308905b94716bdcb4f2c935c90edbe1bf4",
+    "product-qa-browser.log": "58ed4e41c52f9ae3647530923d04a3b2b17a014b5cbfdc625f6b736a2b81bd9e",
+    "queue-ui-browser.log": "a830a0eb14a74e6ded55cf07303da3675d2b9e65d97130a87bf8eb46954f3b99",
+    "readiness-phase-browser.log": "f92dd4513d740d01e995892c68c4cf01872452c4ce827b9c0aa9d437f76d7a3f",
+    "regression.json": "c2d57be9e8209b1ef872493e8959edb7fc01013054e60071a060b77c35e506c8",
+    "renders-browser.log": "6d180e7f6d107853446747b5e2fe27a6ffd0120f5684fc6473e88bfde8410190",
+    "smoke-headless.log": "e674d1270a6ac19c2ade053d461c5251d892ea919e10b1e4e499704d7dc1ce39",
+    "source-pin.json": "8d9914fcfadb0dbd897522ff4c99b65af947493187045aa54008921628705cbf",
+    "visual-action-approval.log": "dc64b113d2d6ccbc685997ca9e323796028edf9140db2cabded50415aa990cdb",
+    "visual-action-confirmation.log": "96150479f19eff57ddd2c91a54553b1e35dd69937d46b9e6428d30d8239c656a",
+    "visual-builds-view.log": "638babd349ed51d2a2d8296be63d78ed16211114fd18dfdf4c264cae1cfb8d55",
+    "visual-diagnostics-view.log": "d1082686977ab27cd0c8538c2bc7b621e39e9ad9b85226d7fcdaa040da1f2f5d",
+    "visual-generator-v2.log": "d6e72c8c977a22ac497aa14f8923f5e7dd949872161bd7ac262f9670e7efd67d",
+    "visual-quick-launch.log": "91d45e0cec476e857715f193b38c391201db59a761ec2af5c83c352af7f80307"
+  }
+}

@@ -32,6 +32,7 @@ export const BINDING_CODES = {
   QA_CRITERION_MISMATCH: "Проверка QA относится к критерию вне этапа отчёта",
   QA_STATUS_INVALID: "Статус проверки QA не подтверждён",
   QA_DIGEST_UNVERIFIED: "Дайджест доказательства QA не совпадает с файлом на этой сборке",
+  QA_REPORT_CONFLICT: "Текущий отчёт не подтверждает принятый критерий или ссылается на другое доказательство",
   QA_CONTRADICTORY: "Проверки QA противоречат друг другу",
   QA_REVIEWED_FAIL: "Независимая проверка QA зафиксировала FAIL",
   QA_INCOMPLETE: "Не все критерии этапа независимо проверены",
@@ -121,6 +122,7 @@ export function evaluateQa(qa, testedCommit, repository) {
   if (!reviews.length) { deny("QA_MISSING"); return {state: "MISSING", reasons, reviewed: 0, failed: [], missing: stageCriteria}; }
   const byId = new Map();
   let contradictory = false;
+  if(Array.isArray(qa.reportConflicts)&&qa.reportConflicts.length){contradictory=true;deny("QA_REPORT_CONFLICT");}
   for (const r of reviews) {
     if (!r || typeof r.id !== "string" || !stageCriteria.includes(r.id)) { deny("QA_CRITERION_MISMATCH"); continue; }
     if (!["PASS", "FAIL"].includes(r.status)) { deny("QA_STATUS_INVALID"); continue; }

@@ -1285,12 +1285,13 @@ function evidenceReport(plan:any,report:any,head:string,current:boolean){
  const valid=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&/^[a-f0-9]{40}$/i.test(report.tested_commit||"");
  const matched=new Map<string,any>();
  if(valid)for(const r of report.results){if(!r||typeof r.id!=="string"||matched.has(r.id)||!criteria.some((c:any)=>c.id===r.id)||!["PASS","FAIL","OPEN","BLOCKED"].includes(r.status))throw Error("Некорректный или дублированный результат QA");matched.set(r.id,r);}
- const counts={pass:0,fail:0,open:0};const groups=new Map<string,any>();const issues:any[]=[];
+ const counts={pass:0,fail:0,open:0};const groups=new Map<string,any>();const issues:any[]=[],criterionClaims:any[]=[];
  for(const c of required){
    const r=matched.get(c.id);
    // A result without a concrete evidence reference is not counted as passed.
-   const proof=typeof r?.evidence==="string"&&r.evidence.trim().length>0&&r.evidence.length<=500;
+   const proof=v7Proof(r?.evidence);
    const status=r?.status==="PASS"&&proof?"pass":r?.status==="FAIL"?"fail":"open";
+   criterionClaims.push({id:c.id,status,proof});
    counts[status]++;
    const key=String(c.kind).slice(0,80),g=groups.get(key)||{kind:key,total:0,pass:0,fail:0,open:0};g.total++;g[status]++;groups.set(key,g);
    if(status!=="pass")issues.push({id:c.id,stage:c.stage.slice(0,90),kind:key,status,detail:safeText(r?.detail,500)||null});
@@ -1299,7 +1300,7 @@ function evidenceReport(plan:any,report:any,head:string,current:boolean){
  const candidateHash=report?.plan_hash??report?.planHash;
  const declaredPlanHash=reportMatchesPlan(report,candidateHash)?candidateHash:null;
  const declaredVersion=typeof report?.version==="string"&&report.version.trim()?report.version.trim().slice(0,80):null;
- return {state,percent:state==="REPORTED"?Math.floor(counts.pass*100/required.length):null,total:required.length,...counts,groups:[...groups.values()],issues:issues.slice(0,250),testedCommit:valid?report.tested_commit:null,head,planHash:declaredPlanHash,version:declaredVersion,stage:safeText(report?.stage,90),summary:safeText(report?.summary,1600),independentlyVerified:false,detail:state==="REPORTED"?"Данные отчёта разработчика, привязанные к версии. Независимая приёмка отдельно.":state==="STALE"?"Отчёт другой версии. Процент текущей версии не подтверждён.":"Отчёт разработчика ещё не опубликован."};
+ return {state,percent:state==="REPORTED"?Math.floor(counts.pass*100/required.length):null,total:required.length,...counts,groups:[...groups.values()],issues:issues.slice(0,250),criterionClaims,testedCommit:valid?report.tested_commit:null,head,planHash:declaredPlanHash,version:declaredVersion,stage:safeText(report?.stage,90),summary:safeText(report?.summary,1600),independentlyVerified:false,detail:state==="REPORTED"?"Данные отчёта разработчика, привязанные к версии. Независимая приёмка отдельно.":state==="STALE"?"Отчёт другой версии. Процент текущей версии не подтверждён.":"Отчёт разработчика ещё не опубликован."};
 }
 async function reportCurrent(p:any,report:any,head:string){
  const tested=report?.tested_commit;
@@ -1371,6 +1372,9 @@ async function v7BindingEvidence(p:any,report:any){
     const stageCriteria=stageCriteriaIds(p.repository,required,report?.stage);
     const knownCriteria=new Set(allPlanCriteria.map((c:any)=>c?.id));
     const stageIds=new Set(stageCriteria), cache=new Map<string,Promise<any>>();
+    const claims=new Map<string,any>((Array.isArray(report?.criterionClaims)?report.criterionClaims:[]).map((r:any)=>[r.id,r]));
+    const reportConflicts=new Set<string>();
+    for(const id of stageCriteria)if(claims.get(id)?.status!=="pass")reportConflicts.add(id);
     const reviews:any[]=[];
     for(const row of rows){
      // Other known stages have their own acceptance. Unknown criteria remain fail-closed.
@@ -1380,9 +1384,11 @@ async function v7BindingEvidence(p:any,report:any){
       if(!cache.has(row.evidence_path))cache.set(row.evidence_path,v7Artifact(p,row.evidence_path,tested));
       const artifact=await cache.get(row.evidence_path);digestVerified=!!artifact&&artifact.hash===row.evidence_hash;
      }catch{digestVerified=false;}
+     const claim=claims.get(row.criterion_id);
+     if(stageIds.has(row.criterion_id)&&row.status==="PASS"&&(!claim?.proof||claim.proof.path!==row.evidence_path||(claim.proof.expected&&claim.proof.expected!==row.evidence_hash)))reportConflicts.add(row.criterion_id);
      reviews.push({id:row.criterion_id,status:row.status,path:row.evidence_path,digest:row.evidence_hash,digestVerified});
     }
-    qa={repository:p.repository,commit:tested,planHash:out.plan.hash,stageCriteria,reviews};
+    qa={repository:p.repository,commit:tested,planHash:out.plan.hash,stageCriteria,reviews,reportConflicts:[...reportConflicts]};
    }catch{qa=null;}
   }
   out.build={repository:p.repository??null,commit:tested,commitVerified,version:artifactVersion,versionVerified:!!artifactVersion&&artifactVersion===report?.version,qa};

@@ -1,0 +1,1 @@
+{"cases":["K01 panel renders allowlisted entry fields:PASS","K01 non-allowlisted fields never reach the DOM:PASS","K06 history keeps both channels:PASS"]}

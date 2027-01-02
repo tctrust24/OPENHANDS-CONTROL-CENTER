@@ -25,7 +25,7 @@ await page.route('**/*',async r=>{
   const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};
   if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
   const body=r.request().postDataJSON();let result;
-  if(body.action==='list')result={ok:true,projects:[]};
+  if(body.action==='list'){headers['x-ohcc-v7-catalog']='1';headers['access-control-expose-headers']='x-ohcc-v7-catalog';result={ok:true,projects:[],next:null};}
   else if(body.action==='self_test') result={ok:true,version:'synthetic',checks:{}};
   else if(body.action==='v7_catalog'){
    const catalog=projectCatalog(sessions,saved?{[key]:{id:saved.taskId,branch:'main'}}:{});
@@ -44,7 +44,7 @@ try{
  await page.getByText('Синхронизировано с OpenHands').waitFor();
  await page.locator('[data-page=settings]').click();
  await page.getByText('Сервер: synthetic').waitFor();
- await page.getByRole('button',{name:'Единый каталог v7 (тест)'}).click();
+ await page.locator('[data-page=projects]').click();await page.getByRole('button',{name:'Единый каталог v7',exact:true}).click();
  const dialog=page.locator('#modal');
  await dialog.getByText('Единый каталог v7',{exact:true}).waitFor();
  await dialog.getByRole('button',{name:'Готовность выбранного проекта'}).click();

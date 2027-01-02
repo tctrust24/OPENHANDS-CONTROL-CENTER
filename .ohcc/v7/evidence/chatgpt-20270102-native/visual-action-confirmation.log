@@ -1,0 +1,1 @@
+{"actionConfirmation":"PASS","approve":{"mode":"approve","nav":1,"disabledBefore":true,"checkboxes":2,"enabledAfter":true,"singleDispatch":true,"dispatchActions":["project_overview"],"disabledAfterCancel":true,"uncheckedAfterCancel":true},"unauth":{"mode":"unauthorized","nav":1,"errorShown":true,"approveButtons":0}}

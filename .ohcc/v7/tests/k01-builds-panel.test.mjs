@@ -4,16 +4,16 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {buildEntry, versionHistory} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
-const {chromium} = createRequire('/workspace/.ohcc-env/nodeqa/node_modules/index.js')('playwright');
-const src = await readFile('/workspace/project/OPENHANDS-CONTROL-CENTER/index.html', 'utf8');
-const bytes = new Uint8Array(await readFile('/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/fixtures/k01-required.zip'));
+const {chromium} = createRequire(import.meta.url)('playwright');
+const src = await readFile(new URL('../../../index.html',import.meta.url), 'utf8');
+const bytes = new Uint8Array(await readFile(new URL('./fixtures/k01-required.zip',import.meta.url)));
 const head = 'a'.repeat(40);
 const entry = await buildEntry({channel:'TEST', bytes, testedCommit:head, version:'7.0.0', head, qaReport:'QA-REPORT.md', builtAt:'2026-12-29'});
 const hostile = {...entry, secretPath:'/etc/shadow', internalToken:'leak-me'};
 const history = versionHistory([hostile, {...entry, channel:'STORE', version:'7.0.1'}]);
 const results = [];
 const run = async (name, fn) => { try { await fn(); results.push(name + ':PASS'); } catch (e) { results.push(name + ':FAIL ' + e.message); process.exitCode = 1; } };
-const b = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
+const b = await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}), headless:true, args:['--no-sandbox']});
 await run('K01 panel renders allowlisted entry fields', async () => {
   const page = await b.newPage({viewport:{width:390,height:844}});
   await page.route('**/*', r => {

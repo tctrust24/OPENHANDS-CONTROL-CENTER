@@ -1,0 +1,11 @@
+PASS archived option visible but disabled
+PASS default primary unselected
+PASS 100 priority choices
+PASS model conflict shown to the owner
+PASS both models listed
+PASS exact approved synthetic selection
+PASS saved primary and priority displayed
+PASS no horizontal overflow at mobile width
+PASS no renderer errors or unmocked requests
+PASS server-disabled catalog cannot be exposed by preview query
+{"passed":10,"scope":"actual Chromium UI; intercepted synthetic Telegram and REST; no production"}

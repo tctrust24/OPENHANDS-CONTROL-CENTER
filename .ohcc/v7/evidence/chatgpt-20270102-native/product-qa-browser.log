@@ -1,0 +1,24 @@
+PASS J06 the product runs in a real Chromium engine, not a simulated DOM
+PASS J01 every section loads and shows its own functional screen
+PASS J02 text contrast, layout width and heading boxes are measured, not assumed
+PASS J04 navigation marks exactly one current section, and a detail keeps its parent marked
+PASS J05 every button is wired and the defect scenario opens and cancels without leftovers
+PASS J01b the refresh control really asks the server again
+PASS J11 server text stays text, no storage secrets, and the first paint is measured
+PASS J12 the layout fits three widths, the language is Russian and the dark theme is real
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: a recorded matrix run is green with at least 450 assertions
+    at check (file:///workspace/scratch/ec1ff37d10a5/candidate/.ohcc/v7/tests/product-qa-browser.test.mjs:40:42)
+    at file:///workspace/scratch/ec1ff37d10a5/candidate/.ohcc/v7/tests/product-qa-browser.test.mjs:122:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

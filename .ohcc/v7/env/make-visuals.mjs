@@ -6,9 +6,13 @@ import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {crc32} from 'node:zlib';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const ROOT = new URL('../', import.meta.url);
-const OUT = new URL('visual/', ROOT);
+const isolatedOutput=process.env.OHCC_VISUAL_OUT;
+const OUT = isolatedOutput?pathToFileURL(resolve(isolatedOutput)+'/'):new URL('visual/', ROOT);
 const source = await readFile(new URL('../../index.html', ROOT), 'utf8');
 
 const base = {id: 'a'.repeat(32), name: 'Проект визуального пакета', repository: 'tctrust24/Test', branch: 'main', execution: 'FINISHED', sandbox: 'PAUSED', developer: 'owner-777', model: 'openhands/deepseek-v4.1-flash'};
@@ -28,7 +32,6 @@ function listStatus(state) {
   return 200;
 }
 
-const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), headless: true, args: ['--no-sandbox']});
 const SHOT_POLICY = {fullPage: true};
 const CANDIDATE_VIEWS = ['home', 'detail', 'action-confirmation', 'projects', 'reports', 'defects', 'defect-dialog', 'builds', 'diagnostics', 'settings', 'commands', 'state-loading', 'state-empty', 'state-error', 'state-unauthorized', 'state-running', 'state-finished'];
 const pngInfo = (bytes) => {
@@ -42,9 +45,19 @@ const pngInfo = (bytes) => {
   return {width, height, chunkCrcOk};
 };
 // The package is only meaningful when it is tied to a clean, named source commit.
-const sourceHead = (() => {
+const sourceHead = await (async () => {
   const want = process.env.OHCC_SOURCE_HEAD;
-  if (!want) throw new Error('OHCC_SOURCE_HEAD_REQUIRED');
+  if (!/^[a-f0-9]{40}$/.test(want||'')) throw new Error('OHCC_SOURCE_HEAD_REQUIRED');
+  const pinFile=process.env.OHCC_SOURCE_PIN_FILE;
+  if(pinFile){
+    if(!isolatedOutput)throw Error('PIN_MODE_REQUIRES_ISOLATED_OUTPUT');
+    const pin=JSON.parse(await readFile(pinFile,'utf8'));
+    const bytes=Buffer.from(source,'utf8');
+    const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    assert.equal(pin.repository,'tctrust24/OPENHANDS-CONTROL-CENTER');assert.equal(pin.path,'index.html');
+    assert.equal(pin.commit,want);assert.equal(pin.blob,blob);assert.equal(pin.sha256,createHash('sha256').update(bytes).digest('hex'));
+    return want; // External authorized GitHub pin must be verified by the independent runner.
+  }
   const repo = new URL('../..', import.meta.url).pathname;
   const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: repo}).toString().trim();
   const dirty = execFileSync('git', ['status', '--porcelain'], {cwd: repo}).toString().trim();
@@ -53,12 +66,14 @@ const sourceHead = (() => {
   return head;
 })();
 const files = [];
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
+const rendererErrors=[];
 try {
-  await rm(OUT, {recursive: true, force: true});
-  await mkdir(OUT, {recursive: true});
+  if(isolatedOutput){await mkdir(OUT,{recursive:false});}else{await rm(OUT,{recursive:true,force:true});await mkdir(OUT,{recursive:true});}
 
   const openPage = async ({width, height, scheme, state}) => {
     const page = await browser.newPage({viewport: {width, height}, colorScheme: scheme, isMobile: width < 500, hasTouch: width < 500});
+    page.on('pageerror',e=>rendererErrors.push(String(e.message)));
     await page.route('**/*', async r => {
       const url = new URL(r.request().url());
       if (url.origin === 'http://ohcc.test') return r.fulfill({contentType: 'text/html', body: source});
@@ -75,7 +90,7 @@ try {
         else if (body.action === 'self_test') result = {ok: true, version: 'visual', checks: {database: {ok: true}, telegram: {ok: false, error: 'webhook missing'}}};
         else if (body.action === 'notifications') result = {ok: true, items: [], enabled: false};
         else if (body.action === 'v7_defects') result = body.op === 'summary' ? {ok: true, projects: [{projectId: 'tctrust24/Test', open: 1}]} : {ok: true, defects: [defect]};
-        else if (body.action === 'v7_builds') result = {ok: true, builds: [{version: '7.0.0', channel: 'stable', sha256: 'a'.repeat(64), size: 219497}]};
+        else if (body.action === 'v7_builds') result = {ok: true, readOnly:true, builds: [{version: '7.0.0', channel: 'TEST', sha256: 'a'.repeat(64), size: 219497}]};
         else if (body.action === 'project_overview') result = {ok: true, project: base, head: 'c'.repeat(40), writeEnabled: false, policy: {exclusive: true, stopGate: true, checkedSha: 'c'.repeat(40)}};
         else if (body.action === 'structured_report') result = {ok: true, report};
         else if (body.action === 'v7_report_history') result = {ok: true, reports: [{created_at: '2026-12-29T10:01:00Z', delivery: 'SENT', report}], next: null};
@@ -104,8 +119,9 @@ try {
       try {
         await page.getByText('Синхронизировано с OpenHands').waitFor({timeout: 20000});
         for (const section of ['home', 'projects', 'reports', 'commands', 'defects', 'settings']) {
+          const expected={home:'Рабочий обзор',projects:'Проекты',reports:'Отчёты',commands:'Библиотека команд',defects:'Дефекты',settings:'Настройки'}[section];
           await page.locator(`[data-page=${section}]`).dispatchEvent('click');
-          await page.locator('#screen h2').first().waitFor();
+          await page.waitForFunction(h=>document.querySelector('#screen h2')?.innerText.trim()===h,expected,{timeout:8000});
           await page.waitForTimeout(150);
           await shot(page, section);
         }
@@ -138,8 +154,8 @@ try {
       for (const state of ['loading', 'empty', 'error', 'unauthorized', 'running', 'finished']) {
         const p2 = await openPage({width, height, scheme, state});
         try {
-          if (state === 'loading') await p2.waitForTimeout(900);
-          else await p2.getByText('Синхронизировано с OpenHands').waitFor({timeout: 20000}).catch(() => {});
+          const marker={loading:'Загрузка каталога…',error:'Ошибка сервера',unauthorized:'Не авторизовано',empty:'Синхронизировано с OpenHands',running:'Синхронизировано с OpenHands',finished:'Синхронизировано с OpenHands'}[state];
+          await p2.getByText(marker,{exact:true}).first().waitFor({timeout:8000});
           await p2.waitForTimeout(300);
           await shot(p2, `state-${state}`, {state});
         } finally {
@@ -151,6 +167,8 @@ try {
 } finally {
   await browser.close();
 }
+assert.deepEqual(rendererErrors,[],'no renderer errors across 68 images');
+assert.equal(files.length,68,'all approved C06 entries required');
 files.sort((a, b) => a.file.localeCompare(b.file));
 await writeFile(new URL('SHA256SUMS', OUT), files.map(f => `${f.sha256}  ${f.file}`).join('\n') + '\n');
 await writeFile(new URL('manifest.json', OUT), JSON.stringify({
@@ -160,6 +178,8 @@ await writeFile(new URL('manifest.json', OUT), JSON.stringify({
   viewports: [[390, 844], [1280, 900]],
   themes: ['light', 'dark'],
   sourceHead,
+  frontendSha256:createHash('sha256').update(source).digest('hex'),
+  frontendBlob:createHash('sha1').update('blob '+Buffer.byteLength(source,'utf8')+'\0').update(source).digest('hex'),
   shotPolicy: SHOT_POLICY,
   candidateViews: CANDIDATE_VIEWS,
   views: [...new Set(files.map(f => f.view))].sort(),
