@@ -24,7 +24,8 @@ await page.route('**/*', r => {
   if (u.origin === 'https://telegram.org') return r.fulfill({contentType:'application/javascript', body:'window.Telegram={WebApp:{initData:"s",ready(){},expand(){}}};'});
   return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, readOnly:true, projects:[], builds:[], next:null}});
 });
-await page.goto('http://ohcc.test/'); await page.waitForTimeout(700);
+await page.goto('http://ohcc.test/');
+await page.waitForFunction(() => document.querySelectorAll('.nav button').length === 9, null, {timeout: 10000});
 const pages = await page.evaluate(() => [...document.querySelectorAll('.nav button')].map(x => x.dataset.page));
 check('exactly nine navigation pages', () => assert.equal(pages.length, 9));
 check('navigation pages are unique', () => assert.equal(new Set(pages).size, pages.length));
@@ -32,9 +33,12 @@ check('navigation pages match the expected set', () => assert.deepEqual([...page
 const seen = new Map();
 for (const p of pages) {
   await page.locator(`[data-page=${p}]`).click();
-  // Wait for the panel to actually switch instead of sleeping a fixed time.
+  // Wait for the panel content itself, not only the navigation marker: the
+  // heading of this page must be on screen before the screen is read.
   await page.waitForFunction(
-    want => document.querySelector('.nav button.current')?.dataset.page === want, p, {timeout: 5000});
+    ({want, head}) => document.querySelector('.nav button.current')?.dataset.page === want &&
+      (document.querySelector('#screen h2')?.innerText ?? '').trim() === head,
+    {want: p, head: EXPECTED[p]}, {timeout: 8000});
   const screen = await page.evaluate(() => {
     const s = document.querySelector('#screen');
     return {text: (s?.innerText ?? '').trim(), heading: (s?.querySelector('h2')?.innerText ?? '').trim(), current: document.querySelector('.nav button.current')?.dataset.page ?? null};
@@ -47,6 +51,15 @@ for (const p of pages) {
   });
 }
 check('no runtime errors in the whole session', () => assert.deepEqual(errs, []));
+// Negative control: the waiter must reject a heading that does not belong to the page.
+await page.locator('[data-page=builds]').click();
+let rejected = false;
+try {
+  await page.waitForFunction(
+    () => (document.querySelector('#screen h2')?.innerText ?? '').trim() === 'Проекты',
+    null, {timeout: 1200});
+} catch { rejected = true; }
+check('waiter rejects a mismatched heading', () => assert.equal(rejected, true));
 await b.close();
 console.log(JSON.stringify({source:'FIXTURE not live', pages: pages.length, uniquePages: new Set(pages).size, screens: seen.size, errors: errs.length, failures}));
 if (failures.length) process.exit(1);
