@@ -53,19 +53,32 @@ export function validateSelection(catalog,key,id,priority){
 }
 
 // B02: a binding is accepted only when the project, repository and developer
-// all agree with the read-only catalog. Read-only: never launches anything.
-export function verifyProjectIdentity(catalog,key,developer){
+// all agree with the read-only catalog. Fail-closed: a caller assertion is never
+// accepted as provider evidence. Read-only: never launches anything.
+export function verifyProjectIdentity(catalog,key,developer,options={}){
   const project=(catalog?.projects??[]).find(p=>p.key===key);
   if(!project) throw Error("Проект не найден в каталоге");
   const declared=typeof developer==="string"?developer.trim():"";
   if(!declared) throw Error("Разработчик не указан");
   const developers=[...new Set(project.sessions.map(s=>s.developer).filter(Boolean))];
+  if(developers.length===0) throw Error("Разработчик не подтверждён каталогом");
   if(developers.length>1) throw Error("В проекте несколько разработчиков: требуется выбор");
-  if(developers.length===1 && developers[0]!==declared) throw Error("Разработчик не совпадает с каталогом");
-  const first=project.sessions[0]??{};
-  // The catalog key is the normalised repository, so it is the authoritative
-  // source when a session row omits the field.
-  const repository=typeof first.repository==="string"&&first.repository?first.repository:project.key;
+  if(developers[0]!==declared) throw Error("Разработчик не совпадает с каталогом");
+  const live=project.sessions.filter(s=>!s.archived);
+  if(!live.length) throw Error("Нет активной среды проекта");
+  let chosen=live[0];
+  if(options.selectedId!==undefined){
+    const found=project.sessions.find(s=>s.id===options.selectedId);
+    if(!found) throw Error("Среда не принадлежит проекту");
+    if(found.archived) throw Error("Среда историческая: выбор отклонён");
+    chosen=found;
+  } else {
+    const branches=[...new Set(live.map(s=>s.branch).filter(Boolean))];
+    if(branches.length>1) throw Error("Несколько активных сред: требуется выбор");
+  }
+  const repository=typeof chosen.repository==="string"&&chosen.repository?chosen.repository:project.key;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw Error("Репозиторий не подтверждён");
-  return {projectKey:key,repository,branch:first.branch??null,developer:declared,verified:true};
+  if(options.repository!==undefined && String(options.repository).toLowerCase()!==repository.toLowerCase()) throw Error("Репозиторий не совпадает с каталогом");
+  if(options.branch!==undefined && options.branch!==chosen.branch) throw Error("Ветка не совпадает с каталогом");
+  return {projectKey:key,repository,branch:chosen.branch??null,developer:declared,sessionId:chosen.id,verified:true};
 }
