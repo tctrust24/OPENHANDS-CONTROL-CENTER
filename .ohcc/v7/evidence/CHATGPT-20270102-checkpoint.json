@@ -1,0 +1,397 @@
+{
+  "phase": "I01/I04_PARTIAL",
+  "timestamp": "2027-01-02T07:55:01.342233+00:00",
+  "sourceCommit": "7fbd52bde158775e8a1d80739da483b3c1193de1",
+  "sourceTree": "66b529f9740e01104f3b43679d0a35deb91e61e4",
+  "base": "11117444db29d0e956ca321b64f520d00e4ff15f",
+  "ownerQaHead": "0af5f21bda52aed3bb38fd069a40606e536fdc0f",
+  "independentHead": "c7fd5ee6c54bd977aa5121d2d1b8e9cbc0b811c8",
+  "scope": "ChatGPT Node v24.24.0, Python, synthetic upstreams; offline. No OpenHands invocation, no production or main writes. Historical acceptance is NOT a fresh independent 109-criterion run.",
+  "historicalAccepted": [
+    "A01",
+    "A07",
+    "B05",
+    "B06",
+    "C02",
+    "C06",
+    "C07",
+    "D06",
+    "D07",
+    "E03",
+    "E07",
+    "E08",
+    "F07",
+    "F08",
+    "F09",
+    "G01",
+    "G02",
+    "G03",
+    "G08",
+    "G09",
+    "G10",
+    "H01",
+    "H03",
+    "I10",
+    "J06",
+    "K03",
+    "K04",
+    "L06",
+    "L07"
+  ],
+  "historicalOpen": [
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A08",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B07",
+    "C01",
+    "C03",
+    "C04",
+    "C05",
+    "C08",
+    "C09",
+    "C10",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D08",
+    "E01",
+    "E02",
+    "E04",
+    "E05",
+    "E06",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F10",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "H02",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "J01",
+    "J02",
+    "J03",
+    "J04",
+    "J05",
+    "J07",
+    "J08",
+    "J09",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "K01",
+    "K02",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L08"
+  ],
+  "newIndependentPass": [],
+  "tests": [
+    {
+      "command": "node .ohcc/v7/tests/admission-state.test.mjs",
+      "exit": 0,
+      "sha256": "aa07b4b85f4ebc5bc0ba3e31c10ec9a0c8475a2993744f0e03e19d66cf41d3e8",
+      "stdout": "{\"cases\":[\"no perpetual checking label remains:PASS\",\"absent admission has an explicit unchecked label:PASS\",\"write access is only claimed from the server fact:PASS\"],\"renderLevel\":\"BLOCKED: overview tab needs a selected project\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/ai-adapter.test.mjs",
+      "exit": 0,
+      "sha256": "c9a07d712b605973c9072cffe55f1a69ea9a9cbc64ae352ed0660a676ab12324",
+      "stdout": "PASS I04 the offline analyser needs no key, no network and is deterministic\nPASS I05 an answer is analysed for contradictions, unsupported claims and blockers\nPASS I06 a claim with a real log is accepted and an empty claim is not\nPASS I10 the product works with no external AI at all\nPASS L06 a missing key, a missing model and a paid configuration are refused\nPASS L07 no paid fallback exists: the key stays in a header and a refused adapter never calls out\n{\"live\":\"NOT_RUN\",\"reason\":\"No trusted live quota observer configured\"}\n{\"criteria\":6,\"ids\":[\"I04\",\"I05\",\"I06\",\"I10\",\"L06\",\"L07\"],\"checks\":[\"I04\",\"I05\",\"I06\",\"I10\",\"L06\",\"L07\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/b02-identity.test.mjs",
+      "exit": 0,
+      "sha256": "3ca214810a4f033620b6f7cb50040f6a37d2fc68e1ea146a404a041c3af0507a",
+      "stdout": "{\"asserted\":14,\"passed\":14,\"failed\":[]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/b02-server-integration.test.mjs",
+      "exit": 0,
+      "sha256": "2452acaeb6fa0ad5ea48bbace2e28eace9bf7034848cca56a3c512785aad6d5e",
+      "stdout": "{\"asserted\":8,\"passed\":8,\"failed\":[],\"runtime\":\"STATIC+UNIT (no Deno/DB)\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/builds-criteria.test.mjs",
+      "exit": 0,
+      "sha256": "b2bf9b51ed9f61ce7418ec34dbb10097694cea0b59bae07203aa15d7d80f75b0",
+      "stdout": "PASS K01 a build section entry is produced from a real archive\nPASS K02 the archive is current: it carries the tested commit and a version\nPASS K03 the build is bound to the tested version, its exact revision and its report\nPASS K04 SHA256, CRC32 and unpacking all verify, and a corrupted byte is caught\nPASS K05 TEST and STORE are separate channels and an unknown channel is refused\nPASS K06 the version history is newest first without duplicates\nPASS K07 the panel download link is stable and channel specific\nPASS K08 Telegram delivery is blocked without an authorised recipient\n{\"criteria\":8,\"ids\":[\"K01\",\"K02\",\"K03\",\"K04\",\"K05\",\"K06\",\"K07\",\"K08\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/catalog.test.mjs",
+      "exit": 0,
+      "sha256": "d75ba0ee85fe4ff63d6431f96db63505e6eafde0e0b7b7987ff7dec63f125ddb",
+      "stdout": "[{\"name\":\"group\",\"ok\":true},{\"name\":\"unknown\",\"ok\":true},{\"name\":\"numeric ID rejected\",\"ok\":true},{\"name\":\"conflict\",\"ok\":true},{\"name\":\"primary\",\"ok\":true},{\"name\":\"no implicit primary\",\"ok\":true},{\"name\":\"active conflict\",\"ok\":true},{\"name\":\"model conflict flagged\",\"ok\":true},{\"name\":\"one model is not a conflict\",\"ok\":true},{\"name\":\"developer conflict flagged\",\"ok\":true},{\"name\":\"dedup\",\"ok\":true},{\"name\":\"pagination\",\"ok\":true},{\"name\":\"selection\",\"ok\":true},{\"name\":\"cursor loop\",\"ok\":true},{\"name\":\"page limit\",\"ok\":true},{\"name\":\"false cursor\",\"ok\":true},{\"name\":\"foreign selection\",\"ok\":true},{\"name\":\"invalid priority\",\"ok\":true},{\"name\":\"fractional priority\",\"ok\":true},{\"name\":\"archived primary rejected\",\"ok\":true},{\"name\":\"changed branch clears primary\",\"ok\":true},{\"name\":\"identity conflict unresolved\",\"ok\":true},{\"name\":\"archived selection\",\"ok\":true},{\"name\":\"zero priority\",\"ok\":true},{\"name\":\"max RC18 priority\",\"ok\":true}]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/chat-criteria.test.mjs",
+      "exit": 0,
+      "sha256": "5c0f642064eeeaac13ef76e38cbff2b9b9f456b8a04e0ba4d5d7832ab3937a4f",
+      "stdout": "PASS H01-menu H01 start shows a button menu and every callback fits the Telegram limit\nPASS H02-projects H02 the project picker is a real keyboard built from the catalog\nPASS H02b-projects-empty H02 an empty or failed catalog is reported, not faked\nPASS H03-launch-two-step H03 launch without commands needs a preview and an explicit button confirmation\nPASS H03b-launch-refused H03 STOP-GATE and running projects are refused without a launch button\nPASS H03c-launch-expired H03 an expired confirmation token cannot launch\nPASS H05-attachment H05 a document is size-checked, downloaded and hashed before anything is confirmed\nPASS H05b-attachment-limits H05 an oversized or empty document is refused before download\nPASS H07-confirm-and-edit H07 the draft text is confirmed or replaced by the next message\nPASS H08-report-file H08 the report is shown in chat and can be sent as a document\nPASS H-guards a foreign chat, a foreign user, a voice note and an unknown button are all handled safely\n{\"criteria\":6,\"ids\":[\"H01\",\"H02\",\"H03\",\"H05\",\"H07\",\"H08\"],\"checks\":[\"H01-menu\",\"H02-projects\",\"H02b-projects-empty\",\"H03-launch-two-step\",\"H03b-launch-refused\",\"H03c-launch-expired\",\"H05-attachment\",\"H05b-attachment-limits\",\"H07-confirm-and-edit\",\"H08-report-file\",\"H-guards\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/chatgpt-build-inventory.test.mjs",
+      "exit": 0,
+      "sha256": "56bdf0ce41744e261a3dbc0d70d291feeb98d32d3b3328ff10ca9f8cb67be9ab",
+      "stdout": "PASS missing authorization rejected\nPASS foreign identity rejected\nPASS signed owner reads projected SQL record with writes disabled and no arbitrary payload\nPASS inconsistent artifact identity fails closed\nPASS malformed DB response fails closed\nPASS feature disabled by default\n{\"cases\":6,\"scope\":\"actual Request/Response handler, Deno shim, synthetic PostgREST\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/chatgpt-catalog-identity.test.mjs",
+      "exit": 0,
+      "sha256": "7b599f0528e406185a306289831b30d111bf2acadd1d37bc5b4c36f9dc145bbc",
+      "stdout": "PASS sandbox RUNNING counts despite terminal execution\nPASS sandbox waiting counts as active\nPASS archived running session is excluded\nPASS finished stopped session is not active\nPASS selected missing developer cannot inherit sibling identity\nPASS selected developer from explicit matching session\nPASS selected developer mismatch refused despite matching sibling\nPASS archived developer does not block explicit valid session\nPASS archived explicit session refused\nPASS same-branch duplicate requires explicit selection\nPASS only non-archived session resolves implicitly\n{\"cases\":11,\"failed\":0,\"scope\":\"pure runtime module, synthetic provider data\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/controller-active-guard.test.mjs",
+      "exit": 0,
+      "sha256": "9feac7f7af9ab1509bcfe8d41ff9fba0d3e99b23d60c200c478592775f2d2a15",
+      "stdout": "PASS RUNNING quick preview never starts\nPASS RUNNING approved quick launch never sends\nPASS STARTING quick preview never starts\nPASS STARTING approved quick launch never sends\nPASS WAITING_FOR_CONFIRMATION quick preview never starts\nPASS WAITING_FOR_CONFIRMATION approved quick launch never sends\nPASS AWAITING_CONFIRMATION quick preview never starts\nPASS AWAITING_CONFIRMATION approved quick launch never sends\nPASS double click with pending journal returns duplicate, not new operation\nPASS foreign signed owner cannot preview/launch\nPASS absence of explicit owner confirmation never sends\nPASS waiting confirmation displayed as an active session\nPASS conflicting model for same identity is unresolved\nPASS conflicting developer for same identity is unresolved\n{\"passed\":14,\"scope\":\"exact latest candidate handler, Node Deno shim, synthetic read-only upstreams, zero external writes even with write flag enabled\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/controller-criteria.test.mjs",
+      "exit": 0,
+      "sha256": "625f3427cedbc4fe7112e3d9f23fb7b3b3ea73e30848d8e969afbc65e79d13a4",
+      "stdout": "PASS I01 a finished phase advances to the next one without waiting an hour\nPASS I02 the team is chosen from the criterion block, not from a person\nPASS I03 an instruction can be addressed to a single criterion\nPASS I06 contradicting claims for one commit are detected deterministically\nPASS I07 manual and AUTO modes are distinct and AUTO needs the owner plan\nPASS I08 LOCKS and STOP-GATE stop every production action\nPASS I09 a RUNNING environment is never duplicated and a confirmed check is not repeated\nPASS I10 the controller runs without any external AI\nPASS I04 a free-AI step is refused until the quota is confirmed\n{\"criteria\":9,\"ids\":[\"I01\",\"I02\",\"I03\",\"I06\",\"I07\",\"I08\",\"I09\",\"I10\",\"I04\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/controller-pure-unit.test.mjs",
+      "exit": 0,
+      "sha256": "f0386e9c51f877f469a98baa78812788a3b5e788333d5e981fc8f498b713f320",
+      "stdout": "PASS approved list has 109 criteria\nPASS P06 has 18 criteria\nPASS stop gate refuses a complete matrix\nPASS failed review blocks with CRITERIA_FAILED\nPASS open review waits with CRITERIA_OPEN\nPASS failed wins over open\nPASS unknown criterion is refused as MATRIX_INVALID\nPASS contradictory duplicate cannot advance\nPASS empty phase never counts as complete\nPASS AUTO without owner acceptance waits\nPASS unknown phase is refused\nPASS non-array matrix is refused\n{\"criteria\":\"nextTransition-pure\",\"passed\":12,\"total\":12,\"status\":\"PASS\"}\nPASS MANUAL without owner acceptance waits\nPASS ALREADY_ADVANCED stops a repeated transition\nPASS complete owner matrix yields the advance decision in a pure call\nPASS validateMatrix accepts the full approved list\nPASS validateMatrix rejects duplicates\nPASS validateMatrix rejects an unknown id\nPASS validateMatrix rejects a substituted list\nPASS validateMatrix reports the 109 denominator when partial\nPASS validateMatrix rejects a non-array\n{\"criteria\":\"owner-branch-and-matrix\",\"passed\":9,\"total\":9,\"status\":\"PASS\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/controller-s37-regression.test.mjs",
+      "exit": 0,
+      "sha256": "79047d7ec5ba5fb87ca6c263f1d831fcd20ad36df5de603071a46f4efb743f17",
+      "stdout": "PASS the approved matrix is exactly 109 unique ids\nPASS I01 one-row matrix is blocked, not advanced\nPASS I01 duplicate id blocks the transition\nPASS I01 unknown id blocks the transition\nPASS I01 the full approved matrix still advances\nPASS I01 a failing row blocks with its id\nPASS I01 an open row waits\nPASS I01 validateMatrix reports the missing count, not a boolean only\nPASS I09 AUTO waits when the phase already advanced for this head\nPASS I09 MANUAL waits when the phase already advanced for this head\nPASS I09 a different head or phase still advances\nPASS I09 a failed check is never skipped\nPASS I09 a check without a recorded rc is not confirmed\nPASS I09 a PASS with a non-zero exit is not confirmed\nPASS I09 a confirmed PASS is skipped and keeps its evidence\nPASS I09 a different criterion set is a different check\nPASS every phase advances to the next one on the full matrix\nPASS AUTO without owner acceptance waits\nPASS MANUAL without owner acceptance waits\nPASS STOP-GATE blocks before any matrix question\nPASS a RUNNING environment is never duplicated\nPASS an unknown phase is refused as an error\nPASS phaseState never counts a partial matrix as complete\n{\"cases\":23,\"failed\":0}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/criteria-handler.test.mjs",
+      "exit": 0,
+      "sha256": "6886a1db58ff4dbc6d8ed649c2d9d6846c273fe7a1b1c173e86e7a8ce732bf80",
+      "stdout": "OHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS A08 every legacy request keeps its status and shape on the candidate\nPASS A05 authorisation contract is unchanged and no credential literal is embedded\nPASS A04 launch stays a single owner-approved path and no new write route appeared\n{\"criteria\":3,\"ids\":[\"A08\",\"A05\",\"A04\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/criteria-logic.test.mjs",
+      "exit": 0,
+      "sha256": "8be6ae56a2785f3517b3cb7d4f0d6afd56f2b36bd832a2b938efe51fad13155b",
+      "stdout": "PASS B01 catalog separates active, paused and archived sessions per project\nPASS B02 conflicting repository identity and missing branch are not accepted\nPASS B03 a report without plan hash, build and QA evidence is never bound\nPASS B04 discovery walks every page, rejects a repeated cursor and finds the projects\nPASS D01 the report carries the developer answer itself, not only a status\nPASS D02 the last session result and its summary are shown\nPASS D03 the stop reason is carried and the next action follows the state\nPASS D04 errors and blockers survive into the report and a build failure degrades honestly\nPASS D05 every session page is read and persisted before the next cursor is used\nPASS D06 recovery resumes from the durable checkpoint instead of restarting\nPASS D07 delivery state is separate from execution state\nPASS D08 stage, plan hash and tested commit are kept and the version is not substituted\nPASS E02 every report label and next action is Russian\nPASS E03 test results are shown, and unverified results are not invented\nPASS E05 readiness change is reported as a delta on the same plan only\nPASS E06 the next action is derived from the actual state\nPASS E07 the full source answer is preserved while credentials are removed\nPASS E08 panel and message use one field table\nPASS F01 the five preparation stages are ordered and the first incomplete one is next\nPASS F02 completed and remaining tasks are separated per stage\nPASS F03 function readiness is grouped by kind and stage\nPASS F08 unverified claims never count as readiness\nPASS F10 publication readiness is a separate state and fails closed\nPASS E01 a stop produces the report and the delivery attempt without a manual step\nPASS B02 the developer of every session is read from the provider and conflicts are flagged\nPASS A06 the model of every session is preserved read-only and never defaulted\n{\"criteria\":26,\"ids\":[\"B01\",\"B02\",\"B03\",\"B04\",\"D01\",\"D02\",\"D03\",\"D04\",\"D05\",\"D06\",\"D07\",\"D08\",\"E02\",\"E03\",\"E05\",\"E06\",\"E07\",\"E08\",\"F01\",\"F02\",\"F03\",\"F08\",\"F10\",\"E01\",\"A06\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/diagnostics-criteria.test.mjs",
+      "exit": 0,
+      "sha256": "7ae60c6e598db7a13d6b35182af23ad42e56b80cb6ee6b8982e80621b0206adb",
+      "stdout": "PASS L01 every failure lands in one bounded redacted journal entry\nPASS L02 model authorisation failures are separated from owner authorisation\nPASS L03 quota and resource limits are classified and never invented\nPASS L04 connection health distinguishes failure from an unchecked connection\nPASS L05 cost is not observable without a confirmed API and is never zero-filled\nPASS L06 the analyzer stays closed until a free quota is confirmed\nPASS L07 a single confirmed profile is required and any fallback is refused\nPASS L08 every diagnostic code carries one Russian recommendation\n{\"criteria\":8,\"ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/diagnostics-origin-quota-redaction.test.mjs",
+      "exit": 0,
+      "sha256": "451399dcb793432ff91cacbfa9a759e61ce568f85783408f5d6a0bbc412359aa",
+      "stdout": "PASS owner-401\nPASS owner-403\nPASS owner-origin-not-guessed\nPASS github-401\nPASS telegram-500\nPASS legacy-model-401\nPASS strict-confirmation\nPASS strict-paid-flag\nPASS true-free-confirmation\nPASS redact-stage\nPASS redact-source\nPASS bounded-labels\n{\"passed\":12}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/direct-matrix-failclosed.test.mjs",
+      "exit": 0,
+      "sha256": "1ac2cfe9b51458fa4be70a955d7250e9b431e5399e33099599ce9fc3b189f897",
+      "stdout": "PASS direct-matrix honest run counts the line\nPASS direct-matrix honest run records rc 0 and tree\nPASS direct-matrix ignores PASS from a suite that exited 1\nPASS direct-matrix lists the failing suite as invalid\nPASS direct-matrix reports a missing criterion\nPASS direct-matrix rejects a log whose bytes changed\nPASS direct-matrix names the sha mismatch\nPASS direct-matrix rejects meta with rc 1\nPASS direct-matrix rejects a foreign tree\nPASS direct-matrix rejects a swapped command\nPASS direct-matrix rejects logs without meta\nPASS honest run can be replayed from its own meta\nPASS evidence-only commit keeps the tested code tree valid\nPASS forged commit is rejected even with a matching log\nPASS a later code change invalidates the earlier run\n{\"cases\":15,\"failed\":0}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/handler-isolated.test.mjs",
+      "exit": 0,
+      "sha256": "88575a947db477c897144ae33f85a4dd8362c5445ec13ed8a5a786cb51631715",
+      "stdout": "OHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS RC18 health\nPASS RC18 owner HMAC\nPASS RC18 missing auth\nPASS RC18 foreign owner\nPASS RC18 stale auth\nPASS RC18 tampered auth\nPASS RC18 duplicate auth fields\nPASS RC18 foreign origin\nPASS RC18 rejected webhook\nPASS RC18 create/stop forbidden\nPASS RC18 no upstream calls\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS v7 health\nPASS v7 owner HMAC\nPASS v7 missing auth\nPASS v7 foreign owner\nPASS v7 stale auth\nPASS v7 tampered auth\nPASS v7 duplicate auth fields\nPASS v7 foreign origin\nPASS v7 rejected webhook\nPASS v7 create/stop forbidden\nPASS v7 no upstream calls\nPASS v7 webhook sends the button menu to the owner\nPASS v7 webhook ignores a foreign chat without any call\nPASS v7 webhook rejects a wrong secret\nPASS v7 feature flags default off\nPASS v7 paginated catalog reads both sessions\nPASS v7 selection needs owner confirmation\nPASS v7 selection fails without the selected provider developer\nPASS v7 selection fails without GitHub evidence\nPASS v7 selection persists and is returned by API\nPASS v7 archived session cannot remain primary or be selected\nPASS v7 changed branch invalidates saved primary\nPASS v7 conflicting repo identity is unresolved\nPASS v7 priority bounds reject zero and 101\nPASS only synthetic preference write allowed\nPASS restore exact RC18 source and re-import handler\nOHCC_HEALTH {\"version\":\"6.0-RC18\",\"manualEnabled\":false,\"autoEnabled\":false}\nPASS restored RC18 health\nPASS restored RC18 owner HMAC\nPASS restored RC18 missing auth\nPASS restored RC18 foreign owner\nPASS restored RC18 stale auth\nPASS restored RC18 tampered auth\nPASS restored RC18 duplicate auth fields\nPASS restored RC18 foreign origin\nPASS restored RC18 rejected webhook\nPASS restored RC18 create/stop forbidden\nPASS restored RC18 no upstream calls\nPASS restored RC18 does not expose v7 routes\n{\"passed\":49,\"scope\":\"exact handler with synthetic Deno and upstreams; not production, Deno or PostgreSQL acceptance\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/history.test.mjs",
+      "exit": 0,
+      "sha256": "11fdd786d66111078fba773294a37ce4ff8a384e6910c002257820640073c92b",
+      "stdout": "[\n  [ 'two pages', true ],\n  [ 'foreign event rejected', true ],\n  [ 'checkpoint preserved on failure', true ],\n  [ 'single send', true ],\n  [ 'ambiguous no retry', true ]\n]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/history-secret-projection.test.mjs",
+      "exit": 0,
+      "sha256": "fa7ee1b04090ca24c65ed3156e262fbabf396b2416a1e453e9bc8eb75ab72564",
+      "stdout": "PASS P03 P04 default flags deny API\nPASS failed cloud read retains durable notice without send\nPASS subsequent monitor restores both pages and sends report\nPASS repeat monitor does not send duplicate\nPASS ambiguous Telegram send does not retry\nPASS report and event API return durable history\nPASS P04 developer PASS cannot authorize publication\nPASS P04 rejects mismatched plan approval\nPASS P04 exact plan approved but no criteria accepted\nPASS P04 evidence digest computed from exact artifact bytes\nPASS P04 rejects fake digest and unconfirmed independent review\nPASS P04 one review accepted but publication locked\nPASS P04 progress persists and regression reopens criterion\nPASS P04 review cannot accept developer FAIL\nPASS P03 stop report verified through owner-attested QA\nPASS P03 reviewed FAIL blocks verification\nPASS P03 contradictory reviews are rejected\nPASS P03 digest that does not match the file is rejected\nPASS P03 unknown criterion review is rejected\nPASS P03 version must come from the tested commit bytes\nPASS P03 monitor report carries the QA state\n{\"passed\":21,\"scope\":\"actual handler; all upstreams and persistence simulated; no production writes\"}\nCONTROLLER PASS E07 long answer preserves tail and redacts credentials\nCONTROLLER PASS E07 monitor stores and sends full redacted answer with panel parity\nCONTROLLER PASS E07 explicit cap and safe tail marker\nCONTROLLER PASS F08 conflicting PASS/FAIL cannot be counted as accepted\nCONTROLLER PASS D08 independently reviewed other valid stage does not invalidate current stage\nCONTROLLER PASS D08 complete 109-criterion stage verifies without hidden 50-row cutoff\nCONTROLLER PASS F08 server row ceiling never gives a false PASS\n{\"controllerPasses\":7,\"controllerFailures\":0,\"scope\":\"actual handler via Node shim, upstreams simulated\"}\nFENCE PASS queue list exposes taskId attemptId and lease state\nFENCE PASS fresh SENDING cannot be retried from the API\nFENCE PASS stale attempt id is refused by the API\nFENCE PASS owner confirm closes the reservation and reports ok\nFENCE PASS decision on a closed report returns ok false\nFENCE PASS missing stop id and missing attestation are refused\n{\"fencePasses\":6,\"fenceFailures\":0}\nSAFETY PASS legacy history API masks credential-bearing free text\nSAFETY PASS public projection does not mutate prior immutable event payload\n{\"safetyPass\":2,\"safetyFail\":0}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/journal-readonly.test.mjs",
+      "exit": 0,
+      "sha256": "fd42cc8ded64a416c1803f5ab9458b340ed94f7bf8197ed604d13beb5edc9d84",
+      "stdout": "PASS unsigned owner ID refused before IO\nPASS foreign signed identity refused\nPASS actual signed owner route, classified allowlisted journal, pagination and no writes\nPASS fractional limit rejected before IO\nPASS oversized limit rejected\nPASS invalid offset rejected\nPASS cross-project storage row rejected\nPASS mismatched provider identity refused before DB\nPASS reports stop flag honored\n{\"passed\":9,\"transport\":\"actual Request/Response handler, mocked provider and PostgREST\",\"persistence\":\"NOT_VERIFIED\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/journal-ui-contract.test.mjs",
+      "exit": 0,
+      "sha256": "4a0ac3d9a1187171249f0a0e2852359f3a54b0e41fd8abb3fb23f10a9f4c3468",
+      "stdout": "PASS actual message code and recommendation\nPASS empty page with next\nPASS previous page request\nPASS next page request\nPASS authorization failure visibly reported\nPASS pagination failure in modal\nPASS wrong project fail closed\nPASS invalid next fail closed\nPASS legacy record cannot be silently blank\nPASS stale response cannot open modal after navigation\nPASS unselected project performs no IO\n{\"passed\":11,\"scope\":\"actual journalDialog function; minimal DOM adapter, not Chromium\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/l06-analyzer-quota.test.mjs",
+      "exit": 0,
+      "sha256": "d21639da38f2587c8534f1af1dcea51076226fa2fd6a14fbe54bb0dae94a0802",
+      "stdout": "{\"asserted\":12,\"passed\":12,\"failed\":[]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/l06-authoritative-quota.test.mjs",
+      "exit": 0,
+      "sha256": "0a9aaab38730033de2460d28c129a9a87a6a72648a14c513d0b36a357f5a071c",
+      "stdout": "PASS configuration alone never permits outbound request\nPASS missing, malformed, stale, paid, zero and foreign quota denied\nPASS observer error fails closed\nPASS trusted bound quota permits only injected fixture transport\nPASS offline analysis works without quota, no network\nPASS unsigned client cannot retrieve quota status\nPASS foreign signed client denied\nPASS signed owner sees true offline status, no invented remaining\nPASS diagnostics presents external quota as unconfirmed\nPASS failed self-test still permits diagnostic rendering\n{\"passed\":10,\"realExternalCalls\":0,\"fixtureTransportCalls\":1,\"scope\":\"actual Request/Response auth handler; real adapter logic; synthetic transport and minimal UI DOM adapter; live external quota not configured\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/l06-quota-guard.test.mjs",
+      "exit": 0,
+      "sha256": "d21639da38f2587c8534f1af1dcea51076226fa2fd6a14fbe54bb0dae94a0802",
+      "stdout": "{\"asserted\":12,\"passed\":12,\"failed\":[]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/monitor.test.mjs",
+      "exit": 0,
+      "sha256": "d5bf07f76c9a3e9858c6d4dfdb96fa65e1c98447b8e38cc7ab0720b41ff65c7f",
+      "stdout": "[\n  [ 'running skipped', true ],\n  [ 'stop delivered once', true ],\n  [ 'foreign stop rejected', true ]\n]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/panel-parity.test.mjs",
+      "exit": 0,
+      "sha256": "9651b4d2f2e1c1c91789672c786cf4e251ce9b2dd4dc619a6fbeabdd85468183",
+      "stdout": "{\"cases\":14,\"fields\":26,\"chars\":1431}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/preparation.test.mjs",
+      "exit": 0,
+      "sha256": "2ff527cf4d1c6cca34324aa0af3e18271740b8e5a09e6862c2180afc1a33817d",
+      "stdout": "[\n  [ 'empty', true ],\n  [ 'prototype gate', true ],\n  [ 'render gate', true ],\n  [ 'engineering gate', true ],\n  [ 'admission gate', true ],\n  [ 'no evidence', true ],\n  [ 'full', true ],\n  [ 'no launch', true ]\n]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/provider-mapping.test.mjs",
+      "exit": 0,
+      "sha256": "04338729b6271d7a2ec8415ccef4bd375d4a76da809b6600363ab7e8508ab94e",
+      "stdout": "{\"cases\":12,\"sessions\":6,\"projects\":2}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/queue.test.mjs",
+      "exit": 0,
+      "sha256": "14d3cbad3867f56cb62002296b1cfb36ca736433d88e47f441facab5324530cd",
+      "stdout": "PASS three owner decisions only\nPASS unknown decision is refused\nPASS decision without owner attestation is refused\nPASS decision without attempt id is refused\nPASS malformed attempt id is refused\nPASS retry on a fresh reservation is refused (blind resend impossible)\nPASS retry without absence attestation is refused\nPASS retry without proven dead worker is refused\nPASS retry without claim timestamp is refused\nPASS retry after lease, absence and dead worker is accepted\nPASS confirm sent needs no lease\nPASS abandon needs no lease\nPASS lease boundary is fifteen minutes\nPASS only SENDING rows need an owner decision\nPASS stale SENDING is flagged, fresh is not\nPASS view reports the stale count\nPASS view carries the attempt id and claim count\nPASS view marks an active lease\nPASS view keeps the task id for the owner panel\nPASS missing claim timestamp never looks fresh\nPASS missing claim timestamp is treated as an active lease\nPASS empty queue needs no decision\n{\"cases\":22}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/readiness.test.mjs",
+      "exit": 0,
+      "sha256": "3958c9469134b1927ae799d2f8d852cfcf5bdb53e58753f2693066d65b7105a8",
+      "stdout": "[\n  [ 'full verified owner approval', true ],\n  [ 'stale', true ],\n  [ 'unapproved denominator', true ],\n  [ 'self acceptance', true ],\n  [ 'no proof', true ],\n  [ 'unattested review', true ],\n  [ 'foreign reviewer', true ],\n  [ 'modified artifact', true ],\n  [ 'regression', true ],\n  [ 'duplicate evidence', true ],\n  [ 'stage counts', true ],\n  [ 'changed denominator', true ],\n  [ 'changed plan hash', true ],\n  [ 'failed review overrides claim', true ],\n  [ 'prototype-like stage safe', true ],\n  [ 'F05 visual evidence tracked separately', true ],\n  [ 'F05 missing visual evidence fails closed', true ],\n  [ 'F10 publication default deny', true ],\n  [ 'F10 missing release review blocks publication', true ],\n  [ 'F10 publication state is distinct', true ]\n]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/redaction.test.mjs",
+      "exit": 0,
+      "sha256": "23ac0b3519b6b625d380c4f2c28fa2bf35c8789d3de3c9afd529bd3a28e715da",
+      "stdout": "{\"cases\":27,\"redactions\":[{\"name\":\"assignment\",\"count\":2},{\"name\":\"bearer\",\"count\":1},{\"name\":\"github_token\",\"count\":1},{\"name\":\"openai_key\",\"count\":1},{\"name\":\"slack_token\",\"count\":1},{\"name\":\"aws_key\",\"count\":1},{\"name\":\"jwt\",\"count\":1},{\"name\":\"telegram_bot\",\"count\":1},{\"name\":\"dsn\",\"count\":1},{\"name\":\"url_credentials\",\"count\":1}],\"chars\":406}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/report-binding.test.mjs",
+      "exit": 0,
+      "sha256": "d008f9f81bf3a83c234e3c1fea5af9bca4c41726d6f445df1b395a3f335d45a8",
+      "stdout": "{\"cases\":31,\"rawChars\":19648,\"state\":\"UNVERIFIED\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/reports.test.mjs",
+      "exit": 0,
+      "sha256": "a31a7700d698857de26d9328a092f11d563f0cdbb6484d3b96df0dd90a28034e",
+      "stdout": "[\n  [ 'progress', true ],\n  [ 'regression', true ],\n  [ 'redaction', true ],\n  [ 'no acceptance', true ],\n  [ 'stale', true ],\n  [ 'different plan', true ],\n  [ 'running', true ],\n  [ 'unknown reason', true ],\n  [ 'render', true ]\n]\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/source-tree-binding.test.mjs",
+      "exit": 0,
+      "sha256": "199b63e99bac91ae421ea230de677046a6d0fb5c72dd13d3f5cdb6882c8daba6",
+      "stdout": "PASS base source tree excludes evidence and dist\nPASS evidence-only commit keeps the source tree\nPASS evidence-only commit keeps the code tree\nPASS dist-only commit keeps the source tree\nPASS dist-only commit does move the code tree\nPASS a real source change moves the source tree\nPASS a widened exclusion list changes the source tree (so it cannot hide code)\nPASS restoring the reviewed list restores the source tree\nPASS every reviewed exclusion path exists in the tree it filters\nPASS the reviewed list is exactly evidence and dist\nfatal: failed to unpack tree object ffffffffffffffffffffffffffffffffffffffff\nPASS an unavailable commit cannot produce a source tree\n{\"cases\":11,\"failed\":0}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/teams-criteria.test.mjs",
+      "exit": 0,
+      "sha256": "438b98715dddb523e3ec02cf22958fd9e6faad340dfdd656636a756cd81261f8",
+      "stdout": "PASS C01 four complex teams exist, each with a role, outputs and owned criteria\nPASS C02 38 engineering directions are present, unique and owned\nPASS C03 the GitHub standard accepts a good change and refuses a bad one\nPASS C04 control logic exists before design and does not depend on it\nPASS C08 each stage and each criterion carries its own task and team\nPASS C09 specialised criteria are routed to specialised teams, never to one generic owner\nPASS C10 the admission gate admits only a complete package and names every gap\n{\"criteria\":7,\"ids\":[\"C01\",\"C02\",\"C03\",\"C04\",\"C08\",\"C09\",\"C10\"]}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/version-manifest.test.mjs",
+      "exit": 0,
+      "sha256": "b39dcdb770d9bfec57b434b6a2a060d9c0b09b16e690766d1e273ccd73956326",
+      "stdout": "PASS valid manifest is accepted\nPASS json string input is accepted\nPASS wrong schema is refused\nPASS non semver version is refused\nPASS missing project is refused\nPASS unknown field is refused\nPASS unknown build policy is refused\nPASS secret marker is refused\nPASS array is refused\nPASS repository manifest validates\nPASS repository manifest keeps the tested-commit policy\nPASS repository manifest names this project\n{\"cases\":12}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/visual-c06-contract.test.mjs",
+      "exit": 0,
+      "sha256": "21b90245695d68ae205dfc5e818d8ae4139d628b82aa7f7b931e09b8fca59308",
+      "stdout": "{\"scope\":\"C06/C07 exact approved artifact integrity only\",\"verified\":68,\"integrityPass\":true,\"visualAcceptance\":false,\"sourceHead\":\"cf75c468f054cd28ba209baa0d456302f0bd8674\",\"frontendPin\":\"ce8d257283b602a18e34301f3397bff7e1d3d7bec48b367c71efa4130b6b5fca\"}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/visual-package.test.mjs",
+      "exit": 0,
+      "sha256": "21b90245695d68ae205dfc5e818d8ae4139d628b82aa7f7b931e09b8fca59308",
+      "stdout": "{\"scope\":\"C06/C07 exact approved artifact integrity only\",\"verified\":68,\"integrityPass\":true,\"visualAcceptance\":false,\"sourceHead\":\"cf75c468f054cd28ba209baa0d456302f0bd8674\",\"frontendPin\":\"ce8d257283b602a18e34301f3397bff7e1d3d7bec48b367c71efa4130b6b5fca\"}\n"
+    },
+    {
+      "command": "python3 .ohcc/v7/independent/test-verify-c06.py",
+      "exit": 0,
+      "sha256": "fbe2ff92497cc88d7234c0651fccd72a8c96f1aed9e19d16f5221e0f2ecea95d",
+      "stdout": "test_contract_hash (__main__.Tests.test_contract_hash) ... ok\ntest_crc (__main__.Tests.test_crc) ... ok\ntest_declared_png_dimension (__main__.Tests.test_declared_png_dimension) ... ok\ntest_dimension (__main__.Tests.test_dimension) ... ok\ntest_duplicate_path (__main__.Tests.test_duplicate_path) ... ok\ntest_duplicate_tuple (__main__.Tests.test_duplicate_tuple) ... ok\ntest_encoded_state_contradiction (__main__.Tests.test_encoded_state_contradiction) ... ok\ntest_encoded_state_matches (__main__.Tests.test_encoded_state_matches) ... ok\ntest_encoded_state_missing (__main__.Tests.test_encoded_state_missing) ... ok\ntest_extra (__main__.Tests.test_extra) ... ok\ntest_fullpage_policy (__main__.Tests.test_fullpage_policy) ... ok\ntest_incomplete_views (__main__.Tests.test_incomplete_views) ... ok\ntest_missing (__main__.Tests.test_missing) ... ok\ntest_old_32 (__main__.Tests.test_old_32) ... ok\ntest_unlisted_png (__main__.Tests.test_unlisted_png) ... ok\ntest_valid (__main__.Tests.test_valid) ... ok\ntest_wrong_hash (__main__.Tests.test_wrong_hash) ... ok\ntest_wrong_head (__main__.Tests.test_wrong_head) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.204s\n\nOK\n"
+    },
+    {
+      "command": "python3 .ohcc/v7/independent/verify-c06.py .ohcc/v7/staging/C06-contract.candidate.json .ohcc/v7/visual/manifest.json .ohcc/v7/visual --contract-sha256 780e0125dd78ef787c3a5c3c49d5d919a2f74619339d6a5c2a0a71f4db6a4335 --source-head cf75c468f054cd28ba209baa0d456302f0bd8674",
+      "exit": 0,
+      "sha256": "a395b3434d5f94d8ec3d22382d9c5da97c7255d805abdc647612315a50c9d169",
+      "stdout": "{\"contract\": 68, \"manifest\": 68, \"verified\": 68, \"missing\": [], \"extra\": [], \"unlistedPNG\": [], \"absentPNG\": [], \"errors\": [], \"integrityPass\": true, \"visualAcceptance\": false}\n"
+    },
+    {
+      "command": "node .ohcc/v7/tests/rc18-unit.cjs .ohcc/v7/baseline/RC18/index.ts",
+      "exit": 0,
+      "sha256": "4a5fba35f6948a0d693678a90f45a712f68ef98a6dfeb386930409669da6a3b9",
+      "stdout": "11 PASS\n"
+    }
+  ],
+  "regressionsResolved": [
+    "catalog active sandbox states and selected-session identity",
+    "build inventory read-only and mapped fields; malformed and mismatched records refused",
+    "obsolete C06 32-screen verifier and redundant state encoding disagreement; contract frozen, all 68 images integrity-verified",
+    "handler regression fixture had omitted provider identity, now explicitly checks missing identity and GitHub verifier"
+  ],
+  "blockers": [
+    "Native Deno absent; PostgreSQL/PostgREST absent; Chromium wrapper /usr/bin/chromium fails with /usr/lib/chromium/chromium not found",
+    "Production backup/rollback and live acceptance not run; RC18 STOP-GATE",
+    "Published dist archive valid bytes but pinned to old 4b6cdcf67d69ffab663a5dba599589c10f3b63d9 and differs from current runtime; not a current release",
+    "Full source tree copied via GitHub selectively, not a local clone; independent owner merge ancestry still divergent; no new final criterion PASS"
+  ],
+  "next": "Native QA of exact source commit: install/obtain existing authorized Deno, PostgreSQL/PostgREST, Chromium; run approved 109 matrix, fix failed criteria and construct candidate-bound canonical archive only on valid evidence. Do not start OpenHands or deploy."
+}
