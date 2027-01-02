@@ -15,7 +15,7 @@ import { redact, redactAnswer } from "./v7/redact.mjs";
 import { journalEntry } from "./v7/diagnostics.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
 import { mapConversationItem } from "./v7/provider-map.mjs";
-import { discoverCatalog, validateSelection } from "./v7/catalog.mjs";
+import { discoverCatalog, validateSelection, verifyProjectIdentity } from "./v7/catalog.mjs";
 import { validateReconcile, reconcileView } from "./v7/queue.mjs";
 import { verifyDefectQA } from "./v7/defect-qa.mjs";
 import { createDefect, assignDefect, markFixed, verifyDefect, includeInBuild, closeDefect, reopenDefect, registrySummary, byNumberDesc, formatNumber } from "./v7/defects.mjs";
@@ -1919,6 +1919,9 @@ Deno.serve(async (req: Request) => {
         if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
         const choice=validateSelection(catalog,body.projectKey,body.taskId,body.priority);
         const raw=await rawProject(choice.taskId),p=v7Session(raw);
+        // B02 fail-closed: identity comes from the provider session, never from
+        // the request body. A missing or ambiguous provider identity is refused.
+        verifyProjectIdentity(catalog,choice.projectKey,p.developer,{selectedId:choice.taskId,repository:p.repository,branch:p.branch});
         if(p.archived||p.identityConflict||p.repository?.toLowerCase()!==choice.projectKey||p.branch!==catalog.projects.find((x:any)=>x.key===choice.projectKey)?.sessions.find((x:any)=>x.id===choice.taskId)?.branch)return fail("Идентичность среды изменилась",409);
         const head=await githubHead(p);
         await db("ohcc_v7_project_preferences",{on_conflict:"project_key"},"POST",{project_key:choice.projectKey,task_id:choice.taskId,priority:choice.priority,verified_head:head,verified_branch:p.branch,updated_at:new Date().toISOString()},"resolution=merge-duplicates,return=representation");
