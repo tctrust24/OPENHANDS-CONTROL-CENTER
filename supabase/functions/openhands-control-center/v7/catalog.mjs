@@ -51,3 +51,21 @@ export function validateSelection(catalog,key,id,priority){
   if(!Number.isInteger(priority)||priority<1||priority>100) throw Error("Приоритет вне диапазона 1–100");
   return {projectKey:key,taskId:id,priority};
 }
+
+// B02: a binding is accepted only when the project, repository and developer
+// all agree with the read-only catalog. Read-only: never launches anything.
+export function verifyProjectIdentity(catalog,key,developer){
+  const project=(catalog?.projects??[]).find(p=>p.key===key);
+  if(!project) throw Error("Проект не найден в каталоге");
+  const declared=typeof developer==="string"?developer.trim():"";
+  if(!declared) throw Error("Разработчик не указан");
+  const developers=[...new Set(project.sessions.map(s=>s.developer).filter(Boolean))];
+  if(developers.length>1) throw Error("В проекте несколько разработчиков: требуется выбор");
+  if(developers.length===1 && developers[0]!==declared) throw Error("Разработчик не совпадает с каталогом");
+  const first=project.sessions[0]??{};
+  // The catalog key is the normalised repository, so it is the authoritative
+  // source when a session row omits the field.
+  const repository=typeof first.repository==="string"&&first.repository?first.repository:project.key;
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw Error("Репозиторий не подтверждён");
+  return {projectKey:key,repository,branch:first.branch??null,developer:declared,verified:true};
+}
