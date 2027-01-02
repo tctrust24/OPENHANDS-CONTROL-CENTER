@@ -1,0 +1,20 @@
+HEAD 0fd9ee19e94a43efdee8998c9ff354d4dc24e9cd
+date 2027-01-02T00:19:50Z
+== b02-identity
+{"asserted":14,"passed":14,"failed":[]}
+exit=0
+== b02-server-integration
+{"asserted":8,"passed":8,"failed":[],"runtime":"STATIC+UNIT (no Deno/DB)"}
+exit=0
+== k01-k06-builds
+{"asserted":11,"passed":11,"failed":[]}
+exit=0
+== k01-build-entry
+{"asserted":5,"passed":5,"failed":[]}
+exit=0
+== l06-quota-guard
+{"asserted":12,"passed":12,"failed":[]}
+exit=0
+== l06-analyzer-quota
+{"asserted":12,"passed":12,"failed":[]}
+exit=0
