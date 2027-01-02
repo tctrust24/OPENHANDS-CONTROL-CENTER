@@ -1,9 +1,14 @@
-// G02/G03 local contract smoke: every navigation page renders without a runtime
-// error against a read-only server double. The double is a FIXTURE, not live data.
+// G02/G03 local contract smoke. The server double is a FIXTURE, not live data.
+// Weakness fixed: the page set must be exactly nine unique pages, each screen must
+// differ from the previous one, and errors raised before the first click count.
+import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const {chromium} = createRequire('/workspace/.ohcc-env/nodeqa/node_modules/index.js')('playwright');
 const src = await readFile(new URL('../../../index.html', import.meta.url), 'utf8');
+const EXPECTED = ['home','projects','reports','commands','builds','diagnostics','action-confirmation','defects','settings'];
+const failures = [];
+const check = (name, fn) => { try { fn(); } catch (e) { failures.push(name + ': ' + e.message); } };
 const b = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
 const page = await b.newPage({viewport:{width:390,height:844}});
 const errs = [];
@@ -17,15 +22,25 @@ await page.route('**/*', r => {
 });
 await page.goto('http://ohcc.test/'); await page.waitForTimeout(700);
 const pages = await page.evaluate(() => [...document.querySelectorAll('.nav button')].map(x => x.dataset.page));
-const report = [];
+check('exactly nine navigation pages', () => assert.equal(pages.length, 9));
+check('navigation pages are unique', () => assert.equal(new Set(pages).size, pages.length));
+check('navigation pages match the expected set', () => assert.deepEqual([...pages].sort(), [...EXPECTED].sort()));
+const seen = new Map();
 for (const p of pages) {
-  const before = errs.length;
   await page.locator(`[data-page=${p}]`).click();
   await page.waitForTimeout(450);
-  const text = await page.evaluate(() => (document.querySelector('#screen')?.innerText ?? '').trim());
-  report.push({page: p, rendered: text.length > 0, newErrors: errs.length - before});
+  const screen = await page.evaluate(() => {
+    const s = document.querySelector('#screen');
+    return {text: (s?.innerText ?? '').trim(), heading: (s?.querySelector('h2')?.innerText ?? '').trim(), current: document.querySelector('.nav button.current')?.dataset.page ?? null};
+  });
+  check(p + ' marked current in navigation', () => assert.equal(screen.current, p));
+  check(p + ' renders its own heading', () => assert.ok(screen.heading.length > 0));
+  check(p + ' screen differs from the previous one', () => {
+    assert.ok(!seen.has(screen.text), 'screen text repeated from page ' + seen.get(screen.text));
+    seen.set(screen.text, p);
+  });
 }
+check('no runtime errors in the whole session', () => assert.deepEqual(errs, []));
 await b.close();
-const failed = report.filter(r => !r.rendered || r.newErrors > 0);
-console.log(JSON.stringify({source: 'FIXTURE not live', pages: report.length, failed, errors: errs.slice(0,3)}));
-if (failed.length) process.exit(1);
+console.log(JSON.stringify({source:'FIXTURE not live', pages: pages.length, uniquePages: new Set(pages).size, screens: seen.size, errors: errs.length, failures}));
+if (failures.length) process.exit(1);
