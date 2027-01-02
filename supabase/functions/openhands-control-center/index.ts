@@ -3,7 +3,7 @@ import {verifyPublishedTestBuild} from "./v7/build-proof.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
-import { readiness as v7Readiness, validateProjectPlan, isCC7Repository, reportMatchesPlan } from "./v7/readiness.mjs";
+import { readiness as v7Readiness, validateProjectPlan, isCC7Repository, reportMatchesPlan, projectStages, stageCriteriaIds, CC7_FINAL_INTEGRATION_STAGE } from "./v7/readiness.mjs";
 import {nextTransition, repeatGuard, validateMatrix} from "./v7/controller.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
@@ -1323,6 +1323,18 @@ function lastDeveloperMessage(items:any[],full=true){
  }).filter(x=>x.text.trim()).sort((a,b)=>(Date.parse(b.timestamp??"")||0)-(Date.parse(a.timestamp??"")||0));
  return texts[0]??null;
 }
+// The version must match a manifest at the tested commit, never a current branch or a guess.
+async function v7ArtifactVersion(p:any,tested:string){
+ try{
+  const file=await v7Artifact(p,"package.json",tested);
+  if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));return typeof data?.version==="string"&&data.version.trim()?data.version.trim().slice(0,80):null;}
+  if(isCC7Repository(p.repository)){
+   const manifestFile=await v7Artifact(p,".ohcc/version.json",tested);
+   if(manifestFile){const manifest=parseVersionManifest(new TextDecoder().decode(manifestFile.bytes));if(manifest.project.toLowerCase()===String(p.repository).toLowerCase())return manifest.version;}
+  }
+ }catch{/* No accessible exact manifest. */}
+ return null;
+}
 // Independent binding evidence: plan bytes at the reported head + owner approval + real commit.
 async function v7BindingEvidence(p:any,report:any){
  const out:{plan:any,build:any}={plan:null,build:null};
@@ -1336,7 +1348,7 @@ async function v7BindingEvidence(p:any,report:any){
     const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
     planCriteria=validateProjectPlan(p.repository,data);
     allPlanCriteria=data.criteria;
-    const stages=[...new Set(planCriteria.map((c:any)=>c?.stage).filter((x:any)=>typeof x==="string"&&x.trim()))];
+    const stages=projectStages(p.repository,planCriteria);
     const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+planFile.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
     out.plan={hash:planFile.hash,approved:approvals.length===1,stages};
    }
@@ -1348,20 +1360,7 @@ async function v7BindingEvidence(p:any,report:any){
    const commit:any=await githubJson(p,"/commits/"+tested,true);
    commitVerified=!!commit&&String(commit.sha??"").toLowerCase()===tested.toLowerCase();
   }catch{commitVerified=false;}
-  // The version must match the build manifest at the tested commit, never synthesized.
-  let artifactVersion:any=null;
-  try{
-   const file=await v7Artifact(p,"package.json",tested);
-   if(file){const data=JSON.parse(new TextDecoder().decode(file.bytes));if(typeof data?.version==="string"&&data.version.trim())artifactVersion=data.version.trim().slice(0,80);}
-   else if(String(p.repository).toLowerCase()==="tctrust24/openhands-control-center"){
-    // Only the Control Center's own dedicated manifest at the exact tested commit.
-    const manifestFile=await v7Artifact(p,".ohcc/version.json",tested);
-    if(manifestFile){
-     const manifest=parseVersionManifest(new TextDecoder().decode(manifestFile.bytes));
-     if(manifest.project.toLowerCase()===String(p.repository).toLowerCase())artifactVersion=manifest.version;
-    }
-   }
-  }catch{artifactVersion=null;}
+  const artifactVersion=await v7ArtifactVersion(p,tested);
   let qa:any=null;
   if(out.plan){
    try{
@@ -1369,7 +1368,7 @@ async function v7BindingEvidence(p:any,report:any){
     // Never declare completeness at the server cap; no silent truncation.
     if(!Array.isArray(rows)||rows.length>=1000)throw Error("История QA превышает лимит");
     const required=planCriteria;
-    const stageCriteria=required.filter((c:any)=>c.stage===report?.stage).map((c:any)=>c.id);
+    const stageCriteria=stageCriteriaIds(p.repository,required,report?.stage);
     const knownCriteria=new Set(allPlanCriteria.map((c:any)=>c?.id));
     const stageIds=new Set(stageCriteria), cache=new Map<string,Promise<any>>();
     const reviews:any[]=[];
@@ -1502,7 +1501,8 @@ async function v7Progress(body:any){
  const planApproved=approvals.length===1;
 
  const report=await repoFile(p,".ohcc/report.json",head);
- const current=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&reportMatchesPlan(report,planHash)&&await reportCurrent(p,report,head).catch(()=>false);
+ const candidateCurrent=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&reportMatchesPlan(report,planHash)&&await reportCurrent(p,report,head).catch(()=>false);
+ const current=candidateCurrent&&(!isCC7Repository(p.repository)||(projectStages(p.repository,plan).includes(report.stage)&&typeof report.version==="string"&&!!report.version&&await v7ArtifactVersion(p,report.tested_commit)===report.version));
  const build=current?report.tested_commit:head;
  const claims=new Map<string,any>();
  if(current){
@@ -1535,6 +1535,11 @@ async function v7Progress(body:any){
  const reviews=reviewRows.map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
  const history=await db("ohcc_v7_progress",{...scope,select:"build_sha,recorded_at,snapshot",order:"recorded_at.desc",limit:"50"});
  const snapshot=v7Readiness(plan,evidence,build,history[0]?.snapshot??null,{planApproved,planHash,owner:OWNER_ID,reviews});
+ // P09 is the integration phase of the entire approved matrix, not an ordinary subset.
+ if(isCC7Repository(p.repository)&&(!current||report.stage!==CC7_FINAL_INTEGRATION_STAGE)){
+  snapshot.publicationReady=false;
+  snapshot.publication={state:planApproved?"BLOCKED":"DENIED",reasons:[...snapshot.publication.reasons,{code:"CC7_FINAL_INTEGRATION_MISSING"}]};
+ }
  const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,requirement:safeText(plan.find((c:any)=>c.id===r.id)?.requirement,500)}));
  if(body.action==="v7_record_progress"){
   if(!planApproved||body.approved!==true||body.head!==head||body.planHash!==planHash)throw Error("Требуется подтверждение актуального плана");

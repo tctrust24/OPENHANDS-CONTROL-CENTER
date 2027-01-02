@@ -255,6 +255,20 @@ plan=JSON.parse(await readFile(new URL('../../plan.json',import.meta.url),'utf8'
 planHash=hash(JSON.stringify(plan));report.plan_hash=planHash;report.results=plan.criteria.map(c=>({id:c.id,status:'OPEN',evidence:'qa.txt'}));report.stage='P01';
 await manifestCase('CC7 readiness retains full approved denominator',async()=>{const x=await request('v7_readiness');assert.equal(x.status,200);assert.equal(x.total,109);assert.equal(x.rows[0].requirement,plan.criteria[0].requirement);assert.equal(x.passed,0);assert.equal(x.publicationReady,false);});
 await manifestCase('CC7 short plan cannot be approved by owner',async()=>{const old=plan.criteria;try{plan.criteria=old.slice(0,3);const count=approvals.length;const x=await request('v7_approve_plan',{approved:true,head,planHash:hash(JSON.stringify(plan))});assert.equal(x.status,400);assert.equal(approvals.length,count);}finally{plan.criteria=old;}});
+await manifestCase('CC7 readiness refuses mismatched build version and foreign stage',async()=>{const old=report.version;try{report.version='99.0.0';assert.equal((await request('v7_readiness')).state,'NO_CURRENT_REPORT');report.version=old;report.stage='FAKE';assert.equal((await request('v7_readiness')).state,'NO_CURRENT_REPORT');}finally{report.version=old;report.stage='P01';}});
+await manifestCase('CC7 publication requires P09 and full integration evidence',async()=>{
+ const savedReviews=reviews.slice(),savedApprovals=approvals.slice(),savedResults=report.results;
+ try{
+  approvals.splice(0,approvals.length,{plan_hash:planHash});
+  report.results=plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}));
+  reviews.splice(0,reviews.length,...plan.criteria.map((c,i)=>({criterion_id:c.id,evidence_path:'qa.txt',evidence_hash:hash(proof),status:'PASS',owner_id:'123',independently_attested:true,review_id:String(i)})));
+  let x=await request('v7_readiness');assert.equal(x.passed,109);assert.equal(x.publicationReady,false);assert.ok(x.publication.reasons.some(r=>r.code==='CC7_FINAL_INTEGRATION_MISSING'));
+  report.stage='P09';x=await request('v7_readiness');assert.equal(x.passed,109);assert.equal(x.publicationReady,true);assert.equal(x.releaseAuthorized,false);
+  const stop=await request('v7_stop_report');assert.equal(stop.report.verification.qa.state,'PASSED',JSON.stringify(stop.report.verification));assert.equal(stop.report.verification.qa.reviewed,109);
+  reviews.pop();x=await request('v7_readiness');assert.equal(x.passed,108);assert.equal(x.publicationReady,false);
+  assert.notEqual((await request('v7_stop_report')).report.verification.qa.state,'PASSED');
+ }finally{reviews.splice(0,reviews.length,...savedReviews);approvals.splice(0,approvals.length,...savedApprovals);report.results=savedResults;report.stage='P01';}
+});
 packageAvailable=false;
 await manifestCase('OHCC dedicated manifest at exact tested commit verifies',()=>identityVersion(true));
 manifest.project='owner/foreign';
