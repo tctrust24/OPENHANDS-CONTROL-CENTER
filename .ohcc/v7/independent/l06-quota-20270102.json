@@ -1,0 +1,30 @@
+{
+  "schema": "ohcc.cc7.independent.L06.v1",
+  "date": "2027-01-02",
+  "base": "8365f067eaceaad612ae03eb96f78ab4cc2b01ec",
+  "requirement": "Квота анализатора",
+  "scope": "L06: external analyzer remains blocked until authoritative free quota is confirmed; offline analyzer reports no external quota required; unknown quota never invented.",
+  "findings": [
+    "Configuration free-only flag was not a verified quota; createAdapter.ask could send network request without proof.",
+    "Diagnostics did not display analyzer quota and discarded failed self-test responses."
+  ],
+  "results": {
+    "passed": 10,
+    "realExternalCalls": 0,
+    "fixtureTransportCalls": 1,
+    "scope": "actual Request/Response auth handler; real adapter logic; synthetic transport and minimal UI DOM adapter; live external quota not configured"
+  },
+  "log": "PASS configuration alone never permits outbound request\nPASS missing, malformed, stale, paid, zero and foreign quota denied\nPASS observer error fails closed\nPASS trusted bound quota permits only injected fixture transport\nPASS offline analysis works without quota, no network\nPASS unsigned client cannot retrieve quota status\nPASS foreign signed client denied\nPASS signed owner sees true offline status, no invented remaining\nPASS diagnostics presents external quota as unconfirmed\nPASS failed self-test still permits diagnostic rendering\n{\"passed\":10,\"realExternalCalls\":0,\"fixtureTransportCalls\":1,\"scope\":\"actual Request/Response auth handler; real adapter logic; synthetic transport and minimal UI DOM adapter; live external quota not configured\"}\n",
+  "limitations": [
+    "Real external provider quota unavailable; no live provider call, I04 and L03 remain OPEN.",
+    "Positive transport case is a synthetic injected fixture; actual signed owner endpoint executed directly using Request/Response; UI tested with minimal DOM adapter; full Chromium visual QA remains OPEN."
+  ],
+  "decision": "PASS for L06 fail-closed quota enforcement and truthful status only; no release approval.",
+  "testedImplementationCommit": "626524ce624792518872c4b83315e9d656e05846",
+  "sourceBlobs": {
+    "api": "6d795fa075bba40fa2975b07fd59d6c52e9bb7b1",
+    "adapter": "aef175620c475aea99d06a2a875713ab9e2609a5",
+    "html": "55342a8fa49dfd51c2a474cfd599c7ae55c04d40",
+    "test": "52b94744e21980a261f172abc179bf8288cc9124"
+  }
+}

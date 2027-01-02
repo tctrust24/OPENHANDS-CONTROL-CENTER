@@ -777,8 +777,10 @@
     {
       "id": "L06",
       "requirement": "Квота анализатора",
-      "status": "OPEN",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        ".ohcc/v7/independent/l06-quota-20270102.json: actual adapter and authenticated Request/Response quota route 10/10; externally configured model cannot call out without fresh bound free quota observation; absent/malformed/expired/paid/zero/foreign proof refused; offline status explicit and external quota unknown, no live external calls. Tested 626524ce624792518872c4b83315e9d656e05846. Narrow L06 only; I04/L03, persisted DB, full Chromium visual QA remain OPEN."
+      ]
     },
     {
       "id": "L07",
