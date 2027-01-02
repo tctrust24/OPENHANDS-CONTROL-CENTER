@@ -19,5 +19,12 @@
     "Real external provider quota unavailable; no live provider call, I04 and L03 remain OPEN.",
     "Positive transport case is a synthetic injected fixture; actual signed owner endpoint executed directly using Request/Response; UI tested with minimal DOM adapter; full Chromium visual QA remains OPEN."
   ],
-  "decision": "PASS for L06 fail-closed quota enforcement and truthful status only; no release approval."
+  "decision": "PASS for L06 fail-closed quota enforcement and truthful status only; no release approval.",
+  "testedImplementationCommit": "626524ce624792518872c4b83315e9d656e05846",
+  "sourceBlobs": {
+    "api": "6d795fa075bba40fa2975b07fd59d6c52e9bb7b1",
+    "adapter": "aef175620c475aea99d06a2a875713ab9e2609a5",
+    "html": "55342a8fa49dfd51c2a474cfd599c7ae55c04d40",
+    "test": "52b94744e21980a261f172abc179bf8288cc9124"
+  }
 }
