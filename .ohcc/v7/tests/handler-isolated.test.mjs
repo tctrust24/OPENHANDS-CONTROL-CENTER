@@ -12,7 +12,7 @@ const candidate = new URL('../../../supabase/functions/openhands-control-center/
 const target = 'https://ebhvdcncwxymbonwonzh.supabase.co';
 const token = 'synthetic-bot-token';
 const env = {SUPABASE_URL:target, TELEGRAM_BOT_TOKEN:token, TELEGRAM_OWNER_ID:'123', TELEGRAM_WEBHOOK_SECRET:'synthetic-webhook', OPENHANDS_API_KEY:'synthetic-openhands', SUPABASE_SERVICE_ROLE_KEY:'synthetic-db', OHCC_WRITE_DISABLED:'true'};
-let handler, calls = [], prefs = [], githubOK = true, telegramCalls = [];
+let handler, calls = [], prefs = [], githubOK = true, telegramCalls = [], duplicate = null;
 const id = 'a'.repeat(32), second = 'b'.repeat(32);
 const task = {id,selected_repository:'tctrust24/Test',selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED',created_by_user_id:'synthetic-developer'};
 const task2 = {...task,id:second,status:'RUNNING',sandbox_status:'RUNNING'};
@@ -21,7 +21,7 @@ globalThis.fetch = async (input, options={})=>{
  const u=new URL(input), method=options.method??'GET';
  if(u.hostname!=='api.telegram.org')calls.push([method,u.hostname,u.pathname]);
  if(u.hostname==='app.all-hands.dev'&&method==='GET'){
-  if(u.pathname.endsWith('/search'))return Response.json(u.searchParams.has('page_id')?{items:[task2]}:{items:[task],next_page_id:'next'});
+  if(u.pathname.endsWith('/search'))return Response.json(duplicate?{items:[task,{...task,...duplicate}]}:u.searchParams.has('page_id')?{items:[task2]}:{items:[task],next_page_id:'next'});
   if(u.pathname.endsWith('/app-conversations'))return Response.json([u.searchParams.get('ids')===id?task:task2]);
  }
  if(u.hostname==='api.telegram.org'){telegramCalls.push({method:u.pathname.split('/').pop(),payload:options.body?JSON.parse(options.body):null});return Response.json({ok:true,result:{message_id:1}});}
@@ -82,6 +82,8 @@ await check('v7 webhook rejects a wrong secret',async()=>{
 await check('v7 feature flags default off',async()=>{for(const action of ['v7_catalog','v7_catalog_select','v7_stop_report','v7_report_history'])assert.equal((await api(action)).status,403);assert.equal(calls.length,0);});
 env.OHCC_V7_CATALOG_ENABLED='true';
 await check('v7 paginated catalog reads both sessions',async()=>{const r=await api('v7_catalog');assert.equal(r.status,200);const body=await r.json();assert.equal(body.projectCount,1);assert.equal(body.sessionCount,2);assert.equal(body.projects[0].primaryId,null);assert.deepEqual(body.projects[0].activeIds,[second]);});
+await check('v7 rejects conflicting duplicate developer within a provider page',async()=>{duplicate={created_by_user_id:'different-developer'};try{const r=await api('v7_catalog');assert.equal(r.status,400);assert.match((await r.json()).error,/Противоречивые данные среды/);}finally{duplicate=null;}});
+await check('v7 rejects conflicting duplicate sandbox identity',async()=>{duplicate={sandbox_id:'different-sandbox'};try{const r=await api('v7_catalog');assert.equal(r.status,400);assert.match((await r.json()).error,/Противоречивые данные среды/);}finally{duplicate=null;}});
 await check('v7 selection needs owner confirmation',async()=>assert.equal((await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5})).status,403));
 await check('v7 selection fails without the selected provider developer',async()=>{delete task.created_by_user_id;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);task.created_by_user_id='synthetic-developer';});
 await check('v7 selection fails without GitHub evidence',async()=>{githubOK=false;const before=calls.length;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);assert.ok(calls.slice(before).some(x=>x[1]==='api.github.com'),'must reach GitHub verification');githubOK=true;});

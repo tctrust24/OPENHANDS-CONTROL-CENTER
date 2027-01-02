@@ -376,9 +376,9 @@ async function listProjects(cursor = "", register=true, v7=false) {
 
   const unique=new Map<string,any>();
   for(const item of await recoverBindings(items)){
-    const p:ReturnType<typeof summarize>&{archived?:boolean;identityConflict?:boolean}=v7?v7Session(item):summarize(item);
+    const p:ReturnType<typeof summarize>&{archived?:boolean;identityConflict?:boolean;developer?:string|null;model?:string|null}=v7?v7Session(item):summarize(item);
     const previous=unique.get(p.id);
-    if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox||previous.archived!==p.archived||previous.identityConflict!==p.identityConflict))throw Error("Противоречивые данные среды; список неполный");
+    if(previous&&(previous.repository!==p.repository||previous.branch!==p.branch||previous.execution!==p.execution||previous.sandbox!==p.sandbox||previous.archived!==p.archived||previous.identityConflict!==p.identityConflict||previous.developer!==p.developer||previous.model!==p.model||previous.sandboxId!==p.sandboxId||previous.agentId!==p.agentId||previous.identityEvidenceSha!==p.identityEvidenceSha))throw Error("Противоречивые данные среды; список неполный");
     unique.set(p.id,p);
   }
   const projects=[...unique.values()];

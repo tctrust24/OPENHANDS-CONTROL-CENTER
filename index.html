@@ -16,7 +16,8 @@
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
 const VERSION="6.0-RC8", API="https://ebhvdcncwxymbonwonzh.supabase.co/functions/v1/openhands-control-center";
 const screen=document.querySelector("#screen"),notice=document.querySelector("#notice"),modal=document.querySelector("#modal"),mc=document.querySelector("#modal-content");
-let page="home",all=[],selected=null,tab="overview",filter="",statusFilter="all",busy=false,complete=false,overview=null,report=null,history=null,overviewError="",reportError="",historyError="",settings=null,notifications=null,loadEpoch=0,loadError="";
+const AUTH_REQUIRED="Откройте Control Center из своего Telegram. Обычный браузер не авторизован.";
+let page="home",all=[],selected=null,tab="overview",filter="",statusFilter="all",busy=false,complete=false,overview=null,report=null,history=null,overviewError="",reportError="",historyError="",settings=null,notifications=null,loadEpoch=0,loadError="",catalogWarning="",catalogLoading=false;
 const RU={IDLE:"Ожидает поручения",RUNNING:"Работает",READY:"Готова",PAUSED:"Приостановлена",FINISHED:"Поручение завершено",STOPPED:"Остановлено",STARTING:"Запускается",ERROR:"Ошибка",STUCK:"Зависание",UNKNOWN:"Не подтверждено",WAITING_FOR_CONFIRMATION:"Ожидает подтверждения",AWAITING_CONFIRMATION:"Ожидает подтверждения",ARCHIVED:"Архив",MISSING:"Среда отсутствует",DELETING:"Удаляется",ACCEPTED:"Принято сервером",VERIFIED:"Доставка подтверждена",RESERVED:"Зарезервировано",UNCERTAIN:"Требует сверки",REJECTED:"Не отправлено"};
 const COMMANDS={continue:"Продолжить разработку",fix:"Исправить ошибки",test:"QA по ТЗ (включая звук)",browser:"Браузерная проверка",ui:"Визуальная проверка",security:"Безопасность",audit:"Независимый аудит",build:"Проверить сборку",resume:"Восстановить среду"};
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=String(txt);return a};
@@ -29,7 +30,8 @@ const group=(...children)=>append(el("div","grid"),...children);
 const heading=t=>el("h2","",t);
 const title=t=>el("h3","",t);
 const ru=x=>RU[x]||"Не подтверждено";
-const status=p=>p.sandbox==="PAUSED"?"PAUSED":(typeof p.execution==="string"&&RU[p.execution]?p.execution:"UNKNOWN");
+const ACTIVE_EXECUTION=new Set(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION","STUCK","DELETING"]);
+const status=p=>ACTIVE_EXECUTION.has(p.execution)?p.execution:p.sandbox==="PAUSED"?"PAUSED":(typeof p.execution==="string"&&Object.hasOwn(RU,p.execution)?p.execution:"UNKNOWN");
 const tone=x=>["RUNNING","READY","VERIFIED"].includes(x)?"good":["ERROR","STUCK","REJECTED"].includes(x)?"bad":"warn";
 const pill=x=>el("span","pill "+tone(x),ru(x));
 function msg(text="",error=false){notice.replaceChildren();if(text)notice.append(el("div","notice"+(error?" error":""),text));}
@@ -41,31 +43,56 @@ function modalShow(...children){mc.replaceChildren(...children);if(!modal.open)m
 function closeModal(){if(modal.open)modal.close();}
 window.addEventListener("unhandledrejection",e=>{msg(e.reason?.message||"Ошибка операции",true);e.preventDefault()});
 async function api(action,data={},allowCheck=false){
- if(!tg?.initData)throw Error("Откройте Control Center из своего Telegram. Обычный браузер не авторизован.");
+ if(!tg?.initData)throw Error(AUTH_REQUIRED);
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),120000);
  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData,action,...data}),signal:c.signal});let x;try{x=await r.json()}catch{throw Error("Некорректный ответ сервера (HTTP "+r.status+")")}
  if(!r.ok||(!x.ok&&!(allowCheck&&x.checks)))throw Error(x.error||"Ошибка сервера "+r.status);
  return x;}catch(e){if(e.name==="AbortError")throw Error("Сервер не ответил вовремя. При запуске сначала проверьте историю, не повторяйте команду.");throw e;}finally{clearTimeout(timer);}
 }
 async function working(fn){if(busy)return;busy=true;msg("Выполняется…");try{await fn();}catch(e){msg(e.message||"Не удалось выполнить операцию",true);}finally{busy=false;}}
-async function load(){loadError="";await working(async()=>{try{let cursor="",seen=new Set(),m=new Map();complete=false;let warn="";do{if(seen.has(cursor)||seen.size>=50)throw Error("Каталог неполный: нарушена пагинация");seen.add(cursor);const d=await api("list",{cursor});if(d.catalogError)warn=d.catalogError;for(const p of d.projects||[])m.set(p.id,p);cursor=d.next||"";}while(cursor);all=[...m.values()];complete=true;let deep=new URLSearchParams(location.search).get("project");if(!selected&&deep&&all.some(p=>p.id===deep)){selected=deep;page="detail";tab="overview";}msg(warn);render();if(page==="detail")await loadDetail();}catch(e){loadError=e.message||"Каталог не загружен";complete=false;render();throw e;}});}
+function catalogState(){return !tg?.initData?AUTH_REQUIRED:catalogLoading?"Загрузка каталога…":loadError||"Каталог ещё не подтверждён";}
+function validCatalogPage(d){
+ if(!d||!Array.isArray(d.projects)||d.projects.length>50||!(d.next===null||d.next===undefined||d.next===""||typeof d.next==="string"&&/^[a-zA-Z0-9._~+=:/-]{1,256}$/.test(d.next)))throw Error("Некорректный ответ каталога");
+ for(const p of d.projects)if(!p||typeof p.id!=="string"||!p.id||typeof p.name!=="string"||!p.name||!(p.repository===null||typeof p.repository==="string")||!(p.branch===null||typeof p.branch==="string")||typeof p.execution!=="string"||typeof p.sandbox!=="string")throw Error("Некорректная запись каталога");
+ return d;
+}
+function equalCatalogIdentity(a,b){return ["repository","branch","execution","sandbox","agentId","sandboxId","identitySource","identityEvidenceSha","developer","model","archived","identityConflict"].every(k=>a[k]===b[k]);}
+async function load(){
+ if(busy)return;
+ await working(async()=>{loadError="";catalogWarning="";complete=false;catalogLoading=true;all=[];overview=null;report=null;history=null;loadEpoch++;render();
+ try{let cursor="",seen=new Set(),m=new Map();do{
+  if(seen.has(cursor)||seen.size>=50)throw Error("Каталог неполный: нарушена пагинация");
+  seen.add(cursor);const d=validCatalogPage(await api("list",{cursor}));
+  if(d.catalogError)catalogWarning=String(d.catalogError);
+  for(const p of d.projects){const old=m.get(p.id);if(old&&!equalCatalogIdentity(old,p))throw Error("Противоречивые данные среды; список неполный");m.set(p.id,p);}
+  cursor=d.next||"";
+ }while(cursor);
+ all=[...m.values()];complete=true;let deep=new URLSearchParams(location.search).get("project");
+ if(selected&&!all.some(p=>p.id===selected)){selected=null;if(page==="detail")page="projects";}
+ if(!selected&&deep&&all.some(p=>p.id===deep)){selected=deep;page="detail";tab="overview";}
+ msg(catalogWarning);
+ }catch(e){all=[];selected=null;overview=null;report=null;history=null;loadError=e.message||"Каталог не загружен";complete=false;throw e;}
+ finally{catalogLoading=false;render();}
+ if(page==="detail")await loadDetail();
+ });
+}
 function groups(){const m=new Map();for(const p of all){const k=p.repository||"unidentified:"+p.id;if(!m.has(k))m.set(k,[]);m.get(k).push(p);}return [...m.values()];}
 function pick(p){selected=p.id;tab="overview";overview=null;report=null;history=null;overviewError="";reportError="";historyError="";page="detail";render();void loadDetail();}
 function current(){return all.find(x=>x.id===selected)||overview?.project;}
 async function loadDetail(){const id=selected,epoch=++loadEpoch;if(!id)return;try{const d=await api("project_overview",{id});if(epoch!==loadEpoch||id!==selected)return;overview=d;overviewError="";const i=all.findIndex(x=>x.id===id);if(i>=0)all[i]={...all[i],...d.project};}catch(e){if(epoch!==loadEpoch||id!==selected)return;overviewError=e.message;}if(page==="detail")render();}
 async function loadReport(id=selected){report=null;reportError="";render();try{const d=await api("structured_report",{id});if(selected!==id)return;report=d.report;}catch(e){if(selected!==id)return;reportError=e.message;}render();}
 async function loadHistory(){const id=selected;history=null;historyError="";render();try{const d=await api("command",{id,command:"history"});if(selected!==id)return;history=d.operations||[];if(d.project){const i=all.findIndex(x=>x.id===id);if(i>=0)all[i]={...all[i],...d.project};}if(d.observation?.execution==="ERROR")msg(d.observation.message+(d.diagnostic?.reason?" "+d.diagnostic.reason:" Причина не подтверждена."),true);}catch(e){if(selected!==id)return;historyError=e.message;}render();}
-function nav(p){loadEpoch++;page=p;msg("");render();if(p==="settings")void loadSettings();if(p==="reports")void loadNotifications();}
+function nav(p){loadEpoch++;page=p;msg(!tg?.initData?AUTH_REQUIRED:(!complete?loadError:catalogWarning),!tg?.initData||!!loadError);render();if(p==="settings")void loadSettings();if(p==="reports")void loadNotifications();}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>nav(b.dataset.page));
 document.querySelector("#refresh").onclick=()=>void load();
 function count(k){return all.filter(p=>status(p)===k).length;}
 function metric(n,t){return card(el("div","metric",n),caption(t))}
-function home(){if(loadError)screen.append(el("div","empty",loadError));append(screen,heading("Рабочий обзор"),caption(complete?"Синхронизировано с OpenHands":"Каталог ещё не подтверждён"),group(metric(groups().filter(g=>g[0].repository).length,"Репозитории"),metric(all.length,"Среды"),metric(count("RUNNING"),"Работают"),metric(count("PAUSED"),"Приостановлены"),metric(count("ERROR")+count("STUCK"),"Ошибки"),metric(count("UNKNOWN"),"Статус не подтверждён"),metric(all.filter(p=>!p.repository||!p.branch).length,"Не идентифицированы")),btn("Открыть проекты",()=>nav("projects"),"primary full"),heading("Требуют внимания"));
+function home(){append(screen,heading("Рабочий обзор"));if(!complete){screen.append(el("div","empty",catalogState()));return;}append(screen,caption(catalogWarning||"Синхронизировано с OpenHands"),group(metric(groups().filter(g=>g[0].repository).length,"Репозитории"),metric(all.length,"Среды"),metric(count("RUNNING"),"Работают"),metric(count("PAUSED"),"Приостановлены"),metric(count("ERROR")+count("STUCK"),"Ошибки"),metric(count("UNKNOWN"),"Статус не подтверждён"),metric(all.filter(p=>!p.repository||!p.branch).length,"Не идентифицированы")),btn("Открыть проекты",()=>nav("projects"),"primary full"),heading("Требуют внимания"));
  const attention=all.filter(p=>["ERROR","STUCK","PAUSED","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(status(p))).slice(0,5);
  if(!attention.length)screen.append(el("div","empty","Нет подтверждённых событий для отображения"));else attention.forEach(p=>screen.append(projectButton(p,[p])));
 }
 function projectButton(p,g){const b=btn("",()=>pick(p),"project");append(b,row(el("strong","",p.name),pill(status(p))),caption(p.repository?((p.branch||"Ветка не подтверждена")+(g.length>1?" · "+g.length+" среды":"")):"Репозиторий не подтверждён"),caption("Готовность: откройте отчёт"));return b;}
-function projects(){append(screen,heading("Проекты"),caption("Группировка по репозиториям. Среды без привязки отображаются отдельно."));
+function projects(){append(screen,heading("Проекты"));if(!complete){screen.append(el("div","empty",catalogState()));return;}append(screen,caption("Группировка по репозиториям. Среды без привязки отображаются отдельно."),btn("Единый каталог v7",()=>void v7CatalogDialog(),"full secondary"));
  const s=el("input","search");s.placeholder="Найти проект или ветку";s.value=filter;s.setAttribute("aria-label","Поиск проектов");s.oninput=()=>{filter=s.value;renderList(list);};const select=el("select");select.setAttribute("aria-label","Фильтр состояния");for(const [v,t] of [["all","Все состояния"],["RUNNING","В работе"],["PAUSED","Приостановлены"],["ERROR","Ошибки"],["UNKNOWN","Не подтверждены"]]){const o=el("option","",t);o.value=v;select.append(o);}select.value=statusFilter;select.onchange=()=>{statusFilter=select.value;renderList(list)};const list=el("div","footer");append(screen,s,select,list);renderList(list);
 }
 function renderList(list){list.replaceChildren();let gs=groups().map(g=>g.filter(p=>(p.name+" "+p.repository+" "+p.branch).toLowerCase().includes(filter.toLowerCase())&&(statusFilter==="all"||status(p)===statusFilter)));gs=gs.filter(g=>g.length);for(const g of gs){const p=g.find(x=>x.execution==="RUNNING")||g[0];list.append(projectButton(p,g));}if(!gs.length)list.append(el("div","empty","Нет подходящих проектов"));}
@@ -259,7 +286,7 @@ function defectDialog(d){
  modalShow(heading("Дефект "+d.number),box,btn("Закрыть",closeModal,"full secondary"));
 }
 function detail(){
- const p=current();if(!p){screen.append(btn("Назад",()=>nav("projects")));return}
+ const p=current();if(!complete||!p){append(screen,heading("Проект"),caption(!complete?catalogState():"Среда не найдена в подтверждённом каталоге"),btn("Назад",()=>nav("projects")));return}
  append(screen,btn("‹ Все проекты",()=>nav("projects")),heading(p.name),caption(p.branch||"Ветка не подтверждена"),p.identitySource==="OPENHANDS_RESULT_GITHUB"?caption("Привязка восстановлена по отчёту OpenHands и GitHub."):null);
  const siblings=groups().find(g=>g.some(x=>x.id===p.id))||[p];
  if(siblings.length>1){const sel=el("select");sel.setAttribute("aria-label","Среда проекта");siblings.forEach(x=>{const o=el("option","",x.branch+" · "+x.id.slice(0,8)+" · "+ru(status(x)));o.value=x.id;sel.append(o)});sel.value=p.id;sel.onchange=()=>pick(siblings.find(x=>x.id===sel.value));screen.append(sel)}
@@ -452,12 +479,12 @@ async function v7CatalogDialog(){
   content.push(btn("Закрыть",closeModal,"full secondary"));modalShow(...content);msg("");
  });
 }
-function settingsPage(){if(new URLSearchParams(location.search).get("v7preview")==="1")screen.append(card(btn("Единый каталог v7 (тест)",()=>void v7CatalogDialog(),"full secondary")));append(screen,heading("Настройки"),card(title("Версия"),el("p","","Интерфейс: "+VERSION),caption("Сервер: "+(settings?.version||"не проверен")),caption(settings?.writeEnabled?"Управление разрешено":"Управление не подтверждено или отключено"),caption(settings?.autoBackgroundEnabled?"Фоновый режим включён":"Фоновый режим не подтверждён или отключён"),btn("Проверить подключения",()=>void loadSettings(),"primary full")));
+function settingsPage(){append(screen,heading("Настройки"),card(title("Версия"),el("p","","Интерфейс: "+VERSION),caption("Сервер: "+(settings?.version||"не проверен")),caption(settings?.writeEnabled?"Управление разрешено":"Управление не подтверждено или отключено"),caption(settings?.autoBackgroundEnabled?"Фоновый режим включён":"Фоновый режим не подтверждён или отключён"),btn("Проверить подключения",()=>void loadSettings(),"primary full")));
  if(settings?.checks){const c=card(title("Соединения"));for(const [k,v] of Object.entries(settings.checks))append(c,row(el("span","",k),el("span","pill "+(v.ok?"good":"bad"),v.ok?"PASS":"FAIL")),v.error?caption(v.error):null);screen.append(c);}
  append(screen,card(title("Telegram"),btn("Проверить / подключить webhook",()=>void webhookDialog(),"full secondary"),btn("Проверить уведомления",()=>void working(async()=>{const x=await api("monitor_scan",{approved:true,test:true});msg("Тест: отправлено "+x.delivered+"; обнаружено "+x.detected);}),"full secondary")));
 }
 function render(){screen.replaceChildren();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("current",b.dataset.page===(page==="detail"?"projects":page==="registry"?"defects":page)));if(page==="home")home();else if(page==="projects")projects();else if(page==="detail")detail();else if(page==="reports")reports();else if(page==="commands")commandsPage();else if(page==="builds")buildsPage();else if(page==="diagnostics")diagnosticsPage();else if(page==="action-confirmation")actionConfirmationPage();else if(page==="defects")defectsPage();else if(page==="registry")registryPage();else if(page==="settings")settingsPage();}
-render();if(tg?.initData)void load();else msg("Откройте приложение через Telegram для доступа к вашим проектам.",true);
+render();if(tg?.initData)void load();else msg(AUTH_REQUIRED,true);
 </script></body></html>
 
 
