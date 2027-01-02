@@ -10,7 +10,7 @@ const errors=[],unexpected=[],writes=[];
 const repo='tctrust24/Test',key=repo.toLowerCase(),id='a'.repeat(32),archive='b'.repeat(32);
 const peer='c'.repeat(32);
 const sessions=[{id,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',model:'model-a'},{id:peer,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',model:'model-b'},{id:archive,repository:repo,branch:'old',execution:'ARCHIVED',sandbox:'ARCHIVED',archived:true}];
-let saved=null;
+let saved=null,featureEnabled=true;
 page.on('pageerror',e=>errors.push(e.message));
 page.on('dialog',d=>d.accept());
 await page.route('**/*',async r=>{
@@ -21,7 +21,7 @@ await page.route('**/*',async r=>{
   const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};
   if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
   const body=r.request().postDataJSON();let result;
-  if(body.action==='list')result={ok:true,projects:[]};
+  if(body.action==='list'){result={ok:true,projects:[],next:null};headers['access-control-expose-headers']='X-OHCC-V7-Catalog';headers['x-ohcc-v7-catalog']=featureEnabled?'1':'0';}
   else if(body.action==='self_test') result={ok:true,version:'synthetic',checks:{}};
   else if(body.action==='v7_catalog'){
    const catalog=projectCatalog(sessions,saved?{[key]:{id:saved.taskId,branch:'main'}}:{});
@@ -36,11 +36,10 @@ await page.route('**/*',async r=>{
 });
 let count=0;const check=(name,ok)=>{assert.ok(ok,name);console.log('PASS',name);count++;};
 try{
- await page.goto('http://ohcc.test/?v7preview=1');
+ await page.goto('http://ohcc.test/');
  await page.getByText('Синхронизировано с OpenHands').waitFor();
- await page.locator('[data-page=settings]').click();
- await page.getByText('Сервер: synthetic').waitFor();
- await page.getByRole('button',{name:'Единый каталог v7 (тест)'}).click();
+ await page.locator('[data-page=projects]').click();
+ await page.getByRole('button',{name:'Единый каталог v7'}).click();
  const dialog=page.locator('#modal');
  await dialog.getByText('Единый каталог v7',{exact:true}).waitFor();
  const primary=dialog.getByLabel('Основной разработчик'),priority=dialog.getByLabel('Приоритет');
@@ -53,16 +52,16 @@ try{
  await dialog.getByRole('button',{name:'Сохранить выбор'}).click();
  await page.getByText('Выбор сохранён. Поручение не отправлено.').waitFor();
  check('exact approved synthetic selection',writes.length===1&&writes[0].taskId===id&&writes[0].priority===100&&writes[0].approved===true);
- await page.getByRole('button',{name:'Единый каталог v7 (тест)'}).click();
+ await page.getByRole('button',{name:'Единый каталог v7'}).click();
  await dialog.getByText('Единый каталог v7',{exact:true}).waitFor();
  check('saved primary and priority displayed',await primary.inputValue()===id&&await priority.inputValue()==='100');
  check('no horizontal overflow at mobile width',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  check('no renderer errors or unmocked requests',errors.length===0&&unexpected.length===0);
  await dialog.getByRole('button',{name:'Закрыть'}).click();
- await page.goto('http://ohcc.test/');
+ featureEnabled=false;
+ await page.goto('http://ohcc.test/?v7preview=1');
  await page.getByText('Синхронизировано с OpenHands').waitFor();
- await page.locator('[data-page=settings]').click();
- await page.getByText('Сервер: synthetic').waitFor();
- check('v7 preview opt-in only',await page.getByRole('button',{name:'Единый каталог v7 (тест)'}).count()===0);
+ await page.locator('[data-page=projects]').click();
+ check('server-disabled catalog cannot be exposed by preview query',await page.getByRole('button',{name:'Единый каталог v7'}).count()===0);
  console.log(JSON.stringify({passed:count,scope:'actual Chromium UI; intercepted synthetic Telegram and REST; no production'}));
 }finally{await browser.close();}

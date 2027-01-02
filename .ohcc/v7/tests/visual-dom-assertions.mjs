@@ -29,7 +29,7 @@ const openPage = async ({width, height, scheme, state}) => {
       else if (body.action === 'self_test') result = {ok:true, version:'visual', checks:{database:{ok:true}, telegram:{ok:false, error:'webhook missing'}}};
       else if (body.action === 'notifications') result = {ok:true, items:[], enabled:false};
       else if (body.action === 'v7_defects') result = body.op === 'summary' ? {ok:true, projects:[{projectId:'tctrust24/Test', open:1}]} : {ok:true, defects:[defect]};
-      else if (body.action === 'v7_builds') result = {ok:true, builds:[{version:'7.0.0', channel:'stable', sha256:'a'.repeat(64), size:219497}]};
+      else if (body.action === 'v7_builds') result = {ok:true, readOnly:true, builds:[{version:'7.0.0', channel:'TEST', sha256:'a'.repeat(64), size:219497}]};
       else if (body.action === 'project_overview') result = {ok:true, project:base, head:'c'.repeat(40), writeEnabled:false, policy:{exclusive:true, stopGate:true, checkedSha:'c'.repeat(40)}};
       else if (body.action === 'structured_report') result = {ok:true, report};
       else if (body.action === 'v7_report_history') result = {ok:true, reports:[{created_at:'2026-12-29T10:01:00Z', delivery:'SENT', report}], next:null};

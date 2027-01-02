@@ -1,7 +1,8 @@
 // S41: two defects proven by the controller. Both are shown failing on the pinned pre-fix copy
 // and passing on the current module, so the fix is demonstrated, not asserted.
 import assert from 'node:assert/strict';
-import {copyFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {copyFileSync, mkdtempSync, rmSync, readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -9,7 +10,12 @@ import {APPROVED_IDS} from '../../../supabase/functions/openhands-control-center
 
 const dir = mkdtempSync(join(tmpdir(), 'ohcc-s41-'));
 copyFileSync('supabase/functions/openhands-control-center/v7/approved-matrix.mjs', join(dir, 'approved-matrix.mjs'));
-copyFileSync(process.env.OHCC_BEFORE || '/tmp/controller-before.mjs', join(dir, 'controller-before.mjs'));
+// Exact GitHub pre-fix source from S41 parent 1bb3c354657dc7cd5bdac3b7291d32a689d675cd.
+// Retain the old override only when its bytes match the immutable blob pin.
+const beforeFile=process.env.OHCC_BEFORE || new URL('./fixtures/controller-before-S41.mjs',import.meta.url);
+const beforeBytes=readFileSync(beforeFile);
+assert.equal(createHash('sha1').update('blob '+beforeBytes.length+'\0').update(beforeBytes).digest('hex'),'aa663e6dd33f74c346a6fb0c675783e3ef856ee2');
+copyFileSync(beforeFile, join(dir, 'controller-before.mjs'));
 const after = await import('../../../supabase/functions/openhands-control-center/v7/controller.mjs');
 const before = await import(pathToFileURL(join(dir, 'controller-before.mjs')).href);
 const full = (o = {}) => APPROVED_IDS.map(id => ({id, requirement: id, status: o[id] ?? 'PASS'}));

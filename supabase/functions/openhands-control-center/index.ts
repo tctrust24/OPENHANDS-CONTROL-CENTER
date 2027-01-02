@@ -26,7 +26,8 @@ import { handleUpdate as v7ChatUpdate, newChatState } from "./v7/chat.mjs";
 // OHCC_AUTO_ENABLED. Only this project, Telegram, GitHub and OpenHands.
 // Owner attests exclusive control; the service cannot lock other controllers.
 const ENV = (name: string) => Deno.env.get(name) || "";
-const VERSION = "6.0-RC18";
+const VERSION = "6.0-RC18"; // RC18 compatibility contract
+const CANDIDATE_VERSION = "7.0.0";
 const JOURNAL_VERSION = 50;
 // Deployment notes: this file replaces only index.ts. The installed 5.0 SQL is compatible.
 // Dashboard Edge Function slug: openhands-control-center; Verify JWT disabled only
@@ -1628,6 +1629,10 @@ Deno.serve(async (req: Request) => {
       return fail("Доступ запрещён", 401);
     }
 
+    if(body.action==="v7_features"){
+      return json({ok:true,readOnly:true,candidateVersion:CANDIDATE_VERSION,baselineVersion:VERSION,rc18StopGate:RC18_STOP_GATE,v7CatalogEnabled:ENV("OHCC_V7_CATALOG_ENABLED")==="true"});
+    }
+
     // S42: the advisory preview. It answers from the values in the request and decides nothing:
     // no database write, no claim, no dispatch. The authoritative path is v7_transition below.
     // C06: read-only build inventory for the builds view. No writes, no dispatch.
@@ -1636,24 +1641,57 @@ Deno.serve(async (req: Request) => {
       // Keep new v7 routes disabled by default; the existing reports read flag
       // permits this read-only inventory even with the global write lock.
       if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true"&&!writesEnabled())return fail("Каталог сборок v7 отключён",403);
-      const rows=await db("ohcc_v7_builds",{select:"channel,version,tested_commit,source_sha256,artifact_sha256,crc32,files,payload,created_at",order:"created_at.desc",limit:"50"});
+      const rows=await db("ohcc_v7_builds",{select:BUILD_SELECT,order:"created_at.desc",limit:"50"});
       if(!Array.isArray(rows)||rows.length>50)return fail("Каталог сборок недоступен",502);
       const builds=[];
       for(const row of rows){
-        const p=row?.payload;
-        if(!row||!["TEST","STORE"].includes(row.channel)||typeof row.version!=="string"||!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(row.version)||
-          !/^[a-f0-9]{40}$/.test(row.tested_commit)||!(/^[a-f0-9]{64}$/.test(row.artifact_sha256)&&/^[a-f0-9]{64}$/.test(row.source_sha256))||
-          !Number.isSafeInteger(row.crc32)||row.crc32<0||row.crc32>4294967295||!Number.isSafeInteger(row.files)||row.files<1||
-          !p||p.channel!==row.channel||p.version!==row.version||p.testedCommit!==row.tested_commit||p.sha256!==row.artifact_sha256||p.sourceSha256!==row.source_sha256||p.crc32!==row.crc32||p.files!==row.files||
-          !Number.isSafeInteger(p.size)||p.size<1)return fail("Целостность записи сборки не подтверждена",502);
-        // Never send the raw payload or its arbitrary download destination.
-        // Downloadability is a separate verified operation, not implied by listing.
-        builds.push({channel:row.channel,version:row.version,testedCommit:row.tested_commit,
-          sha256:row.artifact_sha256,sourceSha256:row.source_sha256,crc32:row.crc32,files:row.files,size:p.size,
-          builtAt:typeof p.builtAt==="string"&&Number.isFinite(Date.parse(p.builtAt))?p.builtAt:null,
-          ancestry:["SAME_COMMIT","ANCESTOR"].includes(p.ancestry)?p.ancestry:null});
+        const record=projectBuildRecord(row);
+        if(!record)return fail("Целостность записи сборки не подтверждена",502);
+        builds.push({...record,downloadAvailable:record.downloadAvailable&&ENV("OHCC_V7_REPORTS_ENABLED")==="true"});
       }
       return json({ok:true,readOnly:true,builds});
+    }
+    // K02/K06: register an already published TEST archive, after independently
+    // verifying bytes and immutable source. Registration is not release acceptance.
+    if(body.action==="v7_build_register"){
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true"||!writesEnabled()||body.approved!==true)return fail("Регистрация сборки не разрешена",403);
+      const repository=typeof body.repository==="string"?safeRepo(body.repository):null,artifactCommit=body.artifactCommit,testedCommit=body.testedCommit,version=body.version,sha=body.sha256;
+      if(body.channel!=="TEST"||!repository||typeof artifactCommit!=="string"||!BUILD_COMMIT.test(artifactCommit)||typeof testedCommit!=="string"||!BUILD_COMMIT.test(testedCommit)||artifactCommit===testedCommit||typeof version!=="string"||!BUILD_VERSION.test(version)||typeof sha!=="string"||!BUILD_HASH.test(sha))return fail("Требуется точная опубликованная TEST-сборка");
+      const proof=await publishedTestBuild(repository,artifactCommit,testedCommit,{buildSha:testedCommit,version,artifactSha256:sha},true);
+      const e=proof.verifiedManifest;
+      if(!e||!proof.archiveBytes||proof.artifactSha256!==sha||proof.testedCommit!==testedCommit||proof.version!==version)return fail("Архив не подтверждён",409);
+      const payload={channel:"TEST",version,testedCommit,sourceSha256:proof.sourceSha256,sha256:sha,crc32:proof.crc32,files:proof.files,size:proof.size,ancestry:"SAME_COMMIT",builtAt:typeof e.builtAt==="string"&&Number.isFinite(Date.parse(e.builtAt))?e.builtAt:null,repository,artifactCommit};
+      const filter={select:BUILD_SELECT,channel:"eq.TEST",version:"eq."+version,limit:"2"};
+      const existing=await db("ohcc_v7_builds",filter);
+      if(!Array.isArray(existing)||existing.length>1)return fail("История сборок противоречива",409);
+      const matches=(r:any)=>{const entry=projectBuildRecord(r);return entry?.downloadAvailable===true&&entry.sha256===sha&&entry.testedCommit===testedCommit&&entry.sourceSha256===proof.sourceSha256&&entry.size===proof.size&&entry.crc32===proof.crc32&&entry.files===proof.files&&r.payload.repository===repository&&r.payload.artifactCommit===artifactCommit&&r.file_hashes&&Object.keys(r.file_hashes).length===Object.keys(e.fileHashes).length&&Object.entries(e.fileHashes).every(([name,h])=>r.file_hashes[name]===h);};
+      if(existing.length){if(!matches(existing[0]))return fail("Эта версия уже зарегистрирована с другими доказательствами",409);return json({ok:true,registered:true,replay:true,build:projectBuildRecord(existing[0])});}
+      try{await db("ohcc_v7_builds",{},"POST",{channel:"TEST",version,tested_commit:testedCommit,source_sha256:proof.sourceSha256,artifact_sha256:sha,crc32:proof.crc32,files:proof.files,file_hashes:e.fileHashes,payload},"return=minimal");}
+      catch{/* A concurrent insert or uncertain response needs authoritative readback. */}
+      const saved=await db("ohcc_v7_builds",filter);
+      if(!Array.isArray(saved)||saved.length!==1||!matches(saved[0]))return fail("Регистрация не подтверждена; версия не выдана",409);
+      return json({ok:true,registered:true,build:projectBuildRecord(saved[0])});
+    }
+    // K07/K08: owner-authenticated TEST archive delivery; no arbitrary URLs,
+    // database writes, external developer calls or STORE publication.
+    if(body.action==="v7_build_file"||body.action==="v7_build_send"){
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true")return fail("Выдача сборок v7 отключена",403);
+      if(body.channel!=="TEST"||typeof body.version!=="string"||!BUILD_VERSION.test(body.version)||typeof body.sha256!=="string"||!BUILD_HASH.test(body.sha256))return fail("Требуется точная TEST-сборка");
+      const send=body.action==="v7_build_send";
+      if(send&&body.approved!==true)return fail("Подтвердите отправку в свой Telegram",403);
+      const rows=await db("ohcc_v7_builds",{select:BUILD_SELECT,channel:"eq.TEST",version:"eq."+body.version,artifact_sha256:"eq."+body.sha256,limit:"2"});
+      if(!Array.isArray(rows)||rows.length!==1)return fail("Не найдена единственная зарегистрированная сборка",404);
+      const row=rows[0],entry=projectBuildRecord(row);
+      if(!entry||!entry.downloadAvailable||entry.version!==body.version||entry.sha256!==body.sha256)return fail("Публикация сборки не подтверждена",409);
+      const proof=await publishedTestBuild(row.payload.repository,row.payload.artifactCommit,entry.testedCommit,{buildSha:entry.testedCommit,version:entry.version,artifactSha256:entry.sha256},true);
+      const bytes=proof.archiveBytes;
+      if(!(bytes instanceof Uint8Array)||proof.size!==entry.size||proof.sourceSha256!==entry.sourceSha256||proof.crc32!==entry.crc32||proof.files!==entry.files||bytes.length!==entry.size)return fail("Контрольные суммы сборки не совпадают",409);
+      if(send){
+        const sent=await sendDocument(OWNER_ID,"ohcc-test.zip",bytes,"TEST "+entry.version+" · SHA-256 "+entry.sha256+" · не STORE");
+        if(!Number.isSafeInteger(sent?.message_id)||sent.message_id<1)return fail("Telegram не подтвердил доставку",502);
+        return json({ok:true,delivered:true,messageId:sent.message_id,sha256:entry.sha256});
+      }
+      return new Response(new Uint8Array(bytes).buffer,{headers:{"Content-Type":"application/zip","Content-Disposition":'attachment; filename="ohcc-test.zip"',"Cache-Control":"no-store","Access-Control-Allow-Origin":"https://tctrust24.github.io","Vary":"Origin","X-Content-Type-Options":"nosniff"}});
     }
     if(body.action==="v7_transition_plan"){
       // Acceptance and prior-advance facts are never taken from the caller: this route has no
@@ -1953,10 +1991,14 @@ Deno.serve(async (req: Request) => {
       return json({ok:true,...catalog});
     }
     if (body.action === "list") {
-      return json({
-        ok: true,
-        ...(await listProjects(String(body.cursor || "")))
-      });
+      const response=json({ok:true,...(await listProjects(String(body.cursor || "")))});
+      // Add capability metadata out-of-band; preserve every RC18 JSON field.
+      response.headers.set("Access-Control-Expose-Headers","X-OHCC-V7-Catalog, X-OHCC-Candidate-Version, X-OHCC-Baseline-Version, X-OHCC-RC18-Stop-Gate");
+      response.headers.set("X-OHCC-V7-Catalog",ENV("OHCC_V7_CATALOG_ENABLED")==="true"?"1":"0");
+      response.headers.set("X-OHCC-Candidate-Version",CANDIDATE_VERSION);
+      response.headers.set("X-OHCC-Baseline-Version",VERSION);
+      response.headers.set("X-OHCC-RC18-Stop-Gate",RC18_STOP_GATE?"1":"0");
+      return response;
     }
 
     if(body.action==="project_overview")return json(await projectOverview(String(body.id||"")));
@@ -2141,10 +2183,26 @@ async function defectBuildHead(repository:string,taskId:string){
  if(p.identityConflict||!p.repository||p.repository.toLowerCase()!==repository.toLowerCase()||!p.branch)throw Error("G09: проект/ветка среды не подтверждены");
  return await githubHead(p);
 }
+const BUILD_SELECT="channel,version,tested_commit,source_sha256,artifact_sha256,crc32,files,file_hashes,payload,created_at";
+const BUILD_VERSION=/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const BUILD_HASH=/^[a-f0-9]{64}$/;
+const BUILD_COMMIT=/^[a-f0-9]{40}$/;
+function projectBuildRecord(row:any){
+ const p=row?.payload;
+ if(!row||!["TEST","STORE"].includes(row.channel)||typeof row.version!=="string"||!BUILD_VERSION.test(row.version)||
+  typeof row.tested_commit!=="string"||!BUILD_COMMIT.test(row.tested_commit)||typeof row.artifact_sha256!=="string"||!BUILD_HASH.test(row.artifact_sha256)||typeof row.source_sha256!=="string"||!BUILD_HASH.test(row.source_sha256)||
+  !Number.isSafeInteger(row.crc32)||row.crc32<0||row.crc32>4294967295||!Number.isSafeInteger(row.files)||row.files<1||
+  !p||p.channel!==row.channel||p.version!==row.version||p.testedCommit!==row.tested_commit||p.sha256!==row.artifact_sha256||p.sourceSha256!==row.source_sha256||p.crc32!==row.crc32||p.files!==row.files||!Number.isSafeInteger(p.size)||p.size<1)return null;
+ const downloadAvailable=row.channel==="TEST"&&typeof p.repository==="string"&&safeRepo(p.repository)===p.repository&&typeof p.artifactCommit==="string"&&BUILD_COMMIT.test(p.artifactCommit)&&p.artifactCommit!==p.testedCommit&&p.size<=8*1024*1024&&p.canonicalFullMatrix!==false&&p.qaScope!=="PARTIAL_OWNER_QA";
+ return {channel:row.channel,version:row.version,testedCommit:row.tested_commit,sha256:row.artifact_sha256,sourceSha256:row.source_sha256,crc32:row.crc32,files:row.files,size:p.size,builtAt:typeof p.builtAt==="string"&&Number.isFinite(Date.parse(p.builtAt))?p.builtAt:null,ancestry:["SAME_COMMIT","ANCESTOR"].includes(p.ancestry)?p.ancestry:null,downloadAvailable};
+}
 async function defectBuildProof(current:any,repository:string,artifactCommit:string,expected?:any){
  if(current?.state!=="VERIFIED"||!current.qaEvidence||current.qaProof?.testedCommit!==current.fixCommit||current.qaProof?.result!=="PASS"||current.repository!==repository||!/^[a-f0-9]{40}$/.test(String(current.fixCommit||"")))throw Error("G09: дефект не прошёл QA");
+ return await publishedTestBuild(repository,artifactCommit,current.fixCommit,expected);
+}
+async function publishedTestBuild(repository:string,artifactCommit:string,fixCommit:string,expected?:any,returnArchive=false){
  const p={repository};
- return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit:current.fixCommit,
+ return await verifyPublishedTestBuild({repository,artifactCommit,fixCommit,returnArchive,
   expectedSource:expected?.buildSha,expectedVersion:expected?.version,expectedArtifactSha256:expected?.artifactSha256,
   readTree:(sha:string)=>githubJson(p,"/git/trees/"+sha+"?recursive=1"),
   readBlob:async(sha:string,size:number,max:number)=>{

@@ -13,7 +13,7 @@ await p.route('**/*',async r=>{
     if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
     const body=r.request().postDataJSON();let res={ok:true};
     if(body.action==='list')res={ok:true,projects:[]};
-    else if(body.action==='v7_builds')res={ok:true,builds:[{version:'7.0.0',channel:'stable',sha256:'a'.repeat(64),size:219497}]};
+    else if(body.action==='v7_builds')res={ok:true,readOnly:true,builds:[{version:'7.0.0',channel:'TEST',sha256:'a'.repeat(64),size:219497}]};
     return r.fulfill({status:200,headers,json:res});
   }
   return r.abort();
@@ -25,6 +25,6 @@ await p.locator('[data-page=builds]').click();
 await p.getByText('Сборки',{exact:true}).first().waitFor({timeout:5000});
 await p.getByText('7.0.0').waitFor({timeout:5000});
 const text=await p.locator('#screen').innerText();
-if(!text.includes('stable'))throw Error('channel not rendered');
+if(!text.includes('TEST'))throw Error('channel not rendered');
 await b.close();
 console.log(JSON.stringify({buildsView:'PASS',navButton:nav,showsVersion:true,showsChannel:true}));

@@ -30,7 +30,7 @@ async function readPinned(tree,path,max,readBlob){
  return blob;
 }
 const text=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-export async function verifyPublishedTestBuild({repository,artifactCommit,expectedSource,expectedVersion,expectedArtifactSha256,fixCommit,readTree,readBlob,verifyAncestor}){
+export async function verifyPublishedTestBuild({repository,artifactCommit,expectedSource,expectedVersion,expectedArtifactSha256,fixCommit,readTree,readBlob,verifyAncestor,returnArchive=false}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repository)||!SHA.test(artifactCommit)||!SHA.test(fixCommit))fail('COMMIT_UNPROVEN');
  if(expectedSource!==undefined&&!SHA.test(expectedSource))fail('SOURCE_UNPROVEN');
  if(expectedVersion!==undefined&&!VERSION.test(expectedVersion))fail('VERSION_UNPROVEN');
@@ -84,5 +84,5 @@ export async function verifyPublishedTestBuild({repository,artifactCommit,expect
  if(version!==e.version)fail('VERSION_MISMATCH');
  const qa=text(files.get('QA-REPORT.md').bytes);
  if(!qa.includes(e.testedCommit)||!qa.includes(e.version))fail('QA_SOURCE_VERSION_UNPROVEN');
- return {buildSha:e.testedCommit,testedCommit:e.testedCommit,artifactCommit,version:e.version,sourceSha256:e.sourceSha256,artifactSha256:e.sha256,crc32:e.crc32,files:e.files,archivePath,manifestPath,channel:'TEST'};
+ return {buildSha:e.testedCommit,testedCommit:e.testedCommit,artifactCommit,version:e.version,sourceSha256:e.sourceSha256,artifactSha256:e.sha256,crc32:e.crc32,files:e.files,archivePath,manifestPath,channel:'TEST',size:bytes.length,...(returnArchive?{archiveBytes:bytes,verifiedManifest:e}:{})};
 }

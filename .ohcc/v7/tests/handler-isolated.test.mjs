@@ -79,11 +79,18 @@ await check('v7 webhook rejects a wrong secret',async()=>{
  assert.equal((await webhook(ownerMessage('/start'),'wrong')).status,401);
  assert.equal(telegramCalls.length,0);
 });
+await check('v7 feature discovery is owner-only and leaves RC18 response shapes unchanged',async()=>{
+ calls=[];assert.equal((await request({action:'v7_features'})).status,401);
+ let r=await api('v7_features');assert.equal(r.status,200);let f=await r.json();assert.equal(f.readOnly,true);assert.equal(f.candidateVersion,'7.0.0');assert.equal(f.baselineVersion,'6.0-RC18');assert.equal(f.rc18StopGate,true);assert.equal(f.v7CatalogEnabled,false);assert.equal(calls.length,0);
+});
 await check('v7 feature flags default off',async()=>{for(const action of ['v7_catalog','v7_catalog_select','v7_stop_report','v7_report_history'])assert.equal((await api(action)).status,403);assert.equal(calls.length,0);});
 env.OHCC_V7_CATALOG_ENABLED='true';
 await check('v7 paginated catalog reads both sessions',async()=>{const r=await api('v7_catalog');assert.equal(r.status,200);const body=await r.json();assert.equal(body.projectCount,1);assert.equal(body.sessionCount,2);assert.equal(body.projects[0].primaryId,null);assert.deepEqual(body.projects[0].activeIds,[second]);});
 await check('v7 rejects conflicting duplicate developer within a provider page',async()=>{duplicate={created_by_user_id:'different-developer'};try{const r=await api('v7_catalog');assert.equal(r.status,400);assert.match((await r.json()).error,/Противоречивые данные среды/);}finally{duplicate=null;}});
 await check('v7 rejects conflicting duplicate sandbox identity',async()=>{duplicate={sandbox_id:'different-sandbox'};try{const r=await api('v7_catalog');assert.equal(r.status,400);assert.match((await r.json()).error,/Противоречивые данные среды/);}finally{duplicate=null;}});
+await check('v7 catalog availability uses an exposed response header without changing legacy JSON',async()=>{
+ const r=await api('list');assert.equal(r.status,200);assert.equal(r.headers.get('x-ohcc-v7-catalog'),'1');assert.match(r.headers.get('access-control-expose-headers'),/X-OHCC-V7-Catalog/i);assert.equal(r.headers.get('x-ohcc-candidate-version'),'7.0.0');const b=await r.json();assert.equal(Object.hasOwn(b,'v7CatalogEnabled'),false);assert.equal(Object.hasOwn(b,'v7Features'),false);
+});
 await check('v7 selection needs owner confirmation',async()=>assert.equal((await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5})).status,403));
 await check('v7 selection fails without the selected provider developer',async()=>{delete task.created_by_user_id;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);task.created_by_user_id='synthetic-developer';});
 await check('v7 selection fails without GitHub evidence',async()=>{githubOK=false;const before=calls.length;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);assert.ok(calls.slice(before).some(x=>x[1]==='api.github.com'),'must reach GitHub verification');githubOK=true;});

@@ -22,7 +22,7 @@ await page.route('**/*', r => {
   const u = new URL(r.request().url());
   if (u.origin === 'http://ohcc.test') return r.fulfill({contentType:'text/html', body:src});
   if (u.origin === 'https://telegram.org') return r.fulfill({contentType:'application/javascript', body:'window.Telegram={WebApp:{initData:"s",ready(){},expand(){}}};'});
-  return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[], builds:[], next:null}});
+  return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, readOnly:true, projects:[], builds:[], next:null}});
 });
 await page.goto('http://ohcc.test/'); await page.waitForTimeout(700);
 const pages = await page.evaluate(() => [...document.querySelectorAll('.nav button')].map(x => x.dataset.page));

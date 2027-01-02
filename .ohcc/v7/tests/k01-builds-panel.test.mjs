@@ -21,7 +21,7 @@ await run('K01 panel renders allowlisted entry fields', async () => {
     if (u.origin === 'http://ohcc.test') return r.fulfill({contentType:'text/html', body:src});
     if (u.origin === 'https://telegram.org') return r.fulfill({contentType:'application/javascript', body:'window.Telegram={WebApp:{initData:"s",ready(){},expand(){}}};'});
     const body = r.request().postDataJSON ? r.request().postDataJSON() : {};
-    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, builds:history}});
+    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, readOnly:true, builds:history}});
     if (body.action === 'list') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[], next:null}});
     return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true}});
   });
@@ -41,7 +41,7 @@ await run('K01 non-allowlisted fields never reach the DOM', async () => {
     if (u.origin === 'http://ohcc.test') return r.fulfill({contentType:'text/html', body:src});
     if (u.origin === 'https://telegram.org') return r.fulfill({contentType:'application/javascript', body:'window.Telegram={WebApp:{initData:"s",ready(){},expand(){}}};'});
     const body = r.request().postDataJSON ? r.request().postDataJSON() : {};
-    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, builds:history}});
+    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, readOnly:true, builds:history}});
     if (body.action === 'list') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[], next:null}});
     return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true}});
   });
@@ -60,7 +60,7 @@ await run('K06 history keeps both channels', async () => {
     if (u.origin === 'http://ohcc.test') return r.fulfill({contentType:'text/html', body:src});
     if (u.origin === 'https://telegram.org') return r.fulfill({contentType:'application/javascript', body:'window.Telegram={WebApp:{initData:"s",ready(){},expand(){}}};'});
     const body = r.request().postDataJSON ? r.request().postDataJSON() : {};
-    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, builds:history}});
+    if (body.action === 'v7_builds') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, readOnly:true, builds:history}});
     if (body.action === 'list') return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true, projects:[], next:null}});
     return r.fulfill({status:200, headers:{'access-control-allow-origin':'*'}, json:{ok:true}});
   });
