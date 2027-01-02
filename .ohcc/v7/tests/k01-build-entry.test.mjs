@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildEntry, verifyArchive, extractArchive} from '../../../supabase/functions/openhands-control-center/v7/builds.mjs';
-const bytes = new Uint8Array(await readFile('/tmp/k01-fixture.zip'));
+const bytes = new Uint8Array(await readFile('/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/fixtures/k01-required.zip'));
 const head = 'a'.repeat(40);
 let passed = 0; const failed = [];
 const t = async (n, fn) => { try { await fn(); passed += 1; } catch (e) { failed.push(n + ': ' + e.message); } };
@@ -18,7 +18,7 @@ await t('K01 real archive produces a verified entry', async () => {
   assert.ok(entry.files >= 3);
 });
 await t('K01 archive without required entries refused', async () => {
-  const empty = new Uint8Array(await readFile('/tmp/k01-empty.zip'));
+  const empty = new Uint8Array(await readFile('/workspace/project/OPENHANDS-CONTROL-CENTER/.ohcc/v7/tests/fixtures/k01-incomplete.zip'));
   await assert.rejects(() => buildEntry({channel:'STORE', bytes:empty, testedCommit:head, version:'7.0.0', head}), /ARCHIVE_INCOMPLETE/);
 });
 await t('K04 stored entry re-verifies against its bytes', async () => {

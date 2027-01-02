@@ -78,6 +78,14 @@ function defectRow(d){const b=btn("",()=>defectDialog(d),"project");append(b,row
 function openRegistry(repo){registryRepo=repo;registryRowsError="";page="registry";msg("");if(defectRepo!==repo){defectRepo=repo;defects=null;defectsError="";}render();}
 async function loadRegistryRows(){if(registryRows||registryRowsError)return;try{const d=await api("v7_defects",{op:"summary"});registryRows=Array.isArray(d.projects)?d.projects:[];}catch(e){registryRowsError=e.message;registryRows=[];}if(page==="defects")render();}
 let builds=null,buildsError="",buildsLoading=false;
+// K01: only these entry fields may reach the panel. Anything else the server may
+// return stays invisible, so an unexpected column is never rendered as content.
+const BUILD_FIELDS=[
+ ["sha256","SHA-256, 64 hex"],["crc32","CRC32"],
+ ["size","Размер, байт"],["files","Файлов"],
+ ["testedCommit","Протестированный коммит"],["builtAt","Собрано"],
+ ["ancestry","Происхождение"],["download","Ссылка"],
+];
 async function loadBuilds(){buildsLoading=true;buildsError="";render();try{const d=await api("v7_builds",{});builds=Array.isArray(d.builds)?d.builds:[];}catch(e){buildsError=e.message;builds=[];}buildsLoading=false;render();}
 function buildsPage(){
  append(screen,heading("Сборки"),caption("Список версий сборок с каналами и контрольными суммами. Данные только для чтения."));
@@ -85,12 +93,11 @@ function buildsPage(){
  if(buildsError){screen.append(el("div","empty",buildsError));return}
  if(builds===null||buildsLoading){screen.append(el("div","empty","Загружаем сборки…"));return}
  if(!builds.length){screen.append(el("div","empty","Сборок пока нет"));return}
- const keys=[...new Set(builds.flatMap(b=>Object.keys(b)))];
  append(screen,group(metric(String(builds.length),"Сборок"),metric(String(new Set(builds.map(b=>b.channel)).size),"Каналов")));
  const list=el("div","list");
  for(const b of builds){
   const card=el("div","project");
-  append(card,row(el("strong","",String(b.version??"без версии")),el("span","pill"," "+String(b.channel??"—"))),caption(keys.filter(k=>k!=="version"&&k!=="channel"&&b[k]!=null&&b[k]!=="").map(k=>k+": "+String(b[k])).join(" · ")));
+  append(card,row(el("strong","",String(b.version??"без версии")),el("span","pill"," "+String(b.channel??"—"))),caption(BUILD_FIELDS.filter(([k])=>b[k]!=null&&b[k]!=="").map(([k,label])=>label+": "+b[k]).join(" · ")))
   list.append(card);
  }
  screen.append(list);
