@@ -1632,10 +1632,28 @@ Deno.serve(async (req: Request) => {
     // no database write, no claim, no dispatch. The authoritative path is v7_transition below.
     // C06: read-only build inventory for the builds view. No writes, no dispatch.
     if(body.action==="v7_builds"){
-      if(!writesEnabled())return fail("Каталог сборок недоступен: запись выключена",503);
-      const rows=await db("ohcc_v7_builds",{select:"*",order:"created_at.desc",limit:"50"});
-      if(!Array.isArray(rows))return fail("Каталог сборок недоступен",502);
-      return json({ok:true,builds:rows});
+      // Reading the inventory must not require permission to launch developers.
+      // Keep new v7 routes disabled by default; the existing reports read flag
+      // permits this read-only inventory even with the global write lock.
+      if(ENV("OHCC_V7_REPORTS_ENABLED")!=="true"&&!writesEnabled())return fail("Каталог сборок v7 отключён",403);
+      const rows=await db("ohcc_v7_builds",{select:"channel,version,tested_commit,source_sha256,artifact_sha256,crc32,files,payload,created_at",order:"created_at.desc",limit:"50"});
+      if(!Array.isArray(rows)||rows.length>50)return fail("Каталог сборок недоступен",502);
+      const builds=[];
+      for(const row of rows){
+        const p=row?.payload;
+        if(!row||!["TEST","STORE"].includes(row.channel)||typeof row.version!=="string"||!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(row.version)||
+          !/^[a-f0-9]{40}$/.test(row.tested_commit)||!(/^[a-f0-9]{64}$/.test(row.artifact_sha256)&&/^[a-f0-9]{64}$/.test(row.source_sha256))||
+          !Number.isSafeInteger(row.crc32)||row.crc32<0||row.crc32>4294967295||!Number.isSafeInteger(row.files)||row.files<1||
+          !p||p.channel!==row.channel||p.version!==row.version||p.testedCommit!==row.tested_commit||p.sha256!==row.artifact_sha256||p.sourceSha256!==row.source_sha256||p.crc32!==row.crc32||p.files!==row.files||
+          !Number.isSafeInteger(p.size)||p.size<1)return fail("Целостность записи сборки не подтверждена",502);
+        // Never send the raw payload or its arbitrary download destination.
+        // Downloadability is a separate verified operation, not implied by listing.
+        builds.push({channel:row.channel,version:row.version,testedCommit:row.tested_commit,
+          sha256:row.artifact_sha256,sourceSha256:row.source_sha256,crc32:row.crc32,files:row.files,size:p.size,
+          builtAt:typeof p.builtAt==="string"&&Number.isFinite(Date.parse(p.builtAt))?p.builtAt:null,
+          ancestry:["SAME_COMMIT","ANCESTOR"].includes(p.ancestry)?p.ancestry:null});
+      }
+      return json({ok:true,readOnly:true,builds});
     }
     if(body.action==="v7_transition_plan"){
       // Acceptance and prior-advance facts are never taken from the caller: this route has no

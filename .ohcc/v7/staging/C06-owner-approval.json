@@ -1,0 +1,12 @@
+{
+  "approval": "APPROVED",
+  "date": "2027-01-01",
+  "contractCommit": "ab06534c7480c2ef402e9bf65107daab6b380a5b",
+  "contractPath": ".ohcc/v7/staging/C06-contract.candidate.json",
+  "contractBlob": "c97351cb8508479476d27b858463007c1b2d2ce6",
+  "views": 17,
+  "viewports": 2,
+  "themes": 2,
+  "requiredRenders": 68,
+  "visualAcceptance": false
+}

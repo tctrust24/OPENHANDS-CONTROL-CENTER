@@ -1,0 +1,584 @@
+{
+  "schema": "ohcc.c06.contract.candidate.v1",
+  "approval": "PENDING_OWNER",
+  "provenance": "S100 developer's generator-derived rule; not a separately approved source",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1280,
+      900
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "views": [
+    "home",
+    "detail",
+    "action-confirmation",
+    "projects",
+    "reports",
+    "defects",
+    "defect-dialog",
+    "builds",
+    "diagnostics",
+    "settings",
+    "commands",
+    "state-loading",
+    "state-empty",
+    "state-error",
+    "state-unauthorized",
+    "state-running",
+    "state-finished"
+  ],
+  "files": [
+    {
+      "file": "390-home.png",
+      "view": "home",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-home-dark.png",
+      "view": "home",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-home.png",
+      "view": "home",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-home-dark.png",
+      "view": "home",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-detail.png",
+      "view": "detail",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-detail-dark.png",
+      "view": "detail",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-detail.png",
+      "view": "detail",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-detail-dark.png",
+      "view": "detail",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-action-confirmation.png",
+      "view": "action-confirmation",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-action-confirmation-dark.png",
+      "view": "action-confirmation",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-action-confirmation.png",
+      "view": "action-confirmation",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-action-confirmation-dark.png",
+      "view": "action-confirmation",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-projects.png",
+      "view": "projects",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-projects-dark.png",
+      "view": "projects",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-projects.png",
+      "view": "projects",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-projects-dark.png",
+      "view": "projects",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-reports.png",
+      "view": "reports",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-reports-dark.png",
+      "view": "reports",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-reports.png",
+      "view": "reports",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-reports-dark.png",
+      "view": "reports",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-defects.png",
+      "view": "defects",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-defects-dark.png",
+      "view": "defects",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-defects.png",
+      "view": "defects",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-defects-dark.png",
+      "view": "defects",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-defect-dialog.png",
+      "view": "defect-dialog",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-defect-dialog-dark.png",
+      "view": "defect-dialog",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-defect-dialog.png",
+      "view": "defect-dialog",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-defect-dialog-dark.png",
+      "view": "defect-dialog",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-builds.png",
+      "view": "builds",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-builds-dark.png",
+      "view": "builds",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-builds.png",
+      "view": "builds",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-builds-dark.png",
+      "view": "builds",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-diagnostics.png",
+      "view": "diagnostics",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-diagnostics-dark.png",
+      "view": "diagnostics",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-diagnostics.png",
+      "view": "diagnostics",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-diagnostics-dark.png",
+      "view": "diagnostics",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-settings.png",
+      "view": "settings",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-settings-dark.png",
+      "view": "settings",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-settings.png",
+      "view": "settings",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-settings-dark.png",
+      "view": "settings",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-commands.png",
+      "view": "commands",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-commands-dark.png",
+      "view": "commands",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-commands.png",
+      "view": "commands",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-commands-dark.png",
+      "view": "commands",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-loading.png",
+      "view": "state-loading",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-loading-dark.png",
+      "view": "state-loading",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-loading.png",
+      "view": "state-loading",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-loading-dark.png",
+      "view": "state-loading",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-empty.png",
+      "view": "state-empty",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-empty-dark.png",
+      "view": "state-empty",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-empty.png",
+      "view": "state-empty",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-empty-dark.png",
+      "view": "state-empty",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-error.png",
+      "view": "state-error",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-error-dark.png",
+      "view": "state-error",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-error.png",
+      "view": "state-error",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-error-dark.png",
+      "view": "state-error",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-unauthorized.png",
+      "view": "state-unauthorized",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-unauthorized-dark.png",
+      "view": "state-unauthorized",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-unauthorized.png",
+      "view": "state-unauthorized",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-unauthorized-dark.png",
+      "view": "state-unauthorized",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-running.png",
+      "view": "state-running",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-running-dark.png",
+      "view": "state-running",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-running.png",
+      "view": "state-running",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-running-dark.png",
+      "view": "state-running",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-finished.png",
+      "view": "state-finished",
+      "scheme": "light",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "390-state-finished-dark.png",
+      "view": "state-finished",
+      "scheme": "dark",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-finished.png",
+      "view": "state-finished",
+      "scheme": "light",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    },
+    {
+      "file": "1280-state-finished-dark.png",
+      "view": "state-finished",
+      "scheme": "dark",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "fullPage": true
+    }
+  ]
+}

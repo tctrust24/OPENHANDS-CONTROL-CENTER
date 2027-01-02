@@ -20,7 +20,8 @@ export function projectCatalog(sessions, primaryByProject = {}) {
     groups.get(key).push({id:s.id,branch:s.branch,execution:s.execution??"UNKNOWN",sandbox:s.sandbox??"UNKNOWN",archived:s.archived===true||s.execution==="ARCHIVED"||s.sandbox==="ARCHIVED",priority:Number.isFinite(s.localPriority)?s.localPriority:null,developer:identityLabel(s.developer),model:identityLabel(s.model)});
   }
   const projects=[...groups].map(([key,items])=>{
-    const active=items.filter(s=>!s.archived&&(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"].includes(s.execution)||s.sandbox==="STARTING"));
+    const activeStates=new Set(["RUNNING","STARTING","WAITING_FOR_CONFIRMATION","AWAITING_CONFIRMATION"]);
+    const active=items.filter(s=>!s.archived&&(activeStates.has(s.execution)||activeStates.has(s.sandbox)));
     const binding=Object.hasOwn(primaryByProject,key)?primaryByProject[key]:null;
     const primary=items.find(s=>!s.archived&&binding&&s.id===binding.id&&s.branch===binding.branch)??null;
     const developers=[...new Set(items.map(s=>s.developer).filter(Boolean))].sort();
@@ -60,22 +61,26 @@ export function verifyProjectIdentity(catalog,key,developer,options={}){
   if(!project) throw Error("Проект не найден в каталоге");
   const declared=typeof developer==="string"?developer.trim():"";
   if(!declared) throw Error("Разработчик не указан");
-  const developers=[...new Set(project.sessions.map(s=>s.developer).filter(Boolean))];
-  if(developers.length===0) throw Error("Разработчик не подтверждён каталогом");
-  if(developers.length>1) throw Error("В проекте несколько разработчиков: требуется выбор");
-  if(developers[0]!==declared) throw Error("Разработчик не совпадает с каталогом");
   const live=project.sessions.filter(s=>!s.archived);
   if(!live.length) throw Error("Нет активной среды проекта");
-  let chosen=live[0];
+  let chosen;
   if(options.selectedId!==undefined){
     const found=project.sessions.find(s=>s.id===options.selectedId);
     if(!found) throw Error("Среда не принадлежит проекту");
     if(found.archived) throw Error("Среда историческая: выбор отклонён");
     chosen=found;
   } else {
-    const branches=[...new Set(live.map(s=>s.branch).filter(Boolean))];
-    if(branches.length>1) throw Error("Несколько активных сред: требуется выбор");
+    const developers=[...new Set(live.map(s=>s.developer).filter(Boolean))];
+    if(developers.length===0) throw Error("Разработчик не подтверждён каталогом");
+    if(developers.length>1) throw Error("В проекте несколько разработчиков: требуется выбор");
+    if(developers[0]!==declared) throw Error("Разработчик не совпадает с каталогом");
+    if(live.length!==1) throw Error("Несколько активных сред: требуется выбор");
+    chosen=live[0];
   }
+  // An explicit session is authoritative only for its own identity.
+  // Never borrow a sibling's developer (even if it is the only known value).
+  if(!chosen.developer) throw Error("Разработчик не подтверждён каталогом");
+  if(chosen.developer!==declared) throw Error("Разработчик не совпадает с каталогом");
   const repository=typeof chosen.repository==="string"&&chosen.repository?chosen.repository:project.key;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw Error("Репозиторий не подтверждён");
   if(options.repository!==undefined && String(options.repository).toLowerCase()!==repository.toLowerCase()) throw Error("Репозиторий не совпадает с каталогом");

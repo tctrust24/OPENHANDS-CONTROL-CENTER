@@ -14,7 +14,7 @@ const token = 'synthetic-bot-token';
 const env = {SUPABASE_URL:target, TELEGRAM_BOT_TOKEN:token, TELEGRAM_OWNER_ID:'123', TELEGRAM_WEBHOOK_SECRET:'synthetic-webhook', OPENHANDS_API_KEY:'synthetic-openhands', SUPABASE_SERVICE_ROLE_KEY:'synthetic-db', OHCC_WRITE_DISABLED:'true'};
 let handler, calls = [], prefs = [], githubOK = true, telegramCalls = [];
 const id = 'a'.repeat(32), second = 'b'.repeat(32);
-const task = {id,selected_repository:'tctrust24/Test',selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED'};
+const task = {id,selected_repository:'tctrust24/Test',selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED',created_by_user_id:'synthetic-developer'};
 const task2 = {...task,id:second,status:'RUNNING',sandbox_status:'RUNNING'};
 globalThis.Deno = {env:{get:k=>env[k]},serve:fn=>{handler=fn;}};
 globalThis.fetch = async (input, options={})=>{
@@ -83,7 +83,8 @@ await check('v7 feature flags default off',async()=>{for(const action of ['v7_ca
 env.OHCC_V7_CATALOG_ENABLED='true';
 await check('v7 paginated catalog reads both sessions',async()=>{const r=await api('v7_catalog');assert.equal(r.status,200);const body=await r.json();assert.equal(body.projectCount,1);assert.equal(body.sessionCount,2);assert.equal(body.projects[0].primaryId,null);assert.deepEqual(body.projects[0].activeIds,[second]);});
 await check('v7 selection needs owner confirmation',async()=>assert.equal((await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5})).status,403));
-await check('v7 selection fails without GitHub evidence',async()=>{githubOK=false;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);githubOK=true;});
+await check('v7 selection fails without the selected provider developer',async()=>{delete task.created_by_user_id;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);task.created_by_user_id='synthetic-developer';});
+await check('v7 selection fails without GitHub evidence',async()=>{githubOK=false;const before=calls.length;const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,400);assert.equal(prefs.length,0);assert.ok(calls.slice(before).some(x=>x[1]==='api.github.com'),'must reach GitHub verification');githubOK=true;});
 await check('v7 selection persists and is returned by API',async()=>{const r=await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true});assert.equal(r.status,200);assert.equal(prefs[0].verified_head,'c'.repeat(40));const body=await (await api('v7_catalog')).json();assert.equal(body.projects[0].primaryId,id);assert.equal(body.projects[0].priority,5);});
 await check('v7 archived session cannot remain primary or be selected',async()=>{task.archived=true;const c=await (await api('v7_catalog')).json();assert.equal(c.projects[0].primaryId,null);assert.equal(c.projects[0].sessions.find(s=>s.id===id).archived,true);assert.equal((await api('v7_catalog_select',{projectKey:'tctrust24/test',taskId:id,priority:5,approved:true})).status,400);task.archived=false;});
 await check('v7 changed branch invalidates saved primary',async()=>{task.selected_branch='new';const c=await (await api('v7_catalog')).json();assert.equal(c.projects[0].primaryId,null);task.selected_branch='main';});
