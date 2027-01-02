@@ -122,7 +122,7 @@ async function journalDialog(id,offset=0){
   }
  });
 }
-async function loadDiagnostics(){diagLoading=true;diagError="";render();try{const d=await api("self_test",{});diag=d;}catch(e){diagError=e.message;diag=null;}diagLoading=false;render();}
+async function loadDiagnostics(){diagLoading=true;diagError="";render();try{const d=await api("self_test",{},true);diag=d;}catch(e){diagError=e.message;diag=null;}diagLoading=false;render();}
 function diagnosticsPage(){
  append(screen,heading("Диагностика"),caption("Самопроверка сервера: версия, состояние соединений и ошибки. Данные только для чтения."));
  if(diag===null&&!diagLoading&&!diagError)void loadDiagnostics();
@@ -132,6 +132,10 @@ function diagnosticsPage(){
  const passed=checks.filter(([,v])=>v&&v.ok).length;
  append(screen,group(metric(String(passed),"Пройдено"),metric(String(checks.length-passed),"С ошибкой")));
  if(diag.version)screen.append(caption("Версия: "+String(diag.version)));
+ const q=diag.analyzerQuota;
+ if(q?.mode==="OFFLINE"&&q.state==="NOT_REQUIRED_OFFLINE"&&q.externalAllowed===false&&q.paidFallback===false&&q.remaining===null){
+  screen.append(card(title("Квота анализатора"),caption("Локальный анализ: внешняя квота не требуется."),caption("Внешняя квота не подтверждена; внешний анализ и платный fallback запрещены.")));
+ }else screen.append(card(title("Квота анализатора"),caption("Состояние квоты не подтверждено сервером.")));
  if(selected&&all.some(p=>p.id===selected))screen.append(btn("Журнал событий проекта",()=>void journalDialog(selected),"full secondary"));
  else screen.append(btn("Выбрать проект для журнала",()=>nav("projects"),"full secondary"));
  if(!checks.length){screen.append(el("div","empty","Проверки не вернули результатов"));return}

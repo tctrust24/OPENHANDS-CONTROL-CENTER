@@ -135,7 +135,14 @@ export function requestPlan(config, prompt) {
   return {method: "POST", endpoint, headers, body};
 }
 
-export function createAdapter(env = {}, fetchImpl = globalThis.fetch) {
+// Configuration is not proof of available free quota. The optional observer is an
+// internal server dependency, not supplied by an HTTP client. There is no live
+// authoritative observer in CC7 yet, so external requests are disabled by default.
+export function analyzerQuotaStatus() {
+  return {mode:"OFFLINE",state:"NOT_REQUIRED_OFFLINE",externalAllowed:false,externalQuota:"UNCONFIRMED",remaining:null,paidFallback:false};
+}
+
+export function createAdapter(env = {}, fetchImpl = globalThis.fetch, observeFreeQuota = null) {
   const config = adapterConfig(env);
   const state = checkAdapter(config);
   return {
@@ -147,6 +154,16 @@ export function createAdapter(env = {}, fetchImpl = globalThis.fetch) {
     async ask(prompt, {timeoutMs = 20000} = {}) {
       if (!state.ok) throw Error(state.code);
       if (state.mode === "offline") return {mode: "offline", text: "", analysis: analyseAnswer(prompt)};
+      // No request is planned or issued until a fresh, model/endpoint-bound
+      // trusted observation positively confirms remaining free capacity.
+      if (typeof observeFreeQuota !== "function") throw Error("QUOTA_UNCONFIRMED");
+      let q;
+      try { q = await observeFreeQuota({kind:config.kind,url:config.url,model:config.model}); }
+      catch { throw Error("QUOTA_UNCONFIRMED"); }
+      if (!q || q.confirmed !== true || q.paid !== false ||
+          typeof q.remaining !== "number" || !Number.isFinite(q.remaining) || q.remaining <= 0 ||
+          q.kind !== config.kind || q.url !== config.url || q.model !== config.model ||
+          !Number.isSafeInteger(q.expiresAt) || q.expiresAt <= Date.now()) throw Error("QUOTA_UNCONFIRMED");
       const plan = requestPlan(config, prompt);
       const response = await fetchImpl(plan.endpoint, {
         method: plan.method, headers: plan.headers, body: JSON.stringify(plan.body),

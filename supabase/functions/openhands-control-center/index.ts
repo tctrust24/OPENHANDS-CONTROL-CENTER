@@ -10,7 +10,7 @@ import { renderStopReport, panelProjection } from "./v7/reports.mjs";
 import { stopReportDelivery } from "./v7/reports.mjs";
 import { prepareAnswerArtifact, artifactSummary, answerPart, assembleParts } from "./v7/answer-artifact.mjs";
 import { boundStopReport } from "./v7/report-pipeline.mjs";
-import { observedAnswerAnalysis } from "./v7/ai-adapter.mjs";
+import { observedAnswerAnalysis, analyzerQuotaStatus } from "./v7/ai-adapter.mjs";
 import { redact, redactAnswer } from "./v7/redact.mjs";
 import { journalEntry } from "./v7/diagnostics.mjs";
 import { legacyVerification } from "./v7/binding.mjs";
@@ -1772,6 +1772,7 @@ Deno.serve(async (req: Request) => {
       if(body.approved!==true)return fail("Требуется подтверждение владельца",403);
       return await monitorStops(req,body,true);
     }
+    if(body.action==="v7_analyzer_quota")return json({ok:true,quota:analyzerQuotaStatus()});
     if(body.action==="self_test"){
       const test=async(fn:()=>Promise<any>)=>{try{await fn();return {ok:true};}catch(e){return {ok:false,error:e instanceof Error?e.message.replace(/https?:\/\/[^\s]+/g,"[адрес скрыт]").slice(0,200):"Не подтверждено"};}};
       const results=await Promise.all([
@@ -1780,7 +1781,7 @@ Deno.serve(async (req: Request) => {
         test(async()=>{await db("ohcc_catalog",{select:"task_id",limit:"1"});}),
         test(async()=>{const page=await listProjects("",false),p=page.projects.find((x:any)=>x.repository&&x.branch);if(!p)throw Error("Нет подтверждённых repo/branch");await githubHead(p);})
       ]);
-      return json({ok:results.every(x=>x.ok),version:VERSION,checks:Object.fromEntries(["telegram","openhands","database","github"].map((k,i)=>[k,results[i]])),writeEnabled:writesEnabled(),autoBackgroundEnabled:backgroundEnabled()});
+      return json({ok:results.every(x=>x.ok),version:VERSION,checks:Object.fromEntries(["telegram","openhands","database","github"].map((k,i)=>[k,results[i]])),analyzerQuota:analyzerQuotaStatus(),writeEnabled:writesEnabled(),autoBackgroundEnabled:backgroundEnabled()});
     }
     if(body.action==="notifications") {
       await ensureMonitorConfig();

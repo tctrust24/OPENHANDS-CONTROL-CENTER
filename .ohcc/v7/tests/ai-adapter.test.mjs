@@ -83,16 +83,9 @@ check('L07', 'no paid fallback exists: the key stays in a header and a refused a
   assert.equal(offline.analysis.verdict, 'OK');
 });
 
-const env = process.env;
-const live = checkAdapter(adapterConfig(env));
-if (live.ok && live.mode !== 'offline') {
-  const adapter = createAdapter(env);
-  const started = Date.now();
-  const result = await adapter.ask('Ответь одним словом: работает?');
-  console.log(JSON.stringify({live: 'PASS', mode: live.mode, chars: result.text.length, ms: Date.now() - started}));
-  ids.push('I04-live');
-} else {
-  console.log(JSON.stringify({live: 'NOT_RUN', reason: live.ok ? 'no external endpoint configured; offline analyser is the product default' : live.code}));
-}
+// No authoritative provider quota observer is wired. Configuration is not
+// permission to send a live request, so this suite never spends external quota.
+const live = checkAdapter(adapterConfig(process.env));
+console.log(JSON.stringify({live:'NOT_RUN',reason:live.ok?'No trusted live quota observer configured':live.code}));
 
 console.log(JSON.stringify({criteria: 6, ids: ['I04', 'I05', 'I06', 'I10', 'L06', 'L07'], checks: ids}));
