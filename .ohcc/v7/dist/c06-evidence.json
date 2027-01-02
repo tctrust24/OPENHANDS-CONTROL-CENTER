@@ -1,16 +1,16 @@
 {
-  "schema": "ohcc.cc7.c06.evidence.v3",
-  "sourceHead": "ae3ad21d24cbee225ab207db2fad0ee2f0ad9855",
-  "manifestSha256": "954e2290ce229878da7b8a1fcc5cddd401800bfa0dab018b35468b9fe1cdd83b",
+  "schema": "ohcc.cc7.c06.evidence.v4",
+  "sourceHead": "cf75c468f054cd28ba209baa0d456302f0bd8674",
+  "manifestSha256": "11c6ad29667707f438f7d9caa7d9e71c8ff9d01381cd2b89631dbe2820e2b617",
   "files": 68,
   "renders": 68,
   "domAssertions": 68,
-  "domPassed": 68,
+  "pngHashMismatches": 0,
   "testZip": {
     "path": ".ohcc/v7/dist/cc7-c06-visual-TEST.zip",
-    "bytes": 4138666,
-    "sha256": "cb43fde3e68d938ddff95a9e42b4f57a2d1f510d9117c11a37af6f2349daabb7",
-    "crc32": "befc73ff",
+    "bytes": 4153022,
+    "sha256": "03b61a884e96d4b4487edba7367fe4f286dd8a7dd1aa2dd180bf1d2197a49e53",
+    "crc32": "d9a79a2b",
     "entries": 70
   },
   "acceptance": "PENDING_INDEPENDENT_OWNER"

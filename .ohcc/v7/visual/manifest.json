@@ -16,7 +16,7 @@
     "light",
     "dark"
   ],
-  "sourceHead": "ae3ad21d24cbee225ab207db2fad0ee2f0ad9855",
+  "sourceHead": "cf75c468f054cd28ba209baa0d456302f0bd8674",
   "shotPolicy": {
     "fullPage": true
   },
@@ -104,9 +104,9 @@
       "width": 1280,
       "height": 900,
       "fullPage": true,
-      "bytes": 37615,
-      "sha256": "caf0349ba37803455d32a5368484cfd662e4ef7e16967bf91e8f4b03c8c519bc",
-      "crc32": "5d0dc6ff",
+      "bytes": 39309,
+      "sha256": "58b2edf333508f18d257834cd97750c6844f58ccce9151c8d0aa0893c607610d",
+      "crc32": "ce7a2125",
       "pngChunkCrc": true
     },
     {
@@ -118,9 +118,9 @@
       "width": 1280,
       "height": 900,
       "fullPage": true,
-      "bytes": 37314,
-      "sha256": "fce8598f7e54172dd77c2ea7dde9ec239b96b977829da9732cc4b519f3d06b4e",
-      "crc32": "eccf2ecc",
+      "bytes": 39043,
+      "sha256": "79edfdd50198b6045191d345aa93ebe554c4e3a42db52e93c2b935a4350a9ee9",
+      "crc32": "b58199ee",
       "pngChunkCrc": true
     },
     {
@@ -214,11 +214,11 @@
       "viewportWidth": 1280,
       "viewportHeight": 900,
       "width": 1280,
-      "height": 900,
+      "height": 909,
       "fullPage": true,
-      "bytes": 62434,
-      "sha256": "0954ae153ddc863233734f1ad4ce2afbfa98a9f1812c6107fa6f1aa539ea0b14",
-      "crc32": "d6f9a752",
+      "bytes": 70818,
+      "sha256": "c432c44624e5aebf28d2d5225dff516fdbd5e39a7a5838b49616f7f0c4facc3d",
+      "crc32": "8d6a249d",
       "pngChunkCrc": true
     },
     {
@@ -230,9 +230,9 @@
       "width": 1280,
       "height": 900,
       "fullPage": true,
-      "bytes": 61463,
-      "sha256": "378618217760490791cb50a3563fd2a3df946d474fd90c0d9837b797113ee5d0",
-      "crc32": "475568ab",
+      "bytes": 61499,
+      "sha256": "10c0b86ecad6103e846a0f5f4c15cc111bc7843564c75ce95226218090a474e0",
+      "crc32": "ebea6200",
       "pngChunkCrc": true
     },
     {
@@ -592,9 +592,9 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "bytes": 34083,
-      "sha256": "d4b92dcbc1af2b215f8f39a640863f24e285351f04b1f388439acdb1ae1b1116",
-      "crc32": "446100df",
+      "bytes": 35576,
+      "sha256": "4db0f53fa2ccb31f1bb2f4221ad6c2afb5ef26b013ca334f3faa5c1e2dc094af",
+      "crc32": "7fb3f824",
       "pngChunkCrc": true
     },
     {
@@ -606,9 +606,9 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "bytes": 33464,
-      "sha256": "daef8782bbd7f682e406c9eb119c6bc15b314865baa95c4a132ac9f9b77fbb07",
-      "crc32": "4ca6871a",
+      "bytes": 34914,
+      "sha256": "16e3c0adb851e81784c1ff778aa8d0c00379860071a33ae5f789c97fbc83e41e",
+      "crc32": "c1be49ad",
       "pngChunkCrc": true
     },
     {
@@ -704,9 +704,9 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "bytes": 55136,
-      "sha256": "800a492cffd02276384942055f61452792db8cedf4ea92fb9de14ff16b98ce7d",
-      "crc32": "413d3cfa",
+      "bytes": 55185,
+      "sha256": "3cf1b40f08623ec98716695ac1156bb0dea440b2baaf617e3181be47d97c19cd",
+      "crc32": "bacc381b",
       "pngChunkCrc": true
     },
     {
@@ -716,11 +716,11 @@
       "viewportWidth": 390,
       "viewportHeight": 844,
       "width": 390,
-      "height": 844,
+      "height": 928,
       "fullPage": true,
-      "bytes": 56431,
-      "sha256": "a8420532ce4e858ea1c0affa2da10aac749d6a1075e2a03dac1286d600cf8378",
-      "crc32": "1f06f128",
+      "bytes": 56896,
+      "sha256": "423132f1789dfda78408b755c96f1bd0f607b510c37adf1528de2d96bae233c1",
+      "crc32": "a60c85f7",
       "pngChunkCrc": true
     },
     {
