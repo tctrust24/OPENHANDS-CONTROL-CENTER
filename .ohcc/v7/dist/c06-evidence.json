@@ -1,18 +1,16 @@
 {
-  "schema": "ohcc.cc7.c06.evidence.v2",
-  "sourceHead": "eb0069020765f8cbf0a9e0755368d4e27d761c63",
-  "manifestSha256": "0f6ad24d22bd98ff1e007fca57c9071433580d5f21a391cbc15041956a0403b8",
-  "manifestGitBlob": "79394f54c253ae012020c80ebb440dbca0fe59d6",
+  "schema": "ohcc.cc7.c06.evidence.v3",
+  "sourceHead": "ae3ad21d24cbee225ab207db2fad0ee2f0ad9855",
+  "manifestSha256": "954e2290ce229878da7b8a1fcc5cddd401800bfa0dab018b35468b9fe1cdd83b",
   "files": 68,
-  "views": 17,
   "renders": 68,
   "domAssertions": 68,
   "domPassed": 68,
   "testZip": {
     "path": ".ohcc/v7/dist/cc7-c06-visual-TEST.zip",
-    "bytes": 4127149,
-    "sha256": "368cc1a6227190dc7843db3bdc265e3c3240de952cb078972976e029dcc55f4f",
-    "crc32": "8b7136f0",
+    "bytes": 4138666,
+    "sha256": "cb43fde3e68d938ddff95a9e42b4f57a2d1f510d9117c11a37af6f2349daabb7",
+    "crc32": "befc73ff",
     "entries": 70
   },
   "acceptance": "PENDING_INDEPENDENT_OWNER"
