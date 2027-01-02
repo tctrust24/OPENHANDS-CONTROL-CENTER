@@ -1,3 +1,4 @@
+import { APPROVED_IDS, APPROVED_MATRIX_SIZE, APPROVED_REQUIREMENTS, APPROVED_PLAN_LABELS } from "./approved-matrix.mjs";
 // P04: developer report claims never become acceptance by themselves.
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{40}$/.test(x);
 const digest=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
@@ -5,6 +6,21 @@ const kinds=["function","functional","visual","independent","release"];
 export function validatePlan(plan){
  if(!Array.isArray(plan)||!plan.length||plan.length>2000||plan.some(x=>!x||typeof x.id!=="string"||!/^[a-zA-Z0-9_-]{1,80}$/.test(x.id)||typeof x.stage!=="string"||!x.stage.trim()||x.stage.length>160||!kinds.includes(x.kind)||(x.phase!==undefined&&(typeof x.phase!=="string"||!x.phase.trim()||x.phase.length>160)))||new Set(plan.map(x=>x.id)).size!==plan.length)throw Error("Некорректный план");
  return plan;
+}
+export const isCC7Repository=repo=>typeof repo==="string"&&repo.toLowerCase()==="tctrust24/openhands-control-center";
+export function validateProjectPlan(repository,data){
+ if(!data||data.schema!=="ohcc.plan.v1"||!Array.isArray(data.criteria)||data.criteria.some(c=>!c||typeof c.id!=="string"||typeof c.stage!=="string"||typeof c.kind!=="string"||(c.required!==undefined&&typeof c.required!=="boolean"))||new Set(data.criteria.map(c=>c.id)).size!==data.criteria.length)throw Error("План не подтверждён");
+ const required=validatePlan(data.criteria.filter(c=>c.required!==false));
+ if(isCC7Repository(repository)){
+  const byId=new Map(required.map(c=>[c.id,c]));
+  if(data.version!=="7.0"||data.criteria.length!==APPROVED_MATRIX_SIZE||required.length!==APPROVED_MATRIX_SIZE||APPROVED_IDS.some(id=>{const c=byId.get(id);return !c||c.requirement!==APPROVED_REQUIREMENTS[id]||[c.phase,c.stage,c.kind].join("|")!==APPROVED_PLAN_LABELS[id];}))throw Error("CC7.0: требуется полный утверждённый план из 109 обязательных критериев без изменений");
+ }
+ return required;
+}
+export function reportMatchesPlan(report,planHash){
+ if(!digest(planHash)||!report)return false;
+ const hashes=[report.plan_hash,report.planHash].filter(x=>x!==undefined&&x!==null);
+ return hashes.length>0&&hashes.every(hash=>hash===planHash);
 }
 /** @param {{planApproved:boolean,planHash:string,owner:string,reviews:Array<{id:string,commit:string,planHash:string,digest:string,path:string,reviewer:string,independent:boolean,status:string}>}|null} [authority] */
 export function readiness(plan,evidence,head,previous=null,authority=null){

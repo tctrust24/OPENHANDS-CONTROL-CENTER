@@ -4,7 +4,21 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-const {chromium} = createRequire('/workspace/.ohcc-env/nodeqa/node_modules/index.js')('playwright');
+import {access} from 'node:fs/promises';
+import {constants} from 'node:fs';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+let playwright;
+for(const root of [import.meta.url,join(process.env.OHCC_ENV_PREFIX||'/workspace/.ohcc-env','nodeqa','node_modules','index.js')]){
+  try {playwright=createRequire(root)('playwright');break;}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}
+}
+if(!playwright){console.error('BLOCKED: Playwright is not installed');process.exit(77);}
+const {chromium}=playwright;
+let executablePath;
+for(const path of [process.env.CHROMIUM_PATH,chromium.executablePath(),'/usr/bin/chromium'].filter(Boolean)){
+  try{await access(path,constants.X_OK);const probe=spawnSync(path,['--version'],{timeout:5000,encoding:'utf8'});if(probe.status===0){executablePath=path;break;}}catch{}
+}
+if(!executablePath){console.error('BLOCKED: Chromium binary is not installed');process.exit(77);}
 const src = await readFile(new URL('../../../index.html', import.meta.url), 'utf8');
 const EXPECTED = {
   home:'Рабочий обзор', projects:'Проекты', reports:'Отчёты', commands:'Библиотека команд',
@@ -13,7 +27,7 @@ const EXPECTED = {
 };
 const failures = [];
 const check = (name, fn) => { try { fn(); } catch (e) { failures.push(name + ': ' + e.message); } };
-const b = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
+const b = await chromium.launch({executablePath, headless:true, args:['--no-sandbox']});
 const page = await b.newPage({viewport:{width:390,height:844}});
 const errs = [];
 page.on('pageerror', e => errs.push(String(e).slice(0,160)));

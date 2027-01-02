@@ -1,0 +1,880 @@
+{
+  "schema": "ohcc.plan.v1",
+  "version": "7.0",
+  "approvalSource": ".ohcc/v7/acceptance.json",
+  "implementationSource": ".ohcc/v7/CONTROL.md",
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Зафиксировать RC18",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A02",
+      "requirement": "Синхронизировать действующий сервер с GitHub",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A03",
+      "requirement": "Резервирование и откат",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A04",
+      "requirement": "Сохранить механизм запуска",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A05",
+      "requirement": "Сохранить авторизацию и токены",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A06",
+      "requirement": "Сохранить выбранную модель",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A07",
+      "requirement": "Защита RUNNING",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "A08",
+      "requirement": "Обратная совместимость",
+      "phase": "A",
+      "stage": "P01",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B01",
+      "requirement": "Разделить проекты и активные/исторические среды",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B02",
+      "requirement": "Проверять проект, репозиторий и разработчика",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B03",
+      "requirement": "Разрешать привязки по доказательствам",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B04",
+      "requirement": "Автообнаружение проектов",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B05",
+      "requirement": "Выбор основного разработчика",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B06",
+      "requirement": "Приоритеты",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "B07",
+      "requirement": "Общий обзор",
+      "phase": "B",
+      "stage": "P02",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C01",
+      "requirement": "Четыре комплексные команды ChatGPT",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C02",
+      "requirement": "38 инженерных направлений",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C03",
+      "requirement": "Стандарт GitHub",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C04",
+      "requirement": "Логика управления до дизайна",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C05",
+      "requirement": "Интерактивный прототип и утверждение",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "C06",
+      "requirement": "Полный пакет рендеров",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "C07",
+      "requirement": "Сохранение визуальных материалов в GitHub",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "C08",
+      "requirement": "Индивидуальные этапы и задачи",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C09",
+      "requirement": "Специализированные критерии",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "C10",
+      "requirement": "Допуск инженерного пакета",
+      "phase": "C",
+      "stage": "P05",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D01",
+      "requirement": "Содержательные ответы OpenHands",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D02",
+      "requirement": "Результат последней сессии",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D03",
+      "requirement": "Причина остановки",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D04",
+      "requirement": "Ошибки и блокеры",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D05",
+      "requirement": "История всех сессий",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D06",
+      "requirement": "Восстановление пропущенных событий",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D07",
+      "requirement": "Различать доставку и выполнение",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "D08",
+      "requirement": "Привязка результата к этапу и версии",
+      "phase": "D",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E01",
+      "requirement": "Автоотчёт после остановки",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E02",
+      "requirement": "Понятный русский язык",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E03",
+      "requirement": "Результаты тестирования",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E04",
+      "requirement": "Ошибки и оставшиеся задачи",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E05",
+      "requirement": "Изменение готовности",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E06",
+      "requirement": "Следующее действие",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E07",
+      "requirement": "Полный исходный ответ",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "E08",
+      "requirement": "Та же информация в панели",
+      "phase": "E",
+      "stage": "P03",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "F01",
+      "requirement": "Фазы и этапы",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "F02",
+      "requirement": "Выполненные и оставшиеся задачи",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "F03",
+      "requirement": "Готовность функций",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "F04",
+      "requirement": "Функциональное QA",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "F05",
+      "requirement": "Визуальное QA",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "F06",
+      "requirement": "Независимая приёмка",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "independent",
+      "required": true
+    },
+    {
+      "id": "F07",
+      "requirement": "История готовности",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "F08",
+      "requirement": "Не засчитывать неподтверждённое",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "independent",
+      "required": true
+    },
+    {
+      "id": "F09",
+      "requirement": "Возврат при регрессии",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "F10",
+      "requirement": "Готовность публикации отдельно",
+      "phase": "F",
+      "stage": "P04",
+      "kind": "release",
+      "required": true
+    },
+    {
+      "id": "G01",
+      "requirement": "Общий раздел дефектов",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G02",
+      "requirement": "Реестр проекта",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G03",
+      "requirement": "Уникальные номера",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G04",
+      "requirement": "Сохранение в GitHub",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G05",
+      "requirement": "Скриншоты и файлы",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G06",
+      "requirement": "Голосовые дефекты",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G07",
+      "requirement": "Передача выбранных дефектов существующему разработчику",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G08",
+      "requirement": "Исправление и повторное QA",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "G09",
+      "requirement": "Подтверждение включения в сборку",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "G10",
+      "requirement": "История закрытия и повторного открытия",
+      "phase": "G",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H01",
+      "requirement": "Кнопочное меню",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H02",
+      "requirement": "Выбор проекта в чате",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H03",
+      "requirement": "Запуск без технических команд",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H04",
+      "requirement": "Нативные голосовые сообщения",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H05",
+      "requirement": "Изображения и документы",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H06",
+      "requirement": "Распознавание в бесплатной квоте",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H07",
+      "requirement": "Подтверждение и редактирование",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "H08",
+      "requirement": "Отчёты и сборки в чате",
+      "phase": "H",
+      "stage": "P06",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I01",
+      "requirement": "Программные переходы этапов",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I02",
+      "requirement": "Выбор команды по состоянию",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I03",
+      "requirement": "Адресные поручения по критериям",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I04",
+      "requirement": "Бесплатный ИИ после проверки квоты",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I05",
+      "requirement": "Анализ ответов",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I06",
+      "requirement": "Противоречия и недостоверность",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I07",
+      "requirement": "Ручной и AUTO режимы",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I08",
+      "requirement": "LOCKS и STOP-GATE",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I09",
+      "requirement": "Предотвращение бессмысленных повторов",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "I10",
+      "requirement": "Работа без внешнего ИИ",
+      "phase": "I",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "J01",
+      "requirement": "Функциональные проверки",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J02",
+      "requirement": "Визуальные проверки",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "J03",
+      "requirement": "Сравнение с рендерами",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "J04",
+      "requirement": "Логика управления и навигация",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J05",
+      "requirement": "Кнопки и сценарии",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J06",
+      "requirement": "Реальный браузер",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J07",
+      "requirement": "Звук и голос",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J08",
+      "requirement": "Видео",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J09",
+      "requirement": "Изображения",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J10",
+      "requirement": "Интеграции",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J11",
+      "requirement": "Безопасность и производительность",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J12",
+      "requirement": "Адаптивность, языки, темы",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "visual",
+      "required": true
+    },
+    {
+      "id": "J13",
+      "requirement": "Регрессия",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "functional",
+      "required": true
+    },
+    {
+      "id": "J14",
+      "requirement": "Независимая приёмка",
+      "phase": "J",
+      "stage": "P05",
+      "kind": "independent",
+      "required": true
+    },
+    {
+      "id": "K01",
+      "requirement": "Раздел сборок",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "K02",
+      "requirement": "Актуальные архивы",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "K03",
+      "requirement": "Связь с протестированной версией",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "release",
+      "required": true
+    },
+    {
+      "id": "K04",
+      "requirement": "SHA256, CRC и распаковка",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "release",
+      "required": true
+    },
+    {
+      "id": "K05",
+      "requirement": "TEST и STORE",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "release",
+      "required": true
+    },
+    {
+      "id": "K06",
+      "requirement": "История версий",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "K07",
+      "requirement": "Скачивание из панели",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "K08",
+      "requirement": "Файлы или защищённые ссылки в Telegram",
+      "phase": "K",
+      "stage": "P08",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L01",
+      "requirement": "Журнал ошибок",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L02",
+      "requirement": "Ошибки авторизации моделей",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L03",
+      "requirement": "Квоты и ресурсы",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L04",
+      "requirement": "Подключения OpenHands/GitHub",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L05",
+      "requirement": "Расходы по подтверждённому API",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L06",
+      "requirement": "Квота анализатора",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L07",
+      "requirement": "Запрет платного fallback",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    },
+    {
+      "id": "L08",
+      "requirement": "Рекомендуемые действия при ошибках",
+      "phase": "L",
+      "stage": "P07",
+      "kind": "function",
+      "required": true
+    }
+  ]
+}

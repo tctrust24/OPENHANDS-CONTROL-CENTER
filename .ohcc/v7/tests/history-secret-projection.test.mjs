@@ -89,7 +89,7 @@ globalThis.fetch=async (input,opts={})=>{
     if(method==='POST')approvals.push(body);
     return response(approvals);
    case 'ohcc_v7_evidence_reviews':
-    if(method==='POST')reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
+    if(method==='POST'&&!reviews.some(r=>['project_key','branch','build_sha','plan_hash','criterion_id','evidence_path','evidence_hash','status','owner_id'].every(k=>r[k]===body[k])))reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
     return response(reviews);
    case 'ohcc_v7_progress':
     if(method==='POST')progress.unshift({...body,recorded_at:now});

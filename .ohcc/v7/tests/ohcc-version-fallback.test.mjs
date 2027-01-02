@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {createHmac,createHash,randomUUID} from 'node:crypto';
 const target='https://ebhvdcncwxymbonwonzh.supabase.co',token='synthetic-bot';
 const taskId='a'.repeat(32),head='b'.repeat(40),stopId='11111111-2222-4333-8444-555555555555';
 const now=new Date().toISOString(),earlier=new Date(Date.now()-10000).toISOString();
 const repo='tctrust24/OPENHANDS-CONTROL-CENTER';
 let packageAvailable=true, packageVersion='7.0.0', manifest={schema:'ohcc.version.v1',project:repo,version:'7.0.0',buildPolicy:'testedCommit'}, manifestAvailable=true;
-const task={id:taskId,selected_repository:repo,selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED'};
-const notice={id:stopId,task_id:taskId,repository:repo,branch:'main',execution:'FINISHED',sandbox:'PAUSED',detected_at:now,is_test:false,delivery:'CLAIMED'};
-const plan={schema:'ohcc.plan.v1',criteria:[{id:'F1',stage:'one',kind:'function'},{id:'Q1',stage:'qa',kind:'independent'},{id:'R1',stage:'release',kind:'release'}]};
+const task={id:taskId,selected_repository:'tctrust24/Test',selected_branch:'main',status:'FINISHED',sandbox_status:'PAUSED'};
+const notice={id:stopId,task_id:taskId,repository:'tctrust24/Test',branch:'main',execution:'FINISHED',sandbox:'PAUSED',detected_at:now,is_test:false,delivery:'CLAIMED'};
+let plan={schema:'ohcc.plan.v1',criteria:[{id:'F1',stage:'one',kind:'function'},{id:'Q1',stage:'qa',kind:'independent'},{id:'R1',stage:'release',kind:'release'}]};
 const proof='proof from isolated QA';
 let developerAnswer='Результат тестирования; token: synthetic-secret',answerId='e1';
 let report={schema:'ohcc.report.v1',tested_commit:head,stage:'one',summary:'Отчёт разработчика',results:plan.criteria.map(c=>({id:c.id,status:'PASS',evidence:'qa.txt'}))};
@@ -85,7 +86,7 @@ globalThis.fetch=async (input,opts={})=>{
     if(method==='POST')approvals.push(body);
     return response(approvals);
    case 'ohcc_v7_evidence_reviews':
-    if(method==='POST')reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
+    if(method==='POST'&&!reviews.some(r=>['project_key','branch','build_sha','plan_hash','criterion_id','evidence_path','evidence_hash','status','owner_id'].every(k=>r[k]===body[k])))reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
     return response(reviews);
    case 'ohcc_v7_progress':
     if(method==='POST')progress.unshift({...body,recorded_at:now});
@@ -249,6 +250,11 @@ console.log(JSON.stringify({fencePasses,fenceFailures}));if(fenceFailures)proces
 let manifestPass=0,manifestFail=0;
 async function manifestCase(name,fn){try{await fn();manifestPass++;console.log('MANIFEST PASS',name)}catch(e){manifestFail++;console.log('MANIFEST FAIL',name,e.message)}}
 async function identityVersion(expected){const x=await request('v7_stop_report');assert.equal(x.status,200);assert.equal(x.report.verification.identity.reasons.some(r=>['VERSION_UNVERIFIED','VERSION_MISSING'].includes(r.code)),!expected,JSON.stringify(x.report.verification.identity));}
+task.selected_repository=repo;notice.repository=repo;
+plan=JSON.parse(await readFile(new URL('../../plan.json',import.meta.url),'utf8'));
+planHash=hash(JSON.stringify(plan));report.plan_hash=planHash;report.results=plan.criteria.map(c=>({id:c.id,status:'OPEN',evidence:'qa.txt'}));report.stage='P01';
+await manifestCase('CC7 readiness retains full approved denominator',async()=>{const x=await request('v7_readiness');assert.equal(x.status,200);assert.equal(x.total,109);assert.equal(x.rows[0].requirement,plan.criteria[0].requirement);assert.equal(x.passed,0);assert.equal(x.publicationReady,false);});
+await manifestCase('CC7 short plan cannot be approved by owner',async()=>{const old=plan.criteria;try{plan.criteria=old.slice(0,3);const count=approvals.length;const x=await request('v7_approve_plan',{approved:true,head,planHash:hash(JSON.stringify(plan))});assert.equal(x.status,400);assert.equal(approvals.length,count);}finally{plan.criteria=old;}});
 packageAvailable=false;
 await manifestCase('OHCC dedicated manifest at exact tested commit verifies',()=>identityVersion(true));
 manifest.project='owner/foreign';

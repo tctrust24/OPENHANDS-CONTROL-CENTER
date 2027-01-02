@@ -3,7 +3,7 @@ import {verifyPublishedTestBuild} from "./v7/build-proof.mjs";
 import {engineeringDispatch} from "./v7/engineering-dispatch.mjs";
 import {confirmedBranch} from "./v7/confirmed-branch.mjs";
 import {verifyAncestry, provenBranches} from "./v7/verify.mjs";
-import { readiness as v7Readiness, validatePlan as validateV7Plan } from "./v7/readiness.mjs";
+import { readiness as v7Readiness, validateProjectPlan, isCC7Repository, reportMatchesPlan } from "./v7/readiness.mjs";
 import {nextTransition, repeatGuard, validateMatrix} from "./v7/controller.mjs";
 import { processStopNotice } from "./v7/stop-delivery.mjs";
 import { renderStopReport, panelProjection } from "./v7/reports.mjs";
@@ -1296,13 +1296,15 @@ function evidenceReport(plan:any,report:any,head:string,current:boolean){
    if(status!=="pass")issues.push({id:c.id,stage:c.stage.slice(0,90),kind:key,status,detail:safeText(r?.detail,500)||null});
  }
  const state=!valid?"NO_REPORT":!current?"STALE":"REPORTED";
- const declaredPlanHash=/^[a-f0-9]{64}$/.test(String(report?.plan_hash??report?.planHash??""))?String(report?.plan_hash??report?.planHash).toLowerCase():null;
+ const candidateHash=report?.plan_hash??report?.planHash;
+ const declaredPlanHash=reportMatchesPlan(report,candidateHash)?candidateHash:null;
  const declaredVersion=typeof report?.version==="string"&&report.version.trim()?report.version.trim().slice(0,80):null;
  return {state,percent:state==="REPORTED"?Math.floor(counts.pass*100/required.length):null,total:required.length,...counts,groups:[...groups.values()],issues:issues.slice(0,250),testedCommit:valid?report.tested_commit:null,head,planHash:declaredPlanHash,version:declaredVersion,stage:safeText(report?.stage,90),summary:safeText(report?.summary,1600),independentlyVerified:false,detail:state==="REPORTED"?"Данные отчёта разработчика, привязанные к версии. Независимая приёмка отдельно.":state==="STALE"?"Отчёт другой версии. Процент текущей версии не подтверждён.":"Отчёт разработчика ещё не опубликован."};
 }
 async function reportCurrent(p:any,report:any,head:string){
  const tested=report?.tested_commit;
  if(!/^[a-f0-9]{40}$/i.test(tested||""))return false;
+ for(const claimed of [report?.task_id,report?.taskId])if(claimed!=null){try{if(normalizeId(String(claimed))!==normalizeId(String(p.id)))return false;}catch{return false;}}
  if(tested===head)return true;
  const comparison=await githubJson(p,"/compare/"+tested+"..."+head,true);
  return !!comparison&&comparison.status==="ahead"&&Number(comparison.total_commits)>0&&Number(comparison.total_commits)<=20&&Array.isArray(comparison.files)&&comparison.files.length>0&&comparison.files.length<300&&comparison.files.every((x:any)=>x.filename===".ohcc/report.json"&&(!x.previous_filename||x.previous_filename===".ohcc/report.json"));
@@ -1324,14 +1326,16 @@ function lastDeveloperMessage(items:any[],full=true){
 // Independent binding evidence: plan bytes at the reported head + owner approval + real commit.
 async function v7BindingEvidence(p:any,report:any){
  const out:{plan:any,build:any}={plan:null,build:null};
+ if(report?.state!=="REPORTED")return out;
  const head=report?.head,tested=report?.testedCommit;
- let planCriteria:any[]=[];
+ let planCriteria:any[]=[], allPlanCriteria:any[]=[];
  if(typeof head==="string"&&/^[a-f0-9]{40}$/.test(head)){
   try{
    const planFile=await v7Artifact(p,".ohcc/plan.json",head);
    if(planFile){
     const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
-    planCriteria=Array.isArray(data.criteria)?data.criteria:[];
+    planCriteria=validateProjectPlan(p.repository,data);
+    allPlanCriteria=data.criteria;
     const stages=[...new Set(planCriteria.map((c:any)=>c?.stage).filter((x:any)=>typeof x==="string"&&x.trim()))];
     const approvals=await db("ohcc_v7_approved_plans",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,plan_hash:"eq."+planFile.hash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
     out.plan={hash:planFile.hash,approved:approvals.length===1,stages};
@@ -1364,9 +1368,9 @@ async function v7BindingEvidence(p:any,report:any){
     const rows=await db("ohcc_v7_evidence_reviews",{project_key:"eq."+String(p.repository).toLowerCase(),branch:"eq."+p.branch,build_sha:"eq."+tested,plan_hash:"eq."+out.plan.hash,owner_id:"eq."+OWNER_ID,independently_attested:"eq.true",select:"criterion_id,evidence_path,evidence_hash,status,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
     // Never declare completeness at the server cap; no silent truncation.
     if(!Array.isArray(rows)||rows.length>=1000)throw Error("История QA превышает лимит");
-    const required=validateV7Plan(planCriteria.filter((c:any)=>c?.required!==false));
+    const required=planCriteria;
     const stageCriteria=required.filter((c:any)=>c.stage===report?.stage).map((c:any)=>c.id);
-    const knownCriteria=new Set(planCriteria.map((c:any)=>c?.id));
+    const knownCriteria=new Set(allPlanCriteria.map((c:any)=>c?.id));
     const stageIds=new Set(stageCriteria), cache=new Map<string,Promise<any>>();
     const reviews:any[]=[];
     for(const row of rows){
@@ -1455,8 +1459,10 @@ function v7StopIO(){
 }
 async function structuredReport(id:string){
  const raw=await rawProject(id),p=summarize(raw),head=await githubHead(p);
- const [plan,report,last]=await Promise.all([repoFile(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),recentEvents(p.id).then(lastDeveloperMessage).catch(()=>null)]);
- const current=await reportCurrent(p,report,head).catch(()=>false);
+ const [planFile,report,last]=await Promise.all([v7Artifact(p,".ohcc/plan.json",head),repoFile(p,".ohcc/report.json",head),recentEvents(p.id).then(lastDeveloperMessage).catch(()=>null)]);
+ const plan=planFile?JSON.parse(new TextDecoder().decode(planFile.bytes)):null;
+ if(plan&&isCC7Repository(p.repository))validateProjectPlan(p.repository,plan);
+ const current=(!isCC7Repository(p.repository)||reportMatchesPlan(report,planFile?.hash))&&await reportCurrent(p,report,head).catch(()=>false);
  const evidence=evidenceReport(plan,report,head,current);
  const legacy=evidence.state!=="REPORTED"?await legacyReport(p,head):null;
  return {ok:true,project:p,report:{...evidence,legacy,lastDeveloperMessage:last,analysis:observedAnswerAnalysis(last?.text,last?.sourceTruncated===true)}};
@@ -1482,10 +1488,9 @@ async function v7Progress(body:any){
  if(p.identityConflict||!p.repository||!p.branch)throw Error("Идентичность проекта не подтверждена");
  const head=await githubHead(p),projectKey=p.repository.toLowerCase();
  const planFile=await v7Artifact(p,".ohcc/plan.json",head);
- if(!planFile)return {ok:true,state:"NO_PLAN",head,percent:null,publicationReady:false,history:[]};
+ if(!planFile)return {ok:true,state:"NO_PLAN",head,percent:null,total:isCC7Repository(p.repository)?109:null,publicationReady:false,releaseAuthorized:false,history:[]};
  const data=JSON.parse(new TextDecoder().decode(planFile.bytes));
- if(data.schema!=="ohcc.plan.v1"||!Array.isArray(data.criteria)||data.criteria.some((c:any)=>!c||typeof c.id!=="string"||typeof c.stage!=="string"||typeof c.kind!=="string"||(c.required!==undefined&&typeof c.required!=="boolean"))||new Set(data.criteria.map((c:any)=>c.id)).size!==data.criteria.length)throw Error("План не подтверждён");
- const plan=validateV7Plan(data.criteria.filter((c:any)=>c.required!==false));
+ const plan=validateProjectPlan(p.repository,data);
  const planHash=planFile.hash,scope={project_key:"eq."+projectKey,branch:"eq."+p.branch};
  const planURL="https://github.com/"+p.repository+"/blob/"+head+"/.ohcc/plan.json";
  let approvals=await db("ohcc_v7_approved_plans",{...scope,plan_hash:"eq."+planHash,owner_id:"eq."+OWNER_ID,select:"plan_hash"});
@@ -1497,7 +1502,7 @@ async function v7Progress(body:any){
  const planApproved=approvals.length===1;
 
  const report=await repoFile(p,".ohcc/report.json",head);
- const current=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&await reportCurrent(p,report,head).catch(()=>false);
+ const current=report?.schema==="ohcc.report.v1"&&Array.isArray(report.results)&&reportMatchesPlan(report,planHash)&&await reportCurrent(p,report,head).catch(()=>false);
  const build=current?report.tested_commit:head;
  const claims=new Map<string,any>();
  if(current){
@@ -1514,7 +1519,7 @@ async function v7Progress(body:any){
   if(!artifact||claim.proof.expected&&claim.proof.expected!==artifact.hash)throw Error("Доказательство отсутствует или SHA-256 не совпадает");
   if(body.action==="v7_evidence_preview")return {ok:true,head,build,planHash,criterionId:claim.id,claimed:claim.status,path:artifact.path,digest:artifact.hash,url:"https://github.com/"+p.repository+"/blob/"+build+"/"+artifact.path.split("/").map(encodeURIComponent).join("/")};
   if(!planApproved||body.approved!==true||body.independentAttested!==true||body.head!==head||body.build!==build||body.planHash!==planHash||body.digest!==artifact.hash||body.path!==artifact.path||!["PASS","FAIL"].includes(body.status)||(body.status==="PASS"&&claim.status!=="PASS"))throw Error("Требуется независимая проверка и подтверждение точного доказательства владельцем");
-  await db("ohcc_v7_evidence_reviews",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_hash:planHash,criterion_id:claim.id,evidence_path:artifact.path,evidence_hash:artifact.hash,status:body.status,owner_id:OWNER_ID,independently_attested:true});
+  await db("ohcc_v7_evidence_reviews",{on_conflict:"project_key,branch,build_sha,plan_hash,criterion_id,evidence_path,evidence_hash,status,owner_id"},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_hash:planHash,criterion_id:claim.id,evidence_path:artifact.path,evidence_hash:artifact.hash,status:body.status,owner_id:OWNER_ID,independently_attested:true},"resolution=ignore-duplicates,return=representation");
  }
  // Read all reviews, bounded and stable; fail closed if the history is too large.
  const reviewRows=await db("ohcc_v7_evidence_reviews",{...reviewFilter,select:"criterion_id,evidence_path,evidence_hash,status,owner_id,independently_attested,reviewed_at,review_id",order:"reviewed_at.desc,review_id.desc",limit:"1000"});
@@ -1530,7 +1535,7 @@ async function v7Progress(body:any){
  const reviews=reviewRows.map((r:any)=>({id:r.criterion_id,commit:build,planHash,path:r.evidence_path,digest:r.evidence_hash,status:r.status,reviewer:r.owner_id,independent:r.independently_attested===true}));
  const history=await db("ohcc_v7_progress",{...scope,select:"build_sha,recorded_at,snapshot",order:"recorded_at.desc",limit:"50"});
  const snapshot=v7Readiness(plan,evidence,build,history[0]?.snapshot??null,{planApproved,planHash,owner:OWNER_ID,reviews});
- const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,stage:plan.find((c:any)=>c.id===r.id)?.stage}));
+ const rows=snapshot.rows.map((r:any)=>({...r,path:claims.get(r.id)?.proof?.path??null,requirement:safeText(plan.find((c:any)=>c.id===r.id)?.requirement,500)}));
  if(body.action==="v7_record_progress"){
   if(!planApproved||body.approved!==true||body.head!==head||body.planHash!==planHash)throw Error("Требуется подтверждение актуального плана");
   await db("ohcc_v7_progress",{},"POST",{project_key:projectKey,branch:p.branch,build_sha:build,plan_signature:snapshot.signature,snapshot});

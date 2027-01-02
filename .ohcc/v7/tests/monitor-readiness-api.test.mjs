@@ -83,7 +83,7 @@ globalThis.fetch=async (input,opts={})=>{
     if(method==='POST')approvals.push(body);
     return response(approvals);
    case 'ohcc_v7_evidence_reviews':
-    if(method==='POST')reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
+    if(method==='POST'&&!reviews.some(r=>['project_key','branch','build_sha','plan_hash','criterion_id','evidence_path','evidence_hash','status','owner_id'].every(k=>r[k]===body[k])))reviews.unshift({...body,review_id:String(reviews.length),reviewed_at:now});
     return response(reviews);
    case 'ohcc_v7_progress':
     if(method==='POST')progress.unshift({...body,recorded_at:now});
@@ -121,6 +121,8 @@ await check('P04 evidence digest computed from exact artifact bytes',async()=>{p
 const decision={criterionId:'F1',status:'PASS',head,build:head,planHash,path:'qa.txt',digest:hash(proof),approved:true,independentAttested:true};
 await check('P04 rejects fake digest and unconfirmed independent review',async()=>{for(const b of [{...decision,digest:'0'.repeat(64)},{...decision,independentAttested:false}])assert.equal((await request('v7_review_evidence',b)).status,400);assert.equal(reviews.length,0);});
 await check('P04 one review accepted but publication locked',async()=>{const x=await request('v7_review_evidence',decision);assert.equal(x.passed,1);assert.equal(x.percent,33);assert.equal(x.releaseAuthorized,false);assert.equal(x.publicationReady,false);});
+await check('P04 repeated exact review remains one independent review',async()=>{const x=await request('v7_review_evidence',decision);assert.equal(x.passed,1);assert.equal(reviews.length,1);});
+await check('P04 report for another plan cannot claim acceptance',async()=>{const old=report.plan_hash;try{report.plan_hash='0'.repeat(64);const x=await request('v7_readiness');assert.equal(x.state,'NO_CURRENT_REPORT');assert.equal(x.passed,0);assert.equal(x.publicationReady,false);assert.equal((await request('v7_evidence_preview',{criterionId:'F1'})).status,400);}finally{report.plan_hash=old;}});
 await check('P04 progress persists and regression reopens criterion',async()=>{await request('v7_record_progress',{approved:true,head,planHash});assert.equal(progress[0].snapshot.percent,33);report.results[0].status='FAIL';const x=await request('v7_readiness');assert.equal(x.passed,0);assert.equal(x.rows[0].state,'FAIL');assert.equal(x.delta,-33);});
 await check('P04 review cannot accept developer FAIL',async()=>assert.equal((await request('v7_review_evidence',decision)).status,400));
 report.results[0].status='PASS';

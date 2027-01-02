@@ -23,6 +23,7 @@ create table public.ohcc_v7_evidence_reviews (
  status text not null check(status in ('PASS','FAIL')), owner_id text not null,
  independently_attested boolean not null check(independently_attested),
  reviewed_at timestamptz not null default now(),
+ unique(project_key,branch,build_sha,plan_hash,criterion_id,evidence_path,evidence_hash,status,owner_id),
  foreign key(project_key,branch,plan_hash) references public.ohcc_v7_approved_plans(project_key,branch,plan_hash)
 );
 alter table public.ohcc_v7_approved_plans enable row level security;
